@@ -313,8 +313,8 @@ assert(twoBilinskiBirths.every(e=>ix.records.get(e.source_record_id).notes.inclu
 console.log('1810 marriage-to-birth family continuity and unresolved short birth interval verified.');
 
 const marriages1811=d.records.filter(r=>r.archive_ref==='TsDIAL 201/4a/953 — Voloshcha marriages 1811–1820');
-assert.equal(marriages1811.length,37);
-assert.equal(d.events.filter(e=>e.event_type==='marriage'&&marriages1811.some(r=>r.id===e.source_record_id)).length,37);
+assert.equal(marriages1811.length,61);
+assert.equal(d.events.filter(e=>e.event_type==='marriage'&&marriages1811.some(r=>r.id===e.source_record_id)).length,61);
 const widowEva=d.events.find(e=>e.event_type==='marriage'&&e.date_normalized==='1812-05-23'&&e.house_number_original==='76');
 assert(widowEva);
 const widowEvaRoles=ix.roleRows.get(widowEva.id);
@@ -334,3 +334,18 @@ assert(exactSurnameMatches.direct.every(p=>historicalSurname.direct.some(q=>q.id
 assert(historicalSurname.mentions.some(p=>p.id==='0847a449-0745-51ff-a6da-7abe8f03e2e5'));
 assert(!historicalSurname.direct.some(p=>p.id==='0847a449-0745-51ff-a6da-7abe8f03e2e5'));
 console.log('Historical surname variants return canonical own-name matches without turning spousal mentions into surnames.');
+
+const mariaLev1814=ix.profile('590f8149-621a-5419-934a-88e8b0e9f108');
+assert(mariaLev1814.timeline.some(e=>e.event_type==='birth'&&e.date_normalized==='1799-04-19'));
+assert(mariaLev1814.timeline.some(e=>e.event_type==='marriage'&&e.date_normalized==='1814-05-08'));
+const vasylLev1806=ix.profile('d1ad1bd8-1b04-5c5b-8667-deacbcfcd80a');
+assert(vasylLev1806.timeline.some(e=>e.event_type==='death'&&e.date_normalized==='1806-04-06'&&e.role==='deceased'));
+assert(vasylLev1806.timeline.some(e=>e.event_type==='birth'&&e.date_normalized==='1799-04-19'&&e.role==='father'));
+assert(vasylLev1806.timeline.some(e=>e.event_type==='marriage'&&e.date_normalized==='1814-05-08'&&e.role==='bride_father'));
+assert.notEqual(vasylLev1806.id,ix.profile('0c80b54b-dfd3-57eb-a500-681363fff992').id);
+const kuzmaG=ix.profile('35f273a0-1c5b-5794-9be2-149539eeb112');
+assert(kuzmaG.timeline.some(e=>e.event_type==='marriage'&&e.date_normalized==='1797-11-11'));
+assert(kuzmaG.timeline.some(e=>e.event_type==='birth'&&e.date_normalized==='1810-01-31'));
+assert(kuzmaG.timeline.some(e=>e.event_type==='death'&&e.date_normalized==='1804-02-21'&&e.role==='father'));
+assert.notEqual(kuzmaG.id,ix.profile('83bdc3dc-f16d-5ceb-8c51-f8a7b4f9e30c').id);
+console.log('Three-register father/daughter life history, distinct same-name deaths, and 1797 marriage/1810 births verified.');

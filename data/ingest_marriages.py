@@ -8,6 +8,7 @@ REF='TsDIAL 201/4a/953 — Voloshcha marriages 1791–1800'
 TITLE='Extractus ex libris metricalibus copulatorum ab anno 1791 ad 1800 inclusive, Woloszcza Greek Catholic parish'
 def uid(key):return str(uuid.uuid5(uuid.NAMESPACE_URL,'voloshcha-tsdial-201-4a-953-marriages:'+key))
 IMAGES={
+4379:("1012488","3248e4ddf41e2596d85d498953237a4bb523551ec41c0e3cf84b38f06e96d3e7",24),
 4377:("1012537","4758884a9aaf89c80aeb4ff99d8405ece7a9abbf4adc0653531922a432e6fa11",12),
 4378:("1012443","0a29fb1abd48fc94179f44865247e2f443a567c20482779e765cdef2b9ea8030",25),
 4339:('1012524','88aee261f8cbd38613d468a085ba52ec0b26cff4cedab89fda5fb17219bdefa6',12),
