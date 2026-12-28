@@ -81,3 +81,10 @@ assert(priest.timeline.some(e=>e.role==='deceased'&&e.date_normalized==='1795-02
 assert(priest.timeline.filter(e=>e.role==='sponsor_spouse_reference').length>=7);
 assert(d.coverage.merged_uuid_count>=226);
 console.log('Full-corpus evidence-backed reconciliation preserves priest identity and source references.');
+const andrii=d.people.filter(p=>p.names.some(n=>n.kind==='latin_alias'&&n.name==='Andrii Nechypor'));
+assert(andrii.length>=5);
+const h35=ix.profile('3e788576-5887-513f-8229-7e9d8ee5f050');
+assert(h35.timeline.filter(e=>e.role==='father'&&e.event_type==='birth').length>=3);
+assert.equal(ix.profile('f7f13008-4856-5059-936f-84562da453c2').id,'7b9515ee-f738-545d-bbd8-8c12664dc30e');
+assert.equal(new Set(['3e788576-5887-513f-8229-7e9d8ee5f050','7b9515ee-f738-545d-bbd8-8c12664dc30e','e4a1291d-1af8-5dcd-a13b-2ef3da8a6fdb','d694cab7-616c-59e3-9b8d-4a2971549007','e2f686f9-d32d-5a06-be0e-e2976dd9efb4'].map(id=>ix.profile(id).id)).size,5);
+console.log('Andrii Nechypor: five distinct profiles retained after evidence review.');
