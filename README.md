@@ -26,3 +26,7 @@ For browser checks install Playwright; on Mac use `python3 tests/browser.py` (us
 Add data atomically to `data/voloshcha.sqlite` using an auditable ingestion script, logically one archival volume or decade at a time. Include a deterministic SQL dump (`python3 dump.py`) to make changes reviewable. Do not create names from guesses without labeling; distinguish historical readings, proposed normalization and established identities. Use page coverage to track complete vs partial transcription. Cite original record links instead of adding image files. Only carefully reviewed historical data are eligible for public export; avoid recent records or data about living persons. CI automatically validates the database and builds the static artifact on pull requests and commits to main.
 
 Data and contributed transcriptions are licensed CC BY 4.0; original archive materials are not licensed by this project. Code MIT.
+
+## Deployment
+
+Production uses a standalone, read-only Nginx container on the existing Traefik network and TLS resolver, with static releases switched by an atomic symlink. `deploy/release.sh` builds, tests and uploads a release from a maintainer's authorized machine; CI builds an independently validated artifact on every PR and main push. No archive images or operational credentials are shipped. Browser-native WebMCP registration and invocation were verified against the production HTTPS URL using Chromium's enabled preview feature.

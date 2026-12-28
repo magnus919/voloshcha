@@ -1,10 +1,10 @@
 from playwright.sync_api import sync_playwright
 from pathlib import Path
-import json,threading,http.server,functools
+import json,threading,http.server,functools,os
 root=Path(__file__).resolve().parents[1]
 server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(http.server.SimpleHTTPRequestHandler,directory=str(root/'dist')))
 threading.Thread(target=server.serve_forever,daemon=True).start()
-url=f'http://127.0.0.1:{server.server_address[1]}'
+url=os.environ.get('SITE_URL',f'http://127.0.0.1:{server.server_address[1]}')
 with sync_playwright() as p:
  b=p.chromium.launch(executable_path='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless=True,args=['--enable-features=WebMCP','--enable-blink-features=WebMCP'])
  ctx=b.new_context(locale='pl-PL',viewport={'width':390,'height':844})
@@ -30,7 +30,17 @@ with sync_playwright() as p:
    person=result['people'][0]['id']
    res=page.evaluate('''async(id)=>{const api=document.modelContext;const tool=(await api.getTools()).find(x=>x.name==='get_person');const out=await api.executeTool(tool,{id});return typeof out==='string'?JSON.parse(out):out}''',person)
    assert res['person']['id']==person and res['person']['timeline']
-   print('Native WebMCP search and person lookup succeeded.')
+   net=page.evaluate('''async(id)=>{const api=document.modelContext;const tool=(await api.getTools()).find(x=>x.name==='get_relationships');return await api.executeTool(tool,{id,depth:2})}''',person)
+   net=json.loads(net) if isinstance(net,str) else net
+   assert net['network']['people']
+   rid=res['person']['timeline'][0]['source_record_id']
+   citation=page.evaluate('''async(id)=>{const api=document.modelContext;const tool=(await api.getTools()).find(x=>x.name==='get_citation');return await api.executeTool(tool,{id})}''',rid)
+   citation=json.loads(citation) if isinstance(citation,str) else citation
+   assert citation['record']['citation'].startswith('https://')
+   cov=page.evaluate('''async()=>{const api=document.modelContext;const tool=(await api.getTools()).find(x=>x.name==='get_coverage');return await api.executeTool(tool,{})}''')
+   cov=json.loads(cov) if isinstance(cov,str) else cov
+   assert cov['people']>=26
+   print('All five native WebMCP tools executed successfully.')
   except Exception as e: print('Native execution unavailable:',str(e)[:500]);raise
  page.screenshot(path='/tmp/voloshcha-mobile-pilot.png')
  assert not errors,errors

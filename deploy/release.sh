@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Run locally on the maintainer's machine; deploy a tested immutable release.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+python3 build.py
+node tests/test.mjs
+rev="$(git rev-parse --short=12 HEAD)"
+host="${DEPLOY_HOST:-saru}"
+remote="${DEPLOY_DIR:-docker-compose/voloshcha}"
+ssh "$host" "mkdir -p ~/$remote/web/releases/$rev"
+COPYFILE_DISABLE=1 tar --no-xattrs -C dist -cf - . | ssh "$host" "tar -xf - -C ~/$remote/web/releases/$rev"
+ssh "$host" "cd ~/$remote/web && test -s releases/$rev/index.html && test -s releases/$rev/data.json && ln -sfn releases/$rev current.next && mv -Tf current.next current"
