@@ -12,14 +12,19 @@ IMAGES={
 4340:('1012571','382e516102be90393c094e9f9a53354c25c8553013e1773ff9466950365f43cb',19),
 4341:('1012516','b43a23d371f7379fdaa5692a6e9341fbd7ecaa3f45ac6fcae45e4fcd04d5ba3f',20),
 4342:('1012499','e8206d15cd48ae8cb1a863d7676145c95341fb1a900b9c7fdc2bc534e354059b',20),
+4351:("1012553","8bf1268e6e5ef3381f2b83306a3818ea15de3b1600ba305806fcb401b4dd7f9c",9),
+4353:("1012489","5c6c09912152821a0b13959926c47600201dd7b0fe4091a5c95c97e1c3edab90",17),
+4354:("1012475","9b0d0108cd4e8833ab8c510baaf5945743724ff7a48e48c2a26b7e5e4650b085",16),
+4355:("1012436","c5811ce01fe365879ecaaab827fe82bfc04896a02cdf00d94bd6e798b527e9c3",9),
 }
 def ingest(c,path,img):
  fileid,sha,expected=IMAGES[img]
- sid=uid('source');pg=uid('page:'+str(img));link=URL+'#file-'+fileid
+ later=img>=4351
+ sid=uid('source:1801-following' if later else 'source');pg=uid('page:'+str(img));link=URL+'#file-'+fileid
  rows=list(csv.DictReader(path.open(),delimiter='\t'))
  assert len(rows)==expected and len({r['row'] for r in rows})==expected
- c.execute('INSERT OR IGNORE INTO source VALUES(?,?,?,?,?,?,?,?)',(sid,REF,TITLE,URL,None,'certified_copy','Latn','Link only; historical copy, not independent evidence of original event.'))
- c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(pg,sid,f'Image {img}',link,sha,'transcribed',expected,'All visible marriage entries indexed; title image 4326; certification dated 10 December 1837 on image 4343. Source rows preserve exact spellings, age, marital status, parents and witnesses.'))
+ c.execute('INSERT OR IGNORE INTO source VALUES(?,?,?,?,?,?,?,?)',(sid,REF if not later else 'TsDIAL 201/4a/953 — Voloshcha marriages 1801–1810',TITLE if not later else 'Woloszcza Greek Catholic parish marriage register 1801–1810',URL,None,'original' if later else 'certified_copy','Latn','Link only; historical source, exact original wording retained.' if later else 'Link only; historical copy, not independent evidence of original event.'))
+ c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(pg,sid,f'Image {img}',link,sha,'transcribed',expected,'All visible marriage entries indexed; later register beginning image 4351 right. Source rows preserve exact spellings, age, marital status, parents and witnesses.' if later else 'All visible marriage entries indexed; title image 4326; certification dated 10 December 1837 on image 4343. Source rows preserve exact spellings, age, marital status, parents and witnesses.'))
  for r in rows:
   rid=uid(f'{img}:{r["row"]}');eid=uid(rid+':marriage')
   literal_keys=[k for k in r if k not in ('image','row','date_normalized','notes','groom_father','bride_father')]
