@@ -1,0 +1,33 @@
+image	row	date_literal	date_normalized	house	name_phrase	religion	sex	age	cause	locality_literal	original_page	original_row	notes
+4362	left row 1	d24 Martii	1807-03-24	20	Maria Bazilii Fedeka	Catholica	F	3	Tussi laboravit		27	right row 11	Parallel age3 vs original2.
+4362	left row 2	d25 dito	1807-03-25	30	Simeon filius Andrei Gwozdziak	Catholica	F	1/2	dito		27	right row 12	Female tick despite filius; same original.
+4362	left row 3	25a dito	1807-03-25	101	Leontius filius Demioni Terszak	Catholica	M	1	ospa		28	left row 1	Parallel father Demioni vs original Semioni.
+4362	left row 4	d26 dito	1807-03-26	92	Justina filia Alexii Lewinski	Catholica	F	2	dito		28	left row 2	Parallel surname Lewinski vs original Kaminski.
+4362	left row 5	1a April	1807-04-01	1	Anasthasia filia Theodori Koni... [?]	Catholica	F	5	dito		28	left row 3	
+4362	left row 6	7a April	1807-04-07	55	Anna Mykity Parij	Catholica	F	27	Pthisi laboravit		28	left row 4	Parallel house55 vs original85.
+4362	left row 7	27a April	1807-04-27	90	Maria filia Onufrij Terszak	Catholica	F	4	ospa		28	left row 5	
+4362	left row 8	11a Maji	1807-05-11	109	Alexius filius Theodori Terszak	Catholica	M	4	dito		28	left row 6	
+4362	left row 9	30 Maji	1807-05-30	18	Basilius Jurczyn	Catholica	M	70	Ordinaria		28	left row 7	
+4362	left row 10	11 Junii	1807-06-11	109	Joannes filius Theodori Terszak	Catholica	M	1/3	Tussi laboravit		28	left row 8	
+4362	left row 11	19 Junii	1807-06-19	107	Maria filia Andrei Woytow	Catholica	F	2	Tussi laboravit		28	left row 9	
+4362	left row 12	3a Augusti	1807-08-03	28	Anasthasia uxor Joannis Dorotyn	Catholica	F	50	Ordinaria		28	left row 10	Parallel surname Dorotyn vs original Sorotyn.
+4362	left row 13	10a dito	1807-08-10	22	Onufrius Leontius Sakala	Catholica	M	5 hebdomada	dito		28	left row 11	
+4362	left row 14	11a dito	1807-08-11	71	Dimion filius Petri Necypor	Catholica	M	3	dito		28	left row 12	Parallel given name Dimion vs original Semion.
+4362	left row 15	14 dito	1807-08-14	120	Simeon filius Eliz Bilinski	Catholica	M	4 1/2	ospa		28	right row 1	
+4362	left row 16	22 dito	1807-08-22	123	Justina filia Joannis Steczyn	Catholica	F	2 hebdomada	Ordinaria		28	right row 2	
+4362	left row 17	24 dito	1807-08-24	84	Marta filia Petri Jurachow	Catholica	F	11	Pthisi laboravit		28	right row 3	
+4362	right row 1	20 8bris	1807-10-20	121	Justina uxor Procopi Necypor	Catholica	F	30	Extra ordinaria		28	right row 4	
+4362	right row 2	26a dito	1807-10-26	121	Matrona filia Petri Necypor	Catholica	F	5 menses	Ordinaria		28	right row 5	Parallel names Petri as father vs Procopij in museum; do not conflate fathers.
+4362	right row 3	29 8bris	1807-10-29	84	Maria filia Petri Jurachow	Catholica	F	9	Pthisi laboravit		28	right row 6	
+4362	right row 4	30 8bris	1807-10-30	110	Andreas Joannis Rudy	Catholica	M	5	ospa		28	right row 7	
+4362	right row 5	d2 9bris	1807-11-02	110	Gregorius filius Joannis Rudy	Catholica	M	3	dito		28	right row 8	
+4362	right row 6	4a 9bris	1807-11-04	121	Jacobus filius Procopij Necypor	Catholica	M	11	Extra ordinaria		28	right row 9	
+4362	right row 7	15a 10bris	1807-12-15	21	Theodosia filia Joannis Bakata	Catholica	F	1 1/2	Ordinaria		28	right row 10	
+4362	right row 8	808 d2 Januarii	1808-01-02	87	Ignatius filius Onufrij Necypor	Catholica	M	3	dito		28	right row 11	
+4362	right row 9	d27 dito	1808-01-27	22	Gregorius Sakala	Catholica	M	60	dito		28	right row 12	Parallel house22 vs original2.
+4362	right row 10	4 Martij	1808-03-04	80	Maria uxor Michaelis Mykytyszowa [?]	Catholica	F	24	dito		29	left row 1	Parallel surname appears Mykytyszowa vs original Nychyporowa.
+4362	right row 11	5a dito	1808-03-05	29	Anna uxor Eliz Necypor	Catholica	F	50	dito		29	left row 2	Parallel given name Anna vs original Tatiana.
+4362	right row 12	13 dito	1808-03-13	20	Maria filia Mathei Kobyk	Catholica	F	14	dito		29	left row 3	Parallel day13 vs original12.
+4362	right row 13	dito	1808-03-13	15	Maria uxor Joannis Necypor	Catholica	F	30	dito		29	left row 4	Inherited day13 vs original12.
+4362	right row 14	30 dito	1808-03-30	84	Gabriel filius Petri Jwachow	Catholica	M	20	Pthisi laboravit		29	left row 5	Parallel surname Jwachow vs original Jurachow.
+4362	right row 15	15 April	1808-04-15	70	Maria uxor Joachimi Necypor	Catholica	F	22	Ordinaria		29	left row 6	

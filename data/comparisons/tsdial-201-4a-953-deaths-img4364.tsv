@@ -1,0 +1,31 @@
+image	row	date_literal	date_normalized	house	name_phrase	religion	sex	age	cause	locality_literal	original_page	original_row	notes
+4364	left row 1	15a Martii	1809-03-15	4	Pelagia filia Simeonis Woytowicz	Catholica	F	14	Ordinaria		30	right row 5	
+4364	left row 2	18a dito	1809-03-18	147	Matrona filia Joannis Necypor	Catholica	F	3	Epidemicus		30	right row 6	
+4364	left row 3	5a April	1809-04-05	7	Elias Necypor	Catholica	M	48	Ordinaria		30	right row 7	
+4364	left row 4	15a dito	1809-04-15	56	Catharina Janowska	Catholica	F	56	dito		30	right row 8	Parallel age56 vs original50.
+4364	left row 5	3a Junij	1809-06-03	58	Maria Sydonczka	Catholica	F	24	dito		30	right row 9	
+4364	left row 6	8a Junij	1809-06-08	87	Theodosia Bodniaczka	Catholica	F	40	dito		30	right row 10	Parallel age40 vs original48.
+4364	left row 7	12a dito	1809-06-12	85	Carolus filius Mekitij Parij	Catholica	M	1	Epidemicus		30	right row 11	
+4364	left row 8	13a Julij	1809-07-13	47	Tatiana filia Michaelis Lew	Catholica	F	6	dito		30	right row 12	Parallel day13 vs original12.
+4364	left row 9	15a dito	1809-07-15	107	Joannes Necypor	Catholica	M	99	Ordinaria		31	left row 1	Both registers state age99; approximate birth year1710, not independently verified.
+4364	left row 10	4a Aug.	1809-08-04	152	Anna filia Joannis Bilinski	Catholica	F	1	dito		31	left row 2	
+4364	left row 11	15a dito	1809-08-15	8	Maria Dolawska	Catholica	F	1	dito		31	left row 3	
+4364	left row 12	22a 9bris	1809-11-22	18	Maria Hawrylowa	Catholica	F	40	dito		31	left row 4	
+4364	left row 13	28a dito	1809-11-28	26	Catharina Simeonis Tanczyn	Catholica	F	58	dito		31	left row 5	
+4364	left row 14	1810 d19a Februarii	1810-02-19	103	Anna Hruspisowna	Catholica	F	60	dito		31	left row 6	Parallel spelling clearer, original Ruspisowna [?].
+4364	left row 15	3a Martii	1810-03-03	134	Eva Gwozdziaczka	Catholica	F	30	dito		31	left row 7	Parallel age30 clarifies ambiguous original 30/90.
+4364	left row 16	4a dito	1810-03-04	72	Ahafia Pawluchowna	Catholica	F	67	dito		31	left row 8	
+4364	left row 17	8a dito	1810-03-08	19	Theodosia Udiak	Catholica	F	80	dito		31	left row 9	Parallel male column tick appears displaced; original female.
+4364	right row 1	15a April	1810-04-15	93	Pelagia Terszak	Catholica	F	45	Ordinaria		31	left row 10	Parallel house93 vs original92 and age45 clear.
+4364	right row 2	21a dito	1810-04-21	107	Maria Necypor	Catholica	F	70	dito		31	left row 11	
+4364	right row 3	31a Maji	1810-05-31	123	Andreas Stecyszyn [?]	Catholica	M	50	dito		31	right row 1	
+4364	right row 4	10a Junij	1810-06-10	81	Simeon Necypor	Catholica	M	90	dito		31	right row 2	Both registers record age90.
+4364	right row 5	30a Julij	1810-07-30	82	Nicitius Terszak	Catholica	M	60	dito		31	right row 3	
+4364	right row 6	8a Augusti	1810-08-08	8	Laurentius Gwozdziak	Catholica	M	4	dito		31	right row 4	
+4364	right row 7	Detto	1810-08-08	5	Laurentius Melko	Catholica	M	4	dito		31	right row 5	
+4364	right row 8	15 7bris	1810-09-15	102	Praxeda Fedenkowa	Catholica	F	40	dito		31	right row 6	
+4364	right row 9	12a 8bris	1810-10-12		Anasthasia filia Stephani Udiak	Catholica	F	3/4	dito		31	right row 7	
+4364	right row 10	15a dito	1810-10-15	73	Helena filia Joannis Pawluch	Catholica	F	3	dito		31	right row 8	
+4364	right row 11	20a dito	1810-10-20	73	Joannes Pawluch	Catholica	M	40	dito		31	right row 9	
+4364	right row 12	26a dito	1810-10-26	52	Stefanus Kapacz	Catholica	M	80	dito		31	right row 10	Parallel house52 vs original partly blotted reading62.
+4364	right row 13	d8a Xbris	1810-12-08	7	Maria Trad	Catholica	F	50	dito		31	right row 11	

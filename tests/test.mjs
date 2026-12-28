@@ -215,3 +215,20 @@ assert(deathBlock.includes('Certified copy of the same event; not independent ev
 assert(andriiGED.includes('https://archium.tsdial.archives.gov.ua/file-viewer/138212#file-1012494'));
 assert.equal(d.events.filter(e=>e.event_type==='death'&&e.date_normalized.startsWith('1810')&&e.source_record_id&&ix.records.get(e.source_record_id).archive_ref==='Voloshcha school museum 2-18').length,17);
 console.log('1810 final original page and multiple GEDCOM citations for one death verified.');
+
+assert.equal(parallelRows.length,251);
+assert.equal(new Set(d.record_equivalence.filter(x=>x.relationship==='parallel_register_entry').map(x=>x.original_record_id)).size,251);
+const death1810Decade=d.events.filter(e=>e.event_type==='death'&&e.date_normalized.slice(0,4)>='1801'&&e.date_normalized.slice(0,4)<='1810');
+assert.equal(death1810Decade.length,251);
+assert(death1810Decade.every(e=>d.record_equivalence.some(x=>x.original_record_id===e.source_record_id&&x.relationship==='parallel_register_entry')));
+assert(!parallelRows.some(r=>r.page_locator==='Image 4361'));
+const ilko=ix.profile('c5202f59-9ba8-5e22-a865-0d1d9c8c13ea');
+assert(ilko.person?ilko.person.names.some(n=>n.name==='Ilko Pavlenko [?]'):ilko.names.some(n=>n.name==='Ilko Pavlenko [?]'));
+assert.equal(ilko.timeline.filter(e=>e.event_type==='death'&&e.role==='deceased').length,1);
+const m1808=d.events.find(e=>e.event_type==='marriage'&&e.date_normalized==='1808-05-15'&&e.house_number_original==='80');
+assert(m1808);
+const groom1808=d.observations.find(o=>o.source_record_id===m1808.source_record_id&&o.role==='groom');
+const groomProfile=ix.profile(groom1808.person_id);
+assert(groomProfile.timeline.some(e=>e.event_type==='death'&&e.date_normalized==='1808-03-04'&&e.role==='spouse'));
+assert(groomProfile.timeline.some(e=>e.event_type==='marriage'&&e.date_normalized==='1801-05-30'&&e.role==='groom'));
+console.log('All 251 parallel death entries linked once; source-backed name recovery and widower continuity verified.');
