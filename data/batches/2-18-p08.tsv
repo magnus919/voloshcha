@@ -1,0 +1,22 @@
+row	date	date_literal	house	name	sex	age	cause	related_role	related_name	cyrillic	latin	related_cyrillic	related_latin	confidence	notes	locality	name_phrase
+left row 1	1787-03-14	14 Martij	97	Anna [surname unclear]	F	Septim 2				Анна	Anna			uncertain	Surname unclear; age appears two weeks.		Anna [surname unclear]
+left row 2	1787-03-20	20.	57	Tatianna	F	36		spouse	Nicolai Pawluch	Тетяна	Tetiana	Микола Павлюх	Mykola Pavliukh	qualified	Maiden surname not stated.		Tatianna Nicolai Pawluch consors
+left row 3	1787-05-06	6	59	Anna	F	70		spouse	Basilii Pinczak	Анна	Anna	Василь Пінчак	Vasyl Pinchak	clear	Maiden surname not stated.		Anna Basilii Pinczak consors
+left row 4	1787-08-25	25.	41	Stephanus	M	1		father	Alexandri Kewacki [?]	Степан	Stepan			uncertain	Father surname uncertain.		Stephanus Alexandri Kewacki [?] Filius
+left row 5	1787-11-28	28.	35	Anna	F	4		father	Andrea Stecyszyn	Анна Стецишин	Anna Stetsyshyn	Андрій Стецишин	Andrii Stetsyshyn	qualified	Father name reading tentative.		Anna Andrea Stecyszyn Filia
+left row 6	1787-12-20	20.	12	Stephanus Artymoniuk	M	75				Степан Артимонюк	Stepan Artymoniuk			qualified	Locality explicitly stated, modern equivalent tentative.	e Pago Hruszow	Stephanus Artymoniuk e Pago Hruszow
+left row 7	1788-01-07	7.	86	Pelagia	F	6		father	Joannis Terszak	Пелагія Тершак	Pelahiia Tershak	Іван Тершак	Ivan Tershak	clear			Pelagia Joannis Terszak Filia
+left row 8	1788-03-07	7.	51	Barbara	F	[fraction unclear]		father	Tarudanych [?]	Варвара	Varvara			uncertain	Father's name and age difficult; no surname normalization.		Barbara Tarudanych [?] Filia
+left row 9	1788-03-23	23.	15	Ignatius	M	17		father	Pauli Korbato	Ігнатій Корбато	Ihnatii Korbato	Павло Корбато	Pavlo Korbato	qualified	Village indicated explicitly.	de Hruszow	Ignatius Pauli Korbato Filius de Hruszow
+left row 10	1788-03-27	27.	3	Nicolaus	M	[ink obscured]		father	Dimitrii Petruszczak	Микола Петрущак	Mykola Petrushchak	Дмитро Петрущак	Dmytro Petrushchak	qualified	Age obscured; adjacent village. 	e Maynicz	Nicolaus Dimitrii Petruszczak Filius e Maynicz
+right row 1	1788-04-04	4	51	Sophia	F	77		spouse	Gregorii Lewiak	Софія	Sofiia	Григорій Лев'як	Hryhorii Leviak	qualified	Maiden surname not stated.		Sophia Gregorii Lewiak uxor
+right row 2	1788-04-12	12	7	Lucas	M	1		father	Gabrielis Gwozdziak	Лука Гвоздзяк	Luka Hvozdziak	Гавриїл Гвоздзяк	Havryil Hvozdziak	clear			Lucas Gabrielis Gwozdziak Filius
+right row 3	1788-04-20	20	22	Andreas	M	5		father	Alexii Bakata	Андрій Баката	Andrii Bakata	Олексій Баката	Oleksii Bakata	qualified	Adjacent village.	e Maynicz	Andreas Alexii Bakata e Maynicz Filius
+right row 4	1788-05-08	8.	22	Nicolaus	M	3		father	Alexii Bakata	Микола Баката	Mykola Bakata	Олексій Баката	Oleksii Bakata	qualified	Likely same father as previous row, not merged without review.	e Maynicz	Nicolaus Alexii Bakata e Maynicz Filius
+right row 5	1788-06-21	21.	29	Catharina	F	30		spouse	Jacobi Mikitiaka	Катерина	Kateryna	Яків Микитяк	Yakiv Mykytiak	clear			Catharina Jacobi Mikitiaka uxor
+right row 6	1788-06-23	23.	100	Stanislaus Bilinski	M	40				Станіслав Білінський	Stanislav Bilinskyi			clear			Stanislaus Bilinski
+right row 7	1788-07-15	15.	7	Theodosia	F	26		spouse	Gabrielis Gwozdziak	Феодосія	Feodosiia	Гавриїл Гвоздзяк	Havryil Hvozdziak	qualified	Adjacent village; absent from visible copy 4313 (begins July18).	de Maynicz	Theodosia Gabrielis Gwozdziak uxor de Maynicz
+right row 8	1788-07-18	18	72	Tatjana	F	73		spouse	Andrea Necypor	Тетяна	Tetiana	Андрій Нечипор	Andrii Nechypor	clear	Copy 4313 reads Tatianna; candidate spouse of Andreas deceased 1786 h72, not merged.		Tatjana Andrea Necypor Uxor
+right row 9	1788-08-11	11	88	Paulus	M	15		father	Joannis Terlecki	Павло Терлецький	Pavlo Terletskyi	Іван Терлецький	Ivan Terletskyi	clear	Copy 4313 confirms; adjacent village.	de Maynicz	Paulus Joannis Terlecki Filius de Maynicz
+right row 10	1788-09-01	1	2	Nicolaus	M	1				Микола	Mykola			clear	Only given name written; copy 4313 confirms.		Nicolaus
+right row 11	1788-11-27	27	9	Maria	F	54		spouse	Gregorii Gwozdziak	Марія	Mariia	Григорій Гвоздзяк	Hryhorii Hvozdziak	clear	Copy 4313 confirms; adjacent village.	de Maynicz	Maria Gregorii Gwozdziak Uxor de Maynicz

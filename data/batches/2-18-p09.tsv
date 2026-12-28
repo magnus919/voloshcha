@@ -1,0 +1,23 @@
+row	date	date_literal	house	name	sex	age	cause	related_role	related_name	cyrillic	latin	related_cyrillic	related_latin	confidence	notes	locality	name_phrase
+left row 1	1788-12-06	6.	99	Franciscus	M	14		father	Stephani Warsawa	Франциск Варшава	Frantsysk Varshava	Степан Варшава	Stepan Varshava	qualified	Copy 4313 spells Warszawa.		Franciscus Stephani Warsawa Filius
+left row 2	1788-12-13	13.	22	Jacobus Mysiak	M	40				Яків Мисяк	Yakiv Mysiak			qualified	Copy 4313 comparable; normalized name tentative.		Jacobus Mysiak
+left row 3	1789-01-09	9.	3	Marianna	F	70		spouse	Joannis Petruszczak	Маріанна	Marianna	Іван Петрущак	Ivan Petrushchak	clear	Copy 4313 confirms.		Marianna Joannis Petruszczak consors
+left row 4	1789-01-27	27.	79	Stanislaus	M	5		father	Michaelis Piny [?]	Станіслав	Stanislav			uncertain	Father surname unclear, copy 4313 also difficult.		Stanislaus Michaelis Piny [?] Filius
+left row 5	1789-01-31	31.	29	Marianna	F	1		father	Jacobi Mytiak	Маріанна Микитяк	Marianna Mykytiak	Яків Микитяк	Yakiv Mykytiak	qualified	Copy 4313 has Mytiak; compare later 1789 Anna.		Marianna Jacobi Mytiak Filia
+left row 6	1789-02-02	2.	14	Teodosia	F	66		spouse	Joannis Kalimon	Феодосія	Feodosiia	Іван Каламон	Ivan Kalamon	qualified	Copy 4313 confirms; name normalization tentative.		Teodosia Joannis Kalimon consors
+left row 7	1789-03-09	9.	29	Anna	F	4		father	Jacobi Mykitiak	Анна Микитяк	Anna Mykytiak	Яків Микитяк	Yakiv Mykytiak	clear	Copy 4313 confirms; potential sibling of Marianna h29, no merge.		Anna Jacobi Mykitiak Filia
+left row 8	1789-03-17	17.	61	Marianna	F	85		spouse	Joannis Hawrylak	Маріанна	Marianna	Іван Гавриляк	Ivan Havryliak	qualified	Copy 4313 confirms, surname tentative.		Marianna Joannis Hawrylak consors
+left row 9	1789-03-24	24.	66	Catharina	F	4		father	Gregorii Necypor	Катерина Нечипор	Kateryna Nechypor	Григорій Нечипор	Hryhorii Nechypor	clear	Copy 4313 confirms.		Catharina Gregorii Necypor Filia
+left row 10	1789-04-02	2	87	Teodorus	M	[ink obscured]		father	Basilii Fedenko	Федір Феденко	Fedir Fedenko	Василь Феденко	Vasyl Fedenko	qualified	Copy 4313 gives age 1; original obscured.		Teodorus Basilii Fedenko Filius
+left row 11	1789-04-05	5.	86	Joannes Terszak	M	70				Іван Тершак	Ivan Tershak			clear	Copy 4313 confirms.		Joannes Terszak
+right row 1	1789-04-28	28.	84	Basilius	M	1		father	Simeonis Kalimon	Василь Каламон	Vasyl Kalamon	Симеон Каламон	Symeon Kalamon	clear	Copy 4313 confirms.		Basilius Simeonis Kalimon Filius
+right row 2	1789-04-29	29.	87	Joannes	M	1		father	Basilii Fedenko	Іван Феденко	Ivan Fedenko	Василь Феденко	Vasyl Fedenko	clear	Copy 4313 confirms; possible sibling of Teodorus.		Joannes Basilii Fedenko Filius
+right row 3	1789-05-03	3.	81	Gregorius Terszak	M	73				Григорій Тершак	Hryhorii Tershak			clear	Copy 4313 confirms.		Gregorius Terszak
+right row 4	1789-06-23	23.	115	Simeon Puchowicz [?]	M	40				Симеон	Symeon			uncertain	Surname tentative; copy 4313 comparable.		Simeon Puchowicz [?]
+right row 5	1789-09-23	23.	31	Maria	F	1		father	Andrea Gwozdziaka	Марія Гвоздзяк	Mariia Hvozdziak	Андрій Гвоздзяк	Andrii Hvozdziak	qualified	Relationship implied by genitive name, copy 4313 confirms name.		Maria Andrea Gwozdziaka
+right row 6	1789-10-09	9a	16	Joachim	M	3		father	Andrea Mykitiaka	Яким Микитяк	Yakym Mykytiak	Андрій Микитяк	Andrii Mykytiak	qualified	Relationship implied by genitive name; copy 4313 confirms.		Joachim Andrea Mykitiaka
+right row 7	1789-10-26	26a	34	Jeudokia	F	10		father	Stanislai Szych[a]	Євдокія Ших	Yevdokiia Shykh	Станіслав Ших	Stanislav Shykh	qualified	Relationship implied by genitive name; copy 4313 reads Jeudokia Stanislai Szycha.		Jeudokia Stanislai Szycha
+right row 8	1789-11-12	12.	45	Pelagia	F	46		spouse	Basilii Lew	Пелагія	Pelahiia	Василь Лев	Vasyl Lev	clear	Copy 4313 confirms.		Pelagia Basilii Lew uxor
+right row 9	1789-12-03	3ta	119	Anna	F	28		spouse	Georgii Necypor	Анна	Anna	Юрій Нечипор	Yurii Nechypor	qualified	Copy 4313 confirms.		Anna Georgii Necypor uxor
+right row 10	1789-12-21	21a	13	Xenta	F	76		spouse	Sebestiani Rygel	Ксенія	Kseniia	Себастіан Ригель	Sebastian Ryhel	qualified	Copy 4313 reads Xenka, age 76. Original name tentative.		Xenta Sebestiani Rygel uxor
+right row 11	1789-12-31	31a	15	Parasfida [?]	F	1		father	Michaelis Hruszczak	Параскева Грущак	Paraskeva Hrushchak	Михайло Грущак	Mykhailo Hrushchak	qualified	Copy 4313 reads Parasfida and Hruszczak, adjacent village.	e Maynicz	Parasfida Michaelis Hruszczak filia
