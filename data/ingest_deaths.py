@@ -28,7 +28,8 @@ def ingest(c,filename,pageno):
         combined=r.get('name_phrase') or combined
         locality=r.get('locality') or None
         locality_normalized='Mainych' if locality and 'Maynicz' in locality else None
-        transcript=' | '.join([r['date_literal'],r['house'] or '[blank]',combined,'Catholica',r['sex'],r['age'] or '[blank]',r['cause'] or '[blank]'])
+        religion=r.get('religion','Catholica')
+        transcript=' | '.join([r['date_literal'],r['house'] or '[blank]',combined,religion or '[blank]',r['sex'],r['age'] or '[blank]',r['cause'] or '[blank]'])
         c.execute('INSERT OR IGNORE INTO record VALUES(?,?,?,?,?,?,?,?)',(rid,page,r['row'],'death',transcript,'Latn',r['confidence'],r['notes'] or None))
         c.execute('INSERT OR IGNORE INTO event VALUES(?,?,?,?,?,?,?,?,?,?)',(eid,'death',r['date_literal'],r['date'],precision,'Gregorian (assumed)',locality,locality_normalized,r['house'] or None,rid))
         def person(role,name,cy,latin,age=None):
@@ -43,7 +44,7 @@ def ingest(c,filename,pageno):
         if r['related_name']:
             related=person(r['related_role'],r['related_name'],r['related_cyrillic'],r['related_latin'])
             c.execute('INSERT OR IGNORE INTO relationship_assertion VALUES(?,?,?,?,?,?,?,?)',(uid(rid+':relation'),related,r['related_role']+'_of',deceased,eid,rid,'hypothesis' if r['confidence']=='uncertain' or ('implied' in r['notes'] or 'inferred' in r['notes']) else 'observed',r['notes'] or None))
-        for key,val,norm in [('religion','Catholica','Catholic (register column)'),('sex',r['sex'],{'M':'male','F':'female'}[r['sex']]),('age',r['age'],None),('cause_of_death',r['cause'],None),('house_number',r['house'],None),('locality',locality,locality_normalized)]:
+        for key,val,norm in [('religion',religion,'Catholic (register column)' if religion else None),('sex',r['sex'],{'M':'male','F':'female'}[r['sex']]),('age',r['age'],None),('cause_of_death',r['cause'],None),('house_number',r['house'],None),('locality',locality,locality_normalized)]:
             c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(rid,key,val or None,norm,'blank' if not val else ('uncertain' if '[' in val else 'clear'),None))
         comparison=None
         if pageno==7 and r['date'].startswith('1785'): comparison=('4312','1012463')

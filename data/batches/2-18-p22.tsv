@@ -1,0 +1,23 @@
+row	date	date_literal	house	name	sex	age	cause	related_role	related_name	cyrillic	latin	related_cyrillic	related_latin	confidence	notes	locality	name_phrase
+left row 1	1801-02-28	Februarius D 28	80	Iwas	M	1 [?]	Ordinaria	father	Michailo Necypor	Іван Нечипор	Ivan Nechypor	Михайло Нечипор	Mykhailo Nechypor	qualified	Age suffix unclear.		Iwas Filius Michailo Necypor
+left row 2	1801-03-01	Martius D 1ma	99; 1/4 [?]	Senko Kalimon	M	65	Ordinaria			Сенько Каламон	Senko Kalamon			qualified	House numeral 99 with fractional notation 1/4; preserve literal.		Senko Kalimon
+left row 3	1801-03-02	2	138	Feďko Senkow	M	78	Ordinaria			Федько Сеньків	Fedko Senkiv			qualified	Given name Feďko and surname Senkow from handwriting.		Fedko Senkow
+left row 4	1801-03-07	7	34	Marysia	F	29	Ordinaria	spouse	Joanni M[unclear]	Марія	Mariia	Іван	Ivan	uncertain	House and spouse surname faded.		Marysia Uxor Joanni M[unclear]
+left row 5	1801-03-09	9	7	Maria	F	15	Ordinaria	father	Elie Necypor	Марія Нечипор	Mariia Nechypor	Ілля Нечипор	Illia Nechypor	clear	Possible same father as Roman, 1800 June9 h7.		Maria Filia Elie Necypor
+left row 6	1801-03	D [unclear] Mart	56	Pelagia z Galkowskich [?]	F	19	Ordinaria	spouse	Bazylii Chominski	Пелагія	Pelahiia	Василь Хомінський	Vasyl Khominskyi	uncertain	Wife of Bazylii Chominski, parish administrator; possible maiden phrase z Galkowskich, faint, not asserted.		Pelagia z Galkowskich [?] Rdi Bazylii Chominski [unclear] Uxor
+left row 7	1801-03-27	27	69	[given name not legible]	M	00	Ordinaria	related	Joanni Necypor			Іван Нечипор	Ivan Nechypor	uncertain	Faded entry seems to refer to child of Joanni Necypor and age 00; male marked; relationship/legitimacy uncertain.		[unclear] Joanni Necypor [unclear]
+left row 8	1801-06-26	Junius 26	59	Ewa	F	5 1/2	Ordinaria	father	Joani Hruszczak	Єва Грущак	Yeva Hrushchak	Іван Грущак	Ivan Hrushchak	qualified	Male column appears marked, despite Ewa Filia; preserve contradiction.		Ewa Filia Joani Hruszczak
+left row 9	1801-06-29	29	90	Iwas	M	6 [?]	Ordinaria	father	Terezia Terlecki [?]	Іван Терлецький	Ivan Terletskyi			uncertain	Paternal given name seems Terezia; may actually be maternal reference; preserve apparent phrase, no assumed identity.		Iwas Filius Terezia Terlecki [?]
+left row 10	1801-07-12	Julij 12		Maria	F	4	Ordinaria	father	Semeoni Teynow [?]	Марія	Mariia	Семен	Semen	qualified	Father surname tentative; house blank.		Maria Filia Semeoni Teynow [?]
+right row 1	1801-07-19	Julius 19		Ahafia	F	4	Ordinaria	father	Joani Necypor	Агафія Нечипор	Ahafiia Nechypor	Іван Нечипор	Ivan Nechypor	qualified	Both sex cells corrected/marked; filia.		Ahafia Filia Joani Necypor
+right row 2	1801-07-26	26	10	Theodosia Dudyczka	F	75	Ordinaria			Феодосія Дудич	Feodosiia Dudych			clear			Theodosia Dudyczka
+right row 3	1801-08-21	Augustus 21	103	Hryn Kuspir [?]	M	16	Ordinaria			Гринь	Hryn			qualified	Surname tentative.		Hryn Kuspir [?]
+right row 4	1801-09-09	7ber 9		Maria Harasymicka	F	36	Ordinaria			Марія Гарасимівна	Mariia Harasymivna			qualified	Surname/patronymic interpretation proposed; house blank.		Maria Harasymicka
+right row 5	1801-10-02	8ber 2		Iwas	M	3	Ordinaria	father	Andrei Dudycz	Іван Дудич	Ivan Dudych	Андрій Дудич	Andrii Dudych	clear	House blank; distinct from later same-name Iwas h119.		Iwas Filius Andrei Dudycz
+right row 6	1801-10-07	7	92	Jakow	M	8 Mensis	Ordinaria	father	Petri Necypor	Яків Нечипор	Yakiv Nechypor	Петро Нечипор	Petro Nechypor	clear			Jakow Filii Petri Necypor
+right row 7	1801-11-09	9ber 9	26	Anna	F	8	Ordinaria	father	Andrei Bakata	Анна Баката	Anna Bakata	Андрій Баката	Andrii Bakata	qualified	Father surname looks Bakata.		Anna Filia Andrei Bakata
+right row 8	1801-11-18	18	28	Michael	M	1	Ordinaria	father	Basilii Sedecka	Михайло Седак	Mykhailo Sedak	Василь Седак	Vasyl Sedak	qualified	Father surname appears Sedecka; normalization proposed.		Michael Basilii Sedecka Filii
+right row 9	1801-11-23	23	18	Tatianna	F	2	Ordinaria	father	Bazilii Hawryłkiw	Тетяна Гаврилко	Tetiana Havrylko	Василь Гаврилко	Vasyl Havrylko	qualified	Same h18 and father as Maria and Dimitrius deaths; review.		Tatianna Filia Bazilii Hawryłkiw
+right row 10	1801-11-30	30	87	Maria	F	2	Ordinaria	father	Onofrii Necypor	Марія Нечипор	Mariia Nechypor	Онуфрій Нечипор	Onufrii Nechypor	clear			Maria Filia Onofrii Necypor
+right row 11	1801-12-03	December 3	119	Iwas	M	2	Ordinaria	father	Andrei Dudycz	Іван Дудич	Ivan Dudych	Андрій Дудич	Andrii Dudych	clear	Same name/father as 2 October but separate death; do not merge.		Iwas Filius Andrei Dudycz
+right row 12	1801-12-06	6	[9?]4	Warwara	F	2	Ordinaria	father	Hryhory Terszak	Варвара Тершак	Varvara Tershak	Григорій Тершак	Hryhorii Tershak	qualified	First digit of house ink obscured.		Warwara Filia Hryhory Terszak

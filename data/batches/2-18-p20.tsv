@@ -1,10 +1,27 @@
-row	date	date_literal	house	name	sex	age	cause	related_role	related_name	cyrillic	latin	related_cyrillic	related_latin	confidence	notes	locality	name_phrase
-left row 1	1799-05-15	15 Maj	76	Pelagia	F	18	ordinaria	father	Alexii Lanowy	Пелагія Ланова	Pelahiia Lanova	Олексій Ланів	Oleksii Laniv	qualified	Surname tentative.		Pelagia Filia Alexii Lanowy
-left row 2	1799-06-09	9na Junij	108	Hrynk[o] Paranczyn [?]	M	69	ordinaria			Гринь	Hryn			uncertain	Surname unclear.		Hrynko Paranczyn [?]
-left row 3	1799-07-18	18 Julij	81	Joannes	M	18	ordinaria	father	Nykity Terszak	Іван Тершак	Ivan Tershak	Микита Тершак	Mykyta Tershak	clear			Joannes Filius Nykity Terszak
-left row 4	1799-07-27	27 Julij	6	Kozma Lew	M	20	ordinaria			Кузьма Лев	Kuzma Lev			clear			Kozma Lew
-left row 5	1799-08-06	6ta Augusti	58	Maria	F	1/3 Mens	ordinaria	father	Luca Pawluch	Марія Павлюх	Mariia Pavliukh	Лука Павлюх	Luka Pavliukh	qualified	Original religion columns have both a tick and cross; Catholic assumed entry mark.		Maria Filia Luka Pawluch
-left row 6	1799-08-17	17 Aug	46	Joan Lew	M	56	ordinaria			Іван Лев	Ivan Lev			clear			Joan Lew
-left row 7	1799-09-05	5ta 7bris		Nykolay Gwozdiak	M	67	ordinaria			Микола Гвоздзяк	Mykola Hvozdziak			clear			Nykolay Gwozdiak
-left row 8	1799-10-10	10 8bris	14	Parascevia	F	21	ordinaria	spouse	Eliae Dorokin [?]	Параскева	Paraskeva			uncertain	Spouse surname uncertain.		Parascevia Uxor Eliae Dorokin [?]
-left row 9	1799-10-26	26 8bris		Matey	M	2	ordinaria	father	Joanni Fedenkow	Матвій Феденко	Matvii Fedenko	Іван Феденко	Ivan Fedenko	clear			Matey Filius Joanni Fedenkow
+row	date	date_literal	house	name	sex	age	cause	related_role	related_name	cyrillic	latin	related_cyrillic	related_latin	confidence	notes	locality	name_phrase	religion
+left row 1	1799-05-15	15 Maj	76	Pelagia	F	18	ordinaria	father	Alexii Lanowy	Пелагія Ланова	Pelahiia Lanova	Олексій Ланів	Oleksii Laniv	qualified	Surname tentative.		Pelagia Filia Alexii Lanowy	Catholica
+left row 2	1799-06-09	9na Junij	108	Hrynk[o] Paranczyn [?]	M	69	ordinaria			Гринь	Hryn			uncertain	Surname unclear.		Hrynko Paranczyn [?]	Catholica
+left row 3	1799-07-18	18 Julij	81	Joannes	M	18	ordinaria	father	Nykity Terszak	Іван Тершак	Ivan Tershak	Микита Тершак	Mykyta Tershak	clear			Joannes Filius Nykity Terszak	Catholica
+left row 4	1799-07-27	27 Julij	6	Kozma Lew	M	20	ordinaria			Кузьма Лев	Kuzma Lev			clear			Kozma Lew	Catholica
+left row 5	1799-08-06	6ta Augusti	58	Maria	F	1/3 Mens	ordinaria	father	Luca Pawluch	Марія Павлюх	Mariia Pavliukh	Лука Павлюх	Luka Pavliukh	qualified	Original religion columns have both a tick and cross; Catholic assumed entry mark.		Maria Filia Luka Pawluch	Catholica
+left row 6	1799-08-17	17 Aug	46	Joan Lew	M	56	ordinaria			Іван Лев	Ivan Lev			clear			Joan Lew	Catholica
+left row 7	1799-09-05	5ta 7bris		Nykolay Gwozdiak	M	67	ordinaria			Микола Гвоздзяк	Mykola Hvozdziak			clear			Nykolay Gwozdiak	Catholica
+left row 8	1799-10-10	10 8bris	14	Parascevia	F	21	ordinaria	spouse	Eliae Dorokin [?]	Параскева	Paraskeva			uncertain	Spouse surname uncertain.		Parascevia Uxor Eliae Dorokin [?]	Catholica
+left row 9	1799-10-26	26 8bris		Matey	M	2	ordinaria	father	Joanni Fedenkow	Матвій Феденко	Matvii Fedenko	Іван Феденко	Ivan Fedenko	clear			Matey Filius Joanni Fedenkow	Catholica
+left row 10	1800-01-09	D 9 Januarii 1800	36	Maria	F	1/2	Ordinaria	father	Irzy Lew	Марія Лев	Mariia Lev	Юрій Лев	Yurii Lev	qualified	Father given name Irzy (Jerzy) is tentative; year explicitly 1800.		Maria Filia Irzy Lew	Catholica
+left row 11	1800-01	D 1[5/8] Januarii	36	Xenia	F	2	Ordinaria	father	Joani Lew	Ксенія Лев	Kseniia Lev	Іван Лев	Ivan Lev	qualified	Day appears 15 or 18; do not assign exact day.		Xenia Filia Joani Lew	Catholica
+left row 12	1800-02-15	D 15ma Februarii		Maria	F	11 Mensis	Ordinaria [?]	father	Harasimi Krawick [?]	Марія	Mariia	Гарасим	Harasym	uncertain	Overwritten clerical signature crosses the entry; surname and cause faint, no house.		Maria Filia Harasimi Krawick [?]	Catholica
+left row 13	1800-02-22	D 22 Febr	32	Eustafij Szyk	M	63	Ordinaria			Євстафій Шик	Yevstafii Shyk			qualified	Surname appears Szyk.		Eustafij Szyk	Catholica
+left row 14	1800-03-14	D 14ta Martii	114	Anna	F	46	Ordinaria	spouse	Chryni Kozia [?]	Анна	Anna	Гринь	Hryn	qualified	Spouse surname tentative; no maiden name asserted.		Anna Zona Chryni Kozia [?]	Catholica
+right row 1	1800	D 2do [?]	9	Stefan	M	2 Woche	Ordinaria	father	Wasyly Gwozdiak	Степан Гвоздяк	Stepan Hvozdziak	Василь Гвоздяк	Vasyl Hvozdziak	qualified	Month not stated; likely carried March but date sequence ambiguous.		Stefan filius Wasyly Gwozdiak	Catholica
+right row 2	1800-03-15	D 15 Marty	100	Anastazia	F	86	Ordinaria	spouse	Pantelemona Iwacha	Анастасія	Anastasiia	Пантелеймон Івах	Panteleimon Ivakh	qualified	Month appears Marty (March); no maiden surname.		Anastazia Zona Pantelemona Iwacha	Catholica
+right row 3	1800-03-16	D 16	9	Maria	F	29	Ordinaria	spouse	Wasyla Gwozdiaka	Марія	Mariia	Василь Гвоздяк	Vasyl Hvozdziak	clear	Month carried March.		Maria zona Wasyla Gwozdiaka	Catholica
+right row 4	1800-03-17	D 17	46	Stefan	M	4 Mensis	Ordinaria	father	Petra Petruszczaka	Степан Петрущак	Stepan Petrushchak	Петро Петрущак	Petro Petrushchak	qualified	Sex/religion cells blank; male indicated by syn, not column.		Stefan Syn Petra Petruszczaka	
+right row 5	1800-03-17	17	85	Michaylo Paryc [?]	M	54	Ordinaria			Михайло Парич	Mykhailo Parych			qualified	Surname tentative, circled plus later mark.		Michaylo Paryc [?]	Catholica
+right row 6	1800-03-20	20	102	Eudokia	F	5	Ordinaria	father	Wasyla Fedenkowko [?]	Євдокія Феденко	Yevdokiia Fedenko	Василь Феденко	Vasyl Fedenko	qualified	Father surname ending unclear; age appears 5.		Eudokia Córka Wasyla Fedenkowko [?]	Catholica
+right row 7	1800-04-09	D 9na Aprilli		Basiliy	M	4	Ospa	father	Sidoni Stebelski	Василь Стебельський	Vasyl Stebelskyi	Сидір Стебельський	Sydir Stebelskyi	qualified	House blank; smallpox entered as Ospa.		Basiliy Filii Sidoni Stebelski	Catholica
+right row 8	1800-04-13	13ma	6	Ewa	F	58	Ordinaria	spouse	Stanisllai Melko	Єва	Yeva	Станіслав Мелько	Stanislav Melko	clear	No maiden surname stated.		Ewa Consors Stanisllai Melko	Catholica
+right row 9	1800-04-19	19ma	41	Dimitrius Stebelski	M	1/2	Ospa	father	Sidoni	Дмитро Стебельський	Dmytro Stebelskyi	Сидір Стебельський	Sydir Stebelskyi	qualified	Surname of child preceding Filii Sidoni; father surname inferred from child, compare April9.		Dimitrius Stebelski Filii Sidoni	Catholica
+right row 10	1800-04-29	29ma	41	Ahaphi[a]	F	1/2	Ospa	father	Joanni Stebelski	Агафія Стебельська	Ahafiia Stebelska	Іван Стебельський	Ivan Stebelskyi	qualified	Child spelling qualified.		Ahaphia Joanni Stebelski Filia	Catholica
+right row 11	1800-05-23	Maius 23	38	Xenia	F	3	Ospa	father	Olexy Tanczyn	Ксенія Танчин	Kseniia Tanchyn	Олексій Танчин	Oleksii Tanchyn	qualified	House appears 38, ink obscures first digit partly.		Xenia Olexy Tanczyn Filia	Catholica
+right row 12	1800-05-27	27	104	Jakow	M	1/2	Ospa	father	Symeoni Wodiak	Яків Удяк	Yakiv Udiak	Семен Удяк	Semen Udiak	qualified	Surname Wodiak as written, Udiak proposed.		Jakow Filii Symeoni Wodiak	Catholica

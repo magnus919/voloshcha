@@ -1,0 +1,26 @@
+row	date	date_literal	house	name	sex	age	cause	related_role	related_name	cyrillic	latin	related_cyrillic	related_latin	confidence	notes	locality	name_phrase
+left row 1	1804-11-16	d 16 9bris	12	Joannes Masiak	M	80	Ordinaria			Іван Масяк	Ivan Masiak			qualified	House appears 12.		Joannes Masiak
+left row 2	1804-11-18	d 18 Ditto	63	Stefan Pinczak	M	60	Ordinaria			Степан Пінчак	Stepan Pinchak			clear			Stefan Pinczak
+left row 3	1804-12-25	d 25 Xbris	8	Simeon Gwozdiak	M	30	Ordinaria			Семен Гвоздяк	Semen Hvozdziak			clear			Simeon Gwozdiak
+left row 4	1804-12-27	d 27 Ditto	34	Joannes Zakaluzny	M	80	Ordinaria			Іван Закалужний	Ivan Zakaluzhnyi			clear			Joannes Zakaluzny
+left row 5	1804-12-29	d 29 Ditto	36	Tatianna Lewowa	F	80	Ordinaria			Тетяна Лев	Tetiana Lev			clear			Tatianna Lewowa
+left row 6	1805-01	Anno 805 d 2[6?] Januarii	151	Theodosia Iwachowa	F	60	Ordinaria			Феодосія Івах	Feodosiia Ivakh			qualified	Day ink blot, appears 26.		Theodosia Iwachowa
+left row 7	1805-02-09	d 9 Febr	160	Petro Pankow	M	60	Ordinaria			Петро Паньків	Petro Pankiv			qualified	Surname appears Pankow.		Petro Pankow
+left row 8	1805-03-06	Die 6 Martij	67	Stanislaus	M	2	Pthisi laboravit	father	Joanis Kalimon	Станіслав Каламон	Stanislav Kalamon	Іван Каламон	Ivan Kalamon	clear			Stanislaus Filius Joanis Kalimon
+left row 9	1805-03-12	die 12 Martij	160	Joannes	M	2	Morbus extraordinarius	father	Nicolai Iwachow	Іван Івах	Ivan Ivakh	Микола Івах	Mykola Ivakh	clear			Joannes Filius Nicolai Iwachow
+left row 10	1805-03-25	d 25 Martij	45	Wasyl Lew	M	70	Ordinaria			Василь Лев	Vasyl Lev			clear			Wasyl Lew
+left row 11	1805-04-03	d 3 Aprilis	60	Marianna Kalimonowa	F	60	Ordinaria			Маріанна Каламон	Marianna Kalamon			clear			Marianna Kalimonowa
+left row 12	1805-04-15	d 15 Aprilis		Theodorus	M	4	Ordinaria	related	defuncti Sakala	Федір Сакала	Fedir Sakala			qualified	Deceased Sakala mentioned, father relationship implied only; no given name.		Theodorus defuncti Sakala
+right row 1	1805-04-20	d 20 Aprilis		Ewa	F	1	Ordinaria	related	Alexij Tanczyn	Єва Танчин	Yeva Tanchyn	Олексій Танчин	Oleksii Tanchyn	qualified	House column absq; no number. Relationship implied genitive.		Ewa Alexij Tanczyn
+right row 2	1805-04-27	d 27 Aprilij	20	Mekita	M	6 dies	Ordinaria	father	Mathei Kobyk	Микита Кобик	Mykyta Kobyk	Матвій Кобик	Matvii Kobyk	qualified	Father surname read Kobyk.		Mekita Filius Mathei Kobyk
+right row 3	1805-04-29	d 29 Ditto		Eva Kucharyk	F	70	Ordinaria			Єва Кухарик	Yeva Kukharyk			qualified	House explicitly absque.		Eva Kucharyk
+right row 4	1805-05-04	d 4ta Maj	16	Simeon	M	20	Ordinaria	father	defuncti Hudima	Семен Гудима	Semen Hudyma			qualified	Father deceased, given name unstated.		Simeon Filius defuncti Hudima
+right row 5	1805-05-13	d 13 Maj	15	Gabriel Necypor	M	70	Extraordinarius morbus			Гавриїл Нечипор	Havryil Nechypor			clear	Next row explicitly wife Anna, same date and house. Separate from Gabriel died 1785 h65.		Gabriel Necypor
+right row 6	1805-05-13	Ditto	15	Anna	F	60	Extraordinario	spouse	eiusdem [Gabriel Necypor, preceding row]	Анна	Anna	Гавриїл Нечипор	Havryil Nechypor	clear	Uxor eiusdem explicitly refers to immediately preceding Gabriel Necypor, same house and day. Her maiden surname not recorded.		Anna Uxor eiusdem
+right row 7	1805-05-20	d 20 Maj	40	Theodosia Badeka	F	60	Extraordinario			Феодосія Бадецька	Feodosiia Badetska			qualified	Surname appears Badeka.		Theodosia Badeka
+right row 8	1805-06-07	d 7 Junij	8	Tatiana	F	3 Mensis	Tussi laborabat	father	Jacobi Gwozdiak	Тетяна Гвоздяк	Tetiana Hvozdziak	Яків Гвоздяк	Yakiv Hvozdziak	clear			Tatiana Filia Jacobi Gwozdiak
+right row 9	1805-06-11	d 11 Junij	12	Josephus	M	2 Mensis	Convulsione laborabat	father	Jacobi Kalimon	Йосип Каламон	Yosyp Kalamon	Яків Каламон	Yakiv Kalamon	clear			Josephus Filius Jacobi Kalimon
+right row 10	1805-06-12	d 12 Junij	96	Michael	M	1 hebdomada	Ditto	father	Onufrij Cayka	Михайло Чайка	Mykhailo Chaika	Онуфрій Чайка	Onufrii Chaika	qualified	Ditto refers to preceding Convulsione laborabat.		Michael Filius Onufrij Cayka
+right row 11	1805-09-14	d 14ta 7bris	108	Anasthasia Pinczanka	F	80	Ordinaria			Анастасія Пінчак	Anastasiia Pinchak			qualified	House overwritten but appears 108.		Anasthasia Pinczanka
+right row 12	1805-12-25	d 25 10bris	102	Basilius Fedenkow	M	67	Ordinaria			Василь Феденко	Vasyl Fedenko			clear			Basilius Fedenkow
+right row 13	1806-02-26	806 d 26ta Febr	[?]0	Nicolaus S[unclear]	M	70	Ordinaria			Микола	Mykola			uncertain	House first digit and surname damaged by ink blot.		Nicolaus S[unclear]
