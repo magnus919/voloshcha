@@ -1,0 +1,248 @@
+"""Ingest the visually transcribed 1785–1790 certified Voloshcha birth register.
+Names and relationships are explicitly sourced; no name-based identity merges.
+"""
+import csv,re,sqlite3,uuid
+from pathlib import Path
+from datetime import date
+BASE=Path(__file__).parent
+URL='https://archium.tsdial.archives.gov.ua/file-viewer/138212'
+REF='TsDIAL 201/4a/953 — Voloshcha births 1785–1790'
+TITLE='Extractus ex libris metricalibus natorum, Voloshcha Greek Catholic parish, certified 5 January 1837'
+def uid(key):return str(uuid.uuid5(uuid.NAMESPACE_URL,'voloshcha-tsdial-201-4a-953-births:'+key))
+IMAGES={
+4317:('1012512','adc1050c55de71e767dd0bc09d731eeb2b54947e4f2f895036438e231d2b1089',12),
+4318:('1012513','f13e81b698e4fd7afba50b1bafdb6da29f68edc5d8a36a52e25fb7e13acdf2b5',32),
+4319:('1012511','cfb76773a0b21adc93e2731905637d05f3b72c8deb7d8b46f1c41d75f7bb9b0d',19),
+4320:('1012519','5fd977e0e750c343048bb7651245ba3fc4fddaaf4c650835485d2ccc983bf0d9',29),
+4321:('1012576','4fb5fd2930e0e1e5c1472fa9de9fe2c1a335740e9e633c6f49e9abc2a05c23e9',28),
+4322:('1012529','17526806e53a071dc122d77418c40686a5cea9896a7f961b12813777642b2503',34),
+4323:('1012577','4a029904b63d596d406678cd5e3bb3aa15ddf42ae5f94e496516f809e62bef06',21),
+}
+G={}
+def given(cy,latin,sex,*forms):
+ for f in forms:G[f.casefold().rstrip(':')]=(cy,latin,sex)
+given('Іван','Ivan','M','Joannes','Joannis','Joanne','Joan','Jan','Jana','Iwana','Joanni')
+given('Андрій','Andrii','M','Andreas','Andreae','Andrea','Andrzey','Andreuch','Andrej')
+given('Олексій','Oleksii','M','Alexius','Alexii','Alexio','Alexi')
+given('Олександр','Oleksandr','M','Alexander','Alexandri','Alexandro')
+given('Степан','Stepan','M','Stephanus','Stephani','Stephano','Stephan','Stefan','Stefana','Stefanus')
+given('Федір','Fedir','M','Theodorus','Teodorus','Theodor','Theodori','Theodoro','Fedor','Fedora','Fedia','Teodor','Teodora')
+given('Василь','Vasyl','M','Bazylius','Basilius','Bazylii','Basilii','Bazylio','Wasyl','Was','Baz','Bazyli')
+given('Григорій','Hryhorii','M','Gregorius','Gregorii','Gregorio','Grzegorz','Gregori')
+given('Петро','Petro','M','Petrus','Petri','Petro','Petra')
+given('Микола','Mykola','M','Nicolaus','Nicolai','Nicolaï','Nicola','Mikolay','Mykolay','Mikolaja')
+given('Микита','Mykyta','M','Nicetius','Nicetae','Nicetas','Myketa','Mykity','Niketa')
+given('Яків','Yakiv','M','Jacobus','Jacobi','Jacobo','Jacob','Jacko','Jacoba','Jakob')
+given('Михайло','Mykhailo','M','Michael','Michaelis','Mich','Michail','Michaeli','Michaelii')
+given('Гавриїл','Havryil','M','Gabriel','Gabrielis')
+given('Ілля','Illia','M','Elias','Eliae','Elia','Ilko')
+given('Дмитро','Dmytro','M','Dimitrius','Demetrius','Dimitrio','Demetri','Demetrii')
+given('Семен','Semen','M','Simeon','Simeonis','Symeon','Symeone','Semionis','Simeoni','Simeone','Semion')
+given('Станіслав','Stanislav','M','Stanislaus','Stanislai','Stanislao','Stanisław')
+given('Данило','Danylo','M','Daniel','Danielis','Danieli')
+given('Лука','Luka','M','Lucas','Luca','Lukas','Luczi')
+given('Йосип','Yosyp','M','Josephus','Josephi','Joseph','Jozef')
+given('Антон','Anton','M','Antonius','Antoni','Antonii')
+given('Даміан','Damian','M','Damion','Damiani','Damianus')
+given('Павло','Pavlo','M','Paulus','Pauli','Paulo','Pau')
+given('Гарасим','Harasym','M','Harasimus','Harasimi','Harafirimus')
+given('Кирило','Kyrylo','M','Cirilus','Cyrillus')
+given('Климент','Klyment','M','Clemens')
+given('Костянтин','Kostiantyn','M','Constantinus')
+given('Онуфрій','Onufrii','M','Onofrius')
+given('Йоаким','Yoakym','M','Joachimus')
+given('Максиміліан','Maksymilian','M','Maximilianus')
+given('Матвій','Matvii','M','Matthias','Mathiae','Mathii','Mathias','Matthei')
+given('Марк','Mark','M','Markus','Marcus')
+given('Гнат','Hnat','M','Ignatius','Ignatii')
+given('Леонтій','Leontii','M','Leontius','Leontii')
+given('Юрій','Yurii','M','Georgius','Georgii')
+given('Владислав','Vladyslav','M','Vladislaus')
+given('Никодим','Nykodym','M','Nicodemus')
+given('Варфоломій','Varfolomii','M','Bartholomeus')
+given('Каспер','Kasper','M','Gasparus')
+given('Феліціан','Felitsian','M','Felicianus')
+given('Захар','Zakhar','M','Zacharia')
+given('Войцех','Voitsekh','M','Woiciech')
+given('Альберт','Albert','M','Alberto','Alberti')
+given('Борис','Borys','M','Borys')
+given('Пантелеймон','Panteleimon','M','Pantelemon','Panteleimon')
+given('Анна','Anna','F','Anna','Annka','Anka')
+given('Марія','Mariia','F','Maria','Mari','Mar')
+given('Маріанна','Marianna','F','Marianna','Marian­na')
+given('Катерина','Kateryna','F','Catharina','Catharyna','Katarzyna','Catharinae')
+given('Олена','Olena','F','Helena','Helene')
+given('Феодосія','Feodosiia','F','Theodosia','Thedosia','Teodosia','Theodofia')
+given('Настасія','Anastasiia','F','Anastasia','Anastazia','Anastazya','Nastazia','Nastazya','Nasthasia','Nasthazia','Nastasia')
+given('Параскевія','Paraskeviia','F','Parascevia','Parasceva','Parascewia','Parascewa','Parascavia','Paraskeva','Parascewa','Parasceviae')
+given('Пелагія','Pelahiia','F','Pelagia','Pellagia','Pelahia')
+given('Єва','Yeva','F','Eva','Ewa')
+given('Тетяна','Tetiana','F','Thatianna','Tathia')
+given('Ксенія','Kseniia','F','Xenia')
+given('Магдалина','Mahdalyna','F','Magdalena','Magdalenna')
+given('Агнеса','Ahnesa','F','Agnes','Agna','Agniga')
+given('Агафія','Ahafiia','F','Agatha','Agafia','Ahasia','Haska')
+given('Євдокія','Yevdokiia','F','Eudocia','Eudofia')
+given('Юстина','Yustyna','F','Justyna','Krystyna')
+given('Февронія','Fevroniia','F','Feuronthia')
+given('Варвара','Varvara','F','Barbara')
+given('Софія','Sofiia','F','Zophia')
+given('Марта','Marta','F','Marta')
+# Known recurring surname variants: proposed normalization only. No marital
+# surname becomes a maiden name; the original role phrase remains intact.
+S={}
+def sur(cy,latin,*forms):
+ for f in forms:S[f.casefold()]=(cy,latin)
+sur('Нечипор','Nechypor','Necypor','Nieczypor','Nyczypor','Necypora','Necyporowa','Necyporka','Nieczyporka','Nyczyporka','Nieczyporowa','Necyporow','Nechypor')
+sur('Гвоздяк','Hvozdziak','Gwozdiak','Gwozdziak','Gwozdiaka','Gwozdziaka','Gwozdianka','Gwozdiaczka','Gwozdiakowa')
+sur('Грущак','Hrushchak','Hruszczak','Hruszczaka','Hruszczakowa')
+sur('Тершак','Tershak','Terszak','Terszaka','Terszakowa','Terszaczka','Terszanka')
+sur('Павлюх','Pavliukh','Pawluch','Pawluchow','Pawluk','Pawlikow')
+sur('Лев','Lev','Lew','Lewa','Lewow')
+sur('Сте́бельський'.replace('́',''),'Stebelskyi','Stebelski','Stebelska')
+sur('Пінчак','Pinchak','Pinczak','Pinczaka')
+sur('Феденко','Fedenko','Fedenko','Fedenkow','Fedenka','Fedenkowa')
+sur('Микитяк','Mykytiak','Mykitiak','Mikitiak','Mykytiak','Mytiak')
+sur('Каламон','Kalamon','Kalimon','Kalimoni','Kalamon','Kalamoni')
+sur('Танчин','Tanchyn','Tanczyn','Tanczyna','Tanczynego')
+sur('Баката','Bakata','Bakata','Bokata','Bakatowa','Bokatawa')
+sur('Терлецький','Terletskyi','Terlecki','Terlecka')
+sur('Гудима','Hudyma','Hudyma','Hudymawa','Hudymy')
+sur('Гаврилко','Havrylko','Hawrylko','Hawrylow')
+sur('Сидорак','Sydorak','Sydorak','Sydora')
+sur('Крупач','Krupach','Krupacz','Krupacza')
+sur('Мелько','Melko','Melko','Milko','Melka','Melkowa')
+sur('Ланів','Laniv','Lanowy','Lanowa','Lanow')
+sur('Чайка','Chaika','Cayka','Caika','Czayka','Cayki')
+sur('Білінський','Bilinskyi','Bilinski','Bilinska')
+sur('Петрущак','Petrushchak','Petruszczak','Petruszczaka')
+sur('Удя́к'.replace('́',''),'Udiak','Udiak','Udiaka','Udiaczka')
+sur('Дудич','Dudych','Dudycz','Dudyc','Dudycza','Dudyczak')
+sur('Стецюк','Stetsiuk','Steciuk','Steciukowa')
+sur('Кульчицький','Kulchytskyi','Kulczycki','Kulczycka')
+def norm_g(token):return G.get(token.casefold().rstrip(':,.;'))
+def norm_s(token):
+ token=token.strip('.,:;')
+ if not token or '[' in token or token.casefold() in {'de','e','ex','a','z','filia','nata','parente','uxor','consors','zona','corka','diak','patre','mater'}:return None
+ return S.get(token.casefold())
+def raw_surname(token):
+ return bool(re.fullmatch(r"[A-Za-zÀ-ž'’-]+",token)) and token.casefold() not in {'de','e','ex','a','z','filia','nata','parente','uxor','consors','zona','corka','diak','patre','mater','rndi'} and not norm_g(token)
+def surname_token(raw):
+ t=raw.split()
+ return t[1] if len(t)>1 and raw_surname(t[1]) else None
+def surname_guess(token):
+ # Proposed transliteration only for otherwise unmapped historical Latin
+ # surnames; keep the exact spelling as a searchable Latin alias.
+ if not token or not raw_surname(token):return None
+ if known:=norm_s(token):return known
+ v=token.casefold()
+ for a,b in [('szcz','щ'),('cz','ч'),('sz','ш'),('rz','ж'),('ch','х'),('dz','дз'),('ia','я'),('ie','є'),('iu','ю'),('ci','ці'),('si','сі'),('ni','ні')]:
+  v=v.replace(a,b)
+ alphabet=dict(zip('abcdefghijklmnopqrstuvwxyz',['а','б','ц','д','е','ф','г','г','і','й','к','л','м','н','о','п','к','р','с','т','у','в','в','кс','и','з']))
+ alphabet.update({'ł':'л','ą':'он','ę':'ен','ó':'у','ś':'сь','ć':'ць','ń':'нь','ź':'зь','ż':'ж','h':'г','y':'и','i':'і','j':'й','x':'кс'})
+ cy=''.join(alphabet.get(ch,ch) for ch in v).capitalize()
+ if not re.fullmatch(r"[А-ЯІЇЄҐа-яіїєґ'’-]+",cy):return None
+ return cy,token
+
+def person_name(raw,surname=None):
+ parts=raw.split()
+ if not parts:return None
+ g=norm_g(parts[0]); s=surname_guess(surname) if surname else None
+ if not g:return None
+ return (g[0]+(' '+s[0] if s else ''),g[1]+(' '+s[1] if s else ''))
+def referenced_name(raw,mode):
+ # Strict explicit grammar; no inferred relationship when surname is unclear.
+ if '[unclear]' in raw or '[?]' in raw:return None
+ t=raw.split()
+ if len(t)<3:return None
+ if mode=='father':
+  if not re.search(r'\b(filia|nata|corka|ex patre)\b',raw,re.I):return None
+  rest=t[1:]
+  while rest and rest[0].casefold() in {'filia','a','ex','de','patre','nata','corka'}:rest.pop(0)
+ elif mode=='spouse':
+  if not re.search(r'\b(uxor|consors|zona)\b',raw,re.I):return None
+  rest=t[1:]
+  while rest and rest[0].casefold() in {'uxor','consors','zona','rndi','r.'}:rest.pop(0)
+ else:return None
+ if len(rest)<1 or not norm_g(rest[0]) or norm_g(rest[0])[2]!='M':return None
+ # Only named, confidently recognizable given names; retain unknown surname as
+ # literal evidence if present rather than pretending it is a normalized name.
+ second=rest[1] if len(rest)>1 and rest[1].casefold() not in {'filia','nata','mater','uxor','consors','zona','corka','de','ex','e','z'} else None
+ return ' '.join([rest[0]]+([second] if second else []))
+def precision(v):
+ assert len(v) in (4,7,10)
+ date.fromisoformat(v+('-01-01' if len(v)==4 else '-01' if len(v)==7 else ''))
+ return {4:'year',7:'month',10:'day'}[len(v)]
+def ingest(c,path,img):
+ fileid,sha,expected=IMAGES[img]
+ pg=uid('page:'+str(img));sid=uid('source');link=URL+'#file-'+fileid
+ rows=list(csv.DictReader(path.open(),delimiter='\t'))
+ assert len(rows)==expected and len({r['row'] for r in rows})==expected
+ c.execute('INSERT OR IGNORE INTO source VALUES(?,?,?,?,?,?,?,?)',(sid,REF,TITLE,URL,None,'certified_copy','Latn','Link only; historical copy, not independent evidence of original event.'))
+ note='All visible birth entries indexed; original Latin/Polish spelling retained; 1837 certification concludes image 4323.'
+ c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(pg,sid,f'Image {img}',link,sha,'transcribed',expected,note))
+ for r in rows:
+  rid=uid(f'{img}:{r["row"]}'); events={k:uid(rid+':'+k) for k in ('birth','baptism')}
+  notes=r['notes'] or None
+  transcript=' | '.join(f'{k}: {r[k] or "[blank]"}' for k in ('birth_literal','baptism_literal','house','child','sex','religion','legitimacy','father','mother','parents_condition','sponsor_1','sponsor_2','sponsor_condition','locality_literal'))
+  conf='qualified' if notes or '[' in transcript.replace('[blank]','') else 'clear'
+  c.execute('INSERT OR IGNORE INTO record VALUES(?,?,?,?,?,?,?,?)',(rid,pg,r['row'],'birth_and_baptism',transcript,'Latn',conf,notes))
+  house=r['house'] or None
+  for k,eid in events.items():
+   d=r[k+'_normalized'];lit=r[k+'_literal']
+   # Parish heading, not necessarily exact village; names may say ex Mainicz.
+   c.execute('INSERT OR IGNORE INTO event VALUES(?,?,?,?,?,?,?,?,?,?)',(eid,k,lit,d,precision(d),'Gregorian (assumed)',r['locality_literal'],'Voloshcha parish (individual village not established)',house,rid))
+  for k,val in r.items():
+   if k in {'image','row','notes','birth_normalized','baptism_normalized'}:continue
+   normalized={'birth_literal':r['birth_normalized'],'baptism_literal':r['baptism_normalized'],'sex':{'M':'male','F':'female'}[r['sex']]}.get(k)
+   c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(rid,k,val or None,normalized,'blank' if not val else 'qualified' if '[' in val or (k in ('birth_literal','baptism_literal') and len(normalized or '')<10) else 'clear',None))
+  original_pids={}
+  def add(role,key,raw,eventtypes,surname=None,refnote=None):
+   if not raw:return None
+   pid=uid(rid+':person:'+key);oid=uid(rid+':observation:'+key)
+   c.execute('INSERT OR IGNORE INTO person VALUES(?,?,?,NULL)',(pid,'2026-12-28T00:00:00Z','provisional'))
+   # Never overwrite previously reconciled observation pointers on reingestion.
+   c.execute('INSERT OR IGNORE INTO observation VALUES(?,?,?,?,?,?,?,?)',(oid,rid,pid,role,raw,'Latn',None,refnote))
+   actual=c.execute('SELECT person_id FROM observation WHERE id=?',(oid,)).fetchone()[0]
+   original_pids[actual]=pid
+   for k in eventtypes:c.execute('INSERT OR IGNORE INTO event_participation VALUES(?,?,?)',(events[k],oid,role))
+   c.execute('INSERT OR IGNORE INTO name_form VALUES(?,?,?,?,?,?,?,?,?)',(uid(oid+'as_written'),actual,oid,raw,'Latn',None,'as_written','observed',None))
+   normalized=person_name(raw,surname)
+   if normalized:
+    for value,script,kind in [(normalized[0],'Cyrl','canonical_ukrainian'),(normalized[1],'Latn','latin_alias')]:
+     c.execute('INSERT INTO name_form VALUES(?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET name=excluded.name,notes=excluded.notes',(uid(oid+kind),actual,oid,value,script,'uk',kind,'proposed','Proposed normalized or transliterated name; child surname inferred from explicitly named father; maiden name not established merely by surname form. Original phrase retained.'))
+   return actual
+  def rel(a,verb,b,k,extra=None):
+   if a and b and a!=b:
+    c.execute('INSERT OR IGNORE INTO relationship_assertion VALUES(?,?,?,?,?,?,?,?)',(uid(rid+':'+verb+':'+original_pids[a]+':'+original_pids[b]),a,verb,b,events[k],rid,'observed',extra))
+  f_surname=surname_token(r['father'])
+  child=add('child','child',r['child'],events,f_surname)
+  dad=add('father','father',r['father'],events,f_surname)
+  dad_of_mom=referenced_name(r['mother'],'father')
+  m_surname=surname_token(dad_of_mom or '') # only documented paternal name, not husband's
+  if not dad_of_mom and len(r['mother'].split())==2: m_surname=surname_token(r['mother']) # explicit recorded surname form, maiden status unestablished
+  mom=add('mother','mother',r['mother'],events,m_surname)
+  rel(dad,'father_of',child,'birth');rel(mom,'mother_of',child,'birth')
+  if dad_of_mom:
+   grandfather=add('maternal_grandfather_reference','maternal-grandfather',dad_of_mom,['birth'],m_surname,'Mentioned in maternal phrase; presence or residence at event not asserted.')
+   rel(grandfather,'father_of',mom,'birth','Explicit maternal paternal-name phrase.')
+  for i,raw in enumerate([s.strip() for field in ('sponsor_1','sponsor_2') for s in r[field].split(';') if s.strip()],1):
+   g=norm_g(raw.split()[0]); role='godfather' if g and g[2]=='M' else 'godmother' if g and g[2]=='F' else 'sponsor'
+   mentioned=referenced_name(raw,'spouse')
+   s_surname=surname_token(raw) if not mentioned and not re.search(r'\b(uxor|consors|zona|filia)\b',raw,re.I) else None
+   sponsor=add(role,f'sponsor-{i}',raw,['baptism'],s_surname)
+   rel(sponsor,role+'_of',child,'baptism')
+   if mentioned:
+    spouse=add('sponsor_spouse_reference',f'sponsor-{i}-spouse',mentioned,['baptism'],surname_token(mentioned),'Named as spouse of sponsor; presence or residence not asserted.')
+    rel(spouse,'spouse_of',sponsor,'baptism','Explicit spouse phrase.')
+   elif (parent:=referenced_name(raw,'father')):
+    ref=add('sponsor_parent_reference',f'sponsor-{i}-father',parent,['baptism'],surname_token(parent),'Named as father of sponsor; presence or residence not asserted.')
+    rel(ref,'father_of',sponsor,'baptism','Explicit daughter phrase.')
+ assert c.execute('SELECT count(*) FROM record WHERE page_id=?',(pg,)).fetchone()[0]==expected
+ return expected
+if __name__=='__main__':
+ with sqlite3.connect(BASE/'voloshcha.sqlite') as c:
+  c.execute('PRAGMA foreign_keys=ON')
+  for img in IMAGES:print(img,ingest(c,BASE/'transcriptions'/f'tsdial-201-4a-953-births-img{img}.tsv',img))
+  assert c.execute('PRAGMA integrity_check').fetchone()[0]=='ok'
+  assert not c.execute('PRAGMA foreign_key_check').fetchall()
