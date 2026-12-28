@@ -7,6 +7,27 @@ from collections import defaultdict
 BASE=Path(__file__).parent
 DB=BASE/'data/voloshcha.sqlite'
 OUT=BASE/'dist'
+def resolve_identity_targets(people):
+ """Map every UUID to its terminal active identity, failing closed on invalid graphs."""
+ byid={p['id']:p for p in people}
+ resolved={}
+ def resolve(pid):
+  path=[]; seen=set()
+  while pid not in resolved:
+   if pid in seen: raise ValueError(f'Identity redirect cycle: {pid}')
+   if pid not in byid: raise ValueError(f'Missing identity target: {pid}')
+   seen.add(pid); path.append(pid)
+   row=byid[pid]; target=row['redirected_to']
+   if row['status']=='redirected':
+    if not target: raise ValueError(f'Redirect without target: {pid}')
+    pid=target
+   else:
+    if target: raise ValueError(f'Active identity has redirect target: {pid}')
+    resolved[pid]=pid
+  for old in path: resolved[old]=resolved[pid]
+  return resolved[pid]
+ for pid in byid: resolve(pid)
+ return resolved
 def main():
  c=sqlite3.connect(f"file:{DB}?mode=ro",uri=True); c.row_factory=sqlite3.Row
  assert c.execute("PRAGMA integrity_check").fetchone()[0]=='ok'
@@ -17,11 +38,23 @@ def main():
  eid={e['id'] for e in events}; rids={e['source_record_id'] for e in events}
  obs=[o for o in rows("SELECT o.*,ep.event_id FROM observation o JOIN event_participation ep ON ep.observation_id=o.id") if o['event_id'] in eid]
  pids={o['person_id'] for o in obs}
- people=[p for p in rows("SELECT id,status,redirected_to FROM person") if p['id'] in pids]
- redirects={p['id']:p['redirected_to'] for p in rows("SELECT id,redirected_to FROM person WHERE status='redirected'") if p['redirected_to'] in pids}
- decisions=[d for d in rows("SELECT id,source_observation_id,candidate_person_id,disposition,reason FROM identity_decision WHERE disposition='accepted'") if d['candidate_person_id'] in pids]
- for d in decisions:
-  d['evidence']=[r['record_id'] for r in rows("SELECT decision_id,record_id FROM decision_evidence") if r['decision_id']==d['id'] and r['record_id'] in rids]
+ all_people=rows("SELECT id,status,redirected_to FROM person")
+ terminal=resolve_identity_targets(all_people)
+ assert all(terminal[pid]==pid for pid in pids), 'Observations attached to a redirect'
+ people=[p for p in all_people if p['id'] in pids]
+ redirects={old:canonical for old,canonical in terminal.items() if old!=canonical and canonical in pids}
+ decision_evidence=defaultdict(list)
+ for r in rows("SELECT decision_id,record_id FROM decision_evidence"):
+  decision_evidence[r['decision_id']].append(r['record_id'])
+ obs_ids={o['id'] for o in obs}
+ decisions=[]
+ for d in rows("SELECT id,source_observation_id,candidate_person_id,disposition,reason FROM identity_decision WHERE disposition='accepted'"):
+  canonical=terminal[d['candidate_person_id']]
+  evidence=decision_evidence[d['id']]
+  if canonical not in pids or d['source_observation_id'] not in obs_ids or not evidence or not set(evidence)<=rids: continue
+  d['resolved_person_id']=canonical
+  d['evidence']=evidence
+  decisions.append(d)
  names=[n for n in rows("SELECT person_id,name,script,kind,verification FROM name_form") if n['person_id'] in pids]
  records=[r for r in rows("SELECT r.id,r.record_type,r.exact_transcription,r.source_script,r.confidence,r.notes,p.canonical_url citation,p.locator page_locator,r.row_locator,s.archive_ref,s.title source_title FROM record r JOIN page p ON p.id=r.page_id JOIN source s ON s.id=p.source_id") if r['id'] in rids]
  fields=[f for f in rows("SELECT * FROM record_field") if f['record_id'] in rids]
@@ -76,7 +109,7 @@ def main():
   for o in sorted(byperson[p['id']],key=lambda o:evmap[o['event_id']]['date_normalized']):
    e=evmap[o['event_id']];lines.append(event_line(e)+f" · role: {o['role']} · as written: {o['name_as_written']}")
   for decision in decisions:
-   if decision['candidate_person_id']==p['id']:
+   if decision['resolved_person_id']==p['id']:
     lines+=['','## Identity reconciliation',decision['reason']]+[f"- [{recmap[rid]['row_locator']}]({recmap[rid]['citation']})" for rid in decision['evidence']]
   lines+=['','## Relationships']
   for r in edges:
