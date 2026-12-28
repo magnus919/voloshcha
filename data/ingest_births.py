@@ -10,6 +10,11 @@ REF='TsDIAL 201/4a/953 — Voloshcha births 1785–1790'
 TITLE='Extractus ex libris metricalibus natorum, Voloshcha Greek Catholic parish, certified 5 January 1837'
 def uid(key):return str(uuid.uuid5(uuid.NAMESPACE_URL,'voloshcha-tsdial-201-4a-953-births:'+key))
 IMAGES={
+4368:('1012472','8f9bc8701a4b12c772a6b75517b61e7a911deac6be75513fa6baaccc3550ab51',20),
+4369:('1012526','15cc743ab3e5c74a5b7f61bf0fb907975005ab682fb1fe18bd4691ec91194b8f',11),
+4365:('1012465','edfdcf655afbd48fd2b9c223389c7ada71078817da1b8f16bfd9934db700f583',8),
+4366:('1012477','2d74b1c92c32aec3f12394710b9ff1fd32c5aab1a8e9915c9c108b25a2f42635',18),
+4367:('1012456','ca6e8140e1d1b9ced4271199d39ce6dfcbc78fe9a2f2ff39c49b123022d241f2',18),
 4317:('1012512','adc1050c55de71e767dd0bc09d731eeb2b54947e4f2f895036438e231d2b1089',12),
 4318:('1012513','f13e81b698e4fd7afba50b1bafdb6da29f68edc5d8a36a52e25fb7e13acdf2b5',32),
 4319:('1012511','cfb76773a0b21adc93e2731905637d05f3b72c8deb7d8b46f1c41d75f7bb9b0d',19),
@@ -35,7 +40,7 @@ CORRECTED_ROWS={(4319,'left row 3'),(4320,'left row 7'),(4329,'right row 11')}
 G={}
 def given(cy,latin,sex,*forms):
  for f in forms:G[f.casefold().rstrip(':')]=(cy,latin,sex)
-given('Іван','Ivan','M','Joannes','Joannis','Joanne','Joan','Jan','Jana','Iwana','Joanni','Iwan','Iwas','Iwasko','Iwaszko','Johann')
+given('Іван','Ivan','M','Joannes','Joanes','Joannis','Joanne','Joan','Jan','Jana','Iwana','Joanni','Iwan','Iwas','Iwasko','Iwaszko','Johann')
 given('Андрій','Andrii','M','Andreas','Andreae','Andrea','Andrzey','Andreuch','Andrej','Andrey','Andruch','Andr','Andrij')
 given('Олексій','Oleksii','M','Alexius','Alexii','Alexio','Alexi','Alexa','Olexa','Lexko')
 given('Олександр','Oleksandr','M','Alexander','Alexandri','Alexandro')
@@ -45,7 +50,7 @@ given('Василь','Vasyl','M','Bazylius','Basilius','Bazylii','Basilii','Bazy
 given('Григорій','Hryhorii','M','Gregorius','Gregorii','Gregorio','Grzegorz','Gregori','Hryc','Hryn','Hrycko','Hrechory','Hryhor')
 given('Петро','Petro','M','Petrus','Petri','Petro','Petra')
 given('Микола','Mykola','M','Nicolaus','Nicolai','Nicolaï','Nicola','Mikolay','Mykolay','Mikolaja','Nikolaj','Mikola','Mikolaj')
-given('Микита','Mykyta','M','Nicetius','Nicetus','Nicetae','Nicetas','Myketa','Mykity','Niketa','Mikita','Miketa','Mykita','Mikota')
+given('Микита','Mykyta','M','Nicetius','Nicetus','Mikila','Nicetae','Nicetas','Myketa','Mykity','Niketa','Mikita','Miketa','Mykita','Mikota')
 given('Яків','Yakiv','M','Jacobus','Jacobi','Jacobo','Jacob','Jacko','Jacoba','Jakob','Jakow','Iakow','Jaków','Jakub')
 given('Михайло','Mykhailo','M','Michael','Michaelis','Mich','Michail','Michaeli','Michaelii','Michailo','Michalko')
 given('Гавриїл','Havryil','M','Gabriel','Gabrielis')
@@ -77,11 +82,11 @@ given('Варфоломій','Varfolomii','M','Bartholomeus')
 given('Каспер','Kasper','M','Gasparus')
 given('Феліціан','Felitsian','M','Felicianus')
 given('Захар','Zakhar','M','Zacharia','Zacharias')
-given('Войцех','Voitsekh','M','Woiciech')
+given('Войцех','Voitsekh','M','Woiciech','Woyciech')
 given('Альберт','Albert','M','Alberto','Alberti')
 given('Борис','Borys','M','Borys')
 given('Пантелеймон','Panteleimon','M','Pantelemon','Panteleimon','Pantaleon','Pantaleonis')
-given('Анна','Anna','F','Anna','Annka','Anka')
+given('Анна','Anna','F','Anna','Annka','Anka','Ana')
 given('Марія','Mariia','F','Maria','Mari','Mar','Maryja','Maryszka','Maryya')
 given('Маріанна','Marianna','F','Marianna','Marian­na')
 given('Катерина','Kateryna','F','Catharina','Catharyna','Katarzyna','Catharinae','Katharina','Catarina','Katar','Kat','Kaska')
@@ -90,18 +95,32 @@ given('Феодосія','Feodosiia','F','Theodosia','Thedosia','Teodosia','Theo
 given('Настасія','Anastasiia','F','Anastasia','Anastazia','Anastazya','Nastazia','Nastazya','Nasthasia','Nasthazia','Nastasia')
 given('Параскевія','Paraskeviia','F','Parascevia','Parasceva','Parascewia','Parascewa','Parascavia','Paraskeva','Parascewa','Parasceviae','Praxeda','Paraxeda','Praseda','Paraseda')
 given('Пелагія','Pelahiia','F','Pelagia','Pellagia','Pelahia','Plagia','Pelazia','Palag')
-given('Єва','Yeva','F','Eva','Ewa')
+given('Єва','Yeva','F','Eva','Ewa','Jewka')
 given('Тетяна','Tetiana','F','Thatianna','Tathia','Tatianna','Tatiana')
 given('Ксенія','Kseniia','F','Xenia','Xenka','Xeska')
 given('Магдалина','Mahdalyna','F','Magdalena','Magdalenna')
 given('Агнеса','Ahnesa','F','Agnes','Agna','Agniga')
-given('Агафія','Ahafiia','F','Agatha','Agafia','Ahasia','Haska','Ahafia','Ahaphia')
+given('Агафія','Ahafiia','F','Agatha','Agafia','Ahasia','Haska','Ahafia','Ahaphia','Hafia')
 given('Євдокія','Yevdokiia','F','Eudocia','Eudofia','Eudokia')
 given('Юстина','Yustyna','F','Justyna','Krystyna')
 given('Февронія','Fevroniia','F','Feuronthia','Fewrona','Feurona','Fewronia','Jewrona','Fewrona')
 given('Варвара','Varvara','F','Barbara','Varwara','Warwara','Barvara')
 given('Софія','Sofiia','F','Zophia','Sophia','Sofia')
 given('Марта','Marta','F','Marta','Martha')
+given('Лев','Lev','M','Leo')
+given('Атанасій','Atanasii','M','Athanasius')
+given('Мартин','Martyn','M','Martinus')
+given('Луція','Lutsiia','F','Lucia')
+given('Асафат','Asafat','M','Asafat')
+given('Єлизавета','Yelyzaveta','F','Elizabeta','Elisabeta','Elisabetha','Elzbieta')
+given('Юліана','Yuliana','F','Juliana','Julyana')
+given('Тимофій','Tymofii','M','Thimotheus','Timotheus')
+given('Остап','Ostap','M','Eustachius','Eustachio')
+given('Роман','Roman','M','Romanus','Roman')
+given('Єремія','Yeremiia','M','Jeremias')
+given('Лаврентій','Lavrentii','M','Laurentius')
+given('Кузьма','Kuzma','M','Kosma','Cosmas')
+given('Февронія','Fevroniia','F','Teuronia','Feuronia')
 # Known recurring surname variants: proposed normalization only. No marital
 # surname becomes a maiden name; the original role phrase remains intact.
 S={}
@@ -112,7 +131,7 @@ sur('Гвоздяк','Hvozdziak','Gwozdiak','Gwozdziak','Gwozdiaka','Gwozdziaka'
 sur('Грущак','Hrushchak','Hruszczak','Hruszczaka','Hruszczakowa')
 sur('Тершак','Tershak','Terszak','Terszaka','Terszakowa','Terszaczka','Terszanka')
 sur('Павлюх','Pavliukh','Pawluch','Pawluchow','Pawluk','Pawlikow')
-sur('Лев','Lev','Lew','Lewa','Lewow')
+sur('Лев','Lev','Lew','Lewa','Lewow','Lewowa')
 sur('Сте́бельський'.replace('́',''),'Stebelskyi','Stebelski','Stebelska')
 sur('Пінчак','Pinchak','Pinczak','Pinczaka')
 sur('Феденко','Fedenko','Fedenko','Fedenkow','Fedenka','Fedenkowa')
@@ -191,12 +210,14 @@ def precision(v):
  return {4:'year',7:'month',10:'day'}[len(v)]
 def ingest(c,path,img):
  fileid,sha,expected=IMAGES[img]
- pg=uid('page:'+str(img));sid=uid('source' if img<=4323 else 'source:1791-1800');link=URL+'#file-'+fileid
+ pg=uid('page:'+str(img));sid=uid('source' if img<=4323 else 'source:1791-1800' if img<4365 else 'source:1803-register');link=URL+'#file-'+fileid
  ref,title=(REF,TITLE) if img<=4323 else ('TsDIAL 201/4a/953 — Voloshcha births 1791–1800','Extractus ex libris metricalibus natorum ab anno 1791 ad 1800 inclusive, Woloszcza Greek Catholic parish')
+ if img>=4365:ref,title=('TsDIAL 201/4a/953 — Voloshcha births beginning 1803','Voloshcha Greek Catholic parish, natorum register beginning February 1803')
  rows=list(csv.DictReader(path.open(),delimiter='\t'))
  assert len(rows)==expected and len({r['row'] for r in rows})==expected
- c.execute('INSERT OR IGNORE INTO source VALUES(?,?,?,?,?,?,?,?)',(sid,ref,title,URL,None,'certified_copy','Latn','Link only; historical copy, not independent evidence of original event.'))
+ c.execute('INSERT OR IGNORE INTO source VALUES(?,?,?,?,?,?,?,?)',(sid,ref,title,URL,None,'original' if img>=4365 else 'certified_copy','Latn','Link only; archival parish register; no certification asserted.' if img>=4365 else 'Link only; historical copy, not independent evidence of original event.'))
  note='All visible birth entries indexed; original Latin/Polish spelling retained; 1837 certification concludes image 4323.' if img<=4323 else 'All visible birth entries indexed; 1791–1800 birth series title image 4327; explicit village heading preserved; original certification concludes image 4338 (10 December 1837).'
+ if img>=4365:note='Visible birth entries transcribed; dates and unclear marks retained. Register begins February 1803, not a complete series for 1801–1802.'
  c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(pg,sid,f'Image {img}',link,sha,'transcribed',expected,note))
  if img>=4328:c.execute('UPDATE page SET notes=? WHERE id=?',(note,pg))
  for r in rows:
@@ -212,6 +233,8 @@ def ingest(c,path,img):
    d=r[k+'_normalized'];lit=r[k+'_literal']
    # Parish heading, not necessarily exact village; names may say ex Mainicz.
    c.execute('INSERT OR IGNORE INTO event VALUES(?,?,?,?,?,?,?,?,?,?)',(eid,k,lit,d,precision(d),'Gregorian (assumed)',r['locality_literal'],('Voloshcha' if r['locality_literal'].startswith('Ex Villa Woloszcza') else 'Voloshcha parish (individual village not established)'),house,rid))
+  if img>=4365:
+   c.execute("UPDATE event SET locality_normalized=? WHERE source_record_id=?",('Voloshcha parish (individual village not established)',rid))
   for k,val in r.items():
    if k in {'image','row','notes','birth_normalized','baptism_normalized'}:continue
    normalized={'birth_literal':r['birth_normalized'],'baptism_literal':r['baptism_normalized'],'sex':{'M':'male','F':'female'}.get(r['sex'])}.get(k)
@@ -281,6 +304,6 @@ def ingest(c,path,img):
 if __name__=='__main__':
  with sqlite3.connect(BASE/'voloshcha.sqlite') as c:
   c.execute('PRAGMA foreign_keys=ON')
-  for img in IMAGES:print(img,ingest(c,BASE/'transcriptions'/f'tsdial-201-4a-953-births-img{img}.tsv',img))
+  for img in sorted(IMAGES):print(img,ingest(c,BASE/'transcriptions'/f'tsdial-201-4a-953-births-img{img}.tsv',img))
   assert c.execute('PRAGMA integrity_check').fetchone()[0]=='ok'
   assert not c.execute('PRAGMA foreign_key_check').fetchall()
