@@ -1,0 +1,58 @@
+"""Compare the certified historical death register against the museum original.
+Every copy row has a stable source record UUID, but no new person/event when matched.
+"""
+import csv, sqlite3, uuid
+from pathlib import Path
+from ingest_deaths import uid as museum_uid
+from ingest_births import precision
+BASE=Path(__file__).parent
+REF='TsDIAL 201/4a/953 — Voloshcha deaths 1791–1800'
+TITLE='Extractus ex libris metricalibus mortuorum ab 1791 ad 1800 inclusive, Woloszcza Greek Catholic parish'
+URL='https://archium.tsdial.archives.gov.ua/file-viewer/138212'
+def uid(key):return str(uuid.uuid5(uuid.NAMESPACE_URL,'voloshcha-tsdial-201-4a-953-death-copies:'+key))
+IMAGES={4345:("1012545","87c856ca4f4ab8ca4c3127522eaaf6aef84f4221cd9943ad8f76eded2cfba067",17),4346:("1012453","179f3b9c2496aef5700c26037eb133040f03169676b85fe0c002dd1539890dd3",36)}
+def schema(c):
+ c.execute("""CREATE TABLE IF NOT EXISTS record_equivalence (
+  comparison_record_id TEXT PRIMARY KEY REFERENCES record(id),
+  original_record_id TEXT NOT NULL REFERENCES record(id),
+  relationship TEXT NOT NULL CHECK(relationship IN('certified_copy_of')),
+  review_note TEXT, CHECK(comparison_record_id<>original_record_id))""")
+def ingest(c,path,img):
+ fid,sha,expected=IMAGES[img];sid=uid('source');pg=uid(f'page:{img}');url=URL+'#file-'+fid
+ rs=list(csv.DictReader(path.open(),delimiter='\t'))
+ assert len(rs)==expected and len({r['row'] for r in rs})==expected
+ c.execute('INSERT OR IGNORE INTO source VALUES(?,?,?,?,?,?,?,?)',(sid,REF,TITLE,URL,None,'certified_copy','Latn','Link only; certified copy is not independent evidence of the historical event.'))
+ c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(pg,sid,f'Image {img}',url,sha,'transcribed',expected,'Visually transcribed death register copy; linked to original museum rows only on evidence-reviewed correspondence.'))
+ for r in rs:
+  rid=uid(f'{img}:{r["row"]}')
+  keys=['date_literal','house','name_phrase','religion','sex','age','cause','locality_literal']
+  tr=' | '.join(f'{k}: {r[k] or "[blank]"}' for k in keys)
+  conf='qualified' if r['notes'] or '[' in tr.replace('[blank]','') else 'clear'
+  c.execute('INSERT OR IGNORE INTO record VALUES(?,?,?,?,?,?,?,?)',(rid,pg,r['row'],'death_copy',tr,'Latn',conf,r['notes'] or None))
+  for k in keys:
+   v=r[k];norm=r['date_normalized'] if k=='date_literal' else None
+   c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(rid,k,v or None,norm,'blank' if not v else 'qualified' if '[' in v else 'clear',None))
+  if not r['original_page']:
+   # No invented event: keep unmatched copy visible on the public source index, pending review.
+   c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(rid,'comparison_status','Unmatched copy row, review pending',None,'uncertain','No corresponding original row established.'))
+   continue
+  original=c.execute('SELECT id FROM record WHERE page_id=? AND row_locator=?',(museum_uid('page:'+r['original_page']),r['original_row'])).fetchall()
+  assert len(original)==1,(r,original)
+  oid=original[0][0]
+  original_event=c.execute("SELECT date_normalized,house_number_original FROM event WHERE source_record_id=? AND event_type='death'",(oid,)).fetchone()
+  assert original_event,(r,original)
+  assert precision(r['date_normalized'])
+  if original_event[0]!=r['date_normalized'] or (original_event[1] or '')!=r['house']:
+   assert r['notes'],("Date/house variation requires explicit review note",r,original_event)
+  c.execute('INSERT OR IGNORE INTO record_equivalence VALUES(?,?,?,?)',(rid,oid,'certified_copy_of',r['notes'] or 'Matching entry in certified copy; not independent evidence.'))
+  # Existing timeline tools also expose copy citation via canonical record fields.
+  k='comparison_copy_'+str(img)+'_'+r['row'].replace(' ','_')
+  c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(oid,k,f'{REF}; Image {img}; {r["row"]}',url,'qualified' if r['notes'] else 'clear','Certified copy; '+tr+(' | '+r['notes'] if r['notes'] else '')))
+ assert c.execute('SELECT count(*) FROM record WHERE page_id=?',(pg,)).fetchone()[0]==expected
+ return expected
+if __name__=='__main__':
+ with sqlite3.connect(BASE/'voloshcha.sqlite') as c:
+  c.execute('PRAGMA foreign_keys=ON');schema(c)
+  for img in IMAGES:print(img,ingest(c,BASE/'comparisons'/f'tsdial-201-4a-953-deaths-img{img}.tsv',img))
+  assert c.execute('PRAGMA integrity_check').fetchone()[0]=='ok'
+  assert not c.execute('PRAGMA foreign_key_check').fetchall()

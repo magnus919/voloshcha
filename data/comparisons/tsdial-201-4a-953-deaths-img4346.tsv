@@ -1,0 +1,37 @@
+image	row	date_literal	date_normalized	house	name_phrase	religion	sex	age	cause	locality_literal	original_page	original_row	notes
+4346	left row 1	23 Dbris	1791-12-23	112	Marta Joannis Necypor filia	Catholica	F	1	ordinario		12	left row 4	
+4346	left row 2	4 Januarii	1792-01-04	7	Joannes Gwozdziak e Maj[nicz]	Catholica	M	68	ordinario	e Maj[nicz]	12	left row 5	
+4346	left row 3	14 Februarii	1792-02-14	79	Theodosia Theodori Sarii Consors	Catholica	F	63	dito		12	left row 6	
+4346	left row 4	18 dito	1792-02-18	67	Anna Theodori Pawluk filia	Catholica	F	7	dito		12	left row 7	
+4346	left row 5	21 dito	1792-02-21	17	Marianna Gregorii Hudyma uxor	Catholica	F	23	dito		12	left row 8	
+4346	left row 6	25 dito	1792-02-25	36	Anastasia Joannis Zakaltuzny uxor	Catholica	F	67	dito		12	left row 9	Copy surname appears Zakaltuzny; original Zabaturny qualified.
+4346	left row 7	5 Aprilis	1792-04-05	58	Paulus Gregorii Pawluk filius	Catholica	M	1			12	right row 1	
+4346	left row 8	6 dito	1792-04-06	87	Marianna Stanislai Fedenko consors	Catholica	F	76			12	right row 2	
+4346	left row 9	3 Augusti	1792-08-03	61	Paulus Joannis Necypor filius	Catholica	M	1			12	right row 3	
+4346	left row 10	17 dito	1792-08-17	153	Catharina Joannis Necypor filia	Catholica	F	2			12	right row 4	
+4346	left row 11	26 Sptbris	1792-09-26	26	Stephanus Terlecki	Catholica	M	76			12	right row 5	
+4346	left row 12	16 Octobris	1792-10-16	81	Marianna Gregorii Terszak consors	Catholica	F	63			12	right row 6	
+4346	left row 13	dito	1792-10-16	32	Pelagia Andrea Lew filia	Catholica	F	1			12	right row 7	
+4346	left row 14	6 Dbris	1792-12-06	77	Gregorius Halkow	Catholica	M	53			12	right row 8	
+4346	left row 15	8 dito	1792-12-08	23	Theodosia Alexii Karwadii consors	Catholica	F	66			12	right row 9	Copy house 23 versus original 33; keep both readings.
+4346	left row 16	24 dito	1792-12-24	30	Anna Jacobi Lew consors	Catholica	F	76			13	left row 1	
+4346	left row 17	16 Januarii	1793-01-16	62	Joannes Alexii Necypor filius	Catholica	M	2			13	left row 2	
+4346	right row 1	17 Januarii	1793-01-17	100	Joannes Joannis Bilinski filius	Catholica	M	15			13	left row 3	
+4346	right row 2	2 Februarii	1793-02-02	38	Paulus Woitow	Catholica	M	33			13	left row 4	
+4346	right row 3	16 Martii	1793-03-16	33	Parascevia Joannis Pawczuk consors	Catholica	F	66			13	left row 5	Copy Pawczuk vs Parczak reading in original.
+4346	right row 4	25 dito	1793-03-25	23	Barbara Danielis Szakalio consors	Catholica	F	24			13	left row 6	Copy spelling Szakalio confirms surname variant, explicit consors.
+4346	right row 5	28 dito	1793-03-28	100	Pantaleon Bilinski	Catholica	M	24			13	left row 7	
+4346	right row 6	22 Aprilis	1793-04-22	89	Timotheus Udiak	Catholica	M	66			13	left row 8	
+4346	right row 7	12 Junii	1793-06-12	21	Eva Bazilii Hawrylow consors	Catholica	F	53			13	right row 1	
+4346	right row 8	16 dito	1793-06-16	86	Katharina Damiani Terszak filia	Catholica	F	1			13	right row 2	
+4346	right row 9	30 dito	1793-06-30	23	Theodorus Danielis Szakalow filius	Catholica	M	1			13	right row 3	Copy again gives age 1; child born in March possible but age discrepancy retained.
+4346	right row 10	28 Augusti	1793-08-28	11	Joannes Michaelis Stoiko filius	Catholica	M	4			13	right row 4	
+4346	right row 11	1 7bris	1793-09-01	67	Joannes Joannis Pawluk filius	Catholica	M	4			13	right row 5	
+4346	right row 12	8 dito	1793-09-08	67	Jacobus Joannis Pawluk filius	Catholica	M	1			13	right row 6	
+4346	right row 13	13 Novbris	1793-11-13	87	Anastasia Stephani Fedenko filia	Catholica	F	1			13	right row 7	
+4346	right row 14	15 dito	1793-11-15	52	Anna Theodori Kopacz filia	Catholica	F	2			13	right row 8	Copy day 15 vs original transcription 19; same name, age, house and order.
+4346	right row 15	16 dito	1793-11-16	153	Basilius Petri Iwachow filius	Catholica	M	2			13	right row 9	
+4346	right row 16	27 dito	1793-11-27	86	Theodorus Damiani Terszak filius	Catholica	M	1			14	left row 1	
+4346	right row 17	6 Dbris	1793-12-06	10	Theodorus Lew	Catholica	M	40			14	left row 2	
+4346	right row 18	dito	1793-12-06	46	Magdallena Joannis Lew filia	Catholica	F	3			14	left row 3	
+4346	right row 19	13 dito	1793-12-13	46	Pelagia Joannis Lew filia	Catholica	F	1			14	left row 4	
