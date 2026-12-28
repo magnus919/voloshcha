@@ -15,13 +15,24 @@ with sync_playwright() as p:
  assert page.locator('#source-list .source').count()<=24
  assert page.locator('html').get_attribute('lang')=='pl'
  page.select_option('#language','en'); assert page.locator('h1').inner_text()=='Every name has a story.'
- page.fill('#search','Нечипор');assert page.locator('#results .card').count()>=4
- page.fill('#search','');page.fill('#filter-house','65');assert page.locator('#results .card').count()>0
- page.fill('#filter-house','');page.fill('#filter-year','1824');assert page.locator('#results .card').count()>0
+ page.fill('#search','Нечипор');assert page.locator('#results .card, #results .name-group').count()>=4
+ page.fill('#search','');page.fill('#filter-house','65');assert page.locator('#results .card, #results .name-group').count()>0
+ page.fill('#filter-house','');page.fill('#filter-year','1824');assert page.locator('#results .card, #results .name-group').count()>0
  page.fill('#filter-year','');assert page.locator('#results .card').count()==0
  page.fill('#house-search','65');page.locator('#house-results .card').first.click();page.locator('#house-profile .profile').wait_for();assert page.locator('#house-profile .timeline li').count()>0
  page.goto(url);page.locator('#stats .stat').first.wait_for()
- page.fill('#search','Theodorus Necypor');page.locator('#results .card').first.click()
+ page.fill('#search','Andrii Nechypor')
+ assert page.locator('#results .name-group:not(.mentioned-group)').count()==1
+ assert page.locator('#results .name-group').first.get_attribute('open') is not None
+ assert page.locator('#results .unresolved-group').count()==1
+ assert page.locator('#results .unresolved-group .card').count()==0
+ page.locator('#results .unresolved-group summary').click()
+ page.locator('#results .unresolved-group .card').first.wait_for()
+ page.fill('#search','Daniel Szakali')
+ assert page.locator('#results .name-group:not(.mentioned-group)').count()==1
+ assert page.locator('#results .name-group:not(.mentioned-group) .group-cards .card').count()>=1
+ assert page.locator('#results .mentioned-group').count()==1
+ page.fill('#search','Theodorus Necypor');page.locator('#results .card:visible').first.click()
  page.locator('#person .profile').wait_for();assert page.locator('#person .timeline li').count()>0
  assert page.locator('#person a[target="_blank"]').count()>0
  with page.expect_download():page.locator('#person button').click()

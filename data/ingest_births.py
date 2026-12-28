@@ -31,7 +31,7 @@ IMAGES={
 }
 # Explicitly re-reviewed source rows: update the transcription and literal name
 # forms on re-ingest, never the identity pointer or source locator.
-CORRECTED_ROWS={(4319,'left row 3'),(4320,'left row 7')}
+CORRECTED_ROWS={(4319,'left row 3'),(4320,'left row 7'),(4329,'right row 11')}
 G={}
 def given(cy,latin,sex,*forms):
  for f in forms:G[f.casefold().rstrip(':')]=(cy,latin,sex)

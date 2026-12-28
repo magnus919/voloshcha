@@ -1,5 +1,5 @@
 """Visually transcribed certified Voloshcha marriages, source observation identities kept distinct until review."""
-import csv, sqlite3, uuid
+import csv, sqlite3, uuid, re
 from pathlib import Path
 from ingest_births import person_name,surname_token,precision
 BASE=Path(__file__).parent
@@ -10,6 +10,8 @@ def uid(key):return str(uuid.uuid5(uuid.NAMESPACE_URL,'voloshcha-tsdial-201-4a-9
 IMAGES={
 4339:('1012524','88aee261f8cbd38613d468a085ba52ec0b26cff4cedab89fda5fb17219bdefa6',12),
 4340:('1012571','382e516102be90393c094e9f9a53354c25c8553013e1773ff9466950365f43cb',19),
+4341:('1012516','b43a23d371f7379fdaa5692a6e9341fbd7ecaa3f45ac6fcae45e4fcd04d5ba3f',20),
+4342:('1012499','e8206d15cd48ae8cb1a863d7676145c95341fb1a900b9c7fdc2bc534e354059b',20),
 }
 def ingest(c,path,img):
  fileid,sha,expected=IMAGES[img]
@@ -17,7 +19,7 @@ def ingest(c,path,img):
  rows=list(csv.DictReader(path.open(),delimiter='\t'))
  assert len(rows)==expected and len({r['row'] for r in rows})==expected
  c.execute('INSERT OR IGNORE INTO source VALUES(?,?,?,?,?,?,?,?)',(sid,REF,TITLE,URL,None,'certified_copy','Latn','Link only; historical copy, not independent evidence of original event.'))
- c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(pg,sid,f'Image {img}',link,sha,'transcribed',expected,'All visible marriage entries indexed; title image 4326. Source rows preserve exact spellings, age, marital status, parents and witnesses.'))
+ c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(pg,sid,f'Image {img}',link,sha,'transcribed',expected,'All visible marriage entries indexed; title image 4326; certification dated 10 December 1837 on image 4343. Source rows preserve exact spellings, age, marital status, parents and witnesses.'))
  for r in rows:
   rid=uid(f'{img}:{r["row"]}');eid=uid(rid+':marriage')
   literal_keys=[k for k in r if k not in ('image','row','date_normalized','notes','groom_father','bride_father')]
@@ -49,10 +51,14 @@ def ingest(c,path,img):
     c.execute('INSERT OR IGNORE INTO relationship_assertion VALUES(?,?,?,?,?,?,?,?)',(uid(rid+':'+verb+':'+original_pids[a]+':'+original_pids[b]),a,verb,b,eid,rid,'observed',note))
   spouses={}
   for role in ('groom','bride'):
-   father=r[role+'_father'];surname=surname_token(father or r[role])
+   father=r[role+'_father'];prior=re.search(r'\bvidu[au]s?\s+(.+)',r[role],re.I)
+   surname=surname_token(father or r[role]) if not prior else None
    spouses[role]=add(role,role,r[role],r[role+'_age'],surname)
    f=add(role+'_father',role+'-father',father,None,surname_token(father),'Explicitly named father in spouse phrase; presence or residence not asserted.')
    rel(f,'father_of',spouses[role],'Explicit paternal name in spouse phrase.')
+   if prior:
+    raw=prior.group(1);previous=add(role+'_prior_spouse',role+'-prior-spouse',raw,None,surname_token(raw),'Explicitly named former spouse in widow/widower phrase; presence not asserted.')
+    rel(previous,'former_spouse_of',spouses[role],'Named prior spouse of widow/widower; not a parent or participant in this wedding.')
   rel(spouses['groom'],'spouse_of',spouses['bride'])
   for i in (1,2):
    raw=r[f'witness_{i}'];w=add('witness',f'witness-{i}',raw,None,surname_token(raw))
@@ -64,5 +70,6 @@ if __name__=='__main__':
  with sqlite3.connect(BASE/'voloshcha.sqlite') as c:
   c.execute('PRAGMA foreign_keys=ON')
   for img in IMAGES:print(img,ingest(c,BASE/'transcriptions'/f'tsdial-201-4a-953-marriages-img{img}.tsv',img))
+  c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(uid('page:4343'),uid('source'),'Image 4343',URL+'#file-1012548','b8cadf28802cb715c2377f80b94260c03862bda26618b682933ef80be26b86f8','non_record',0,'Left page certification dated 10 December 1837; right page title of separate death register series.'))
   assert c.execute('PRAGMA integrity_check').fetchone()[0]=='ok'
   assert not c.execute('PRAGMA foreign_key_check').fetchall()

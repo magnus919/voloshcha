@@ -149,3 +149,31 @@ assert(daniel.timeline.some(e=>e.event_type==='death'&&e.date_normalized==='1793
 assert(daniel.identity_decisions.some(x=>x.evidence.length>=3));
 assert(andriiHouseBridge.identity_decisions.some(x=>x.evidence.length>=3));
 console.log('Widower remarriage reconciled against intervening death with explicit contextual source citations.');
+
+const nameGroup=ix.groupMatches(ix.matchPeople('Andrii Nechypor'));
+assert.equal(nameGroup.length,1);
+assert(nameGroup[0].anchored.length>=5&&nameGroup[0].unresolved.length>0);
+assert.equal(nameGroup[0].anchored.length+nameGroup[0].unresolved.length,ix.matchPeople('Andrii Nechypor').length);
+const danielGroup=ix.groupMatches(ix.matchPeople('Danylo Szakali'));
+assert.equal(danielGroup.length,1);
+assert(danielGroup[0].anchored.some(p=>p.id===danielId));
+assert(danielGroup[0].unresolved.length>0);
+console.log('Search name groups preserve every UUID while separating unresolved references.');
+assert.equal(earlyMarriageRows.length,71);
+assert.equal(d.events.filter(e=>e.event_type==='marriage'&&earlyMarriageRows.some(r=>r.id===e.source_record_id)).length,71);
+const widowWedding=d.events.find(e=>e.event_type==='marriage'&&e.date_normalized==='1796-02'&&ix.records.get(e.source_record_id).exact_transcription.includes('vidua Georgii Woytow'));
+assert(widowWedding);
+const widowRoles=ix.roleRows.get(widowWedding.id);
+assert(widowRoles.some(o=>o.role==='bride_prior_spouse'));
+assert(!widowRoles.some(o=>o.role==='bride_father'));
+assert(ix.profile(widowRoles.find(o=>o.role==='bride').person_id).relationships.some(r=>r.predicate==='former_spouse_of'));
+assert.equal(ix.profile('238a1f99-95bd-5563-85b5-d0538f5ed546').id,ix.profile('2ad91213-abde-5eb6-a7dd-1daf1716e020').id);
+console.log('All 71 marriages indexed; explicit former spouse and repeated Andrii godfather are correctly recorded.');
+const danielSearch=ix.searchMatches('Daniel Szakali');
+assert(danielSearch.direct.some(p=>p.id===danielId));
+for(const id of ['4de56a04-b310-5937-b635-e31d13d4805a','d9ac8151-5748-569a-9a2e-89f0609b9522']){assert(danielSearch.mentions.some(p=>p.id===id));assert(!danielSearch.direct.some(p=>p.id===id))}
+const exactSurnameMatches=ix.searchMatches('Nechypor',{surname:'Nechypor'});
+assert(exactSurnameMatches.direct.length>0);
+assert(exactSurnameMatches.direct.every(p=>p.names.some(n=>n.kind==='latin_alias'&&n.name.endsWith(' Nechypor'))));
+assert.equal(exactSurnameMatches.mentions.length,0);
+console.log('Direct name and exact surname searches separate mentions of others in relational phrases.');
