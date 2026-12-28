@@ -27,11 +27,23 @@ def apply(c, canonical, merged, reason):
     c.execute("UPDATE person SET status='reconciled' WHERE id=?",(canonical,))
     c.execute("UPDATE person SET status='redirected',redirected_to=? WHERE id=?",(canonical,merged))
     assert not c.execute('SELECT 1 FROM relationship_assertion WHERE subject_person_id=object_person_id').fetchone(), 'Self relationship'
+def attach_context(c):
+    path=BASE/'reconciliation_context.tsv'
+    if not path.exists():return
+    for r in csv.DictReader(path.open(),delimiter='\t'):
+        records=c.execute("""SELECT r.id FROM record r JOIN page p ON p.id=r.page_id JOIN source s ON s.id=p.source_id
+            WHERE s.archive_ref=? AND p.locator=? AND r.row_locator=?""",(r['archive_ref'],r['page'],r['row'])).fetchall()
+        assert len(records)==1, ("Unknown/ambiguous contextual source",r)
+        decisions=c.execute("SELECT id FROM identity_decision WHERE reason=? AND disposition='accepted'",(r['reason'],)).fetchall()
+        assert decisions, ("Contextual evidence without matching accepted decision",r)
+        for (decision,) in decisions:
+            c.execute("INSERT OR IGNORE INTO decision_evidence VALUES(?,?,?)",(decision,records[0][0],r['stance']))
 if __name__=='__main__':
     with sqlite3.connect(BASE/'voloshcha.sqlite') as c:
         c.execute('PRAGMA foreign_keys=ON')
         with (BASE/'reconciliations.tsv').open() as f:
             for r in csv.DictReader(f,delimiter='\t'):apply(c,r['canonical_uuid'],r['merged_uuid'],r['reason'])
+        attach_context(c)
         assert c.execute('PRAGMA integrity_check').fetchone()[0]=='ok'
         assert not c.execute('PRAGMA foreign_key_check').fetchall()
         print('Reconciled redirects:',c.execute("SELECT count(*) FROM person WHERE status='redirected'").fetchone()[0])
