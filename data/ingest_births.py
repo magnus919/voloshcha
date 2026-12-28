@@ -56,7 +56,7 @@ given('Михайло','Mykhailo','M','Michael','Michaelis','Mich','Michail','Mi
 given('Гавриїл','Havryil','M','Gabriel','Gabrielis')
 given('Ілля','Illia','M','Elias','Eliae','Elia','Ilko')
 given('Дмитро','Dmytro','M','Dimitrius','Demetrius','Dimitrio','Demetri','Demetrii','Demitryus','Demitry','Demitriy','Demytr')
-given('Семен','Semen','M','Simeon','Simeonis','Symeon','Symeone','Semionis','Simeoni','Simeone','Semion')
+given('Семен','Semen','M','Simeon','Simeonis','Simion','Symeon','Symeone','Semionis','Simeoni','Simeone','Semion')
 given('Станіслав','Stanislav','M','Stanislaus','Stanislai','Stanislao','Stanisław')
 given('Данило','Danylo','M','Daniel','Danielis','Danieli','Danylo','Danito','Danyto')
 given('Лука','Luka','M','Lucas','Luca','Lukas','Luczi')
@@ -64,7 +64,7 @@ given('Йосип','Yosyp','M','Josephus','Josephi','Joseph','Jozef')
 given('Антон','Anton','M','Antonius','Antoni','Antonii')
 given('Даміан','Damian','M','Damion','Damiani','Damianus','Demian','Domian','Damian')
 given('Павло','Pavlo','M','Paulus','Pauli','Paulo','Pau','Pawlo')
-given('Гарасим','Harasym','M','Harasimus','Harasimi','Harafirimus')
+given('Гарасим','Harasym','M','Harasimus','Harasimi','Harafirimus','Harasymus')
 given('Кирило','Kyrylo','M','Cirilus','Cyrillus')
 given('Климент','Klyment','M','Clemens')
 given('Костянтин','Kostiantyn','M','Constantinus')
@@ -124,6 +124,9 @@ given('Февронія','Fevroniia','F','Teuronia','Teurona','Feuronia')
 given('Христина','Khrystyna','F','Krystyna','Christina','Hrystyna')
 given('Євфимія','Yevfymiia','F','Eufemia','Eufimia','Jefimia')
 given('Текля','Teklia','F','Tekla')
+given('Регiна'.replace('i','і'),'Rehina','F','Regina')
+given('Єфросинія','Yefrosyniia','F','Jefrosynia','Eufrosinia','Jefrosinia')
+given('Томa'.replace('a','а'),'Toma','M','Thomas')
 given('Тереза','Tereza','F','Teresa')
 given('Амвросій','Amvrosii','M','Ambrosius')
 given('Розалія','Rozaliia','F','Rozalia')
@@ -222,6 +225,9 @@ MUSEUM_URL='https://kamenyar.info/wp-content/uploads/2025/01/2-22-stysneno.pdf'
 MUSEUM_REF='Voloshcha school museum 2-22'
 MUSEUM_TITLE='Liber natorum, Tom II, Voloshcha Greek Catholic parish, 1807–1821'
 MUSEUM_PAGES={
+8:('8','bb8b26e8830166808b3cf2967f4d72570d2f28d5792b684391ed347398097736',16),
+9:('9','b4f8c0f22f744a22eea85a0469fbe4afa3c83d1b379e295c85f53bcf601dc812',15),
+10:('10','1dfab890e5d1ac398d4ec6b285beae844aca420ec93eebc0c612e23e827bdd2d',16),
 4:('4','c635582c4e0102c2235b74aa992d554e1c06242c8e7f812f312c1c5c74e9d3b4',7),
 5:('5','ac10558f9dfb80ff9d225b3742b6a25f351ef16f6e1edac3f8beeb975b540e30',16),
 6:('6','72f97e7433c24bec6a8506dbe6564f447bb646222a97d0a36ec73a2d3870ef47',16),

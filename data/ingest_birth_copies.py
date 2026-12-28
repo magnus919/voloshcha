@@ -1,0 +1,53 @@
+"""Visually matched archival births; parallel rows cite the same events, not new people."""
+import csv, sqlite3, uuid
+from pathlib import Path
+from ingest_births import uid as birth_uid, precision
+BASE=Path(__file__).parent
+URL='https://archium.tsdial.archives.gov.ua/file-viewer/138212'
+REF='TsDIAL 201/4a/953 — Voloshcha births 1808–1810 parallel register'
+TITLE='Woloszcza Greek Catholic parish parallel birth and baptism register'
+IMAGES={
+4371:('1012432','a20c6b41d0b6efe16a3d1d2c1030c3aa589cdc6eaf62a254d6fa045aac3ef950',8),
+4372:('1012485','d0087c393cf6a48d1475215ecd35a69ee25b9d78a1a72d5bea5eb60530a47562',14),
+}
+def uid(key):return str(uuid.uuid5(uuid.NAMESPACE_URL,'voloshcha-tsdial-201-4a-953-birth-parallel:'+key))
+def ingest(c,path,img):
+    fid,sha,expected=IMAGES[img]
+    sid=uid('source');pg=uid(f'page:{img}');url=URL+'#file-'+fid
+    rs=list(csv.DictReader(path.open(),delimiter='\t'))
+    assert len(rs)==expected and len({r['row'] for r in rs})==expected
+    c.execute('INSERT OR IGNORE INTO source VALUES(?,?,?,?,?,?,?,?)',(sid,REF,TITLE,URL,None,'original','Latn','Link only; parallel register; independence not established.'))
+    c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(pg,sid,f'Image {img}',url,sha,'transcribed',expected,'Visually matched surviving parallel birth rows; no extra events or identities.'))
+    for r in rs:
+        rid=uid(f'{img}:{r["row"]}')
+        keys=('birth_literal','baptism_literal','house','child','sex','religion','legitimacy','father','mother','parents_condition','sponsor_1','sponsor_2','sponsor_condition','locality_literal')
+        tr=' | '.join(f'{k}: {r[k] or "[blank]"}' for k in keys)
+        conf='qualified' if r['notes'] or '[' in tr.replace('[blank]','') else 'clear'
+        c.execute('INSERT OR IGNORE INTO record VALUES(?,?,?,?,?,?,?,?)',(rid,pg,r['row'],'birth_parallel',tr,'Latn',conf,r['notes']))
+        for k in keys:
+            norm=r['birth_normalized'] if k=='birth_literal' else r['baptism_normalized'] if k=='baptism_literal' else None
+            v=r[k];c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(rid,k,v or None,norm or None,'blank' if not v else 'qualified' if '[' in v else 'clear',None))
+        oid=birth_uid(f'museum-2-22:{r["original_page"]}:{r["original_row"]}')
+        rec=c.execute("SELECT r.id FROM record r JOIN page p ON p.id=r.page_id JOIN source s ON s.id=p.source_id WHERE r.id=? AND s.archive_ref='Voloshcha school museum 2-22'",(oid,)).fetchone()
+        assert rec,(r,oid)
+        e=c.execute("SELECT date_normalized,house_number_original FROM event WHERE source_record_id=? AND event_type='birth'",(oid,)).fetchone()
+        assert e
+        if (r['birth_normalized'] and r['birth_normalized']!=e[0]) or r['house']!=(e[1] or ''):assert r['notes'],('Conflicting date/house must be noted',r,e)
+        c.execute('INSERT OR IGNORE INTO record_equivalence VALUES(?,?,?,?)',(rid,oid,'parallel_register_entry',r['notes']))
+        k='comparison_copy_'+str(img)+'_'+r['row'].replace(' ','_')
+        c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(oid,k,f'{REF}; Image {img}; {r["row"]}',url,'qualified','Parallel register entry; '+tr+' | '+r['notes']))
+        if r['baptism_normalized']:
+            date=r['baptism_normalized'];p=precision(date)
+            assert date>=e[0],('baptism before birth',r)
+            prior=c.execute("SELECT date_normalized FROM event WHERE source_record_id=? AND event_type='baptism'",(oid,)).fetchone()
+            assert prior and (prior[0] is None or prior[0]==date)
+            c.execute("UPDATE event SET date_normalized=?,date_original=?,date_precision=?,calendar='Gregorian (assumed)' WHERE source_record_id=? AND event_type='baptism'",(date,r['baptism_literal'],p,oid))
+            c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(oid,'baptism_date_parallel',r['baptism_literal'],date,'clear',f'Date is from parallel register {REF}, Image {img}, {r["row"]}; museum record has birth date only. {url}'))
+    assert c.execute('SELECT count(*) FROM record WHERE page_id=?',(pg,)).fetchone()[0]==expected
+    return expected
+if __name__=='__main__':
+    with sqlite3.connect(BASE/'voloshcha.sqlite') as c:
+        c.execute('PRAGMA foreign_keys=ON')
+        for img in sorted(IMAGES):print(img,ingest(c,BASE/'comparisons'/f'tsdial-201-4a-953-births-img{img}.tsv',img))
+        assert not c.execute('PRAGMA foreign_key_check').fetchall()
+        assert c.execute('PRAGMA integrity_check').fetchone()[0]=='ok'
