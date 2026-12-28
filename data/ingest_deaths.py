@@ -10,11 +10,12 @@ def ingest(c,filename,pageno):
     with filename.open() as f: rows=list(csv.DictReader(f,delimiter='\t'))
     assert len({r['row'] for r in rows})==len(rows)
     src=c.execute('SELECT canonical_url,artifact_sha256 FROM source WHERE id=?',(SOURCE,)).fetchone()
-    crosscheck={7:'1785 rows compared with TsDIAL 201/4a/953 image 4312.',8:'Final July–November 1788 rows compared with TsDIAL 201/4a/953 image 4313.',9:'Compared all overlapping entries with TsDIAL 201/4a/953 image 4313; no duplicate individuals created.'}
+    crosscheck={7:'1785 rows compared with TsDIAL 201/4a/953 image 4312.',8:'Final July–November 1788 rows compared with TsDIAL 201/4a/953 image 4313.',9:'Compared all overlapping entries with TsDIAL 201/4a/953 image 4313; no duplicate individuals created.',10:'1790 rows compared with certified copy TsDIAL 201/4a/953 images 4313–4314; retain discrepancies and crossed-out entry as uncertain.',11:'1790 rows compared with TsDIAL 201/4a/953 image 4314; dated 1791 entries have no copy comparison yet.'}
     note='Every visible death row transcribed; individual locality often unstated. '+crosscheck.get(pageno,'')+' Some readings qualified; identity reconciliation pending.'
     c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(page,SOURCE,f'PDF page {pageno}',src[0]+f'#page={pageno}',src[1],'transcribed',len(rows),note))
     for r in rows:
-        date.fromisoformat(r['date'])
+        precision={4:'year',7:'month',10:'day'}[len(r['date'])]
+        date.fromisoformat(r['date']+('-01-01' if precision=='year' else '-01' if precision=='month' else ''))
         rid=uid(f'{pageno}:{r["row"]}')
         eid=uid(rid+':death')
         combined=r['name']
@@ -24,7 +25,7 @@ def ingest(c,filename,pageno):
         locality_normalized='Mainych' if locality and 'Maynicz' in locality else None
         transcript=' | '.join([r['date_literal'],r['house'] or '[blank]',combined,'Catholica',r['sex'],r['age'] or '[blank]',r['cause'] or '[blank]'])
         c.execute('INSERT OR IGNORE INTO record VALUES(?,?,?,?,?,?,?,?)',(rid,page,r['row'],'death',transcript,'Latn',r['confidence'],r['notes'] or None))
-        c.execute('INSERT OR IGNORE INTO event VALUES(?,?,?,?,?,?,?,?,?,?)',(eid,'death',r['date_literal'],r['date'],'day','Gregorian (assumed)',locality,locality_normalized,r['house'] or None,rid))
+        c.execute('INSERT OR IGNORE INTO event VALUES(?,?,?,?,?,?,?,?,?,?)',(eid,'death',r['date_literal'],r['date'],precision,'Gregorian (assumed)',locality,locality_normalized,r['house'] or None,rid))
         def person(role,name,cy,latin,age=None):
             pid=uid(rid+':person:'+role); oid=uid(rid+':observation:'+role)
             c.execute('INSERT OR IGNORE INTO person VALUES(?,?,?,NULL)',(pid,'2026-12-28T00:00:00Z','provisional'))
@@ -36,13 +37,15 @@ def ingest(c,filename,pageno):
         deceased=person('deceased',r['name'],r['cyrillic'],r['latin'],r['age'] or None)
         if r['related_name']:
             related=person(r['related_role'],r['related_name'],r['related_cyrillic'],r['related_latin'])
-            c.execute('INSERT OR IGNORE INTO relationship_assertion VALUES(?,?,?,?,?,?,?,?)',(uid(rid+':relation'),related,r['related_role']+'_of',deceased,eid,rid,'hypothesis' if r['confidence']=='uncertain' or 'implied' in r['notes'] else 'observed',r['notes'] or None))
+            c.execute('INSERT OR IGNORE INTO relationship_assertion VALUES(?,?,?,?,?,?,?,?)',(uid(rid+':relation'),related,r['related_role']+'_of',deceased,eid,rid,'hypothesis' if r['confidence']=='uncertain' or ('implied' in r['notes'] or 'inferred' in r['notes']) else 'observed',r['notes'] or None))
         for key,val,norm in [('religion','Catholica','Catholic (register column)'),('sex',r['sex'],{'M':'male','F':'female'}[r['sex']]),('age',r['age'],None),('cause_of_death',r['cause'],None),('house_number',r['house'],None),('locality',locality,locality_normalized)]:
             c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(rid,key,val or None,norm,'blank' if not val else ('uncertain' if '[' in val else 'clear'),None))
         comparison=None
         if pageno==7 and r['date'].startswith('1785'): comparison=('4312','1012463')
         if pageno==8 and r['date']>='1788-07-18': comparison=('4313','1012433')
         if pageno==9: comparison=('4313','1012433')
+        if pageno==10: comparison=('4313','1012433') if r['row'] in ['left row 1','left row 2','left row 3'] else ('4314','1012528')
+        if pageno==11 and r['date'].startswith('1790'): comparison=('4314','1012528')
         if comparison:
             c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(rid,'comparison_source','TsDIAL 201/4a/953, image '+comparison[0],'https://archium.tsdial.archives.gov.ua/file-viewer/138212#file-'+comparison[1],'clear','Historical duplicate copy; not independent corroboration.'))
     assert c.execute('SELECT count(*) FROM record WHERE page_id=?',(page,)).fetchone()[0]==len(rows)
