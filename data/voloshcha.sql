@@ -25,6 +25,26 @@ INSERT INTO "event" VALUES('94e45fd4-91ec-5968-b28f-cc49656f4af3','baptism',NULL
 INSERT INTO "event" VALUES('6e789258-81c7-5f0a-b78d-f6a6a37d81f1','birth',NULL,'1821-11','month','Gregorian (assumed)','Voloshcha','Voloshcha','65','22d4a01d-6d28-5b35-8104-3e895c4d4249');
 INSERT INTO "event" VALUES('2f015489-0d76-5a51-8d97-308aef4f26c2','birth',NULL,'1835-01-08','day','Gregorian (assumed)','Voloshcha','Voloshcha','57','33fc2758-5d5b-5d2a-b844-2bc2e09d55a4');
 INSERT INTO "event" VALUES('19d18fd1-c5bf-5030-bfae-caafa3e5371f','marriage',NULL,'1861-06-23','day','Gregorian (assumed)','Voloshcha','Voloshcha','101; 70','94cf76a4-aed9-54ac-8235-d81e7139649a');
+INSERT INTO "event" VALUES('d02f0384-cb48-5ba0-9480-d0dbe5e92b52','death','D 12 Augusti','1785-08-12','day','Gregorian (assumed)',NULL,NULL,'34','144fca4d-2ccf-5bfb-a29c-b1905b87e862');
+INSERT INTO "event" VALUES('3f69c9d3-cf49-5162-a819-194a515e775c','death','D 5 Septembris','1785-09-05','day','Gregorian (assumed)',NULL,NULL,'61','8328bc02-e484-5635-83bc-af85e8913b24');
+INSERT INTO "event" VALUES('9c6aae54-8418-5b43-b2cb-fd770862cfe1','death','D 15 8bris','1785-10-15','day','Gregorian (assumed)',NULL,NULL,'44','32981905-7711-5489-bdd0-1973f2fc7355');
+INSERT INTO "event" VALUES('0ec2b80d-eba6-5259-add4-d96655cb55c1','death','D 25 8bris','1785-10-25','day','Gregorian (assumed)',NULL,NULL,'10','82a8025e-5c1c-5d27-9aca-da80e4651863');
+INSERT INTO "event" VALUES('62db6875-7270-5cdb-8443-895c13f8daa8','death','D 17 9bris','1785-11-17','day','Gregorian (assumed)',NULL,NULL,'29','cc265c59-a162-5ea5-b256-3412a82d7bbd');
+INSERT INTO "event" VALUES('f76a4cda-9b71-5c2d-b587-14c67fea6932','death','D 6 Xbris','1785-12-06','day','Gregorian (assumed)',NULL,NULL,'26','cb1c8893-b423-572a-973d-8bf4f2729940');
+INSERT INTO "event" VALUES('dc44838c-4ce4-52f9-94c4-ac00125c3f3e','death','D 1 Januarii','1786-01-01','day','Gregorian (assumed)',NULL,NULL,NULL,'56413003-55c9-5d20-9157-53d5fa90f667');
+INSERT INTO "event" VALUES('4c885aff-312e-539a-a07a-bf9c806a9863','death','D 5 Januarii','1786-01-05','day','Gregorian (assumed)',NULL,NULL,NULL,'5839ae71-a98d-56f7-8b71-e019e411a203');
+INSERT INTO "event" VALUES('39ca24f0-9d99-5a3b-9176-2473108e4709','death','D 6 Martii','1786-03-06','day','Gregorian (assumed)',NULL,NULL,'88','a1aa6c0e-6842-5ec2-9896-a3ed005a3af3');
+INSERT INTO "event" VALUES('c4faa5b6-03cc-57cb-8569-c1dd1523ef91','death','D 30 Martii','1786-03-30','day','Gregorian (assumed)',NULL,NULL,'70','5272e4aa-aa03-5be3-8f7a-de92de2c13c6');
+INSERT INTO "event" VALUES('a237429e-b258-5d40-bb95-40ee1737e3ab','death','D 14 Aprilis','1786-04-14','day','Gregorian (assumed)',NULL,NULL,'110','42311253-1ad7-5b7f-9124-72ace076dbe6');
+INSERT INTO "event" VALUES('a28b0ef5-7940-5b9c-9d1e-38fae29e2ebf','death','D 6 Julii','1786-07-06','day','Gregorian (assumed)',NULL,NULL,'121','fea1e754-e136-5a97-a5c6-b8618df74dec');
+INSERT INTO "event" VALUES('95cb01e5-655c-50de-9f38-fd61300bbb67','death','D 11 Julii','1786-07-11','day','Gregorian (assumed)',NULL,NULL,'35','f37ead47-0331-5974-acfc-cb21b0c0f78f');
+INSERT INTO "event" VALUES('f75fea66-124e-5746-abac-6b2efbcc5870','death','23.','1786-08-23','day','Gregorian (assumed)',NULL,NULL,'44','f1130e5d-17e1-5758-8f30-30ea3c1fd5f4');
+INSERT INTO "event" VALUES('c0e12294-fffb-5f37-98b3-78316509b098','death','31.','1786-08-31','day','Gregorian (assumed)',NULL,NULL,'1','7c34b669-61f0-5823-8575-ee880727b7d5');
+INSERT INTO "event" VALUES('05b6d963-a261-5b49-8d61-c6a5935638bf','death','Eod','1786-08-31','day','Gregorian (assumed)',NULL,NULL,'70','adc9edab-0f7f-515b-8b78-dfa6a0691d80');
+INSERT INTO "event" VALUES('3975a661-cd52-59ec-a319-af48840a7454','death','26.','1786-10-26','day','Gregorian (assumed)',NULL,NULL,'56','bf414f48-7da3-5e0b-b302-0ccf53781975');
+INSERT INTO "event" VALUES('8aa98043-5715-5021-bd23-f6365cd331e1','death','27.','1786-10-27','day','Gregorian (assumed)',NULL,NULL,'72','b4a12ab3-fe85-592b-87e3-720363638b8c');
+INSERT INTO "event" VALUES('e0e9157b-a829-5af2-bbab-048af45bcdb8','death','22.','1786-12-22','day','Gregorian (assumed)',NULL,NULL,'29','d74d8b64-daab-5acc-8d63-a61cdac661f0');
+INSERT INTO "event" VALUES('446a3bba-3b8b-5d96-851b-b9685783c05b','death','19.','1787-02-19','day','Gregorian (assumed)',NULL,NULL,'56','bb725a9b-f3ee-53ee-a215-61a226370766');
 CREATE TABLE event_participation (
   event_id TEXT NOT NULL REFERENCES event(id), observation_id TEXT NOT NULL REFERENCES observation(id),
   role TEXT NOT NULL, PRIMARY KEY(event_id,observation_id,role)
@@ -68,6 +88,31 @@ INSERT INTO "event_participation" VALUES('19d18fd1-c5bf-5030-bfae-caafa3e5371f',
 INSERT INTO "event_participation" VALUES('19d18fd1-c5bf-5030-bfae-caafa3e5371f','b956fe15-c5ed-5fb7-9f42-12efd138db8c','bride_mother');
 INSERT INTO "event_participation" VALUES('19d18fd1-c5bf-5030-bfae-caafa3e5371f','cc16dc19-706b-5cf9-8934-9eee77a32273','witness');
 INSERT INTO "event_participation" VALUES('19d18fd1-c5bf-5030-bfae-caafa3e5371f','3560eee1-e6b4-549f-bc52-a05bfbba32d1','witness');
+INSERT INTO "event_participation" VALUES('d02f0384-cb48-5ba0-9480-d0dbe5e92b52','bf4671a0-ea91-5644-8c75-326e5598beb9','deceased');
+INSERT INTO "event_participation" VALUES('3f69c9d3-cf49-5162-a819-194a515e775c','a6ef53b0-8493-5de1-acec-09fc4edb63e4','deceased');
+INSERT INTO "event_participation" VALUES('9c6aae54-8418-5b43-b2cb-fd770862cfe1','7352a5a7-fd89-55c7-a15f-1ab20d6852a3','deceased');
+INSERT INTO "event_participation" VALUES('0ec2b80d-eba6-5259-add4-d96655cb55c1','06c755da-fb08-57ec-9bf4-c364560256c4','deceased');
+INSERT INTO "event_participation" VALUES('62db6875-7270-5cdb-8443-895c13f8daa8','e353c73c-02cf-56fd-9c7e-d6b68ba75981','deceased');
+INSERT INTO "event_participation" VALUES('f76a4cda-9b71-5c2d-b587-14c67fea6932','99cabdb0-83ee-56a7-b7de-df3718d5d5ce','deceased');
+INSERT INTO "event_participation" VALUES('dc44838c-4ce4-52f9-94c4-ac00125c3f3e','f73c5b43-d477-53e6-9425-7f2eb6241409','deceased');
+INSERT INTO "event_participation" VALUES('4c885aff-312e-539a-a07a-bf9c806a9863','e95b9123-de44-584f-ad89-25c6869135cd','deceased');
+INSERT INTO "event_participation" VALUES('39ca24f0-9d99-5a3b-9176-2473108e4709','fe76a4d4-aa5e-5f65-901f-339d4f87275b','deceased');
+INSERT INTO "event_participation" VALUES('c4faa5b6-03cc-57cb-8569-c1dd1523ef91','ca64b3f8-c260-57ce-b022-a43bd462c27a','deceased');
+INSERT INTO "event_participation" VALUES('a237429e-b258-5d40-bb95-40ee1737e3ab','48c0141d-d187-532d-bc35-9fdca564f07c','deceased');
+INSERT INTO "event_participation" VALUES('a28b0ef5-7940-5b9c-9d1e-38fae29e2ebf','685af55b-4ed3-5e77-ad2a-a700750a2bed','deceased');
+INSERT INTO "event_participation" VALUES('95cb01e5-655c-50de-9f38-fd61300bbb67','cc65d9dc-daf7-5032-9af0-3c68ecb50634','deceased');
+INSERT INTO "event_participation" VALUES('f75fea66-124e-5746-abac-6b2efbcc5870','2b8a21ac-4b97-59dd-a637-ff923034c230','deceased');
+INSERT INTO "event_participation" VALUES('f75fea66-124e-5746-abac-6b2efbcc5870','4b96f110-6c13-5ae2-8b9b-4b2d0a409486','spouse');
+INSERT INTO "event_participation" VALUES('c0e12294-fffb-5f37-98b3-78316509b098','165b690c-e95d-587a-954e-fee5b5a5b08a','deceased');
+INSERT INTO "event_participation" VALUES('c0e12294-fffb-5f37-98b3-78316509b098','cf6689df-0fef-562d-a833-885f73857729','father');
+INSERT INTO "event_participation" VALUES('05b6d963-a261-5b49-8d61-c6a5935638bf','f36d1362-c07d-5a6d-810d-5f66460adf59','deceased');
+INSERT INTO "event_participation" VALUES('05b6d963-a261-5b49-8d61-c6a5935638bf','65695977-483f-5870-8d95-3493a149fcc7','father');
+INSERT INTO "event_participation" VALUES('3975a661-cd52-59ec-a319-af48840a7454','88f99e6b-6878-51b1-ae4a-e96bbe1dbe6c','deceased');
+INSERT INTO "event_participation" VALUES('3975a661-cd52-59ec-a319-af48840a7454','55726bbf-a76f-522e-a540-49c0e643ad48','father');
+INSERT INTO "event_participation" VALUES('8aa98043-5715-5021-bd23-f6365cd331e1','cdae884c-6004-5af2-af83-6f8240cd8976','deceased');
+INSERT INTO "event_participation" VALUES('e0e9157b-a829-5af2-bbab-048af45bcdb8','af704f6d-9692-5ae4-b245-da0bb04da371','deceased');
+INSERT INTO "event_participation" VALUES('e0e9157b-a829-5af2-bbab-048af45bcdb8','e991ed20-1f4b-5392-96ee-e9f014248f5b','father');
+INSERT INTO "event_participation" VALUES('446a3bba-3b8b-5d96-851b-b9685783c05b','81630140-fbf2-539f-80fd-f855f1c6a70e','deceased');
 CREATE TABLE identity_decision (
   id TEXT PRIMARY KEY CHECK(length(id)=36), source_observation_id TEXT NOT NULL REFERENCES observation(id),
   candidate_person_id TEXT NOT NULL REFERENCES person(id),
@@ -162,6 +207,79 @@ INSERT INTO "name_form" VALUES('6116caa2-7971-569b-961a-63418e2b2ec6','93049d40-
 INSERT INTO "name_form" VALUES('0928b25c-5b33-582a-b9ce-57afb2cf3973','122a63b2-1364-51cb-8949-4caaed1b9f87','b956fe15-c5ed-5fb7-9f42-12efd138db8c','Maria de progenie Czayka','Latn',NULL,'as_written','observed',NULL);
 INSERT INTO "name_form" VALUES('23089bc2-600c-50ab-b1cd-506d8803b531','8c0ddcb2-a261-5d3b-8ba3-24cc14a45802','cc16dc19-706b-5cf9-8934-9eee77a32273','Lukas [surname unclear]','Latn',NULL,'as_written','observed',NULL);
 INSERT INTO "name_form" VALUES('a7b5d03c-66e0-5cd4-a9f1-d3dd93674b04','6f67086f-2774-574e-859a-140c2b83483b','3560eee1-e6b4-549f-bc52-a05bfbba32d1','Thomas Czayka','Latn',NULL,'as_written','observed',NULL);
+INSERT INTO "name_form" VALUES('2c39ac69-6fe7-5359-8568-7295bddcabff','8db21778-e21d-5b60-bae1-b014460382a8','bf4671a0-ea91-5644-8c75-326e5598beb9','Joannes Szych','Latn',NULL,'as_written','observed',NULL);
+INSERT INTO "name_form" VALUES('f975b592-37f9-55f8-b2cc-42c2b96aa188','8db21778-e21d-5b60-bae1-b014460382a8','bf4671a0-ea91-5644-8c75-326e5598beb9','Іван Ших','Cyrl','uk','canonical_ukrainian','proposed','Normalization is proposed; original spelling retained.');
+INSERT INTO "name_form" VALUES('2cbc2db0-5131-5aa4-960e-cc0548182792','8db21778-e21d-5b60-bae1-b014460382a8','bf4671a0-ea91-5644-8c75-326e5598beb9','Ivan Shykh','Latn','uk','latin_alias','proposed','Normalization is proposed; original spelling retained.');
+INSERT INTO "name_form" VALUES('5ae3bd04-895e-50b0-b664-bf7a6b10f31c','8faf0f63-26eb-58e2-809c-2fd04288e623','a6ef53b0-8493-5de1-acec-09fc4edb63e4','Constantinus Nieczypor','Latn',NULL,'as_written','observed',NULL);
+INSERT INTO "name_form" VALUES('3bb926cd-685b-5c5a-bb45-e0580d116619','8faf0f63-26eb-58e2-809c-2fd04288e623','a6ef53b0-8493-5de1-acec-09fc4edb63e4','Костянтин Нечипор','Cyrl','uk','canonical_ukrainian','proposed','Normalization is proposed; original spelling retained.');
+INSERT INTO "name_form" VALUES('6f328ab9-0e48-50f0-b542-d0d4f80885eb','8faf0f63-26eb-58e2-809c-2fd04288e623','a6ef53b0-8493-5de1-acec-09fc4edb63e4','Kostiantyn Nechypor','Latn','uk','latin_alias','proposed','Normalization is proposed; original spelling retained.');
+INSERT INTO "name_form" VALUES('d8d6e85e-35e4-5436-89a0-969af06ae256','4d1ba6fc-4773-5d64-83bf-e672015d41d1','7352a5a7-fd89-55c7-a15f-1ab20d6852a3','Jacobus Stebelski','Latn',NULL,'as_written','observed',NULL);
+INSERT INTO "name_form" VALUES('7bf5963e-dbcc-56bc-acab-d8a68a39d141','4d1ba6fc-4773-5d64-83bf-e672015d41d1','7352a5a7-fd89-55c7-a15f-1ab20d6852a3','Яків Стебельський','Cyrl','uk','canonical_ukrainian','proposed','Normalization is proposed; original spelling retained.');
+INSERT INTO "name_form" VALUES('500c0f6c-0057-5a42-b745-09194ed558cf','4d1ba6fc-4773-5d64-83bf-e672015d41d1','7352a5a7-fd89-55c7-a15f-1ab20d6852a3','Yakiv Stebelskyi','Latn','uk','latin_alias','proposed','Normalization is proposed; original spelling retained.');
+INSERT INTO "name_form" VALUES('59610d75-0ed0-5d74-a46b-80e3a91d06d0','899521cb-f9d8-57a9-9a5f-571b9f7dd3da','06c755da-fb08-57ec-9bf4-c364560256c4','Zacharius Gwozdziak','Latn',NULL,'as_written','observed',NULL);
+INSERT INTO "name_form" VALUES('0a69b90e-52d1-52c3-86bc-6c2a2df3fb13','899521cb-f9d8-57a9-9a5f-571b9f7dd3da','06c755da-fb08-57ec-9bf4-c364560256c4','Захар Гвоздзяк','Cyrl','uk','canonical_ukrainian','proposed','Normalization is proposed; original spelling retained.');
+INSERT INTO "name_form" VALUES('d7b14bde-2b31-507e-85da-b7de63c64a94','899521cb-f9d8-57a9-9a5f-571b9f7dd3da','06c755da-fb08-57ec-9bf4-c364560256c4','Zakhar Hvozdziak','Latn','uk','latin_alias','proposed','Normalization is proposed; original spelling retained.');
+INSERT INTO "name_form" VALUES('eea8ef3b-afe2-5f49-8f6b-16a0836ae02a','16640139-b612-50b4-8c28-bc72c7a95040','e353c73c-02cf-56fd-9c7e-d6b68ba75981','Dimitius Mykitiak','Latn',NULL,'as_written','observed',NULL);
+INSERT INTO "name_form" VALUES('0685254d-b37d-5137-b5a8-b5aa96dc295e','16640139-b612-50b4-8c28-bc72c7a95040','e353c73c-02cf-56fd-9c7e-d6b68ba75981','Дмитро Микитяк','Cyrl','uk','canonical_ukrainian','proposed','Normalization is proposed; original spelling retained.');
+INSERT INTO "name_form" VALUES('cf242542-159b-5a63-9e9a-07587a3295f2','16640139-b612-50b4-8c28-bc72c7a95040','e353c73c-02cf-56fd-9c7e-d6b68ba75981','Dmytro Mykytiak','Latn','uk','latin_alias','proposed','Normalization is proposed; original spelling retained.');
+INSERT INTO "name_form" VALUES('c0dd4552-ee65-56a6-9f13-b08fc9b07f0b','27d9b529-5a60-571e-a3ea-1d347bd66f39','99cabdb0-83ee-56a7-b7de-df3718d5d5ce','Simeon Terlecki','Latn',NULL,'as_written','observed',NULL);
+INSERT INTO "name_form" VALUES('5b47ab36-92b9-582c-9e47-f2785316f76c','27d9b529-5a60-571e-a3ea-1d347bd66f39','99cabdb0-83ee-56a7-b7de-df3718d5d5ce','Симеон Терлецький','Cyrl','uk','canonical_ukrainian','proposed','Normalization is proposed; original spelling retained.');
+INSERT INTO "name_form" VALUES('b191989a-da24-5dd3-bd47-12e480c96d5a','27d9b529-5a60-571e-a3ea-1d347bd66f39','99cabdb0-83ee-56a7-b7de-df3718d5d5ce','Symeon Terletskyi','Latn','uk','latin_alias','proposed','Normalization is proposed; original spelling retained.');
+INSERT INTO "name_form" VALUES('ba736fe8-fb3f-5d49-aeb5-408ffe917ad7','d3d9ba5f-e547-529c-81fb-75337afd99f8','f73c5b43-d477-53e6-9425-7f2eb6241409','Cristina Udiaczka','Latn',NULL,'as_written','observed',NULL);
+INSERT INTO "name_form" VALUES('0ebbdee6-2c69-5189-88e0-b977c247b5f0','d3d9ba5f-e547-529c-81fb-75337afd99f8','f73c5b43-d477-53e6-9425-7f2eb6241409','Христина Удячка','Cyrl','uk','canonical_ukrainian','proposed','Normalization is proposed; original spelling retained.');
+INSERT INTO "name_form" VALUES('61d66c61-cbe9-5768-b39c-baa8b48b0512','d3d9ba5f-e547-529c-81fb-75337afd99f8','f73c5b43-d477-53e6-9425-7f2eb6241409','Khrystyna Udiachka','Latn','uk','latin_alias','proposed','Normalization is proposed; original spelling retained.');
+INSERT INTO "name_form" VALUES('0bdf8961-0e26-5a4b-9d03-5a4e5df221dc','d43f87f5-81cb-5afe-a6bf-9f7ed388c1dc','e95b9123-de44-584f-ad89-25c6869135cd','Jacobus Lew','Latn',NULL,'as_written','observed',NULL);
+INSERT INTO "name_form" VALUES('1a5eafde-7a3b-571a-8b06-6f0e21d7fc7a','d43f87f5-81cb-5afe-a6bf-9f7ed388c1dc','e95b9123-de44-584f-ad89-25c6869135cd','Яків Лев','Cyrl','uk','canonical_ukrainian','proposed','Normalization is proposed; original spelling retained.');
+INSERT INTO "name_form" VALUES('d9ec0ce1-247b-5c32-99c3-8dea22f6b58a','d43f87f5-81cb-5afe-a6bf-9f7ed388c1dc','e95b9123-de44-584f-ad89-25c6869135cd','Yakiv Lev','Latn','uk','latin_alias','proposed','Normalization is proposed; original spelling retained.');
+INSERT INTO "name_form" VALUES('7c8b94f1-d5e4-51bd-99a0-e03dc984ac3f','22929ded-49fe-5e81-b8e9-08e5a646b7c4','fe76a4d4-aa5e-5f65-901f-339d4f87275b','Theodosia Muspiska','Latn',NULL,'as_written','observed',NULL);
+INSERT INTO "name_form" VALUES('0ccdaaa6-e8ec-5114-87cc-daa7a54e38e0','22929ded-49fe-5e81-b8e9-08e5a646b7c4','fe76a4d4-aa5e-5f65-901f-339d4f87275b','Феодосія Муспіська','Cyrl','uk','canonical_ukrainian','proposed','Normalization is proposed; original spelling retained.');
+INSERT INTO "name_form" VALUES('cb58836b-c9c6-5db9-a01c-32167531f02e','22929ded-49fe-5e81-b8e9-08e5a646b7c4','fe76a4d4-aa5e-5f65-901f-339d4f87275b','Feodosiia Muspiska','Latn','uk','latin_alias','proposed','Normalization is proposed; original spelling retained.');
+INSERT INTO "name_form" VALUES('82104d2b-97b8-57ec-b297-c917a093a498','36c7d2cd-8e9b-5c92-8060-cf96bdd8aac7','ca64b3f8-c260-57ce-b022-a43bd462c27a','Joannes Pawluch','Latn',NULL,'as_written','observed',NULL);
+INSERT INTO "name_form" VALUES('ca82882f-5664-58ff-8f51-3966f74e6227','36c7d2cd-8e9b-5c92-8060-cf96bdd8aac7','ca64b3f8-c260-57ce-b022-a43bd462c27a','Іван Павлюх','Cyrl','uk','canonical_ukrainian','proposed','Normalization is proposed; original spelling retained.');
+INSERT INTO "name_form" VALUES('f5e16320-2155-5be7-9181-22368743c47f','36c7d2cd-8e9b-5c92-8060-cf96bdd8aac7','ca64b3f8-c260-57ce-b022-a43bd462c27a','Ivan Pavliukh','Latn','uk','latin_alias','proposed','Normalization is proposed; original spelling retained.');
+INSERT INTO "name_form" VALUES('2fc84566-1b4f-503c-bcbb-f858f393ef1b','b5250148-8445-5493-853c-486b877f79bd','48c0141d-d187-532d-bc35-9fdca564f07c','Theodorus Zalawski','Latn',NULL,'as_written','observed',NULL);
+INSERT INTO "name_form" VALUES('fe95cdd1-4050-5467-a1a3-c20ad3fc1f4f','b5250148-8445-5493-853c-486b877f79bd','48c0141d-d187-532d-bc35-9fdca564f07c','Федір Залавський','Cyrl','uk','canonical_ukrainian','proposed','Normalization is proposed; original spelling retained.');
+INSERT INTO "name_form" VALUES('a243d563-fbe7-5525-8713-94a7bc7d4148','b5250148-8445-5493-853c-486b877f79bd','48c0141d-d187-532d-bc35-9fdca564f07c','Fedir Zalavskyi','Latn','uk','latin_alias','proposed','Normalization is proposed; original spelling retained.');
+INSERT INTO "name_form" VALUES('dda22059-933a-5b16-bf52-592c4e8eed9f','7cffe6b9-fa96-56c3-ab6e-62bf19fa4a38','685af55b-4ed3-5e77-ad2a-a700750a2bed','Catharina Terlecka','Latn',NULL,'as_written','observed',NULL);
+INSERT INTO "name_form" VALUES('6dc2abbb-0055-5930-a4b7-bf8014f8857e','7cffe6b9-fa96-56c3-ab6e-62bf19fa4a38','685af55b-4ed3-5e77-ad2a-a700750a2bed','Катерина Терлецька','Cyrl','uk','canonical_ukrainian','proposed','Normalization is proposed; original spelling retained.');
+INSERT INTO "name_form" VALUES('db6ab554-fa88-5fdb-a91d-315c91e69903','7cffe6b9-fa96-56c3-ab6e-62bf19fa4a38','685af55b-4ed3-5e77-ad2a-a700750a2bed','Kateryna Terletska','Latn','uk','latin_alias','proposed','Normalization is proposed; original spelling retained.');
+INSERT INTO "name_form" VALUES('8d7d2f45-732b-536b-b669-bce537e0f903','f5219631-753d-58a2-9f0a-9b3afda474c7','cc65d9dc-daf7-5032-9af0-3c68ecb50634','Michael Stecyszyn','Latn',NULL,'as_written','observed',NULL);
+INSERT INTO "name_form" VALUES('afab742f-f9f1-5f8a-a1a4-0ce23a99d541','f5219631-753d-58a2-9f0a-9b3afda474c7','cc65d9dc-daf7-5032-9af0-3c68ecb50634','Михайло Стецишин','Cyrl','uk','canonical_ukrainian','proposed','Normalization is proposed; original spelling retained.');
+INSERT INTO "name_form" VALUES('9e9b1672-1e0b-5eab-b76a-4a7e7970360e','f5219631-753d-58a2-9f0a-9b3afda474c7','cc65d9dc-daf7-5032-9af0-3c68ecb50634','Mykhailo Stetsyshyn','Latn','uk','latin_alias','proposed','Normalization is proposed; original spelling retained.');
+INSERT INTO "name_form" VALUES('34c6b431-2744-5e50-b0db-9f32fc7c2ac7','a53c2bb4-4e69-5e8a-aa0d-0ae56fc76e32','2b8a21ac-4b97-59dd-a637-ff923034c230','Ahasia','Latn',NULL,'as_written','observed',NULL);
+INSERT INTO "name_form" VALUES('9c9b5ff1-79ae-5674-86fd-d08d5bab67a0','a53c2bb4-4e69-5e8a-aa0d-0ae56fc76e32','2b8a21ac-4b97-59dd-a637-ff923034c230','Агасія','Cyrl','uk','canonical_ukrainian','proposed','Normalization is proposed; original spelling retained.');
+INSERT INTO "name_form" VALUES('e9268374-9ef0-56c8-98b7-780ee047b07b','a53c2bb4-4e69-5e8a-aa0d-0ae56fc76e32','2b8a21ac-4b97-59dd-a637-ff923034c230','Ahasia','Latn','uk','latin_alias','proposed','Normalization is proposed; original spelling retained.');
+INSERT INTO "name_form" VALUES('09b4c7a0-161b-5176-93c5-09d68667893a','a8df114c-3132-582c-9bed-67a15793bd9f','4b96f110-6c13-5ae2-8b9b-4b2d0a409486','Jacobi Stebelski','Latn',NULL,'as_written','observed',NULL);
+INSERT INTO "name_form" VALUES('18662622-3215-520a-a2ac-a2314d59a62f','a8df114c-3132-582c-9bed-67a15793bd9f','4b96f110-6c13-5ae2-8b9b-4b2d0a409486','Яків Стебельський','Cyrl','uk','canonical_ukrainian','proposed','Normalization is proposed; original spelling retained.');
+INSERT INTO "name_form" VALUES('8ac65c0e-017c-5e86-baab-9dd17dcdfd5a','a8df114c-3132-582c-9bed-67a15793bd9f','4b96f110-6c13-5ae2-8b9b-4b2d0a409486','Yakiv Stebelskyi','Latn','uk','latin_alias','proposed','Normalization is proposed; original spelling retained.');
+INSERT INTO "name_form" VALUES('29b514d9-6b1a-53b5-a33e-9a5f69b5c217','8a8fbd08-8886-5bd3-bfef-89fc7b245a64','165b690c-e95d-587a-954e-fee5b5a5b08a','Maria','Latn',NULL,'as_written','observed',NULL);
+INSERT INTO "name_form" VALUES('1c27bfb4-3370-50eb-b702-60727b5c2d24','8a8fbd08-8886-5bd3-bfef-89fc7b245a64','165b690c-e95d-587a-954e-fee5b5a5b08a','Марія','Cyrl','uk','canonical_ukrainian','proposed','Normalization is proposed; original spelling retained.');
+INSERT INTO "name_form" VALUES('d805dbe7-f283-5880-9080-345805d7b2cc','8a8fbd08-8886-5bd3-bfef-89fc7b245a64','165b690c-e95d-587a-954e-fee5b5a5b08a','Mariia','Latn','uk','latin_alias','proposed','Normalization is proposed; original spelling retained.');
+INSERT INTO "name_form" VALUES('86dae5c6-bc6a-5f64-ae88-add00c670aaf','c254994e-0c37-52b1-878c-32c309eeeb0f','cf6689df-0fef-562d-a833-885f73857729','Evi Paniczaki [?]','Latn',NULL,'as_written','observed',NULL);
+INSERT INTO "name_form" VALUES('25cf9fca-9efa-5781-870d-a30354370eab','ec899643-7c22-51ad-ae60-29aa560fc470','f36d1362-c07d-5a6d-810d-5f66460adf59','Joannes','Latn',NULL,'as_written','observed',NULL);
+INSERT INTO "name_form" VALUES('dd21cb71-341c-5a31-97b4-d5d4eca9c45c','ec899643-7c22-51ad-ae60-29aa560fc470','f36d1362-c07d-5a6d-810d-5f66460adf59','Іван','Cyrl','uk','canonical_ukrainian','proposed','Normalization is proposed; original spelling retained.');
+INSERT INTO "name_form" VALUES('140a321a-0991-51cb-84d6-273920eba571','ec899643-7c22-51ad-ae60-29aa560fc470','f36d1362-c07d-5a6d-810d-5f66460adf59','Ivan','Latn','uk','latin_alias','proposed','Normalization is proposed; original spelling retained.');
+INSERT INTO "name_form" VALUES('fec9bd07-2322-5097-bd11-71991552c70f','7713ecf4-19d9-5386-892c-4eb58dd54eea','65695977-483f-5870-8d95-3493a149fcc7','Antonii Czermega','Latn',NULL,'as_written','observed',NULL);
+INSERT INTO "name_form" VALUES('2f5c480b-3bd7-5f3b-b784-202400b467e3','7713ecf4-19d9-5386-892c-4eb58dd54eea','65695977-483f-5870-8d95-3493a149fcc7','Антон Чермеґа','Cyrl','uk','canonical_ukrainian','proposed','Normalization is proposed; original spelling retained.');
+INSERT INTO "name_form" VALUES('14740f43-87eb-5862-803c-6866bb8c001c','7713ecf4-19d9-5386-892c-4eb58dd54eea','65695977-483f-5870-8d95-3493a149fcc7','Anton Chermeha','Latn','uk','latin_alias','proposed','Normalization is proposed; original spelling retained.');
+INSERT INTO "name_form" VALUES('829b856d-5329-5b38-a666-6f1cd4fabd5b','3a494506-d95d-5cc0-9fcd-e1ac8e4b743c','88f99e6b-6878-51b1-ae4a-e96bbe1dbe6c','Sophia','Latn',NULL,'as_written','observed',NULL);
+INSERT INTO "name_form" VALUES('dd8d35c1-0dfe-582c-a21a-cd97eda54349','3a494506-d95d-5cc0-9fcd-e1ac8e4b743c','88f99e6b-6878-51b1-ae4a-e96bbe1dbe6c','Софія','Cyrl','uk','canonical_ukrainian','proposed','Normalization is proposed; original spelling retained.');
+INSERT INTO "name_form" VALUES('d934f85d-5f17-524a-9fb0-682e4b7477ec','3a494506-d95d-5cc0-9fcd-e1ac8e4b743c','88f99e6b-6878-51b1-ae4a-e96bbe1dbe6c','Sofiia','Latn','uk','latin_alias','proposed','Normalization is proposed; original spelling retained.');
+INSERT INTO "name_form" VALUES('d949febf-9d37-5d04-bfdd-2fadfa14d1db','31a56aa9-5ba7-5a2b-b245-cdfae134cf2a','55726bbf-a76f-522e-a540-49c0e643ad48','Joannis Hruszczak','Latn',NULL,'as_written','observed',NULL);
+INSERT INTO "name_form" VALUES('7dbf14e1-e18d-54c9-822e-8c5e64521b68','31a56aa9-5ba7-5a2b-b245-cdfae134cf2a','55726bbf-a76f-522e-a540-49c0e643ad48','Іван Грущак','Cyrl','uk','canonical_ukrainian','proposed','Normalization is proposed; original spelling retained.');
+INSERT INTO "name_form" VALUES('c8a22366-fcc8-5978-828b-3902a06b0388','31a56aa9-5ba7-5a2b-b245-cdfae134cf2a','55726bbf-a76f-522e-a540-49c0e643ad48','Ivan Hrushchak','Latn','uk','latin_alias','proposed','Normalization is proposed; original spelling retained.');
+INSERT INTO "name_form" VALUES('e5633722-b54c-5414-af63-391ce7a49f27','7b9515ee-f738-545d-bbd8-8c12664dc30e','cdae884c-6004-5af2-af83-6f8240cd8976','Andreas Necypor','Latn',NULL,'as_written','observed',NULL);
+INSERT INTO "name_form" VALUES('ff9a40c8-0348-57ce-86f8-60264a2fef0a','7b9515ee-f738-545d-bbd8-8c12664dc30e','cdae884c-6004-5af2-af83-6f8240cd8976','Андрій Нечипор','Cyrl','uk','canonical_ukrainian','proposed','Normalization is proposed; original spelling retained.');
+INSERT INTO "name_form" VALUES('33b64e06-1473-5018-81ca-1c092a0ef96b','7b9515ee-f738-545d-bbd8-8c12664dc30e','cdae884c-6004-5af2-af83-6f8240cd8976','Andrii Nechypor','Latn','uk','latin_alias','proposed','Normalization is proposed; original spelling retained.');
+INSERT INTO "name_form" VALUES('b1e297ca-c315-54d5-8788-fbc8925f27cf','d1b1fd61-e8b9-59e9-ba8c-8f61cdc8be86','af704f6d-9692-5ae4-b245-da0bb04da371','Anna','Latn',NULL,'as_written','observed',NULL);
+INSERT INTO "name_form" VALUES('2fd836bf-6d70-5158-b82b-86184d75f4a8','d1b1fd61-e8b9-59e9-ba8c-8f61cdc8be86','af704f6d-9692-5ae4-b245-da0bb04da371','Анна','Cyrl','uk','canonical_ukrainian','proposed','Normalization is proposed; original spelling retained.');
+INSERT INTO "name_form" VALUES('216d69c6-caa4-5eef-bf22-1c3d13c6573e','d1b1fd61-e8b9-59e9-ba8c-8f61cdc8be86','af704f6d-9692-5ae4-b245-da0bb04da371','Anna','Latn','uk','latin_alias','proposed','Normalization is proposed; original spelling retained.');
+INSERT INTO "name_form" VALUES('a48b3869-61ac-5b40-b9ad-eb3d219c49ca','3ef5529c-1e78-5e73-aee6-4051c2cf2b98','e991ed20-1f4b-5392-96ee-e9f014248f5b','Joannis Mykytiak','Latn',NULL,'as_written','observed',NULL);
+INSERT INTO "name_form" VALUES('c0988154-77e6-5ec5-a20c-582cbb65707b','3ef5529c-1e78-5e73-aee6-4051c2cf2b98','e991ed20-1f4b-5392-96ee-e9f014248f5b','Іван Микитяк','Cyrl','uk','canonical_ukrainian','proposed','Normalization is proposed; original spelling retained.');
+INSERT INTO "name_form" VALUES('2a2c1d61-be1c-5c62-b580-4e90782128d8','3ef5529c-1e78-5e73-aee6-4051c2cf2b98','e991ed20-1f4b-5392-96ee-e9f014248f5b','Ivan Mykytiak','Latn','uk','latin_alias','proposed','Normalization is proposed; original spelling retained.');
+INSERT INTO "name_form" VALUES('d10d3b23-3f7a-5de3-8a6b-29c3292dedd6','f16ad019-75cd-57ba-825a-c3f07cd64a5c','81630140-fbf2-539f-80fd-f855f1c6a70e','Joannes Hruszczak','Latn',NULL,'as_written','observed',NULL);
+INSERT INTO "name_form" VALUES('12b52e92-9d43-53c7-95d9-30633a6dd761','f16ad019-75cd-57ba-825a-c3f07cd64a5c','81630140-fbf2-539f-80fd-f855f1c6a70e','Іван Грущак','Cyrl','uk','canonical_ukrainian','proposed','Normalization is proposed; original spelling retained.');
+INSERT INTO "name_form" VALUES('97dd9263-49ab-512b-a454-e731850cd514','f16ad019-75cd-57ba-825a-c3f07cd64a5c','81630140-fbf2-539f-80fd-f855f1c6a70e','Ivan Hrushchak','Latn','uk','latin_alias','proposed','Normalization is proposed; original spelling retained.');
 CREATE TABLE observation (
   id TEXT PRIMARY KEY CHECK(length(id)=36), source_record_id TEXT NOT NULL REFERENCES record(id),
   person_id TEXT NOT NULL REFERENCES person(id), role TEXT NOT NULL, name_as_written TEXT NOT NULL,
@@ -202,6 +320,31 @@ INSERT INTO "observation" VALUES('79d07535-25ad-50ec-a299-e946de617fa3','94cf76a
 INSERT INTO "observation" VALUES('b956fe15-c5ed-5fb7-9f42-12efd138db8c','94cf76a4-aed9-54ac-8235-d81e7139649a','122a63b2-1364-51cb-8949-4caaed1b9f87','bride_mother','Maria de progenie Czayka','Latn',NULL,NULL);
 INSERT INTO "observation" VALUES('cc16dc19-706b-5cf9-8934-9eee77a32273','94cf76a4-aed9-54ac-8235-d81e7139649a','8c0ddcb2-a261-5d3b-8ba3-24cc14a45802','witness','Lukas [surname unclear]','Latn',NULL,NULL);
 INSERT INTO "observation" VALUES('3560eee1-e6b4-549f-bc52-a05bfbba32d1','94cf76a4-aed9-54ac-8235-d81e7139649a','6f67086f-2774-574e-859a-140c2b83483b','witness','Thomas Czayka','Latn',NULL,NULL);
+INSERT INTO "observation" VALUES('bf4671a0-ea91-5644-8c75-326e5598beb9','144fca4d-2ccf-5bfb-a29c-b1905b87e862','8db21778-e21d-5b60-bae1-b014460382a8','deceased','Joannes Szych','Latn','3',NULL);
+INSERT INTO "observation" VALUES('a6ef53b0-8493-5de1-acec-09fc4edb63e4','8328bc02-e484-5635-83bc-af85e8913b24','8faf0f63-26eb-58e2-809c-2fd04288e623','deceased','Constantinus Nieczypor','Latn','1/4',NULL);
+INSERT INTO "observation" VALUES('7352a5a7-fd89-55c7-a15f-1ab20d6852a3','32981905-7711-5489-bdd0-1973f2fc7355','4d1ba6fc-4773-5d64-83bf-e672015d41d1','deceased','Jacobus Stebelski','Latn','76',NULL);
+INSERT INTO "observation" VALUES('06c755da-fb08-57ec-9bf4-c364560256c4','82a8025e-5c1c-5d27-9aca-da80e4651863','899521cb-f9d8-57a9-9a5f-571b9f7dd3da','deceased','Zacharius Gwozdziak','Latn','5',NULL);
+INSERT INTO "observation" VALUES('e353c73c-02cf-56fd-9c7e-d6b68ba75981','cc265c59-a162-5ea5-b256-3412a82d7bbd','16640139-b612-50b4-8c28-bc72c7a95040','deceased','Dimitius Mykitiak','Latn','17',NULL);
+INSERT INTO "observation" VALUES('99cabdb0-83ee-56a7-b7de-df3718d5d5ce','cb1c8893-b423-572a-973d-8bf4f2729940','27d9b529-5a60-571e-a3ea-1d347bd66f39','deceased','Simeon Terlecki','Latn','1/4',NULL);
+INSERT INTO "observation" VALUES('f73c5b43-d477-53e6-9425-7f2eb6241409','56413003-55c9-5d20-9157-53d5fa90f667','d3d9ba5f-e547-529c-81fb-75337afd99f8','deceased','Cristina Udiaczka','Latn','72',NULL);
+INSERT INTO "observation" VALUES('e95b9123-de44-584f-ad89-25c6869135cd','5839ae71-a98d-56f7-8b71-e019e411a203','d43f87f5-81cb-5afe-a6bf-9f7ed388c1dc','deceased','Jacobus Lew','Latn','64',NULL);
+INSERT INTO "observation" VALUES('fe76a4d4-aa5e-5f65-901f-339d4f87275b','a1aa6c0e-6842-5ec2-9896-a3ed005a3af3','22929ded-49fe-5e81-b8e9-08e5a646b7c4','deceased','Theodosia Muspiska','Latn','74',NULL);
+INSERT INTO "observation" VALUES('ca64b3f8-c260-57ce-b022-a43bd462c27a','5272e4aa-aa03-5be3-8f7a-de92de2c13c6','36c7d2cd-8e9b-5c92-8060-cf96bdd8aac7','deceased','Joannes Pawluch','Latn','4[?]',NULL);
+INSERT INTO "observation" VALUES('48c0141d-d187-532d-bc35-9fdca564f07c','42311253-1ad7-5b7f-9124-72ace076dbe6','b5250148-8445-5493-853c-486b877f79bd','deceased','Theodorus Zalawski','Latn','30',NULL);
+INSERT INTO "observation" VALUES('685af55b-4ed3-5e77-ad2a-a700750a2bed','fea1e754-e136-5a97-a5c6-b8618df74dec','7cffe6b9-fa96-56c3-ab6e-62bf19fa4a38','deceased','Catharina Terlecka','Latn','60',NULL);
+INSERT INTO "observation" VALUES('cc65d9dc-daf7-5032-9af0-3c68ecb50634','f37ead47-0331-5974-acfc-cb21b0c0f78f','f5219631-753d-58a2-9f0a-9b3afda474c7','deceased','Michael Stecyszyn','Latn','2[?]',NULL);
+INSERT INTO "observation" VALUES('2b8a21ac-4b97-59dd-a637-ff923034c230','f1130e5d-17e1-5758-8f30-30ea3c1fd5f4','a53c2bb4-4e69-5e8a-aa0d-0ae56fc76e32','deceased','Ahasia','Latn','86',NULL);
+INSERT INTO "observation" VALUES('4b96f110-6c13-5ae2-8b9b-4b2d0a409486','f1130e5d-17e1-5758-8f30-30ea3c1fd5f4','a8df114c-3132-582c-9bed-67a15793bd9f','spouse','Jacobi Stebelski','Latn',NULL,NULL);
+INSERT INTO "observation" VALUES('165b690c-e95d-587a-954e-fee5b5a5b08a','7c34b669-61f0-5823-8575-ee880727b7d5','8a8fbd08-8886-5bd3-bfef-89fc7b245a64','deceased','Maria','Latn','15',NULL);
+INSERT INTO "observation" VALUES('cf6689df-0fef-562d-a833-885f73857729','7c34b669-61f0-5823-8575-ee880727b7d5','c254994e-0c37-52b1-878c-32c309eeeb0f','father','Evi Paniczaki [?]','Latn',NULL,NULL);
+INSERT INTO "observation" VALUES('f36d1362-c07d-5a6d-810d-5f66460adf59','adc9edab-0f7f-515b-8b78-dfa6a0691d80','ec899643-7c22-51ad-ae60-29aa560fc470','deceased','Joannes','Latn','5',NULL);
+INSERT INTO "observation" VALUES('65695977-483f-5870-8d95-3493a149fcc7','adc9edab-0f7f-515b-8b78-dfa6a0691d80','7713ecf4-19d9-5386-892c-4eb58dd54eea','father','Antonii Czermega','Latn',NULL,NULL);
+INSERT INTO "observation" VALUES('88f99e6b-6878-51b1-ae4a-e96bbe1dbe6c','bf414f48-7da3-5e0b-b302-0ccf53781975','3a494506-d95d-5cc0-9fcd-e1ac8e4b743c','deceased','Sophia','Latn','2',NULL);
+INSERT INTO "observation" VALUES('55726bbf-a76f-522e-a540-49c0e643ad48','bf414f48-7da3-5e0b-b302-0ccf53781975','31a56aa9-5ba7-5a2b-b245-cdfae134cf2a','father','Joannis Hruszczak','Latn',NULL,NULL);
+INSERT INTO "observation" VALUES('cdae884c-6004-5af2-af83-6f8240cd8976','b4a12ab3-fe85-592b-87e3-720363638b8c','7b9515ee-f738-545d-bbd8-8c12664dc30e','deceased','Andreas Necypor','Latn','68',NULL);
+INSERT INTO "observation" VALUES('af704f6d-9692-5ae4-b245-da0bb04da371','d74d8b64-daab-5acc-8d63-a61cdac661f0','d1b1fd61-e8b9-59e9-ba8c-8f61cdc8be86','deceased','Anna','Latn','3',NULL);
+INSERT INTO "observation" VALUES('e991ed20-1f4b-5392-96ee-e9f014248f5b','d74d8b64-daab-5acc-8d63-a61cdac661f0','3ef5529c-1e78-5e73-aee6-4051c2cf2b98','father','Joannis Mykytiak','Latn',NULL,NULL);
+INSERT INTO "observation" VALUES('81630140-fbf2-539f-80fd-f855f1c6a70e','bb725a9b-f3ee-53ee-a215-61a226370766','f16ad019-75cd-57ba-825a-c3f07cd64a5c','deceased','Joannes Hruszczak','Latn','72',NULL);
 CREATE TABLE page (
   id TEXT PRIMARY KEY CHECK(length(id)=36), source_id TEXT NOT NULL REFERENCES source(id),
   locator TEXT NOT NULL, canonical_url TEXT NOT NULL, artifact_sha256 TEXT,
@@ -209,11 +352,12 @@ CREATE TABLE page (
   expected_rows INTEGER CHECK(expected_rows>=0), notes TEXT,
   UNIQUE(source_id,locator)
 );
-INSERT INTO "page" VALUES('f095f239-0405-5faf-833f-c7d6294f7a18','9312e4d5-848e-5c07-a3e2-9f2ef06cad57','PDF page 6','https://kamenyar.info/wp-content/uploads/2025/01/pdf24_2-18-stysnuto.pdf#page=6','b0fbe5ec14f92e9bec331341aa53b6daecd48fdd87ebf75b1368192f8e80809a','partial',11,'Right-hand register; left is blank printed form; year 1785. Village/locality not explicit on individual rows. All 11 rows captured; source-field review, literal name spellings, calendar and Cyrillic normalization require verification before verified release.');
+INSERT INTO "page" VALUES('f095f239-0405-5faf-833f-c7d6294f7a18','9312e4d5-848e-5c07-a3e2-9f2ef06cad57','PDF page 6','https://kamenyar.info/wp-content/uploads/2025/01/pdf24_2-18-stysnuto.pdf#page=6','b0fbe5ec14f92e9bec331341aa53b6daecd48fdd87ebf75b1368192f8e80809a','transcribed',11,'All 11 visible death rows transcribed and compared with historical certified copy TsDIAL 201/4a/953, image 4312 (https://archium.tsdial.archives.gov.ua/file-viewer/138212#file-1012463). Copy combines Voloshcha and Mainicz; exact individual localities are not stated. Qualified spelling readings retained.');
 INSERT INTO "page" VALUES('2e7131b0-70b5-51ff-859a-83f9c9bc788d','222e93a1-f007-50bb-bc57-e19be044e22f','PDF page 16','https://kamenyar.info/wp-content/uploads/2025/01/2-23-stysneno.pdf#page=16','0d5e6b82afb3e58b3c88d0808cdec7b2b4b8a52cfb36667378e014fad856f067','partial',NULL,'Selected source-reviewed row; full page not transcribed yet.');
 INSERT INTO "page" VALUES('14b0049f-9bab-527e-88f2-40b363b31296','222e93a1-f007-50bb-bc57-e19be044e22f','PDF page 5','https://kamenyar.info/wp-content/uploads/2025/01/2-23-stysneno.pdf#page=5','0d5e6b82afb3e58b3c88d0808cdec7b2b4b8a52cfb36667378e014fad856f067','partial',NULL,'Selected source-reviewed row; full page not transcribed yet.');
 INSERT INTO "page" VALUES('4f705037-0382-5993-9dab-49ca53f76a40','6850d5a0-04e1-5c39-a308-b70003125328','Image 4474','https://archium.tsdial.archives.gov.ua/file-viewer/138213#file-1011722','6f6a0a3ed4099b9914c387558fc5a549baf584db4ff6ecc7c1df565daa981ae7','partial',NULL,'Selected source-reviewed row; full page not transcribed yet.');
 INSERT INTO "page" VALUES('e623d6f5-c99b-52f9-8c70-1b2f6977bd5c','22950487-c2cb-5564-a89c-aac52559200e','PDF page 47','https://kamenyar.info/wp-content/uploads/2025/01/pdf24_2-19-stysneno.pdf#page=47','c27cf0da6664848807318bfce63e2c1502120b3655424a967ea18c278211da55','partial',NULL,'Selected source-reviewed row; full page not transcribed yet.');
+INSERT INTO "page" VALUES('d08018cb-ee63-53dc-b5d3-3f1f6f1d066b','9312e4d5-848e-5c07-a3e2-9f2ef06cad57','PDF page 7','https://kamenyar.info/wp-content/uploads/2025/01/pdf24_2-18-stysnuto.pdf#page=7','b0fbe5ec14f92e9bec331341aa53b6daecd48fdd87ebf75b1368192f8e80809a','transcribed',20,'Every visible death row transcribed; individual locality often unstated. 1785 entries compared with TsDIAL 201/4a/953 image 4312. Some readings qualified; identity reconciliation pending.');
 CREATE TABLE person (
   id TEXT PRIMARY KEY CHECK(length(id)=36), created_at TEXT NOT NULL,
   status TEXT NOT NULL CHECK(status IN('provisional','reconciled','redirected')),
@@ -245,6 +389,31 @@ INSERT INTO "person" VALUES('dbe5aacb-20e2-5807-8e69-8f8c0c82a26c','2026-12-28T1
 INSERT INTO "person" VALUES('32360838-8012-5721-b5ef-ce74f4db7a25','2026-12-28T17:55:11.615683+00:00','provisional',NULL);
 INSERT INTO "person" VALUES('8c0ddcb2-a261-5d3b-8ba3-24cc14a45802','2026-12-28T17:55:11.615683+00:00','provisional',NULL);
 INSERT INTO "person" VALUES('6f67086f-2774-574e-859a-140c2b83483b','2026-12-28T17:55:11.615683+00:00','provisional',NULL);
+INSERT INTO "person" VALUES('8db21778-e21d-5b60-bae1-b014460382a8','2026-12-28T00:00:00Z','provisional',NULL);
+INSERT INTO "person" VALUES('8faf0f63-26eb-58e2-809c-2fd04288e623','2026-12-28T00:00:00Z','provisional',NULL);
+INSERT INTO "person" VALUES('4d1ba6fc-4773-5d64-83bf-e672015d41d1','2026-12-28T00:00:00Z','provisional',NULL);
+INSERT INTO "person" VALUES('899521cb-f9d8-57a9-9a5f-571b9f7dd3da','2026-12-28T00:00:00Z','provisional',NULL);
+INSERT INTO "person" VALUES('16640139-b612-50b4-8c28-bc72c7a95040','2026-12-28T00:00:00Z','provisional',NULL);
+INSERT INTO "person" VALUES('27d9b529-5a60-571e-a3ea-1d347bd66f39','2026-12-28T00:00:00Z','provisional',NULL);
+INSERT INTO "person" VALUES('d3d9ba5f-e547-529c-81fb-75337afd99f8','2026-12-28T00:00:00Z','provisional',NULL);
+INSERT INTO "person" VALUES('d43f87f5-81cb-5afe-a6bf-9f7ed388c1dc','2026-12-28T00:00:00Z','provisional',NULL);
+INSERT INTO "person" VALUES('22929ded-49fe-5e81-b8e9-08e5a646b7c4','2026-12-28T00:00:00Z','provisional',NULL);
+INSERT INTO "person" VALUES('36c7d2cd-8e9b-5c92-8060-cf96bdd8aac7','2026-12-28T00:00:00Z','provisional',NULL);
+INSERT INTO "person" VALUES('b5250148-8445-5493-853c-486b877f79bd','2026-12-28T00:00:00Z','provisional',NULL);
+INSERT INTO "person" VALUES('7cffe6b9-fa96-56c3-ab6e-62bf19fa4a38','2026-12-28T00:00:00Z','provisional',NULL);
+INSERT INTO "person" VALUES('f5219631-753d-58a2-9f0a-9b3afda474c7','2026-12-28T00:00:00Z','provisional',NULL);
+INSERT INTO "person" VALUES('a53c2bb4-4e69-5e8a-aa0d-0ae56fc76e32','2026-12-28T00:00:00Z','provisional',NULL);
+INSERT INTO "person" VALUES('a8df114c-3132-582c-9bed-67a15793bd9f','2026-12-28T00:00:00Z','provisional',NULL);
+INSERT INTO "person" VALUES('8a8fbd08-8886-5bd3-bfef-89fc7b245a64','2026-12-28T00:00:00Z','provisional',NULL);
+INSERT INTO "person" VALUES('c254994e-0c37-52b1-878c-32c309eeeb0f','2026-12-28T00:00:00Z','provisional',NULL);
+INSERT INTO "person" VALUES('ec899643-7c22-51ad-ae60-29aa560fc470','2026-12-28T00:00:00Z','provisional',NULL);
+INSERT INTO "person" VALUES('7713ecf4-19d9-5386-892c-4eb58dd54eea','2026-12-28T00:00:00Z','provisional',NULL);
+INSERT INTO "person" VALUES('3a494506-d95d-5cc0-9fcd-e1ac8e4b743c','2026-12-28T00:00:00Z','provisional',NULL);
+INSERT INTO "person" VALUES('31a56aa9-5ba7-5a2b-b245-cdfae134cf2a','2026-12-28T00:00:00Z','provisional',NULL);
+INSERT INTO "person" VALUES('7b9515ee-f738-545d-bbd8-8c12664dc30e','2026-12-28T00:00:00Z','provisional',NULL);
+INSERT INTO "person" VALUES('d1b1fd61-e8b9-59e9-ba8c-8f61cdc8be86','2026-12-28T00:00:00Z','provisional',NULL);
+INSERT INTO "person" VALUES('3ef5529c-1e78-5e73-aee6-4051c2cf2b98','2026-12-28T00:00:00Z','provisional',NULL);
+INSERT INTO "person" VALUES('f16ad019-75cd-57ba-825a-c3f07cd64a5c','2026-12-28T00:00:00Z','provisional',NULL);
 CREATE TABLE record (
   id TEXT PRIMARY KEY CHECK(length(id)=36), page_id TEXT NOT NULL REFERENCES page(id),
   row_locator TEXT NOT NULL, record_type TEXT NOT NULL, exact_transcription TEXT NOT NULL,
@@ -266,6 +435,26 @@ INSERT INTO "record" VALUES('3ec635e5-58b2-5b13-9ef5-0de9222b188b','2e7131b0-70b
 INSERT INTO "record" VALUES('22d4a01d-6d28-5b35-8104-3e895c4d4249','14b0049f-9bab-527e-88f2-40b363b31296','right bottom row','birth','November | 65 | Cosmian | Alexius Necypor | Anna Kalamonowa | Basilius Krupacz | Maria','Latn','qualified','Day uncertain, surname of godmother unclear; same parents and house number as 1824 entry, parent identities provisionally reconciled.');
 INSERT INTO "record" VALUES('33fc2758-5d5b-5d2a-b844-2bc2e09d55a4','4f705037-0382-5993-9dab-49ca53f76a40','left row 2','birth','Maria Pinczak | Pantelemon Pinczak | Maria Czayka | Basilius Necypor | Anna Czayka','Latn','qualified','Original archived historical copy, selected source transcription.');
 INSERT INTO "record" VALUES('94cf76a4-aed9-54ac-8235-d81e7139649a','e623d6f5-c99b-52f9-8c70-1b2f6977bd5c','right row 2','marriage','Theodorus Necypor 37 | Alexius Necypor | Maria de progenie Halamon | Maria 26 | Pantaleimon Pinczak | Maria de progenie Czayka | Lukas [unclear] | Thomas Czayka','Latn','qualified','Birth and marriage names, ages and father correspond; groom mother given name conflicts with Anna in birth record, preserve as separate unresolved identity.');
+INSERT INTO "record" VALUES('144fca4d-2ccf-5bfb-a29c-b1905b87e862','d08018cb-ee63-53dc-b5d3-3f1f6f1d066b','left row 1','death','D 12 Augusti | 34 | Joannes Szych | Catholica | M | 3 | Maliga','Latn','qualified','Copy spells Szych and Maligna.');
+INSERT INTO "record" VALUES('8328bc02-e484-5635-83bc-af85e8913b24','d08018cb-ee63-53dc-b5d3-3f1f6f1d066b','left row 2','death','D 5 Septembris | 61 | Constantinus Nieczypor | Catholica | M | 1/4 | Consueta','Latn','clear','Copy confirms.');
+INSERT INTO "record" VALUES('32981905-7711-5489-bdd0-1973f2fc7355','d08018cb-ee63-53dc-b5d3-3f1f6f1d066b','left row 3','death','D 15 8bris | 44 | Jacobus Stebelski | Catholica | M | 76 | per coruptionem sanguinis','Latn','clear','Copy confirms.');
+INSERT INTO "record" VALUES('82a8025e-5c1c-5d27-9aca-da80e4651863','d08018cb-ee63-53dc-b5d3-3f1f6f1d066b','left row 4','death','D 25 8bris | 10 | Zacharius Gwozdziak | Catholica | M | 5 | per dolorem ventris','Latn','qualified','Copy confirms surname; first letters of original surname difficult.');
+INSERT INTO "record" VALUES('cc265c59-a162-5ea5-b256-3412a82d7bbd','d08018cb-ee63-53dc-b5d3-3f1f6f1d066b','left row 5','death','D 17 9bris | 29 | Dimitius Mykitiak | Catholica | M | 17 | per debilitatem corporis','Latn','qualified','Copy reads Demetrius.');
+INSERT INTO "record" VALUES('cb1c8893-b423-572a-973d-8bf4f2729940','d08018cb-ee63-53dc-b5d3-3f1f6f1d066b','left row 6','death','D 6 Xbris | 26 | Simeon Terlecki | Catholica | M | 1/4 | per dolorem intrinsecum','Latn','clear','Copy confirms.');
+INSERT INTO "record" VALUES('56413003-55c9-5d20-9157-53d5fa90f667','d08018cb-ee63-53dc-b5d3-3f1f6f1d066b','left row 7','death','D 1 Januarii | [blank] | Cristina Udiaczka | Catholica | F | 72 | [blank]','Latn','qualified','House and cause blank; surname tentative.');
+INSERT INTO "record" VALUES('5839ae71-a98d-56f7-8b71-e019e411a203','d08018cb-ee63-53dc-b5d3-3f1f6f1d066b','left row 8','death','D 5 Januarii | [blank] | Jacobus Lew | Catholica | M | 64 | [blank]','Latn','clear','House and cause blank.');
+INSERT INTO "record" VALUES('a1aa6c0e-6842-5ec2-9896-a3ed005a3af3','d08018cb-ee63-53dc-b5d3-3f1f6f1d066b','left row 9','death','D 6 Martii | 88 | Theodosia Muspiska | Catholica | F | 74 | Consueta morte','Latn','uncertain','Surname uncertain.');
+INSERT INTO "record" VALUES('5272e4aa-aa03-5be3-8f7a-de92de2c13c6','d08018cb-ee63-53dc-b5d3-3f1f6f1d066b','left row 10','death','D 30 Martii | 70 | Joannes Pawluch | Catholica | M | 4[?] | Consueta','Latn','qualified','Age ink damaged, first digit appears 4.');
+INSERT INTO "record" VALUES('42311253-1ad7-5b7f-9124-72ace076dbe6','d08018cb-ee63-53dc-b5d3-3f1f6f1d066b','left row 11','death','D 14 Aprilis | 110 | Theodorus Zalawski | Catholica | M | 30 | morte consueta','Latn','qualified','Surname tentative.');
+INSERT INTO "record" VALUES('fea1e754-e136-5a97-a5c6-b8618df74dec','d08018cb-ee63-53dc-b5d3-3f1f6f1d066b','left row 12','death','D 6 Julii | 121 | Catharina Terlecka | Catholica | F | 60 | Consueta','Latn','clear',NULL);
+INSERT INTO "record" VALUES('f37ead47-0331-5974-acfc-cb21b0c0f78f','d08018cb-ee63-53dc-b5d3-3f1f6f1d066b','left row 13','death','D 11 Julii | 35 | Michael Stecyszyn | Catholica | M | 2[?] | Consueta','Latn','uncertain','Age partly obscured; surname tentative.');
+INSERT INTO "record" VALUES('f1130e5d-17e1-5758-8f30-30ea3c1fd5f4','d08018cb-ee63-53dc-b5d3-3f1f6f1d066b','right row 1','death','23. | 44 | Ahasia | Jacobi Stebelski | Catholica | F | 86 | Morte ordinaria','Latn','qualified','Full name phrase Ahasia Jacobi Stebelski uxor; maiden name not stated; possible same Jacobus h44 but not merged.');
+INSERT INTO "record" VALUES('7c34b669-61f0-5823-8575-ee880727b7d5','d08018cb-ee63-53dc-b5d3-3f1f6f1d066b','right row 2','death','31. | 1 | Maria | Evi Paniczaki [?] | Catholica | F | 15 | Ordinaria','Latn','uncertain','Full phrase Maria Paniczaki Evi Filia [?]; father reading uncertain.');
+INSERT INTO "record" VALUES('adc9edab-0f7f-515b-8b78-dfa6a0691d80','d08018cb-ee63-53dc-b5d3-3f1f6f1d066b','right row 3','death','Eod | 70 | Joannes | Antonii Czermega | Catholica | M | 5 | Locali morte','Latn','qualified','Full phrase Joannes Antonii Czermega Filius; surname reading tentative.');
+INSERT INTO "record" VALUES('bf414f48-7da3-5e0b-b302-0ccf53781975','d08018cb-ee63-53dc-b5d3-3f1f6f1d066b','right row 4','death','26. | 56 | Sophia | Joannis Hruszczak | Catholica | F | 2 | Locali morte','Latn','clear','Full phrase Sophia Joannis Hruszczak Filia.');
+INSERT INTO "record" VALUES('b4a12ab3-fe85-592b-87e3-720363638b8c','d08018cb-ee63-53dc-b5d3-3f1f6f1d066b','right row 5','death','27. | 72 | Andreas Necypor | Catholica | M | 68 | Ordinaria','Latn','clear',NULL);
+INSERT INTO "record" VALUES('d74d8b64-daab-5acc-8d63-a61cdac661f0','d08018cb-ee63-53dc-b5d3-3f1f6f1d066b','right row 6','death','22. | 29 | Anna | Joannis Mykytiak | Catholica | F | 3 | Locali morte','Latn','qualified','Anna Joannis Mykytiak; daughter implied, no explicit filia.');
+INSERT INTO "record" VALUES('bb725a9b-f3ee-53ee-a215-61a226370766','d08018cb-ee63-53dc-b5d3-3f1f6f1d066b','right row 7','death','19. | 56 | Joannes Hruszczak | Catholica | M | 72 | Morte ordinaria','Latn','clear','Possible father in right row 4; not merged.');
 CREATE TABLE record_field (
   record_id TEXT NOT NULL REFERENCES record(id), field_key TEXT NOT NULL,
   value_as_written TEXT, value_normalized TEXT, verification TEXT NOT NULL CHECK(verification IN('clear','qualified','uncertain','blank','not_applicable')),
@@ -348,6 +537,106 @@ INSERT INTO "record_field" VALUES('4a065559-9308-5994-9815-fcb68863f36b','religi
 INSERT INTO "record_field" VALUES('4a065559-9308-5994-9815-fcb68863f36b','sex','1 under Foemina','female','clear',NULL);
 INSERT INTO "record_field" VALUES('4a065559-9308-5994-9815-fcb68863f36b','age','1',NULL,'clear',NULL);
 INSERT INTO "record_field" VALUES('4a065559-9308-5994-9815-fcb68863f36b','cause','per disenteriam seu dolore ventris',NULL,'qualified',NULL);
+INSERT INTO "record_field" VALUES('144fca4d-2ccf-5bfb-a29c-b1905b87e862','religion','Catholica','Catholic (register column)','clear',NULL);
+INSERT INTO "record_field" VALUES('144fca4d-2ccf-5bfb-a29c-b1905b87e862','sex','M','male','clear',NULL);
+INSERT INTO "record_field" VALUES('144fca4d-2ccf-5bfb-a29c-b1905b87e862','age','3',NULL,'clear',NULL);
+INSERT INTO "record_field" VALUES('144fca4d-2ccf-5bfb-a29c-b1905b87e862','cause_of_death','Maliga',NULL,'clear',NULL);
+INSERT INTO "record_field" VALUES('144fca4d-2ccf-5bfb-a29c-b1905b87e862','house_number','34',NULL,'clear',NULL);
+INSERT INTO "record_field" VALUES('8328bc02-e484-5635-83bc-af85e8913b24','religion','Catholica','Catholic (register column)','clear',NULL);
+INSERT INTO "record_field" VALUES('8328bc02-e484-5635-83bc-af85e8913b24','sex','M','male','clear',NULL);
+INSERT INTO "record_field" VALUES('8328bc02-e484-5635-83bc-af85e8913b24','age','1/4',NULL,'clear',NULL);
+INSERT INTO "record_field" VALUES('8328bc02-e484-5635-83bc-af85e8913b24','cause_of_death','Consueta',NULL,'clear',NULL);
+INSERT INTO "record_field" VALUES('8328bc02-e484-5635-83bc-af85e8913b24','house_number','61',NULL,'clear',NULL);
+INSERT INTO "record_field" VALUES('32981905-7711-5489-bdd0-1973f2fc7355','religion','Catholica','Catholic (register column)','clear',NULL);
+INSERT INTO "record_field" VALUES('32981905-7711-5489-bdd0-1973f2fc7355','sex','M','male','clear',NULL);
+INSERT INTO "record_field" VALUES('32981905-7711-5489-bdd0-1973f2fc7355','age','76',NULL,'clear',NULL);
+INSERT INTO "record_field" VALUES('32981905-7711-5489-bdd0-1973f2fc7355','cause_of_death','per coruptionem sanguinis',NULL,'clear',NULL);
+INSERT INTO "record_field" VALUES('32981905-7711-5489-bdd0-1973f2fc7355','house_number','44',NULL,'clear',NULL);
+INSERT INTO "record_field" VALUES('82a8025e-5c1c-5d27-9aca-da80e4651863','religion','Catholica','Catholic (register column)','clear',NULL);
+INSERT INTO "record_field" VALUES('82a8025e-5c1c-5d27-9aca-da80e4651863','sex','M','male','clear',NULL);
+INSERT INTO "record_field" VALUES('82a8025e-5c1c-5d27-9aca-da80e4651863','age','5',NULL,'clear',NULL);
+INSERT INTO "record_field" VALUES('82a8025e-5c1c-5d27-9aca-da80e4651863','cause_of_death','per dolorem ventris',NULL,'clear',NULL);
+INSERT INTO "record_field" VALUES('82a8025e-5c1c-5d27-9aca-da80e4651863','house_number','10',NULL,'clear',NULL);
+INSERT INTO "record_field" VALUES('cc265c59-a162-5ea5-b256-3412a82d7bbd','religion','Catholica','Catholic (register column)','clear',NULL);
+INSERT INTO "record_field" VALUES('cc265c59-a162-5ea5-b256-3412a82d7bbd','sex','M','male','clear',NULL);
+INSERT INTO "record_field" VALUES('cc265c59-a162-5ea5-b256-3412a82d7bbd','age','17',NULL,'clear',NULL);
+INSERT INTO "record_field" VALUES('cc265c59-a162-5ea5-b256-3412a82d7bbd','cause_of_death','per debilitatem corporis',NULL,'clear',NULL);
+INSERT INTO "record_field" VALUES('cc265c59-a162-5ea5-b256-3412a82d7bbd','house_number','29',NULL,'clear',NULL);
+INSERT INTO "record_field" VALUES('cb1c8893-b423-572a-973d-8bf4f2729940','religion','Catholica','Catholic (register column)','clear',NULL);
+INSERT INTO "record_field" VALUES('cb1c8893-b423-572a-973d-8bf4f2729940','sex','M','male','clear',NULL);
+INSERT INTO "record_field" VALUES('cb1c8893-b423-572a-973d-8bf4f2729940','age','1/4',NULL,'clear',NULL);
+INSERT INTO "record_field" VALUES('cb1c8893-b423-572a-973d-8bf4f2729940','cause_of_death','per dolorem intrinsecum',NULL,'clear',NULL);
+INSERT INTO "record_field" VALUES('cb1c8893-b423-572a-973d-8bf4f2729940','house_number','26',NULL,'clear',NULL);
+INSERT INTO "record_field" VALUES('56413003-55c9-5d20-9157-53d5fa90f667','religion','Catholica','Catholic (register column)','clear',NULL);
+INSERT INTO "record_field" VALUES('56413003-55c9-5d20-9157-53d5fa90f667','sex','F','female','clear',NULL);
+INSERT INTO "record_field" VALUES('56413003-55c9-5d20-9157-53d5fa90f667','age','72',NULL,'clear',NULL);
+INSERT INTO "record_field" VALUES('56413003-55c9-5d20-9157-53d5fa90f667','cause_of_death',NULL,NULL,'blank',NULL);
+INSERT INTO "record_field" VALUES('56413003-55c9-5d20-9157-53d5fa90f667','house_number',NULL,NULL,'blank',NULL);
+INSERT INTO "record_field" VALUES('5839ae71-a98d-56f7-8b71-e019e411a203','religion','Catholica','Catholic (register column)','clear',NULL);
+INSERT INTO "record_field" VALUES('5839ae71-a98d-56f7-8b71-e019e411a203','sex','M','male','clear',NULL);
+INSERT INTO "record_field" VALUES('5839ae71-a98d-56f7-8b71-e019e411a203','age','64',NULL,'clear',NULL);
+INSERT INTO "record_field" VALUES('5839ae71-a98d-56f7-8b71-e019e411a203','cause_of_death',NULL,NULL,'blank',NULL);
+INSERT INTO "record_field" VALUES('5839ae71-a98d-56f7-8b71-e019e411a203','house_number',NULL,NULL,'blank',NULL);
+INSERT INTO "record_field" VALUES('a1aa6c0e-6842-5ec2-9896-a3ed005a3af3','religion','Catholica','Catholic (register column)','clear',NULL);
+INSERT INTO "record_field" VALUES('a1aa6c0e-6842-5ec2-9896-a3ed005a3af3','sex','F','female','clear',NULL);
+INSERT INTO "record_field" VALUES('a1aa6c0e-6842-5ec2-9896-a3ed005a3af3','age','74',NULL,'clear',NULL);
+INSERT INTO "record_field" VALUES('a1aa6c0e-6842-5ec2-9896-a3ed005a3af3','cause_of_death','Consueta morte',NULL,'clear',NULL);
+INSERT INTO "record_field" VALUES('a1aa6c0e-6842-5ec2-9896-a3ed005a3af3','house_number','88',NULL,'clear',NULL);
+INSERT INTO "record_field" VALUES('5272e4aa-aa03-5be3-8f7a-de92de2c13c6','religion','Catholica','Catholic (register column)','clear',NULL);
+INSERT INTO "record_field" VALUES('5272e4aa-aa03-5be3-8f7a-de92de2c13c6','sex','M','male','clear',NULL);
+INSERT INTO "record_field" VALUES('5272e4aa-aa03-5be3-8f7a-de92de2c13c6','age','4[?]',NULL,'uncertain',NULL);
+INSERT INTO "record_field" VALUES('5272e4aa-aa03-5be3-8f7a-de92de2c13c6','cause_of_death','Consueta',NULL,'clear',NULL);
+INSERT INTO "record_field" VALUES('5272e4aa-aa03-5be3-8f7a-de92de2c13c6','house_number','70',NULL,'clear',NULL);
+INSERT INTO "record_field" VALUES('42311253-1ad7-5b7f-9124-72ace076dbe6','religion','Catholica','Catholic (register column)','clear',NULL);
+INSERT INTO "record_field" VALUES('42311253-1ad7-5b7f-9124-72ace076dbe6','sex','M','male','clear',NULL);
+INSERT INTO "record_field" VALUES('42311253-1ad7-5b7f-9124-72ace076dbe6','age','30',NULL,'clear',NULL);
+INSERT INTO "record_field" VALUES('42311253-1ad7-5b7f-9124-72ace076dbe6','cause_of_death','morte consueta',NULL,'clear',NULL);
+INSERT INTO "record_field" VALUES('42311253-1ad7-5b7f-9124-72ace076dbe6','house_number','110',NULL,'clear',NULL);
+INSERT INTO "record_field" VALUES('fea1e754-e136-5a97-a5c6-b8618df74dec','religion','Catholica','Catholic (register column)','clear',NULL);
+INSERT INTO "record_field" VALUES('fea1e754-e136-5a97-a5c6-b8618df74dec','sex','F','female','clear',NULL);
+INSERT INTO "record_field" VALUES('fea1e754-e136-5a97-a5c6-b8618df74dec','age','60',NULL,'clear',NULL);
+INSERT INTO "record_field" VALUES('fea1e754-e136-5a97-a5c6-b8618df74dec','cause_of_death','Consueta',NULL,'clear',NULL);
+INSERT INTO "record_field" VALUES('fea1e754-e136-5a97-a5c6-b8618df74dec','house_number','121',NULL,'clear',NULL);
+INSERT INTO "record_field" VALUES('f37ead47-0331-5974-acfc-cb21b0c0f78f','religion','Catholica','Catholic (register column)','clear',NULL);
+INSERT INTO "record_field" VALUES('f37ead47-0331-5974-acfc-cb21b0c0f78f','sex','M','male','clear',NULL);
+INSERT INTO "record_field" VALUES('f37ead47-0331-5974-acfc-cb21b0c0f78f','age','2[?]',NULL,'uncertain',NULL);
+INSERT INTO "record_field" VALUES('f37ead47-0331-5974-acfc-cb21b0c0f78f','cause_of_death','Consueta',NULL,'clear',NULL);
+INSERT INTO "record_field" VALUES('f37ead47-0331-5974-acfc-cb21b0c0f78f','house_number','35',NULL,'clear',NULL);
+INSERT INTO "record_field" VALUES('f1130e5d-17e1-5758-8f30-30ea3c1fd5f4','religion','Catholica','Catholic (register column)','clear',NULL);
+INSERT INTO "record_field" VALUES('f1130e5d-17e1-5758-8f30-30ea3c1fd5f4','sex','F','female','clear',NULL);
+INSERT INTO "record_field" VALUES('f1130e5d-17e1-5758-8f30-30ea3c1fd5f4','age','86',NULL,'clear',NULL);
+INSERT INTO "record_field" VALUES('f1130e5d-17e1-5758-8f30-30ea3c1fd5f4','cause_of_death','Morte ordinaria',NULL,'clear',NULL);
+INSERT INTO "record_field" VALUES('f1130e5d-17e1-5758-8f30-30ea3c1fd5f4','house_number','44',NULL,'clear',NULL);
+INSERT INTO "record_field" VALUES('7c34b669-61f0-5823-8575-ee880727b7d5','religion','Catholica','Catholic (register column)','clear',NULL);
+INSERT INTO "record_field" VALUES('7c34b669-61f0-5823-8575-ee880727b7d5','sex','F','female','clear',NULL);
+INSERT INTO "record_field" VALUES('7c34b669-61f0-5823-8575-ee880727b7d5','age','15',NULL,'clear',NULL);
+INSERT INTO "record_field" VALUES('7c34b669-61f0-5823-8575-ee880727b7d5','cause_of_death','Ordinaria',NULL,'clear',NULL);
+INSERT INTO "record_field" VALUES('7c34b669-61f0-5823-8575-ee880727b7d5','house_number','1',NULL,'clear',NULL);
+INSERT INTO "record_field" VALUES('adc9edab-0f7f-515b-8b78-dfa6a0691d80','religion','Catholica','Catholic (register column)','clear',NULL);
+INSERT INTO "record_field" VALUES('adc9edab-0f7f-515b-8b78-dfa6a0691d80','sex','M','male','clear',NULL);
+INSERT INTO "record_field" VALUES('adc9edab-0f7f-515b-8b78-dfa6a0691d80','age','5',NULL,'clear',NULL);
+INSERT INTO "record_field" VALUES('adc9edab-0f7f-515b-8b78-dfa6a0691d80','cause_of_death','Locali morte',NULL,'clear',NULL);
+INSERT INTO "record_field" VALUES('adc9edab-0f7f-515b-8b78-dfa6a0691d80','house_number','70',NULL,'clear',NULL);
+INSERT INTO "record_field" VALUES('bf414f48-7da3-5e0b-b302-0ccf53781975','religion','Catholica','Catholic (register column)','clear',NULL);
+INSERT INTO "record_field" VALUES('bf414f48-7da3-5e0b-b302-0ccf53781975','sex','F','female','clear',NULL);
+INSERT INTO "record_field" VALUES('bf414f48-7da3-5e0b-b302-0ccf53781975','age','2',NULL,'clear',NULL);
+INSERT INTO "record_field" VALUES('bf414f48-7da3-5e0b-b302-0ccf53781975','cause_of_death','Locali morte',NULL,'clear',NULL);
+INSERT INTO "record_field" VALUES('bf414f48-7da3-5e0b-b302-0ccf53781975','house_number','56',NULL,'clear',NULL);
+INSERT INTO "record_field" VALUES('b4a12ab3-fe85-592b-87e3-720363638b8c','religion','Catholica','Catholic (register column)','clear',NULL);
+INSERT INTO "record_field" VALUES('b4a12ab3-fe85-592b-87e3-720363638b8c','sex','M','male','clear',NULL);
+INSERT INTO "record_field" VALUES('b4a12ab3-fe85-592b-87e3-720363638b8c','age','68',NULL,'clear',NULL);
+INSERT INTO "record_field" VALUES('b4a12ab3-fe85-592b-87e3-720363638b8c','cause_of_death','Ordinaria',NULL,'clear',NULL);
+INSERT INTO "record_field" VALUES('b4a12ab3-fe85-592b-87e3-720363638b8c','house_number','72',NULL,'clear',NULL);
+INSERT INTO "record_field" VALUES('d74d8b64-daab-5acc-8d63-a61cdac661f0','religion','Catholica','Catholic (register column)','clear',NULL);
+INSERT INTO "record_field" VALUES('d74d8b64-daab-5acc-8d63-a61cdac661f0','sex','F','female','clear',NULL);
+INSERT INTO "record_field" VALUES('d74d8b64-daab-5acc-8d63-a61cdac661f0','age','3',NULL,'clear',NULL);
+INSERT INTO "record_field" VALUES('d74d8b64-daab-5acc-8d63-a61cdac661f0','cause_of_death','Locali morte',NULL,'clear',NULL);
+INSERT INTO "record_field" VALUES('d74d8b64-daab-5acc-8d63-a61cdac661f0','house_number','29',NULL,'clear',NULL);
+INSERT INTO "record_field" VALUES('bb725a9b-f3ee-53ee-a215-61a226370766','religion','Catholica','Catholic (register column)','clear',NULL);
+INSERT INTO "record_field" VALUES('bb725a9b-f3ee-53ee-a215-61a226370766','sex','M','male','clear',NULL);
+INSERT INTO "record_field" VALUES('bb725a9b-f3ee-53ee-a215-61a226370766','age','72',NULL,'clear',NULL);
+INSERT INTO "record_field" VALUES('bb725a9b-f3ee-53ee-a215-61a226370766','cause_of_death','Morte ordinaria',NULL,'clear',NULL);
+INSERT INTO "record_field" VALUES('bb725a9b-f3ee-53ee-a215-61a226370766','house_number','56',NULL,'clear',NULL);
 CREATE TABLE relationship_assertion (
   id TEXT PRIMARY KEY CHECK(length(id)=36),
   subject_person_id TEXT NOT NULL REFERENCES person(id), predicate TEXT NOT NULL,
@@ -371,6 +660,11 @@ INSERT INTO "relationship_assertion" VALUES('ad1f5a7a-e066-5399-99fb-6229e36ddb3
 INSERT INTO "relationship_assertion" VALUES('92251f28-c467-55ae-a72b-8351d6b1e992','ce00b340-6224-5564-949d-971dcd94aa0f','spouse_of','807039d0-ef1f-550c-8b55-c17b48bd36c2','19d18fd1-c5bf-5030-bfae-caafa3e5371f','94cf76a4-aed9-54ac-8235-d81e7139649a','confirmed','Corroborating birth ages, names, parent records and marriage; preserve conflicting groom maternal claim separately.');
 INSERT INTO "relationship_assertion" VALUES('5a62efd7-7d70-5ae8-9f8f-1a22b0c48c29','76720c0b-806b-5217-ab35-22e909251177','father_of','ce00b340-6224-5564-949d-971dcd94aa0f','19d18fd1-c5bf-5030-bfae-caafa3e5371f','94cf76a4-aed9-54ac-8235-d81e7139649a','observed',NULL);
 INSERT INTO "relationship_assertion" VALUES('7d2ee67d-3397-5749-b5a3-2a03ed42bdc3','32360838-8012-5721-b5ef-ce74f4db7a25','mother_of','ce00b340-6224-5564-949d-971dcd94aa0f','19d18fd1-c5bf-5030-bfae-caafa3e5371f','94cf76a4-aed9-54ac-8235-d81e7139649a','hypothesis','As stated in marriage; conflicts with birth naming Anna. Do not resolve silently.');
+INSERT INTO "relationship_assertion" VALUES('7534f2a1-cc15-57ab-a1e4-01858d405335','a8df114c-3132-582c-9bed-67a15793bd9f','spouse_of','a53c2bb4-4e69-5e8a-aa0d-0ae56fc76e32','f75fea66-124e-5746-abac-6b2efbcc5870','f1130e5d-17e1-5758-8f30-30ea3c1fd5f4','observed','Full name phrase Ahasia Jacobi Stebelski uxor; maiden name not stated; possible same Jacobus h44 but not merged.');
+INSERT INTO "relationship_assertion" VALUES('d42488e1-7057-5fd4-b180-54d4b05583e2','c254994e-0c37-52b1-878c-32c309eeeb0f','father_of','8a8fbd08-8886-5bd3-bfef-89fc7b245a64','c0e12294-fffb-5f37-98b3-78316509b098','7c34b669-61f0-5823-8575-ee880727b7d5','hypothesis','Full phrase Maria Paniczaki Evi Filia [?]; father reading uncertain.');
+INSERT INTO "relationship_assertion" VALUES('391ebf5d-86ae-5b91-9b53-4429edec589c','7713ecf4-19d9-5386-892c-4eb58dd54eea','father_of','ec899643-7c22-51ad-ae60-29aa560fc470','05b6d963-a261-5b49-8d61-c6a5935638bf','adc9edab-0f7f-515b-8b78-dfa6a0691d80','observed','Full phrase Joannes Antonii Czermega Filius; surname reading tentative.');
+INSERT INTO "relationship_assertion" VALUES('cd871eef-5785-5621-ac28-f909bc8fb55e','31a56aa9-5ba7-5a2b-b245-cdfae134cf2a','father_of','3a494506-d95d-5cc0-9fcd-e1ac8e4b743c','3975a661-cd52-59ec-a319-af48840a7454','bf414f48-7da3-5e0b-b302-0ccf53781975','observed','Full phrase Sophia Joannis Hruszczak Filia.');
+INSERT INTO "relationship_assertion" VALUES('ec234d04-b4da-5690-b714-3e23c474f1f2','3ef5529c-1e78-5e73-aee6-4051c2cf2b98','father_of','d1b1fd61-e8b9-59e9-ba8c-8f61cdc8be86','e0e9157b-a829-5af2-bbab-048af45bcdb8','d74d8b64-daab-5acc-8d63-a61cdac661f0','hypothesis','Anna Joannis Mykytiak; daughter implied, no explicit filia.');
 CREATE TABLE schema_version(version INTEGER PRIMARY KEY, applied_at TEXT NOT NULL);
 INSERT INTO "schema_version" VALUES(1,'2026-12-28T17:47:30.877193+00:00');
 CREATE TABLE source (

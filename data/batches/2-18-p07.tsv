@@ -1,0 +1,21 @@
+row	date	date_literal	house	name	sex	age	cause	related_role	related_name	cyrillic	latin	related_cyrillic	related_latin	confidence	notes
+left row 1	1785-08-12	D 12 Augusti	34	Joannes Szych	M	3	Maliga			Іван Ших	Ivan Shykh			qualified	Copy spells Szych and Maligna.
+left row 2	1785-09-05	D 5 Septembris	61	Constantinus Nieczypor	M	1/4	Consueta			Костянтин Нечипор	Kostiantyn Nechypor			clear	Copy confirms.
+left row 3	1785-10-15	D 15 8bris	44	Jacobus Stebelski	M	76	per coruptionem sanguinis			Яків Стебельський	Yakiv Stebelskyi			clear	Copy confirms.
+left row 4	1785-10-25	D 25 8bris	10	Zacharius Gwozdziak	M	5	per dolorem ventris			Захар Гвоздзяк	Zakhar Hvozdziak			qualified	Copy confirms surname; first letters of original surname difficult.
+left row 5	1785-11-17	D 17 9bris	29	Dimitius Mykitiak	M	17	per debilitatem corporis			Дмитро Микитяк	Dmytro Mykytiak			qualified	Copy reads Demetrius.
+left row 6	1785-12-06	D 6 Xbris	26	Simeon Terlecki	M	1/4	per dolorem intrinsecum			Симеон Терлецький	Symeon Terletskyi			clear	Copy confirms.
+left row 7	1786-01-01	D 1 Januarii		Cristina Udiaczka	F	72				Христина Удячка	Khrystyna Udiachka			qualified	House and cause blank; surname tentative.
+left row 8	1786-01-05	D 5 Januarii		Jacobus Lew	M	64				Яків Лев	Yakiv Lev			clear	House and cause blank.
+left row 9	1786-03-06	D 6 Martii	88	Theodosia Muspiska	F	74	Consueta morte			Феодосія Муспіська	Feodosiia Muspiska			uncertain	Surname uncertain.
+left row 10	1786-03-30	D 30 Martii	70	Joannes Pawluch	M	4[?]	Consueta			Іван Павлюх	Ivan Pavliukh			qualified	Age ink damaged, first digit appears 4.
+left row 11	1786-04-14	D 14 Aprilis	110	Theodorus Zalawski	M	30	morte consueta			Федір Залавський	Fedir Zalavskyi			qualified	Surname tentative.
+left row 12	1786-07-06	D 6 Julii	121	Catharina Terlecka	F	60	Consueta			Катерина Терлецька	Kateryna Terletska			clear	
+left row 13	1786-07-11	D 11 Julii	35	Michael Stecyszyn	M	2[?]	Consueta			Михайло Стецишин	Mykhailo Stetsyshyn			uncertain	Age partly obscured; surname tentative.
+right row 1	1786-08-23	23.	44	Ahasia	F	86	Morte ordinaria	spouse	Jacobi Stebelski	Агасія	Ahasia	Яків Стебельський	Yakiv Stebelskyi	qualified	Full name phrase Ahasia Jacobi Stebelski uxor; maiden name not stated; possible same Jacobus h44 but not merged.
+right row 2	1786-08-31	31.	1	Maria	F	15	Ordinaria	father	Evi Paniczaki [?]	Марія	Mariia			uncertain	Full phrase Maria Paniczaki Evi Filia [?]; father reading uncertain.
+right row 3	1786-08-31	Eod	70	Joannes	M	5	Locali morte	father	Antonii Czermega	Іван	Ivan	Антон Чермеґа	Anton Chermeha	qualified	Full phrase Joannes Antonii Czermega Filius; surname reading tentative.
+right row 4	1786-10-26	26.	56	Sophia	F	2	Locali morte	father	Joannis Hruszczak	Софія	Sofiia	Іван Грущак	Ivan Hrushchak	clear	Full phrase Sophia Joannis Hruszczak Filia.
+right row 5	1786-10-27	27.	72	Andreas Necypor	M	68	Ordinaria			Андрій Нечипор	Andrii Nechypor			clear	
+right row 6	1786-12-22	22.	29	Anna	F	3	Locali morte	father	Joannis Mykytiak	Анна	Anna	Іван Микитяк	Ivan Mykytiak	qualified	Anna Joannis Mykytiak; daughter implied, no explicit filia.
+right row 7	1787-02-19	19.	56	Joannes Hruszczak	M	72	Morte ordinaria			Іван Грущак	Ivan Hrushchak			clear	Possible father in right row 4; not merged.
