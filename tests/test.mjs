@@ -106,3 +106,11 @@ assert(unnamedRecord.fields.some(f=>f.field_key==='child'&&!f.value_as_written))
 assert(unnamedRecord.fields.some(f=>f.field_key==='sex'&&!f.value_as_written&&!f.normalized_value));
 assert(ix.profile(unnamed.person_id).relationships.some(r=>r.predicate==='father_of'||r.predicate==='mother_of'));
 console.log('Blank child name and sex preserved; unnamed child still has stable identity.');
+const andriiHouseBridge=ix.profile('e4a1291d-1af8-5dcd-a13b-2ef3da8a6fdb');
+assert.equal(andriiHouseBridge.id,'e4a1291d-1af8-5dcd-a13b-2ef3da8a6fdb');
+assert(andriiHouseBridge.timeline.some(e=>e.event_type==='birth'&&e.date_normalized==='1791-07-02'));
+assert(andriiHouseBridge.timeline.some(e=>e.event_type==='death'&&e.date_normalized==='1799-04-05'));
+const janHouseBridge=ix.profile('a15c3cee-f031-573a-be63-1c60ea83f1af');
+assert(janHouseBridge.timeline.some(e=>e.event_type==='birth'&&e.date_normalized==='1800-01-20'));
+assert(janHouseBridge.timeline.some(e=>e.event_type==='death'&&e.date_normalized==='1801-02-28'));
+console.log('House 72–80 corroboration attaches both children to existing death-profile UUIDs.');
