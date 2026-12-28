@@ -327,3 +327,10 @@ const annaTershak1811=ix.profile('bac14bc8-c9fe-5a56-9c64-3289daa41325');
 assert(annaTershak1811.timeline.some(e=>e.event_type==='marriage'&&e.date_normalized==='1811-02-17'&&e.role==='bride'));
 assert(ix.profile('59b96071-9255-545a-868a-8b4473b42fd2').names.some(n=>n.name==='Anna Nechypor'));
 console.log('1811–1813 marriages: observed prior spouse, birth-to-marriage links and normalized maiden variants verified.');
+
+const historicalSurname=ix.searchMatches('Necypor');
+assert(historicalSurname.direct.some(p=>p.id==='59b96071-9255-545a-868a-8b4473b42fd2'));
+assert(exactSurnameMatches.direct.every(p=>historicalSurname.direct.some(q=>q.id===p.id)));
+assert(historicalSurname.mentions.some(p=>p.id==='0847a449-0745-51ff-a6da-7abe8f03e2e5'));
+assert(!historicalSurname.direct.some(p=>p.id==='0847a449-0745-51ff-a6da-7abe8f03e2e5'));
+console.log('Historical surname variants return canonical own-name matches without turning spousal mentions into surnames.');
