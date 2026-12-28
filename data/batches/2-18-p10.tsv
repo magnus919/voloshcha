@@ -1,0 +1,25 @@
+row	date	date_literal	house	name	sex	age	cause	related_role	related_name	cyrillic	latin	related_cyrillic	related_latin	confidence	notes	locality	name_phrase
+left row 1	1790-01-13	13a	61	Joannes	M	3		father	Stephani Necypor	Іван Нечипор	Ivan Nechypor	Степан Нечипор	Stepan Nechypor	clear	Certified copy img4313 confirms.		Joannes Stephani Necypor filius
+left row 2	1790-01-20	20.	61	Anastasia	F	27		spouse	Eliae Necypor	Анастасія	Anastasiia	Ілля Нечипор	Illia Nechypor	qualified	Certified copy img4313 confirms.		Anastasia Eliae Necypor uxor
+left row 3	1790-01-25	25.	12	Eva	F	65		spouse	Blasii Woytowicz	Єва	Yeva	Влас Войтович	Vlas Voitovych	qualified	Copy img4313 spells Woitowicz.		Eva Blasii Woytowicz uxor
+left row 4	1790-02-19	[February day not clear]	66	Maria	F	1		father	Joannis Necypor	Марія Нечипор	Mariia Nechypor	Іван Нечипор	Ivan Nechypor	qualified	Certified copy img4314 gives Feb19; original day obscured.		Maria Joannis Necypor filia
+left row 5	1790-02-27	27ma	5	Martha	F	10		father	Michaelis Hruszczak	Марфа Грущак	Marfa Hrushchak	Михайло Грущак	Mykhailo Hrushchak	clear	Copy img4314 confirms.	de Maynicz	Martha Michaelis Hruszczak filia de Maynicz
+left row 6	1790-03-04	4ta	91	Maria	F	25		spouse	Andrea Woytow [?]	Марія	Mariia			uncertain	Copy img4314 reads similar difficult surname; maiden surname not stated.		Maria Andrea Woytow [?] uxor
+left row 7	1790-03-08	8va	39	Catharina	F	26		spouse	Alexii Tanczyn	Катерина	Kateryna	Олексій Танчин	Oleksii Tanchyn	qualified	Copy img4314 gives age30; original appears 26.		Catharina Alexii Tanczyn uxor
+left row 8	1790-04-01	1ma	32	Eufemia	F	21		father	Andrea Lewa	Єфимія Лев	Yefymiia Lev	Андрій Лев	Andrii Lev	clear	Copy img4314 confirms.		Eufemia Andrea Lewa filia
+left row 9	1790-04	3ta [?]	46	Helena	F	1		father	Joannis Lewa	Олена Лев	Olena Lev	Іван Лев	Ivan Lev	qualified	Day appears 3 or 5, copy handwritten likewise difficult.		Helena Joannis Lewa filia
+left row 10	1790-05-09	9a	75	Maria	F	10		father	Joannis [crossed] Theodori Lanowego [?]	Марія	Mariia			uncertain	Father names partly amended; copy has both names. Do not assign a resolved father.		Maria Joannis [crossed] Theodori Lanowego filia
+left row 11	1790-05-26	26.	6	Theodorus Hrusacki [?]	M	33				Федір	Fedir			qualified	Copy img4314 date appears 25; original 26. Surname uncertain.	de Maynicz	Theodorus Hrusacki de Maynicz
+left row 12	1790	16.	75	Parascevia	F	3	Ordinaria	father	Theodori Lanow	Параскева	Paraskeva	Федір Ланів	Fedir Laniv	qualified	After May26, month unclear; date of year only. Relationship implied by genitive.		Parascevia Theodori Lanow
+right row 1	1790-07-02	2da	15	Theodorus	M	1	Ordinaria	father	Joannis Hruszczak	Федір Грущак	Fedir Hrushchak	Іван Грущак	Ivan Hrushchak	qualified	Copy confirms; relationship implied by genitive.		Theodorus Joannis Hruszczak
+right row 2	1790-07-07	7ma	61	Theodorus	M	4	dito	father	Joannis Necypor	Федір Нечипор	Fedir Nechypor	Іван Нечипор	Ivan Nechypor	clear	Copy confirms.		Theodorus Joannis Necypor filius
+right row 3	1790-07-20	20.	98	Jacobus	M	1	dito	father	Jacobi Steciuk	Яків Стецюк	Yakiv Stetsiuk	Яків Стецюк	Yakiv Stetsiuk	qualified	Copy confirms; surname tentative.		Jacobus Jacobi Steciuk filius
+right row 4	1790-08-01	1ma	7	Gabriel Gwozdiak	M	27	Aquis se submersit			Гавриїл Гвоздзяк	Havryil Hvozdziak			clear	Copy confirms.		Gabriel Gwozdiak
+right row 5	1790-08-18	[crossed-out date]	91	Bazylius	M					Василь	Vasyl			uncertain	Crossed date and number in original. Certified copy img4314 lists Aug18 h91 with no age; entry uncertain, not confirmed death.		Bazylius
+right row 6	1790-08-01	1ma	78	Pellagia	F	5	Ordinaria	father	Joannis Bodnyk	Пелагія Бодник	Pelahiia Bodnyk	Іван Бодник	Ivan Bodnyk	qualified	Copy confirms Bodnik spelling.		Pellagia Joannis Bodnyk filia
+right row 7	1790-08-20	20.	86	Jacobus	M	1	dito	father	Basilii Terszak	Яків Тершак	Yakiv Tershak	Василь Тершак	Vasyl Tershak	clear	Copy confirms.		Jacobus Basilii Terszak filius
+right row 8	1790-08-22	22.	13	Anna	F	8	dito	father	Jacobi Rygel	Анна Ригель	Anna Ryhel	Яків Ригель	Yakiv Ryhel	clear	Copy confirms.		Anna Jacobi Rygel filia
+right row 9	1790-08-28	28.	15	Magdalena	F	7	dito	father	Gabrielis Necypor	Магдалина Нечипор	Mahdalyna Nechypor	Гавриїл Нечипор	Havryil Nechypor	clear	Copy confirms; Gabriel not reconciled to 1785 death.		Magdalena Gabrielis Necypor filia
+right row 10	1790-09-13	13.		Maria	F	5	dito	father	Theodori Terszak	Марія Тершак	Mariia Tershak	Федір Тершак	Fedir Tershak	clear	Copy confirms; house not stated.		Maria Theodori Terszak filia
+right row 11	1790-09-15	15.	19	Maria	F	1/2	dito	father	Caspari Terczig	Марія Терчик	Mariia Terchyk	Каспар Терчик	Kaspar Terchyk	qualified	Copy gives Terczyk.		Maria Caspari Terczig filia
+right row 12	1790-09-17	17.	3	Anna	F	2	dito	father	Danielis Melka	Анна Мелко	Anna Melko	Данило Мелко	Danylo Melko	clear	Copy confirms.	e Maynicz	Anna Danielis Melka filia e Maynicz

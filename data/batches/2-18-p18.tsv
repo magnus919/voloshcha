@@ -1,0 +1,18 @@
+row	date	date_literal	house	name	sex	age	cause	related_role	related_name	cyrillic	latin	related_cyrillic	related_latin	confidence	notes	locality	name_phrase
+left row 1	1797-05-27	Majus d27		Joannes	M	19	ordinaria	father	Stephani Kowalow	Іван Коваль	Ivan Koval	Степан Коваль	Stepan Koval	clear			Joannes Filius Stephani Kowalow
+left row 2	1797-06-15	Junij 15a 797		Joannes	M	1/2	ordinarius	father	Joanni Necypor	Іван Нечипор	Ivan Nechypor	Іван Нечипор	Ivan Nechypor	clear			Joannes Filius Joanni Necypor
+left row 3	1797-08-07	7a Augusti		Anastasia	F	42	dito	spouse	Joanni Fedenkow	Анастасія	Anastasiia	Іван Феденко	Ivan Fedenko	qualified	Spouse surname tentative.		Anastasia Uxor Joanni Fedenkow
+left row 4	1797-10-07	7 8bri		Xenia	F	1/2	dito	father	Romani Carlik [?]	Ксенія	Kseniia			uncertain	Surname hard to read.		Xenia Filia Romani Carlik [?]
+left row 5	1797-11-10	10 9bri		Onuchius	M	1/2	dito	father	Nikolai Kowatow [?]	Онуфрій	Onufrii			uncertain	Father surname tentative.		Onuchius Filius Nikolai Kowatow [?]
+left row 6	1797-11	[unclear] 9bri		Annastasia	F	4	ordinaria	father	Joanni Nieczypor	Анастасія Нечипор	Anastasiia Nechypor	Іван Нечипор	Ivan Nechypor	qualified	Day unreadable.		Annastasia Filia Joanni Nieczypor
+left row 7	1797-12-03	3 Xbri		Anastasica	F	60	dito	spouse	Petri Nieczypor	Анастасія	Anastasiia	Петро Нечипор	Petro Nechypor	clear			Anastasica Uxor Petri Nieczypor
+right row 1	1798-01-16	Januarij d16	32	Maria	F	47	ordinaria	spouse	Stanislai Sik	Марія	Mariia	Станіслав Сік	Stanislav Sik	qualified	Year heading appears 1798.		Maria Uxor Stanislai Sik
+right row 2	1798-02-27	Februarij d27	16	Semeon Hudima	M	76	ordinaria			Симеон Гудима	Symeon Hudyma			clear			Semeon Hudima
+right row 3	1798-04	Do Apri	96	Harasim Czayka	M	91	ordinaria			Гарасим Чайка	Harasym Chaika			qualified	Day unclear; age appears 91, no claimed ancestry.		Harasim Czayka
+right row 4	1798-04	Do	87	Iarkim	M	2	ordinaria	father	Onuchrii Nieczypor	Яким Нечипор	Yakym Nechypor	Онуфрій Нечипор	Onufrii Nechypor	qualified	Day unclear.		Iarkim Filii Onuchrii Nieczypor
+right row 5	1798-04	Do	94	Jakobus Terszak	M	77	ordinaria			Яків Тершак	Yakiv Tershak			clear	Day unstated.		Jakobus Terszak
+right row 6	1798-04	Do	66	Alexius Iwaszyn	M	47	ordinaria			Олексій Івашин	Oleksii Ivashyn			qualified	Day unstated, surname tentative.		Alexius Iwaszyn
+right row 7	1798-05-17	Maji d17	34	Nikolaus	M	1	dito	father	Joanni Romanicki	Микола Романицький	Mykola Romanytskyi	Іван Романицький	Ivan Romanytskyi	qualified	Father surname tentative.		Nikolaus Filius Joanni Romanicki
+right row 8	1798-05-17	Do		Martinus	M	1	dito	father	Alexii Pinczak	Мартин Пінчак	Martyn Pinchak	Олексій Пінчак	Oleksii Pinchak	clear			Martinus Filius Alexii Pinczak
+right row 9	1798-05-17	Do	110	Varvara	F	1	dito	father	Jakobi Terszak	Варвара Тершак	Varvara Tershak	Яків Тершак	Yakiv Tershak	clear			Varvara Filia Jakobi Terszak
+right row 10	1798-05-23	Do d23	112	Lukas Dudzicz	M	70	ordinaria			Лука Дудзич	Luka Dudzych			qualified	Surname tentative.		Lukas Dudzicz
