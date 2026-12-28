@@ -1,0 +1,36 @@
+image	row	date_literal	date_normalized	house	name_phrase	religion	sex	age	cause	locality_literal	original_page	original_row	notes
+4349	left row 1	27 Maji	1797-05-27		Joannes filius Stephani Kowalow	Catholica	M	19	ordinario		18	left row 1	
+4349	left row 2	15 Junii	1797-06-15		Joannes filius Joannis Necypor	Catholica	M	1 1/2	dito		18	left row 2	Copy age 1 1/2 vs original 1/2.
+4349	left row 3	7 Augusti	1797-08-07		Anastasia uxor Joannis Fedenkow	Catholica	F	42	dito		18	left row 3	
+4349	left row 4	7 8bris	1797-10-07		Xenia filia Romani Carlik	Catholica	F	1/2	dito		18	left row 4	
+4349	left row 5	10 9bris	1797-11-10		Onuchius filius Nicolai Kowalow	Catholica	M	1/2	dito		18	left row 5	
+4349	left row 6	dito	1797-11-10		Anastasia filia Joannis Necypor	Catholica	F	4	dito		18	left row 6	Copy supplies day 10, original unclear.
+4349	left row 7	3 Dbris	1797-12-03		Anastasia uxor Petri Necypor	Catholica	F	60	dito		18	left row 7	
+4349	left row 8	16 Januarii	1798-01-16	32	Maria uxor Stanislai Sik	Catholica	F	47	ordinario		18	right row 1	
+4349	left row 9	27 Februarii	1798-02-27	16	Semion Hudyma	Catholica	M	76	dito		18	right row 2	
+4349	left row 10	dito	1798-02-27	96	Harasym Czajka	Catholica	M	81	dito		18	right row 3	Copy date February27 and age81 vs original April and age91.
+4349	left row 11	dito	1798-02-27	87	Jakim filius Onufrii Necypor	Catholica	M	4	dito		18	right row 4	Copy date February27 age4 vs original April age2.
+4349	left row 12	dito	1798-02-27	94	Jacobus Terszak	Catholica	M	77	dito		18	right row 5	Copy date February27 vs original April.
+4349	left row 13	dito	1798-02-27	66	Alexius Iwaczyn	Catholica	M	47	dito		18	right row 6	Copy date February27 vs original April.
+4349	left row 14	7 Martii	1798-03-07	34	Nicolaus filius Joannis Romanicki	Catholica	M	1	dito		18	right row 7	Copy March7 vs original May17.
+4349	left row 15	dito	1798-03-07		Martinus filius Alexii Pinczak	Catholica	M	1	dito		18	right row 8	Copy March7 vs original May17.
+4349	left row 16	dito	1798-03-07	118	Varvara filia Jacobi Terszak	Catholica	F	1	dito		18	right row 9	Copy March7 and house118 vs original May17 and 110.
+4349	left row 17	23 dito	1798-03-23	112	Luca Dudycz	Catholica	M	70	dito		18	right row 10	Copy March23 vs original May23.
+4349	right row 1	11 Aprilis	1798-04-11		Anna filia Alexii Lanowy	Catholica	F	4	dito		19	left row 1	
+4349	right row 2	24 Maji	1798-05-24	7	Anastasia Basilii Gwozdziak filia	Catholica	F	1	dito		19	left row 2	
+4349	right row 3	9 Junii	1798-06-09	35	Maria Basilii Lew uxor	Catholica	F	30	dito		19	left row 3	
+4349	right row 4	13 Julii	1798-07-13	10	Sophia Nicolai Stoiko filia	Catholica	F	1	przypadkowa		19	left row 4	
+4349	right row 5	22 dito	1798-07-22	100	Theodorus Gregorii Jwachow filius	Catholica	M	1	ordinario		19	left row 5	Copy father surname Jwachow vs Hawrylkow [?] in original.
+4349	right row 6	14 Augusti	1798-08-14	107	Anna Joannis Necypor filia	Catholica	F	1/2	ordinario		19	left row 6	Copy father Joannes vs Ignatius in original; unresolved.
+4349	right row 7	16 Sptbris	1798-09-16	70	Fevronia Basilii Hawrylkow filia	Catholica	F	1/2	dito		19	left row 7	
+4349	right row 8	22 8bris	1798-10-22	41	Onufri Joannis Stebelski	Catholica	M	1/2	dito		19	left row 8	
+4349	right row 9	13 Nbris	1798-11-13	85	Hryn Timothei Hrehorii Sydor	Catholica	M	2/3 mens	dito		19	left row 9	
+4349	right row 10	22 Dbris	1798-12-22	47	Anna uxor Andrea Lew	Catholica	F	45	dito		19	left row 10	
+4349	right row 11	30 dito	1798-12-30	90	Xenia uxor Ignatii Necypor	Catholica	F	25	dito		19	left row 11	Copy dates December30; original abnormal 11bris notation.
+4349	right row 12	11 Februarii	1799-02-11	93	Anna filia Theodori Terszak	Catholica	F	14	dito		19	left row 12	
+4349	right row 13	26 dito	1799-02-26	78	Stephan filius Joannis Pawluk	Catholica	M	7 Monate	dito		19	right row 1	
+4349	right row 14	12 Martii	1799-03-12	67	Parascevia filia Joannis Kalimow	Catholica	F	1	dito		19	right row 2	
+4349	right row 15	23 dito	1799-03-23	61	Fedory Stephani Kowalow filius	Catholica	M	2	dito		19	right row 3	Copy house61 vs original67.
+4349	right row 16	24 dito	1799-03-24	114	Anna Matko Hrynik [?] filia	Catholica	F	3 M	dito		19	right row 4	
+4349	right row 17	2 Aprilis	1799-04-02	99 1/4 [?]	Semon filius Catemina Smeyzki [?]	Catholica	M	3	dito		19	right row 5	Copy house appears 99 1/4 vs original99; maternal surname tentative.
+4349	right row 18	3 dito	1799-04-03	76	Theodosia filia Olexii Lanowy	Catholica	F	2	dito		19	right row 6	

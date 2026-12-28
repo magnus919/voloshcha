@@ -26,3 +26,4 @@ for(const [l,labels] of Object.entries({
  pl:{mentionedInRecord:'innych osób wymienionych w treści zapisów',mentionedExplanation:'Szukane imię występuje w treści, ale nie jest ustalonym imieniem tej osoby. Sprawdź zapis źródłowy oraz powiązania.'},
  ru:{mentionedInRecord:'других лиц, упомянутых в тексте записей',mentionedExplanation:'Искомое имя встречается в этих записях, но не установлено как имя данного лица. Проверьте формулировки и связи.'}
 }))Object.assign(translations[l],labels);
+for(const [l,labels] of Object.entries({en:{certifiedCopy:'Certified archival copy (same historical event)'},uk:{certifiedCopy:'Засвідчена архівна копія (та сама історична подія)'},pl:{certifiedCopy:'Uwierzytelniona kopia archiwalna (to samo wydarzenie)'},ru:{certifiedCopy:'Заверенная архивная копия (то же историческое событие)'}}))Object.assign(translations[l],labels);

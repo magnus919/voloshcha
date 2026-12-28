@@ -1,0 +1,37 @@
+image	row	date_literal	date_normalized	house	name_phrase	religion	sex	age	cause	locality_literal	original_page	original_row	notes
+4347	left row 1	23 Dbris	1793-12-23	81	Theodorus Terszak	Catholica	M	40			14	left row 5	
+4347	left row 2	24 dito	1793-12-24	133	Anna Stephani Pawluk filia	Catholica	F	14			14	left row 6	
+4347	left row 3	dito	1793-12-24	24	Andreas Andrea Krupacz filius	Catholica	M	6			14	left row 7	
+4347	left row 4	dito	1793-12-24	32	Anna Andrea Lew filia	Catholica	F	4			14	left row 8	Copy explicitly marks female and filia; original has male and syn.
+4347	left row 5	26 dito	1793-12-26	31	Joannes Andrea Gwozdziak filius	Catholica	M	1			14	left row 9	
+4347	left row 6	dito	1793-12-26	36	Anna Joannis Hromenski filia	Catholica	F	3			14	left row 10	
+4347	left row 7	28 dito	1793-12-28	24	Parascevia Andrea Krupacz filia	Catholica	F	2			14	left row 11	
+4347	left row 8	29 dito	1793-12-29	133	Basilius Stephani Pawluk filius	Catholica	M	5			14	right row 1	
+4347	left row 9	5 Januarii	1794-01-05	36	Anastasia Joannis Hromianski consors	Catholica	F	33			14	right row 2	
+4347	left row 10	9 dito	1794-01-09	36	Marianna Hromianski filia	Catholica	F	3			14	right row 3	
+4347	left row 11	15 dito	1794-01-15	35	Marianna Nicolai Stecyszyn filia	Catholica	F	2			14	right row 4	
+4347	left row 12	19 dito	1794-01-19	120	Magdallena Joannis Czajka filia	Catholica	F	3			14	right row 5	
+4347	left row 13	24 dito	1794-01-24	99	Joannes Hruspis	Catholica	M	83			14	right row 6	
+4347	left row 14	30 dito	1794-01-30	99	Sophia Marianna Taradadycha [?]	Catholica	F	3			14	right row 7	
+4347	left row 15	20 Februarii	1794-02-20	45	Euphrosina Joannis Udiak consors	Catholica	F	26			14	right row 8	
+4347	left row 16	10 Martii	1794-03-10	1	Basilius Laurentii Hrenik filius	Catholica	M	30			14	right row 9	
+4347	left row 17	16 dito	1794-03-16	99	Simeon Hruszczow	Catholica	M	29			14	right row 10	
+4347	right row 1	25 Martii	1794-03-25	70	Theodorus Michailyszyn	Catholica	M	83			15	left row 1	
+4347	right row 2	17 Aprilis	1794-04-17	123	Marianna Demetrii Petruszczak consors	Catholica	F	30			15	left row 2	
+4347	right row 3	10 Maji	1794-05-10	12	Paulus Simeonis Hudyma filius	Catholica	M	2			15	left row 3	
+4347	right row 4	20 dito	1794-05-20	143	Marianna Leonis Rewuki filia	Catholica	F	2			15	left row 4	
+4347	right row 5	12 Junii	1794-06-12	31	Hellena Andrea Gwozdziak consors	Catholica	F	30			15	left row 5	
+4347	right row 6	5 Augusti	1794-08-05	114	Fevronia Ignatii Gabrii [?] consors	Catholica	F	4			15	left row 6	Age 4 and consors both in original and copy; retain as written.
+4347	right row 7	14 dito	1794-08-14	25	Anastasia Theodori Kraciubas [?] consors	Catholica	F	70			15	left row 7	Copy day 14 vs original 24, surname reading uncertain.
+4347	right row 8	10 Octobris	1794-10-10	67	Petrus Pawluchow	Catholica	M	12 septimanas	ordinario		15	left row 8	
+4347	right row 9	18 Novbris	1794-11-18	64	Anna Necypor Gregorii uxor	Catholica	F	66	dito		15	left row 9	Copy day 18 vs original 10.
+4347	right row 10	26 dito	1794-11-26	142	Hellena Necypor filia	Catholica	F	2 ann	dito		15	right row 1	Copy omits parent Ilie found in original.
+4347	right row 11	30 dito	1794-11-30	132	Stanis: Sydorak	Catholica	M	46	dito		15	right row 2	
+4347	right row 12	29 Dbris	1794-12-29	112	Joannes Necypor filius	Catholica	M	15	dito		15	right row 3	Copy day 29 and house 112 vs original 25 and 142; same age, name, sequence.
+4347	right row 13	12 Januarii	1795-01-12	97	Mortua Hellena Kaczmarka in Domo Joannis Fedenko	Catholica	F	60	morbo senectutis		15	right row 4	
+4347	right row 14	20 dito	1795-01-20	33	Marianna Loksynowa [?] in Domo J. Paszczuk [?]	Catholica	F	45	morbus tussis cum aliis annexis		15	right row 5	Copy day 20 vs original 26.
+4347	right row 15	4 Februarii	1795-02-04	66	Marianna filia Gregorii Necypor et matris	Catholica	F	2 ann	morbo consueto puerili vulgo		15	right row 6	Copy father Gregorius vs Stephanus in original; do not merge fathers.
+4347	right row 16	10 dito	1795-02-10	36	Marianna v. Anna filia Alexand. Hawrylkow	Catholica	F	2 ann	etiam ut supra		15	right row 7	Copy day 10, age 2 and father Alexand. vs original 16, age 1, Alexii; retain discrepancy.
+4347	right row 17	28 dito	1795-02-28	54	Rdus Michael Kulczycki Parochus r.g. Woloszczensis	Catholica	M	59	ex occasione impotationis nimiae et immoderatae [remainder unclear]	Woloszczensis	15	right row 8	
+4347	right row 18	3 Aprilis	1795-04-03		Anastasia	Catholica	F	71	ordinario		16	left row 1	
+4347	right row 19	9 Maji	1795-05-09	3	Katarina Danielis Melkow	Catholica	F	30	dito		16	left row 2	Copy house 3 vs original 2.

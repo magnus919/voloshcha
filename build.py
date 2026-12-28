@@ -35,7 +35,14 @@ def main():
  def rows(q):return [dict(r) for r in c.execute(q)]
  # Only curated historical source material 1900 and earlier. Do not ship the working DB.
  events=rows("SELECT e.*,r.page_id,r.row_locator,r.confidence,r.notes record_notes,p.canonical_url citation,s.archive_ref,s.title source_title FROM event e JOIN record r ON r.id=e.source_record_id JOIN page p ON p.id=r.page_id JOIN source s ON s.id=p.source_id WHERE substr(e.date_normalized,1,4) BETWEEN '1500' AND '1900'")
- eid={e['id'] for e in events}; rids={e['source_record_id'] for e in events}
+ eid={e['id'] for e in events}; primary_rids={e['source_record_id'] for e in events}; rids=set(primary_rids)
+ # Curated historical copy rows are independently source-addressable but have no second event.
+ comparisons=[]
+ if c.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='record_equivalence'").fetchone():
+  comparisons=[r for r in rows('SELECT * FROM record_equivalence') if r['original_record_id'] in primary_rids]
+  rids.update(r['comparison_record_id'] for r in comparisons)
+  rids.update(r['id'] for r in rows("SELECT r.id FROM record r JOIN page p ON p.id=r.page_id JOIN source s ON s.id=p.source_id WHERE r.record_type='death_copy' AND s.archive_ref='TsDIAL 201/4a/953 — Voloshcha deaths 1791–1800'"))
+ 
  obs=[o for o in rows("SELECT o.*,ep.event_id FROM observation o JOIN event_participation ep ON ep.observation_id=o.id") if o['event_id'] in eid]
  pids={o['person_id'] for o in obs}
  all_people=rows("SELECT id,status,redirected_to FROM person")
@@ -56,12 +63,15 @@ def main():
   d['evidence']=evidence
   decisions.append(d)
  names=[n for n in rows("SELECT person_id,name,script,kind,verification FROM name_form") if n['person_id'] in pids]
- records=[r for r in rows("SELECT r.id,r.record_type,r.exact_transcription,r.source_script,r.confidence,r.notes,p.canonical_url citation,p.locator page_locator,r.row_locator,s.archive_ref,s.title source_title FROM record r JOIN page p ON p.id=r.page_id JOIN source s ON s.id=p.source_id") if r['id'] in rids]
+ records=[r for r in rows("SELECT r.id,r.page_id,r.record_type,r.exact_transcription,r.source_script,r.confidence,r.notes,p.canonical_url citation,p.locator page_locator,r.row_locator,s.archive_ref,s.title source_title FROM record r JOIN page p ON p.id=r.page_id JOIN source s ON s.id=p.source_id") if r['id'] in rids]
  fields=[f for f in rows("SELECT * FROM record_field") if f['record_id'] in rids]
  house_obs=[o for o in rows('SELECT * FROM house_number_observation') if o['event_id'] in eid]
  hids={o['designation_id'] for o in house_obs}
  houses=[h for h in rows('SELECT * FROM house_designation') if h['id'] in hids]
  edges=[r for r in rows("SELECT subject_person_id,predicate,object_person_id,status,record_id,notes FROM relationship_assertion") if r['subject_person_id'] in pids and r['object_person_id'] in pids and r['record_id'] in rids]
+ comparison_by_original=defaultdict(list)
+ for x in comparisons:comparison_by_original[x['original_record_id']].append(x['comparison_record_id'])
+ for r in records:r['comparison_record_ids']=comparison_by_original[r['id']]
  bynames=defaultdict(list)
  for n in names:bynames[n['person_id']].append(n)
  for p in people:
@@ -85,13 +95,17 @@ def main():
  if OUT.exists():shutil.rmtree(OUT)
  OUT.mkdir()
  shutil.copytree(BASE/'site',OUT,dirs_exist_ok=True)
- dataset={'version':1,'people':people,'redirects':redirects,'identity_decisions':decisions,'events':events,'observations':obs,'records':records,'relationships':edges,'fields':fields,'houses':houses,'house_observations':house_obs,'coverage':{'pages':len({e['page_id'] for e in events}),'records':len(records),'people':len(people),'reconciled_people':sum(p['status']=='reconciled' for p in people),'merged_uuid_count':len(redirects),'events':len(events),'house_designations':len(houses),'house_number_observations':len(house_obs),'status':'Pilot / work in progress. Selected records; not a complete village transcription.'}}
+ dataset={'version':1,'people':people,'redirects':redirects,'identity_decisions':decisions,'events':events,'observations':obs,'records':records,'record_equivalence':comparisons,'relationships':edges,'fields':fields,'houses':houses,'house_observations':house_obs,'coverage':{'pages':len({r['page_id'] for r in records}),'records':len(records),'primary_records':len(primary_rids),'comparison_records':len(rids-primary_rids),'people':len(people),'reconciled_people':sum(p['status']=='reconciled' for p in people),'merged_uuid_count':len(redirects),'events':len(events),'house_designations':len(houses),'house_number_observations':len(house_obs),'status':'Pilot / work in progress. Selected records; not a complete village transcription.'}}
  (OUT/'data.json').write_text(json.dumps(dataset,ensure_ascii=False,separators=(',',':')))
  (OUT/'coverage.json').write_text(json.dumps(dataset['coverage'],ensure_ascii=False,indent=2)+'\n')
  template=(BASE/'site/index.html').read_text()
  def citation(e):
   r=recmap[e['source_record_id']]
-  return f"[{r['archive_ref']}; {r['source_title']}; {r['page_locator']}; {r['row_locator']}]({r['citation']})"
+  primary=f"[{r['archive_ref']}; {r['source_title']}; {r['page_locator']}; {r['row_locator']}]({r['citation']})"
+  copies=[]
+  for rid in r['comparison_record_ids']:
+   cr=recmap[rid];copies.append(f"[{cr['archive_ref']}; {cr['page_locator']}; {cr['row_locator']}]({cr['citation']})")
+  return primary+(' · certified copy: '+', '.join(copies) if copies else '')
  def event_line(e):
   location=', '.join(x for x in (e['locality_normalized'] or e['locality_original'], ('house '+e['house_number_original']) if e['house_number_original'] else None) if x)
   return f"- {e['date_normalized']} · {e['event_type']} · {location or 'locality not stated'} · {citation(e)}"
@@ -132,7 +146,7 @@ def main():
    for participant in byevent[e['id']]:
     pid=participant['person_id'];lines.append(f"  - [{pmap[pid]['display_name']}](/people/{pid}/index.md): {participant['role']}")
   write_profile(OUT/'houses'/h['id'],title,lines)
- for key,table in [('people',people),('events',events),('observations',obs),('relationships',edges),('records',records),('fields',fields),('houses',houses),('house_observations',house_obs)]:
+ for key,table in [('people',people),('events',events),('observations',obs),('relationships',edges),('records',records),('record_equivalence',comparisons),('fields',fields),('houses',houses),('house_observations',house_obs)]:
   flat=[{k:json.dumps(v,ensure_ascii=False) if isinstance(v,(dict,list)) else v for k,v in r.items()} for r in table]
   if flat:
    with (OUT/f'{key}.csv').open('w',newline='') as f:
