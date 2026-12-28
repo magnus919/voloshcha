@@ -1,0 +1,31 @@
+row	date	date_literal	house	name	sex	age	cause	related_role	related_name	cyrillic	latin	related_cyrillic	related_latin	confidence	notes	locality	name_phrase	religion
+left row 1	1801-12-09	December 9	57	Fed	M			related	Teodori Krupacz	Федір Крупач	Fedir Krupach	Федір Крупач	Fedir Krupach	uncertain	Given name abbreviated; male inferred, no religion, sex, age or cause marked; relationship implied by genitive, not explicit.		Fed Teodori Krupacz	
+left row 2	1802-02-14	D 14 Februarii	36	Iwas	M	1	Ordinaria	father	Andrei Gwozdiak [?]	Іван Гвоздяк	Ivan Hvozdziak	Андрій Гвоздяк	Andrii Hvozdziak	qualified	Year inferred 1802 between December 1801 and explicit 1803 marker. Day and surname qualified.		Iwas Filius Andrei Gwozdiak [?]	Catholica
+left row 3	1802-02-14	14		Pelagia Marynka [?]	F	70	Ordinaria			Пелагія	Pelahiia			uncertain	Year inferred 1802; surname handwriting unclear.		Pelagia Marynka [?]	Catholica
+left row 4	1802-02-15	15	11	Michal	M	3	Ordinaria	father	Joani Masiek [?]	Михайло	Mykhailo	Іван	Ivan	qualified	Year inferred 1802; father surname qualified.		Michal Filii Joani Masiek [?]	Catholica
+left row 5	1803-02-23	803 d 23 Febr	9	Gregorius Gwozdiak	M	80	Ordinaria			Григорій Гвоздяк	Hryhorii Hvozdziak			clear	Year marker 803 and later page heading 1803.		Gregorius Gwozdiak	Catholica
+left row 6	1803-02-25	d 25 Febr	31	Anastasia Lewowa	F	55	Ordinaria			Анастасія Лев	Anastasiia Lev			clear			Anastasia Lewowa	Catholica
+left row 7	1803-03-07	d 7 Martij	8	Theodorus Gwozdiak	M	77	Ordinaria			Федір Гвоздяк	Fedir Hvozdziak			clear	Clerical military review annotation dated 5 March 1803 crosses row but text visible.		Theodorus Gwozdiak	Catholica
+left row 8	1803-03-14	d 14 Martij	14	Palahia Dorotyna	F	60	Ordinaria			Пелагія Доротина	Pelahiia Dorotyna			qualified	Surname appears Dorotyna.		Palahia Dorotyna	Catholica
+left row 9	1803-03-20	d 20 Mart	64	Anna	F	1/2	Ordinaria	father	Necypora	Анна Нечипор	Anna Nechypor			qualified	Father surname only, no given name; preserve separate reference.		Anna Filia Necypora	Catholica
+left row 10	1803-03-29	d 29 Mart	2	Lucas	M	1	Tussi laborabat	father	Theodori Gwozdiak	Лука Гвоздяк	Luka Hvozdziak	Федір Гвоздяк	Fedir Hvozdziak	clear			Lucas Filius Theodori Gwozdiak	Catholica
+left row 11	1803-03-30	d 30 Martij	71	Theodosia	F	64	Ordinaria	related	Gregorii Necypor	Феодосія	Feodosiia	Григорій Нечипор	Hryhorii Nechypor	qualified	Genitive relation not explicitly identified; no maiden surname.		Theodosia Gregorii Necypor	Catholica
+left row 12	1803-04-02	d 2 Aprilis	35	Parascevia	F	68	Ordinaria	spouse	defuncti Terlecki	Параскевія	Paraskeviia			qualified	Widow of deceased Terlecki, spouse given name absent.		Parascevia uxor defuncti Terlecki	Catholica
+left row 13	1803-04-03	d 3 Aprilis	101	Parascevia	F	31	Pthisi laborabat	spouse	Terszaka	Параскевія	Paraskeviia			qualified	Spouse surname only.		Parascevia uxor Terszaka	Catholica
+right row 1	1803-04-06	d 6 Aprilis	8	Anasthasia	F	39	Ordinaria	spouse	Gwozdiak	Анастасія	Anastasiia			qualified	Spouse surname only; possible birth mother Anastasia Gwozdiak of h8 in 1787/1790, review.		Anasthasia Uxor Gwozdiak	Catholica
+right row 2	1803-04-16	d 16 Aprilis		Antoni Krawal [?]	M	70	Ordinaria			Антон	Anton			uncertain	Surname partly damaged, no house.		Antoni Krawal [?]	Catholica
+right row 3	1803-04-16	d 16 Aprilis	69	Gregorius	M	1	Pthisi laborabat	father	Joanni Necypor	Григорій Нечипор	Hryhorii Nechypor	Іван Нечипор	Ivan Nechypor	clear			Gregorius Filius Joanni Necypor	Catholica
+right row 4	1803-04-23	d 23 Aprilis	12	Chryna	F	46	Pthisi laborabat	spouse	Jacobi Kalimon	Хрина	Khryna	Яків Каламон	Yakiv Kalamon	qualified	Given name Chryna as written.		Chryna Uxor Jacobi Kalimon	Catholica
+right row 5	1803-05-06	d 6 May	124	Catharina	F	30	Pthisi laborabat	spouse	Harasimi Gwozdiak	Катерина	Kateryna	Гарасим Гвоздяк	Harasym Hvozdziak	clear			Catharina Uxor Harasimi Gwozdiak	Catholica
+right row 6	1803-05-13	d 13 Maj	142	Anna	F	1/2	Tussi laborabat	father	Maximi Stebelski	Анна Стебельська	Anna Stebelska	Максим Стебельський	Maksym Stebelskyi	clear			Anna Filia Maximi Stebelski	Catholica
+right row 7	1803-06-26	d 26 Junij	39	Gregorius Stebelski	M	80	Ordinaria			Григорій Стебельський	Hryhorii Stebelskyi			clear			Gregorius Stebelski	Catholica
+right row 8	1803-07-08	d 8va Julij	103	Anasthasia Kuspiriowa [?]	F	15	Pthisi laboravit			Анастасія	Anastasiia			qualified	Surname appears Kuspiriowa; compare Hryn h103 death 1801.		Anasthasia Kuspiriowa [?]	Catholica
+right row 9	1803-10-20	d 20 8bris	70	Basilius Necypor	M	50	Pthisi laboravit			Василь Нечипор	Vasyl Nechypor			clear			Basilius Necypor	Catholica
+right row 10	1803-11-26	d 26 9bris	98	Xenia	F	6	Ordinaria	father	defuncti Krawacki [?]	Ксенія	Kseniia			qualified	Deceased father named only by uncertain surname.		Xenia Filia defuncti Krawacki [?]	Catholica
+right row 11	1803-12-04	d 4 Xbris	48	Maria Badeka	F	60	Ordinaria			Марія Бадецька	Mariia Badetska			qualified	Surname appears Badeka.		Maria Badeka	Catholica
+right row 12	1803-12-04	eadem die	98	Dimitrius	M	4	Tussi laborabat	father	Krawacki [?]	Дмитро	Dmytro			qualified	Father surname only and tentative. Compare Xenia h98 above.		Dimitrius Filius Krawacki [?]	Catholica
+right row 13	1803-12-06	d 6 Xbris	119	Joannes	M	45	Inflammatione			Іван	Ivan			clear	Given name only.		Joannes	Catholica
+right row 14	1803-12-07	d 7 Xbris	108	Gregorius	M	1	Tussi laborabat	father	Alexii Krivacz [?]	Григорій	Hryhorii	Олексій	Oleksii	qualified	Father surname tentative.		Gregorius Filius Alexii Krivacz [?]	Catholica
+right row 15	1803-12-12	d 12 Xbris	52	Catharina Kopanowa [?]	F	70	Ordinaria			Катерина	Kateryna			qualified	Surname possibly Kopanowa.		Catharina Kopanowa [?]	Catholica
+right row 16	1803-12-25	d 25 Xbris	[9?]4	Barbara Romenicka [?]	F	40	Ordinaria			Варвара	Varvara			qualified	House first digit obscured, surname qualified.		Barbara Romenicka [?]	Catholica
+right row 17	1803-12-29	d 29 Xbris	39	Maria	F	1	Tussi laborabat	father	Jakobi Kalimon	Марія Каламон	Mariia Kalamon	Яків Каламон	Yakiv Kalamon	clear			Maria Filia Jakobi Kalimon	Catholica

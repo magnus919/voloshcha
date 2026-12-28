@@ -1,0 +1,28 @@
+row	date	date_literal	house	name	sex	age	cause	related_role	related_name	cyrillic	latin	related_cyrillic	related_latin	confidence	notes	locality	name_phrase
+left row 1	1803-12-29	d 29 Xbris	79	Theodorus Fedenko	M	60	Pthisi laborabat			Федір Феденко	Fedir Fedenko			clear			Theodorus Fedenko
+left row 2	1803-12-30	d 30 Xbris	67	Theodorus Kalimon	M	60	Pthisi laborabat			Федір Каламон	Fedir Kalamon			clear			Theodorus Kalimon
+left row 3	1804-01-05	Anno 804 d 5ta Januarii	150	Andreas	M	1/2	Tussi laborabat	father	Theodori Lew	Андрій Лев	Andrii Lev	Федір Лев	Fedir Lev	clear			Andreas Filius Theodori Lew
+left row 4	1804-01-06	d 6 Januarii	6	Joannes	M	1	Inflammatione laborabat	father	Thimothei Hruszczak	Іван Грущак	Ivan Hrushchak	Тимофій Грущак	Tymofii Hrushchak	clear			Joannes Filius Thimothei Hruszczak
+left row 5	1804-01-09	d 9 Januarii	57	Joannes Leski [?]	M	50	Ordinaria			Іван Леський	Ivan Leskyi			qualified	Surname appears Leski.		Joannes Leski [?]
+left row 6	1804-01-11	d 11 Januarii	13	Maria	F	1	Tussi laborabat	father	Georgii Hruszczak	Марія Грущак	Mariia Hrushchak	Юрій Грущак	Yurii Hrushchak	clear			Maria Filia Georgii Hruszczak
+left row 7	1804-01-16	d 16 Januarii	64	Petrus Fediw	M	80	Ordinaria			Петро Федів	Petro Fediv			qualified	Surname read Fediw.		Petrus Fediw
+left row 8	1804-01-20	d 20 Januarii	5	Demion	M	5	Tussi laborabat	father	Andreij Stebelski	Даміан Стебельський	Damian Stebelskyi	Андрій Стебельський	Andrii Stebelskyi	clear			Demion Filius Andreij Stebelski
+left row 9	1804-02-04	d 4 Febr	68	Katherina	F	6	Inflammatione laborabat	father	Joannis Necypor	Катерина Нечипор	Kateryna Nechypor	Іван Нечипор	Ivan Nechypor	clear			Katherina Filia Joannis Necypor
+left row 10	1804-02-06	d 6 Februarii	61	Katherina	F	50	Pthisi laborabat	spouse	Gregorii Kowala	Катерина	Kateryna	Григорій Коваль	Hryhorii Koval	clear	Maiden name not stated.		Katherina Uxor Gregorii Kowala
+left row 11	1804-02-21	d 21 Februarii	23	Paulus	M	2	Inflammatione laborabat	father	Kosmi Gwozdiak	Павло Гвоздяк	Pavlo Hvozdziak	Кузьма Гвоздяк	Kuzma Hvozdziak	qualified	Father given name looks Kosmi.		Paulus Filius Kosmi Gwozdiak
+left row 12	1804-02-28	d 28 Februarii	78	Pelagia	F	4	Inflammatione laborabat	father	Joannis Kowala	Пелагія Коваль	Pelahiia Koval	Іван Коваль	Ivan Koval	qualified	Father surname appears Kowala.		Pelagia Filia Joannis Kowala
+left row 13	1804-02-02	d 2 Februarii	109	Theodosia	F	4	Tussi laborabat	father	Zawadnicki	Феодосія Завадницька	Feodosiia Zavadnytska			qualified	Entered after February 28; literal date retained; father given name absent.		Theodosia Filia Zawadnicki
+left row 14	1804-03-14	d 14 Martij	72	Marta	F	7	Pthisi laborabat	father	Theodori Kowalow	Марта Коваль	Marta Koval	Федір Коваль	Fedir Koval	qualified	Father surname appears Kowalow.		Marta Filia Theodori Kowalow
+right row 1	1804-03-16	d 16 Martij	33	Eva Necyporyna	F	64	Ordinaria			Єва Нечипор	Yeva Nechypor			qualified	Surname feminine form as written.		Eva Necyporyna
+right row 2	1804-03-17	d 17 Martij	4	Andreas	M	1/2	Tussi laboravit	father	Pauli Terlecki	Андрій Терлецький	Andrii Terletskyi	Павло Терлецький	Pavlo Terletskyi	clear			Andreas Filius Pauli Terlecki
+right row 3	1804-03-21	d 21 Martij	73	Mathias	M	3	Inflammatione	father	Joannis Kowala	Матвій Коваль	Matvii Koval	Іван Коваль	Ivan Koval	qualified	Father surname appears Kowala; different house from preceding same-name father.		Mathias Filius Joannis Kowala
+right row 4	1804-03-23	d 23 Martij	25	Daniel Sakala	M	40	Tussi laborabat			Данило Сакала	Danylo Sakala			qualified	Surname appears Sakala.		Daniel Sakala
+right row 5	1804-03-26	d 26 Martij	70	Helina Necyporka	F	60	Ordinaria			Олена Нечипор	Olena Nechypor			clear			Helina Necyporka
+right row 6	1804-04-08	d 8 Aprilis	16	Eva Hudymawa	F	45	Ordinaria			Єва Гудима	Yeva Hudyma			clear			Eva Hudymawa
+right row 7	1804-04-11	d 11 Aprilis	47	Anasthasia	F	1/2	Tussi laboravit	father	Michaeli Lew	Анастасія Лев	Anastasiia Lev	Михайло Лев	Mykhailo Lev	clear			Anasthasia Filia Michaeli Lew
+right row 8	1804-04-15	d 15 Aprilis	145	Theodorus	M	14	Tussi laborabat	father	Martini Fedenkow	Федір Феденко	Fedir Fedenko	Мартин Феденко	Martyn Fedenko	clear			Theodorus Filius Martini Fedenkow
+right row 9	1804-05-01	d 1 Maj	22	Catharina Manastyrska	F	56	Ordinaria			Катерина Монастирська	Kateryna Monastyrska			qualified	Surname read Manastyrska.		Catharina Manastyrska
+right row 10	1804-05-08	d 8 Maj	101	Anna	F	10	Pthisi laborabat	father	Demioni Terszak	Анна Тершак	Anna Tershak	Даміан Тершак	Damian Tershak	clear			Anna Filia Demioni Terszak
+right row 11	1804-05-18	d 18 Maj	12	Catharina Marcikowa [?]	F	45	Ordinaria			Катерина Марциківна	Kateryna Martsykivna			qualified	Surname uncertain.		Catharina Marcikowa [?]
+right row 12	1804-08-26	d 26 Aug	12	Joannes	M	12	Pthisi laborabat	father	Jacobi Gwozdiak	Іван Гвоздяк	Ivan Hvozdziak	Яків Гвоздяк	Yakiv Hvozdziak	qualified	House appears 12.		Joannes Filius Jacobi Gwozdiak
+right row 13	1804-10-28	d 28 8bris	101	Michael	M	1/2	Tussi laboravit	father	Demioni Terszak	Михайло Тершак	Mykhailo Tershak	Даміан Тершак	Damian Tershak	clear	Same father h101 as Anna death May8.		Michael Filius Demioni Terszak

@@ -1,0 +1,26 @@
+row	date	date_literal	house	name	sex	age	cause	related_role	related_name	cyrillic	latin	related_cyrillic	related_latin	confidence	notes	locality	name_phrase
+left row 1	1800-05-27	D 27 Maj	1	Petrus	M	7	Ospa	father	Joani Terlecki	Петро Терлецький	Petro Terletskyi	Іван Терлецький	Ivan Terletskyi	clear			Petrus Filius Joani Terlecki
+left row 2	1800-05-30	30	84	Pelagia	F	1	Ospa	father	Petri Iwachiw	Пелагія Івах	Pelahiia Ivakh	Петро Івах	Petro Ivakh	qualified	Father surname Iwachiw as written.		Pelagia Petri Iwachiw Filia
+left row 3	1800-06-01	Junius D 1	18	Maria	F	2	Ospa	father	Basilii Hawryłkiw	Марія Гаврилко	Mariia Havrylko	Василь Гаврилко	Vasyl Havrylko	qualified	Father surname qualified.		Maria Basilii Hawryłkiw Filia
+left row 4	1800-06-09	9na	7	Roman	M	1/2	Ospa	father	Eliasi Necypor	Роман Нечипор	Roman Nechypor	Ілля Нечипор	Illia Nechypor	clear			Roman Filius Eliasi Necypor
+left row 5	1800-06	D [unclear] Junij	1[?]	Daniel	M	1/6	Ospa	father	Ilko Masiur [?]	Данило	Danylo	Ілля	Illia	uncertain	Day appears 12 or 15; number and father surname faint.		Daniel Filius Ilko Masiur [?]
+left row 6	1800-06-16	D 16 Dto	20	Joannes	M	1/2	Ospa	father	[unclear] Karwacki	Іван	Ivan			uncertain	Father given name partly overwritten, surname Karwacki tentative.		Joannes Filius [unclear] Karwacki
+left row 7	1800-06-18	18 Dto	117	Anna	F	38	Ordinaria	spouse	Joanni Necypor	Анна	Anna	Іван Нечипор	Ivan Nechypor	qualified	Number appears 117, no maiden surname.		Anna Uxor Joanni Necypor
+left row 8	1800-06-23	23 Dto	46	Tymofey	M	3 1/2	Ospa	father	Stephani Stebelski	Тимофій Стебельський	Tymofii Stebelskyi	Степан Стебельський	Stepan Stebelskyi	qualified	Date and age faint.		Tymofey Filius Stephani Stebelski
+left row 9	1800-06-30	30 Dto	8	Maria	F	4 1/2	Ospa	father	Jacobi Gwozdiak	Марія Гвоздяк	Mariia Hvozdziak	Яків Гвоздяк	Yakiv Hvozdziak	qualified	House 8; potential distinct from Maria born 1790 h8, conflicting age.		Maria Filia Jacobi Gwozdiak
+left row 10	1800-07-06	D 6 Julij	85	Tatianna	F	1/4	Ordinaria	father	Wasyly Parycia	Тетяна Парич	Tetiana Parych	Василь Парич	Vasyl Parych	qualified	Father surname appears Parycia.		Tatianna Filia Wasyly Parycia
+left row 11	1800-07-13	13 Julij	77[?]	Micolay	M	1/4	Ospa	father	Joanni Necypor	Микола Нечипор	Mykola Nechypor	Іван Нечипор	Ivan Nechypor	qualified	House overwritten, appears 77.		Micolay Filius Joanni Necypor
+left row 12	1800-08-04	Augustus 4	54	Andreas	M	3 1/2	Ditto	father	Teodori Atyk [?]	Андрій	Andrii	Федір	Fedir	uncertain	Father surname faint; Ditto refers to preceding Ospa.		Andreas Teodori Atyk [?] Filius
+left row 13	1800-08-13	13	107	Pawlo	M	1/2 [?]	Ditto	related	Andrei Woytyk [?]	Павло Войтик	Pavlo Voityk	Андрій Войтик	Andrii Voityk	qualified	Relationship implied by genitive, not explicit; ditto refers to Ospa; age suffix unclear.		Pawlo Andrei Woytyk [?]
+right row 1	1800-08-14	14 Dto	88	Makratyna [?]	F	1	Ospa	father	Joani Necypor	Макрина Нечипор	Makryna Nechypor	Іван Нечипор	Ivan Nechypor	qualified	Child given name reading uncertain, possibly Makryna.		Makratyna [?] Joani Necypor Filia
+right row 2	1800-08-19	19 Dto	103	Joao Krucyk [?]	M	70	Ordinaria			Іван	Ivan			uncertain	Surname and abbreviated given name faint.		Joao Krucyk [?]
+right row 3	1800-10-06	October D 6ta	94	Anna	F	2/7 [?]	Ospa	father	Zacharii Terszak	Анна Тершак	Anna Tershak	Захар Тершак	Zakhar Tershak	qualified	Age fraction and unit unclear, preserve literal.		Anna Zacharii Terszak Filia
+right row 4	1800-10-29	D 29 Oct	6	Eustafij Melko	M	65	Ordinaria			Євстафій Мелько	Yevstafii Melko			clear			Eustafij Melko
+right row 5	1800-11-26	9ber 26	79	Anastasia	F	59	Ordinaria	spouse	Teodori Necypor	Анастасія	Anastasiia	Федір Нечипор	Fedir Nechypor	clear	9ber conventional November.		Anastasia Teodori Necypor Uxor
+right row 6	1801-01-24	Januarius 24	94	Katharina Terszaczka	F	83	Ordinaria			Катерина Тершак	Kateryna Tershak			qualified	Feminine surname form preserved.		Katharina Terszaczka
+right row 7	1801-01-30	30	50	Theodosia Panczyka [?]	F	78	Ordinaria			Феодосія Пінчак	Feodosiia Pinchak			qualified	Faded surname tentative.		Theodosia Panczyka [?]
+right row 8	1801-02-07	Februarius 7	45	Krystyna Kokociowna [?]	F	18	Ordinaria [?]			Христина	Khrystyna			uncertain	Surname and cause faded.		Krystyna Kokociowna [?]
+right row 9	1801-02-16	16	29	Efrosinia	F	15	Ordinaria	sibling	Stefani Lew	Єфросинія Лев	Yefrosyniia Lev	Степан Лев	Stepan Lev	qualified	Soror explicitly identifies sister; sex mark faint.		Efrosinia soror Stefani Lew
+right row 10	1801-02-17	17	32	Efrosinia	F	4	Ordinaria	father	Gregorii Lew	Єфросинія Лев	Yefrosyniia Lev	Григорій Лев	Hryhorii Lev	qualified	Female marked; male column crossed mark. Distinct from preceding Efrosinia.		Efrosinia Filia Gregorii Lew
+right row 11	1801-02-17	17	78	Maria	F	86	Ordinaria			Марія	Mariia			clear	Given name only.		Maria
+right row 12	1801-02-18	18	18	Dimitrius	M	7	Ordinaria	father	Bazilii Hawryłkiw	Дмитро Гаврилко	Dmytro Havrylko	Василь Гаврилко	Vasyl Havrylko	qualified	Possible sibling of Maria h18, died June 1 1800; check father identity.		Dimitrius Filius Bazilii Hawryłkiw

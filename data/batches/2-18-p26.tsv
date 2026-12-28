@@ -1,0 +1,24 @@
+row	date	date_literal	house	name	sex	age	cause	related_role	related_name	cyrillic	latin	related_cyrillic	related_latin	confidence	notes	locality	name_phrase
+left row 1	1806-03-04	Die 4ta Martij	10	Joannes Dudicz	M	80	Ordinaria			Іван Дудич	Ivan Dudych			clear			Joannes Dudicz
+left row 2	1806-03-11	Die 11 Ditto		Maximilianus Stebelski	M	25	Ordinaria			Максиміліан Стебельський	Maksymilian Stebelskyi			clear	House blank.		Maximilianus Stebelski
+left row 3	1806-03-22	Die 22 Ditto	1	Catharina	F	4 mensium	Ordinaria	father	Lewandowski	Катерина Левандовська	Kateryna Levandovska			qualified	Father surname only.		Catharina Lewandowski Filia
+left row 4	1806-04-06	Die 6ta Aprilis	35	Basilius Lew	M	54	Fame periit			Василь Лев	Vasyl Lev			clear	Latin cause explicitly famine/hunger; do not infer wider famine from this individual.		Basilius Lew
+left row 5	1806-04-06	Die 6ta Aprilis	148	Anasthasia Carwaszycha [?]	F	84	Ordinaria			Анастасія	Anastasiia			qualified	Surname uncertain.		Anasthasia Carwaszycha [?]
+left row 6	1806-04-14	Die 14 Aprilis	72	Theodorus Pawluch	M	80	Ordinaria			Федір Павлюх	Fedir Pavliukh			clear			Theodorus Pawluch
+left row 7	1806-05-05	Die 5ta Maj	85	Paraska	F	4 1/2	Pthisi laborabat	father	Mykity Pary	Параска Парич	Paraska Parych	Микита Парич	Mykyta Parych	qualified	Father surname read Pary, normalization tentative.		Paraska Filia Mykity Pary
+left row 8	1806-05-17	Die 17 Maj	109	Joannes	M	1/2	Ordinaria	father	Stanislaï Dudyczi	Іван Дудич	Ivan Dudych	Станіслав Дудич	Stanislav Dudych	clear			Joannes Filius Stanislaï Dudyczi
+left row 9	1806-05-23	Die 23 Maj	155	Theodosia	F	2	Ordinaria	father	Sydori Stebelski	Феодосія Стебельська	Feodosiia Stebelska	Сидір Стебельський	Sydir Stebelskyi	qualified	Clerical annotation crosses entry; number 155.		Theodosia Filia Sydori Stebelski
+left row 10	1806-05-28	Die 28 Maj	165	Eva	F	28	Pthisi laborabat	spouse	Sydori Stebelski	Єва	Yeva	Сидір Стебельський	Sydir Stebelskyi	qualified	House appears 165, not 155; do not assume same household solely from name.		Eva Uxor Sydori Stebelski
+left row 11	1806-05-29	Die 29 Maj	34	Theodosia	F	7	Ordinaria	father	Joanis Rumencki	Феодосія Руменецька	Feodosiia Rumenetska	Іван Руменецький	Ivan Rumenetskyi	qualified	Father surname proposed transliteration.		Theodosia Filia Joanis Rumencki
+left row 12	1806-05-29	Die 29 Ditto	114	Joannes	M	3/4	Tussi laboravit	related	Eustachij Dudyczi	Іван Дудич	Ivan Dudych	Євстахій Дудич	Yevstakhii Dudych	qualified	Genitive relation implied; not explicitly filius.		Joannes Eustachij Dudyczi
+right row 1	1806-06-02	Die 2 Junij	22	Procopius	M	1	Ordinaria	father	Leontii Sakala	Прокіп Сакала	Prokip Sakala	Леонтій Сакала	Leontii Sakala	clear			Procopius Filius Leontii Sakala
+right row 2	1806-06-21	Die 21 Junij	151	Juliana	F	1 1/2	Pthisi laboravit	father	Romani Curyk [?]	Юліана	Yuliana	Роман	Roman	qualified	Father surname tentative.		Juliana Filia Romani Curyk [?]
+right row 3	1806-09-05	Die 5ta 7bris	91	Joannes	M	4	Ordinaria	father	Simeonis Terszak	Іван Тершак	Ivan Tershak	Семен Тершак	Semen Tershak	clear			Joannes Filius Simeonis Terszak
+right row 4	1806-09-16	Die 16 7bris	108	Joannes	M	1/2	Ordinaria	related	Alexii Pinczak	Іван Пінчак	Ivan Pinchak	Олексій Пінчак	Oleksii Pinchak	qualified	Genitive reference implies father, not explicit.		Joannes Alexii Pinczak
+right row 5	1806-09-17	Die 17 Ditto		Alexius Tanczyn	M	60	Inflammatio			Олексій Танчин	Oleksii Tanchyn			clear	House column absque; no number.		Alexius Tanczyn
+right row 6	1806-09-24	Die 24 Ditto	23	Andreas	M	3/4	Ordinaria	related	Joanis Lew	Андрій Лев	Andrii Lev	Іван Лев	Ivan Lev	qualified	Genitive reference implies father, not explicit.		Andreas Joanis Lew
+right row 7	1806-10-27	Die 27 8bris	98	Justina	F	56	Ordinaria	spouse	Gabriel Terlecki	Юстина	Yustyna	Гавриїл Терлецький	Havryil Terletskyi	clear	Maiden surname not recorded.		Justina Uxor Gabriel Terlecki
+right row 8	1806-11-21	Die 21 9bris		Petrus Necypor	M	27	Ordinaria			Петро Нечипор	Petro Nechypor			clear	House blank.		Petrus Necypor
+right row 9	1806-11-26	Ditto 26	23	Tatiana	F	4	Ospa	related	Joanis Lew	Тетяна Лев	Tetiana Lev	Іван Лев	Ivan Lev	qualified	Genitive reference implies father, not explicitly filia; compare Andreas h23 earlier.		Tatiana Joanis Lew
+right row 10	1806-12-14	Die 14 Xbris	34	Stanislaus	M	1 1/2	Ospa	related	Joanis Rumencki	Станіслав Руменецький	Stanislav Rumenetskyi	Іван Руменецький	Ivan Rumenetskyi	qualified	Genitive relation implicit; compare earlier Theodosia h34.		Stanislaus Joanis Rumencki
+right row 11	1806-12-17	Die 17 Ditto	21	Eva Bakaticha	F	80	Ordinaria			Єва Баката	Yeva Bakata			qualified	House first digit partly inked; surname feminine form.		Eva Bakaticha

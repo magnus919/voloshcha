@@ -12,11 +12,11 @@ def ingest(c,filename,pageno):
     src=c.execute('SELECT canonical_url,artifact_sha256 FROM source WHERE id=?',(SOURCE,)).fetchone()
     crosscheck={7:'1785 rows compared with TsDIAL 201/4a/953 image 4312.',8:'Final July–November 1788 rows compared with TsDIAL 201/4a/953 image 4313.',9:'Compared all overlapping entries with TsDIAL 201/4a/953 image 4313; no duplicate individuals created.',10:'1790 rows compared with certified copy TsDIAL 201/4a/953 images 4313–4314; retain discrepancies and crossed-out entry as uncertain.',11:'1790 rows compared with TsDIAL 201/4a/953 image 4314; dated 1791 entries have no copy comparison yet.'}
     note='Every visible death row transcribed; individual locality often unstated. '+crosscheck.get(pageno,'')+' Some readings qualified; identity reconciliation pending.'
-    expected=26 if pageno==20 else len(rows)
+    expected={20:26,31:22}.get(pageno,len(rows))
     status='partial' if len(rows)<expected else 'transcribed'
-    if status=='partial': note='Partial page: first 9 rows dated 1799 captured; remaining 1800 rows deferred to next decade.'
+    if status=='partial': note={20:'Partial page: first 9 rows dated 1799 captured; remaining 1800 rows deferred to next decade.',31:'Partial page: first five rows dated 1809 captured; remaining 1810 rows deferred to next decade.'}[pageno]
     c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(page,SOURCE,f'PDF page {pageno}',src[0]+f'#page={pageno}',src[1],status,expected,note))
-    if pageno==20: c.execute('UPDATE page SET status=?,expected_rows=?,notes=? WHERE id=?',(status,expected,note,page))
+    if pageno in (20,31): c.execute('UPDATE page SET status=?,expected_rows=?,notes=? WHERE id=?',(status,expected,note,page))
 
     for r in rows:
         precision={4:'year',7:'month',10:'day'}[len(r['date'])]
@@ -28,7 +28,8 @@ def ingest(c,filename,pageno):
         combined=r.get('name_phrase') or combined
         locality=r.get('locality') or None
         locality_normalized='Mainych' if locality and 'Maynicz' in locality else None
-        transcript=' | '.join([r['date_literal'],r['house'] or '[blank]',combined,'Catholica',r['sex'],r['age'] or '[blank]',r['cause'] or '[blank]'])
+        religion=r.get('religion','Catholica')
+        transcript=' | '.join([r['date_literal'],r['house'] or '[blank]',combined,religion or '[blank]',r['sex'],r['age'] or '[blank]',r['cause'] or '[blank]'])
         c.execute('INSERT OR IGNORE INTO record VALUES(?,?,?,?,?,?,?,?)',(rid,page,r['row'],'death',transcript,'Latn',r['confidence'],r['notes'] or None))
         c.execute('INSERT OR IGNORE INTO event VALUES(?,?,?,?,?,?,?,?,?,?)',(eid,'death',r['date_literal'],r['date'],precision,'Gregorian (assumed)',locality,locality_normalized,r['house'] or None,rid))
         def person(role,name,cy,latin,age=None):
@@ -43,7 +44,7 @@ def ingest(c,filename,pageno):
         if r['related_name']:
             related=person(r['related_role'],r['related_name'],r['related_cyrillic'],r['related_latin'])
             c.execute('INSERT OR IGNORE INTO relationship_assertion VALUES(?,?,?,?,?,?,?,?)',(uid(rid+':relation'),related,r['related_role']+'_of',deceased,eid,rid,'hypothesis' if r['confidence']=='uncertain' or ('implied' in r['notes'] or 'inferred' in r['notes']) else 'observed',r['notes'] or None))
-        for key,val,norm in [('religion','Catholica','Catholic (register column)'),('sex',r['sex'],{'M':'male','F':'female'}[r['sex']]),('age',r['age'],None),('cause_of_death',r['cause'],None),('house_number',r['house'],None),('locality',locality,locality_normalized)]:
+        for key,val,norm in [('religion',religion,'Catholic (register column)' if religion else None),('sex',r['sex'],{'M':'male','F':'female'}[r['sex']]),('age',r['age'],None),('cause_of_death',r['cause'],None),('house_number',r['house'],None),('locality',locality,locality_normalized)]:
             c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(rid,key,val or None,norm,'blank' if not val else ('uncertain' if '[' in val else 'clear'),None))
         comparison=None
         if pageno==7 and r['date'].startswith('1785'): comparison=('4312','1012463')

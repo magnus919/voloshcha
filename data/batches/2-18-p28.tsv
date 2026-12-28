@@ -1,0 +1,25 @@
+row	date	date_literal	house	name	sex	age	cause	related_role	related_name	cyrillic	latin	related_cyrillic	related_latin	confidence	notes	locality	name_phrase
+left row 1	1807-03-25	Die 25 Martij	101	Leontius	M	1	Ospa	father	Semioni Terszak	Леонтій Тершак	Leontii Tershak	Семен Тершак	Semen Tershak	clear			Leontius filius Semioni Terszak
+left row 2	1807-03-26	Die 26 Martij	92	Justina	F	2	Ospa	father	Alexii Kaminski	Юстина Камінська	Yustyna Kaminska	Олексій Камінський	Oleksii Kaminskyi	clear			Justina filia Alexii Kaminski
+left row 3	1807-04-01	Die 1ma Aprilis	1	Anastasia	F	5	Ospa	father	Theodori Kowalicz	Анастасія Ковалич	Anastasiia Kovalych	Федір Ковалич	Fedir Kovalych	qualified	Surname ending qualified.		Anastasia filia Theodori Kowalicz
+left row 4	1807-04-07	Die 7ma Aprilis	85	Anna	F	27	Phtisi laboravit	related	Mykity Pazij	Анна	Anna	Микита Пазій	Mykyta Pazii	qualified	Genitive relation implicit. Adult relationship unspecified; no maiden surname inferred.		Anna Mykity Pazij
+left row 5	1807-04-27	Die 27 Aprilis	90	Maria	F	4	Ospa	father	Onufrij Terszak	Марія Тершак	Mariia Tershak	Онуфрій Тершак	Onufrii Tershak	qualified	Additional faint annotation above Ospa not confidently read.		Maria filia Onufrij Terszak
+left row 6	1807-05-11	Die 11 May	109	Alexius	M	4	Ospa	father	Theodori Terszak	Олексій Тершак	Oleksii Tershak	Федір Тершак	Fedir Tershak	clear			Alexius filius Theodori Terszak
+left row 7	1807-05-30	Die 30 May	18	Basilius Jurczyn	M	70	Ordinaria			Василь Юрчин	Vasyl Yurchyn			clear			Basilius Jurczyn
+left row 8	1807-06-11	Die 11 Junij	109	Joannes	M	1/3	Tussi laboravit	father	Theodori Terszak	Іван Тершак	Ivan Tershak	Федір Тершак	Fedir Tershak	clear			Joannes filius Theodori Terszak
+left row 9	1807-06-19	Die 19 Junij	107	Maria	F	2	Tussi laboravit	father	Andrij Woytow	Марія Войтів	Mariia Voitiv	Андрій Войтів	Andrii Voitiv	clear			Maria filia Andrij Woytow
+left row 10	1807-08-03	Die 3tia Augusti	28	Anastasia	F	50	Ordinaria	spouse	Joanis Sorotyn	Анастасія	Anastasiia	Іван Соротин	Ivan Sorotyn	qualified	Spouse surname only; maiden unknown.		Anastasia uxor Joanis Sorotyn
+left row 11	1807-08-10	Die 10ma Aug	22	Onufrius	M	5 hebdomada	Ordinaria	related	Leontius Sakalc	Онуфрій Сакало	Onufrii Sakalo	Леонтій Сакало	Leontii Sakalo	qualified	Genitive relation implicit. Surname and inflection qualified.		Onufrius Leontius Sakalc
+left row 12	1807-08-11	Die 11 August	71	Semion	M	3	Ordinaria	father	Petri Necypor	Семен Нечипор	Semen Nechypor	Петро Нечипор	Petro Nechypor	clear			Semion filius Petri Necypor
+right row 1	1807-08-14	Die 14 Aug	120	Simeon	M	4 1/2	Ospa	father	Elie Bilinski	Семен Білінський	Semen Bilinskyi	Ілля Білінський	Illia Bilinskyi	clear			Simeon filius Elie Bilinski
+right row 2	1807-08-22	Die 22 Aug	123	Justina	F	2 hebdomada	Ordinaria	father	Joannis Steczyn	Юстина Стечин	Yustyna Stechyn	Іван Стечин	Ivan Stechyn	qualified	Surname qualified.		Justina filia Joannis Steczyn
+right row 3	1807-08-24	Die 24 Aug	84	Marta	F	11	Phtisi laboravit	father	Petri Jurachow	Марта Юрахів	Marta Yurakhiv	Петро Юрахів	Petro Yurakhiv	qualified	Surname qualified.		Marta filia Petri Jurachow
+right row 4	1807-10-20	Die 20 8bris	121	Justina	F	30	Extra ordinaria	spouse	Procopij Necypor	Юстина	Yustyna	Прокіп Нечипор	Prokip Nechypor	qualified	Maiden surname unstated.		Justina uxor Procopij Necypor
+right row 5	1807-10-26	Die 26 Ditto	121	Matrona	F	5 mensium	Ordinaria	father	Procopij Necypor	Матрона Нечипор	Matrona Nechypor	Прокіп Нечипор	Prokip Nechypor	clear			Matrona filia Procopij Necypor
+right row 6	1807-10-29	Die 29 8bris	84	Maria	F	9	Tussi laboravit	father	Petri Jurachow	Марія Юрахів	Mariia Yurakhiv	Петро Юрахів	Petro Yurakhiv	qualified	Surname qualified.		Maria filia Petri Jurachow
+right row 7	1807-10-30	Die 30 8bris	110	Andreas	M	5	Ospa	related	Joanij Rudy	Андрій Рудий	Andrii Rudyi	Іван Рудий	Ivan Rudyi	qualified	Genitive relation implicit. 		Andreas Joanij Rudy
+right row 8	1807-11-02	Die 2 9bris	110	Gregorius	M	3	Ditto	father	Joanij Rudy	Григорій Рудий	Hryhorii Rudyi	Іван Рудий	Ivan Rudyi	qualified	Cause ditto refers to preceding Ospa.		Gregorius filius Joanij Rudy
+right row 9	1807-11-04	Die 4ta 9bris	121	Jacobus	M	11	Extra ordinaria	father	Procopij Necypor	Яків Нечипор	Yakiv Nechypor	Прокіп Нечипор	Prokip Nechypor	clear			Jacobus filius Procopij Necypor
+right row 10	1807-12-15	Die 15 Xbris	21	Theodosia	F	1 1/2	Ordinaria	father	Joanis Bakata	Феодосія Баката	Feodosiia Bakata	Іван Баката	Ivan Bakata	clear			Theodosia filia Joanis Bakata
+right row 11	1808-01-02	Die 2 Januarij	87	Ignatius	M	3	Ordinaria	father	Onufrij Necypor	Ігнатій Нечипор	Ihnatii Nechypor	Онуфрій Нечипор	Onufrii Nechypor	qualified	Surname abbreviated Necy:.		Ignatius filius Onufrij Necypor
+right row 12	1808-01-27	Die 27 Januarij	2	Gregorius Sakala	M	60	Ordinaria			Григорій Сакала	Hryhorii Sakala			qualified	House first digit possibly obscured by ink; 2 visible.		Gregorius Sakala

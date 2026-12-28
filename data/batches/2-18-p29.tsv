@@ -1,0 +1,24 @@
+row	date	date_literal	house	name	sex	age	cause	related_role	related_name	cyrillic	latin	related_cyrillic	related_latin	confidence	notes	locality	name_phrase
+left row 1	1808-03-04	Die 4ta Martij	80	Maria	F	24	Ordinaria	spouse	Michaelis Nychypor	Марія	Mariia	Михайло Нечипор	Mykhailo Nechypor	qualified	Maiden surname unstated; husband surname feminine form Nychyporowa written.		Maria Uxor Michaelis Nychyporowa
+left row 2	1808-03-05	Die 5ta Martij	29	Tatiana	F	50	Ordinaria	spouse	Elie Necypor	Тетяна	Tetiana	Ілля Нечипор	Illia Nechypor	qualified	Maiden surname unstated.		Tatiana uxor Elie Necypor
+left row 3	1808-03-12	Die 12 Martij	20	Maria	F	14	Ordinaria	father	Mathæi Kobyłk	Марія Кобилк	Mariia Kobylk	Матвій Кобилк	Matvii Kobylk	qualified	Surname qualified; compare p30.		Maria filia Mathæi Kobyłk
+left row 4	1808-03-12	Ditto	15	Maria	F	30	Ordinaria	spouse	Joannis Necypor	Марія	Mariia	Іван Нечипор	Ivan Nechypor	qualified	Maiden surname unstated.		Maria uxor Joannis Necypor
+left row 5	1808-03-30	Die 30 Martij	84	Gabriel	M	20	Phtisi laboravit	father	Petri Jurachow	Гаврило Юрахів	Havrylo Yurakhiv	Петро Юрахів	Petro Yurakhiv	qualified	Ink blot after given name; surname reading qualified.		Gabriel filius Petri Jurachow
+left row 6	1808-04-15	Die 15 Aprilis	70	Maria	F	22	Ordinaria	spouse	Joachimi Necypor	Марія	Mariia	Йоаким Нечипор	Yoakym Nechypor	qualified	Maiden surname unstated.		Maria uxor Joachimi Necypor
+left row 7	1808-04-22	Die 22 Aprilis	85	Eva	F	24	Ordinaria	spouse	Mekitij Pazij	Єва	Yeva	Микита Пазій	Mykyta Pazii	qualified	Maiden surname unstated.		Eva uxor Mekitij Pazij
+left row 8	1808-04-22	Die 22 Aprilis	27	Anastasia	F	1/2	Tussi laboravit	father	Jacobi Sorotin	Анастасія Соротин	Anastasiia Sorotyn	Яків Соротин	Yakiv Sorotyn	clear			Anastasia filia Jacobi Sorotin
+left row 9	1808-04-24	Die 24 Aprilis	165	Cosmanus	M	6 dies	Ordinaria	father	Gregorij Paulucz	Косма Павлуч	Kosma Pavluch	Григорій Павлуч	Hryhorii Pavluch	qualified	Possible twin of next entry, same father and implied birth date.		Cosmanus filius Gregorij Paulucz
+left row 10	1808-04-25	Die 25 Aprilis	165	Semion	M	7 dies	Ordinaria	father	Gregorij Paulucz	Семен Павлуч	Semen Pavluch	Григорій Павлуч	Hryhorii Pavluch	qualified	Possible twin of previous entry; birth confirmation needed.		Semion filius Gregorij Paulucz
+right row 1	1808-06-14	Die 14 Junij	112	Anna Dudyczowa	F	60	Ordinaria			Анна Дудич	Anna Dudych			qualified	Feminine surname form.		Anna Dudyczowa
+right row 2	1808-06-20	Die 20 Junij	142	Romanus	M	1	Ordinaria	father	Martini Fedinkow	Роман Фединків	Roman Fedynkiv	Мартин Фединків	Martyn Fedynkiv	qualified	Surname reading qualified.		Romanus filius Martini Fedinkow
+right row 3	1808-07-07	Die 7 Julij	47	Andreas Lew	M	60	Ordinaria			Андрій Лев	Andrii Lev			clear			Andreas Lew
+right row 4	1808-07-11	Die 11 Ditto	67	Joannes Kalamon	M	30	in aqua suffocatus			Іван Каламон	Ivan Kalamon			qualified	Drowned, literal Latin preserved.		Joannes Kalamon
+right row 5	1808-08-02	Die 2 August	137	Michael Bodniak	M	60	Ordinaria			Михайло Бодняк	Mykhailo Bodniak			clear			Michael Bodniak
+right row 6	1808-09-15	Die 15 7bris	62	Maria	F	50	Ordinaria	spouse	Stephani Pawlucz	Марія	Mariia	Степан Павлуч	Stepan Pavluch	qualified	Maiden surname unstated.		Maria uxor Stephani Pawlucz
+right row 7	1808-10-10	Die 10ma 8bris	11	Anna	F	30	Ordinaria	related	Elie Masiak	Анна	Anna	Ілля Масяк	Illia Masiak	qualified	Genitive relation implicit. Adult relationship unspecified; maiden surname unknown.		Anna Elie Masiak
+right row 8	1808-10-13	Die 13 8bris	11	Constantinus	M	1	Ordinaria	father	Elie Masiak	Костянтин Масяк	Kostiantyn Masiak	Ілля Масяк	Illia Masiak	clear			Constantinus filius Elie Masiak
+right row 9	1808-10-15	Die 15 8bris	94	Michael	M	1/2	Ordinaria	father	Zacharis Terszak	Михайло Тершак	Mykhailo Tershak	Захар Тершак	Zakhar Tershak	qualified	Father given name qualified.		Michael filius Zacharis Terszak
+right row 10	1808-11-14	Die 14 9bris	152	Anastasia Bilinska	F	70	Ordinaria			Анастасія Білінська	Anastasiia Bilinska			clear			Anastasia Bilinska
+right row 11	1808-11-15	Die 15 9bris	80	Helena Necyporowa	F	40	Ordinaria			Олена Нечипор	Olena Nechypor			qualified	Feminine surname form.		Helena Necyporowa
+right row 12	1808-11-23	Die 23 Ditto	106	Eva	F	60	Ordinaria	related	Gregorii Lewcak	Єва	Yeva	Григорій Левчак	Hryhorii Levchak	qualified	Genitive relation implicit. Adult relationship unspecified.		Eva Gregorii Lewcak
+right row 13	1808-12-14	Die 14 Xbris	47	Semion	M	1/4	Epidemicus	father	Romani Wey [?]	Семен	Semen			qualified	Surname partly illegible; no disease specified.		Semion filius Romani Wey [?]
