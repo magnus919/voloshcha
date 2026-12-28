@@ -55,7 +55,7 @@ given('Яків','Yakiv','M','Jacobus','Jacobi','Jacobo','Jacob','Jacko','Jacoba
 given('Михайло','Mykhailo','M','Michael','Michaelis','Mich','Michail','Michaeli','Michaelii','Michailo','Michalko')
 given('Гавриїл','Havryil','M','Gabriel','Gabrielis')
 given('Ілля','Illia','M','Elias','Eliae','Elia','Ilko')
-given('Дмитро','Dmytro','M','Dimitrius','Demetrius','Dimitrio','Demetri','Demetrii','Demitry','Demitriy','Demytr')
+given('Дмитро','Dmytro','M','Dimitrius','Demetrius','Dimitrio','Demetri','Demetrii','Demitryus','Demitry','Demitriy','Demytr')
 given('Семен','Semen','M','Simeon','Simeonis','Symeon','Symeone','Semionis','Simeoni','Simeone','Semion')
 given('Станіслав','Stanislav','M','Stanislaus','Stanislai','Stanislao','Stanisław')
 given('Данило','Danylo','M','Daniel','Danielis','Danieli','Danylo','Danito','Danyto')
@@ -68,7 +68,7 @@ given('Гарасим','Harasym','M','Harasimus','Harasimi','Harafirimus')
 given('Кирило','Kyrylo','M','Cirilus','Cyrillus')
 given('Климент','Klyment','M','Clemens')
 given('Костянтин','Kostiantyn','M','Constantinus')
-given('Онуфрій','Onufrii','M','Onofrius','Onuphrius','Onuphrius','Onufry','Onufrius')
+given('Онуфрій','Onufrii','M','Onofrius','Onuphrius','Onuphrius','Onufry','Onufryus','Onufrius')
 given('Йоаким','Yoakym','M','Joachimus','Joachim','Jakim')
 given('Максиміліан','Maksymilian','M','Maximilianus')
 given('Матвій','Matvii','M','Matthias','Mathiae','Mathii','Mathias','Matthei','Matwij','Matvij','Matfiej')
@@ -102,7 +102,7 @@ given('Магдалина','Mahdalyna','F','Magdalena','Magdalenna')
 given('Агнеса','Ahnesa','F','Agnes','Agna','Agniga')
 given('Агафія','Ahafiia','F','Agatha','Agafia','Ahasia','Haska','Ahafia','Ahaphia','Hafia')
 given('Євдокія','Yevdokiia','F','Eudocia','Eudofia','Eudokia')
-given('Юстина','Yustyna','F','Justyna','Krystyna')
+given('Юстина','Yustyna','F','Justyna','Justina')
 given('Февронія','Fevroniia','F','Feuronthia','Fewrona','Feurona','Fewronia','Jewrona','Fewrona')
 given('Варвара','Varvara','F','Barbara','Varwara','Warwara','Barvara')
 given('Софія','Sofiia','F','Zophia','Sophia','Sofia')
@@ -114,13 +114,23 @@ given('Луція','Lutsiia','F','Lucia')
 given('Асафат','Asafat','M','Asafat')
 given('Єлизавета','Yelyzaveta','F','Elizabeta','Elisabeta','Elisabetha','Elzbieta')
 given('Юліана','Yuliana','F','Juliana','Julyana')
-given('Тимофій','Tymofii','M','Thimotheus','Timotheus')
+given('Тимофій','Tymofii','M','Thimotheus','Thymotheus','Timotheus','Tymotheus')
 given('Остап','Ostap','M','Eustachius','Eustachio')
 given('Роман','Roman','M','Romanus','Roman')
 given('Єремія','Yeremiia','M','Jeremias')
 given('Лаврентій','Lavrentii','M','Laurentius')
-given('Кузьма','Kuzma','M','Kosma','Cosmas')
-given('Февронія','Fevroniia','F','Teuronia','Feuronia')
+given('Кузьма','Kuzma','M','Kosma','Kosmian','Cosmas')
+given('Февронія','Fevroniia','F','Teuronia','Teurona','Feuronia')
+given('Христина','Khrystyna','F','Krystyna','Christina','Hrystyna')
+given('Євфимія','Yevfymiia','F','Eufemia','Eufimia','Jefimia')
+given('Текля','Teklia','F','Tekla')
+given('Тереза','Tereza','F','Teresa')
+given('Амвросій','Amvrosii','M','Ambrosius')
+given('Розалія','Rozaliia','F','Rozalia')
+given('Макрина','Makryna','F','Makryna')
+given('Мотря','Motria','F','Matonia','Matrona')
+given('Ісидор','Isydor','M','Isidory','Isidorus')
+given('Юліана','Yuliana','F','Julyna')
 # Known recurring surname variants: proposed normalization only. No marital
 # surname becomes a maiden name; the original role phrase remains intact.
 S={}
@@ -208,31 +218,44 @@ def precision(v):
  assert len(v) in (4,7,10)
  date.fromisoformat(v+('-01-01' if len(v)==4 else '-01' if len(v)==7 else ''))
  return {4:'year',7:'month',10:'day'}[len(v)]
-def ingest(c,path,img):
- fileid,sha,expected=IMAGES[img]
+MUSEUM_URL='https://kamenyar.info/wp-content/uploads/2025/01/2-22-stysneno.pdf'
+MUSEUM_REF='Voloshcha school museum 2-22'
+MUSEUM_TITLE='Liber natorum, Tom II, Voloshcha Greek Catholic parish, 1807–1821'
+MUSEUM_PAGES={
+4:('4','c635582c4e0102c2235b74aa992d554e1c06242c8e7f812f312c1c5c74e9d3b4',7),
+5:('5','ac10558f9dfb80ff9d225b3742b6a25f351ef16f6e1edac3f8beeb975b540e30',16),
+6:('6','72f97e7433c24bec6a8506dbe6564f447bb646222a97d0a36ec73a2d3870ef47',16),
+7:('7','8f33c72cbc7aa9faeed1bb667be666ef9e8ab3a33fd18d582843f47510a28e58',16),
+}
+def ingest(c,path,img,museum=False):
+ fileid,sha,expected=(MUSEUM_PAGES if museum else IMAGES)[img]
  pg=uid('page:'+str(img));sid=uid('source' if img<=4323 else 'source:1791-1800' if img<4365 else 'source:1803-register');link=URL+'#file-'+fileid
  ref,title=(REF,TITLE) if img<=4323 else ('TsDIAL 201/4a/953 — Voloshcha births 1791–1800','Extractus ex libris metricalibus natorum ab anno 1791 ad 1800 inclusive, Woloszcza Greek Catholic parish')
  if img>=4365:ref,title=('TsDIAL 201/4a/953 — Voloshcha births beginning 1803','Voloshcha Greek Catholic parish, natorum register beginning February 1803')
+ if museum:
+  pg=uid('museum-2-22:page:'+str(img));sid=uid('museum-2-22:source');link=MUSEUM_URL+'#page='+str(img)
+  ref,title=MUSEUM_REF,MUSEUM_TITLE
  rows=list(csv.DictReader(path.open(),delimiter='\t'))
  assert len(rows)==expected and len({r['row'] for r in rows})==expected
- c.execute('INSERT OR IGNORE INTO source VALUES(?,?,?,?,?,?,?,?)',(sid,ref,title,URL,None,'original' if img>=4365 else 'certified_copy','Latn','Link only; archival parish register; no certification asserted.' if img>=4365 else 'Link only; historical copy, not independent evidence of original event.'))
+ c.execute('INSERT OR IGNORE INTO source VALUES(?,?,?,?,?,?,?,?)',(sid,ref,title,MUSEUM_URL if museum else URL,None,'original' if museum or img>=4365 else 'certified_copy','Latn','Link only; archival parish register; no certification asserted.' if museum or img>=4365 else 'Link only; historical copy, not independent evidence of original event.'))
  note='All visible birth entries indexed; original Latin/Polish spelling retained; 1837 certification concludes image 4323.' if img<=4323 else 'All visible birth entries indexed; 1791–1800 birth series title image 4327; explicit village heading preserved; original certification concludes image 4338 (10 December 1837).'
  if img>=4365:note='Visible birth entries transcribed; dates and unclear marks retained. Register begins February 1803, not a complete series for 1801–1802.'
- c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(pg,sid,f'Image {img}',link,sha,'transcribed',expected,note))
+ if museum:note='Original birth register; printed instructions specify birth date only. Baptism date not separately documented; retained as undated event with named godparents.'
+ c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(pg,sid,f'PDF page {img}' if museum else f'Image {img}',link,sha,'transcribed',expected,note))
  if img>=4328:c.execute('UPDATE page SET notes=? WHERE id=?',(note,pg))
  for r in rows:
-  rid=uid(f'{img}:{r["row"]}'); events={k:uid(rid+':'+k) for k in ('birth','baptism')}
+  rid=uid(f'museum-2-22:{img}:{r["row"]}' if museum else f'{img}:{r["row"]}'); events={k:uid(rid+':'+k) for k in ('birth','baptism')}
   notes=r['notes'] or None
   transcript=' | '.join(f'{k}: {r[k] or "[blank]"}' for k in ('birth_literal','baptism_literal','house','child','sex','religion','legitimacy','father','mother','parents_condition','sponsor_1','sponsor_2','sponsor_condition','locality_literal'))
   conf='qualified' if notes or '[' in transcript.replace('[blank]','') else 'clear'
   c.execute('INSERT OR IGNORE INTO record VALUES(?,?,?,?,?,?,?,?)',(rid,pg,r['row'],'birth_and_baptism',transcript,'Latn',conf,notes))
-  corrected=(img,r['row']) in CORRECTED_ROWS
+  corrected=not museum and (img,r['row']) in CORRECTED_ROWS
   if corrected:c.execute('UPDATE record SET exact_transcription=?,confidence=?,notes=? WHERE id=?',(transcript,conf,notes,rid))
   house=r['house'] or None
   for k,eid in events.items():
-   d=r[k+'_normalized'];lit=r[k+'_literal']
+   d=r[k+'_normalized'] or None;lit=r[k+'_literal'] or None
    # Parish heading, not necessarily exact village; names may say ex Mainicz.
-   c.execute('INSERT OR IGNORE INTO event VALUES(?,?,?,?,?,?,?,?,?,?)',(eid,k,lit,d,precision(d),'Gregorian (assumed)',r['locality_literal'],('Voloshcha' if r['locality_literal'].startswith('Ex Villa Woloszcza') else 'Voloshcha parish (individual village not established)'),house,rid))
+   c.execute('INSERT OR IGNORE INTO event VALUES(?,?,?,?,?,?,?,?,?,?)',(eid,k,lit,d,precision(d) if d else 'unknown','Gregorian (assumed)' if d else None,r['locality_literal'],('Voloshcha' if r['locality_literal'].startswith('Ex Villa Woloszcza') else 'Voloshcha parish (individual village not established)'),house if not museum or k=='birth' else None,rid))
   if img>=4365:
    c.execute("UPDATE event SET locality_normalized=? WHERE source_record_id=?",('Voloshcha parish (individual village not established)',rid))
   for k,val in r.items():
@@ -277,6 +300,9 @@ def ingest(c,path,img):
   dad_of_mom=referenced_name(r['mother'],'father')
   m_surname=surname_token(dad_of_mom or '') # only documented paternal name, not husband's
   if not dad_of_mom and len(r['mother'].split())==2: m_surname=surname_token(r['mother']) # explicit recorded surname form, maiden status unestablished
+  if museum and not m_surname:
+   parts=r['mother'].split()
+   if len(parts)>=3 and parts[1].casefold() in {'a','ex','de','z'} and raw_surname(parts[-1]):m_surname=parts[-1]
   mom=add('mother','mother',r['mother'],events,m_surname)
   rel(dad,'father_of',child,'birth');rel(mom,'mother_of',child,'birth')
   if dad_of_dad:
@@ -305,5 +331,7 @@ if __name__=='__main__':
  with sqlite3.connect(BASE/'voloshcha.sqlite') as c:
   c.execute('PRAGMA foreign_keys=ON')
   for img in sorted(IMAGES):print(img,ingest(c,BASE/'transcriptions'/f'tsdial-201-4a-953-births-img{img}.tsv',img))
+  for page in sorted(MUSEUM_PAGES):print('museum',page,ingest(c,BASE/'transcriptions'/f'museum-2-22-births-p{page:02}.tsv',page,True))
+  c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(uid('page:4370'),uid('source:1803-register'),'Image 4370',URL+'#file-1012535','96993d0b510d32b839e15de223da9b5d0ceaf255751da2ed04e54c3d5a850e41','non_record',0,'Intentionally refilmed duplicate of image4369, same rows; not indexed again.'))
   assert c.execute('PRAGMA integrity_check').fetchone()[0]=='ok'
   assert not c.execute('PRAGMA foreign_key_check').fetchall()
