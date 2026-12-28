@@ -27,3 +27,5 @@ for(const [l,labels] of Object.entries({
  ru:{mentionedInRecord:'других лиц, упомянутых в тексте записей',mentionedExplanation:'Искомое имя встречается в этих записях, но не установлено как имя данного лица. Проверьте формулировки и связи.'}
 }))Object.assign(translations[l],labels);
 for(const [l,labels] of Object.entries({en:{certifiedCopy:'Certified archival copy (same historical event)'},uk:{certifiedCopy:'Засвідчена архівна копія (та сама історична подія)'},pl:{certifiedCopy:'Uwierzytelniona kopia archiwalna (to samo wydarzenie)'},ru:{certifiedCopy:'Заверенная архивная копия (то же историческое событие)'}}))Object.assign(translations[l],labels);
+
+for(const [l,label] of Object.entries({en:"Parallel register entry (same historical event)",uk:"Запис паралельної метричної книги (та сама історична подія)",pl:"Wpis w równoległej księdze (to samo wydarzenie)",ru:"Запись параллельной метрической книги (то же историческое событие)"}))translations[l].parallelRegister=label;

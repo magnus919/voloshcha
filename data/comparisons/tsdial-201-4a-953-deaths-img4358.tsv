@@ -1,0 +1,37 @@
+image	row	date_literal	date_normalized	house	name_phrase	religion	sex	age	cause	locality_literal	original_page	original_row	notes
+4358	left row 1	Julius d8	1803-07-08	103	Anasthasia Kuspiriowna	Catholica	F	15	Pthisi laboravit		23	right row 8	
+4358	left row 2	20 8bris	1803-10-20	70	Basilius Necypor	Catholica	M	50	Pthisi laboravit		23	right row 9	
+4358	left row 3	26 9bris	1803-11-26	98	Xenia filia Krawiecki	Catholica	F	6	Ordinaria		23	right row 10	Parallel omits defuncti in museum record.
+4358	left row 4	4 Xbris	1803-12-04	48	Maria Badecka	Catholica	F	60	Ordinaria		23	right row 11	
+4358	left row 5	eadem die	1803-12-04	98	Demetrius filius Krawiecki	Catholica	M	4	Tussi laboravit		23	right row 12	
+4358	left row 6	6 Xbris	1803-12-06	113	Joannes	Catholica	M	45	Inflammatione		23	right row 13	Parallel house113 vs original119.
+4358	left row 7	7 Xbris	1803-12-07	103	Gregorius filius Alexii Pinczak	Catholica	M	1	Tussi laboravit		23	right row 14	Parallel house103 and father Pinczak vs original108 and Krivacz [?].
+4358	left row 8	12 Xbris	1803-12-12	52	Catharina Kopaczkowna	Catholica	F	70	Ordinaria		23	right row 15	
+4358	left row 9	25 Xbris	1803-12-25	34	Barbara Romenicka	Catholica	F	40	Ordinaria		23	right row 16	Parallel house34 vs original [9?]4.
+4358	left row 10	29 Xbris	1803-12-29	39	Maria filia Jakobi Kalimona	Catholica	F	1	Tussi laboravit		23	right row 17	
+4358	left row 11	29 Xbris	1803-12-29	79	Theodori Fedenka	Catholica	M	60	Pthisi laborabat		24	left row 1	
+4358	left row 12	d 30 Xbris	1803-12-30	67	Theodorus Kalimon	Catholica	M	60	Pthisi laborabat		24	left row 2	
+4358	left row 13	Anno804 d5 Januarii	1804-01-05	150	Andreas filius Theodori Lew	Catholica	M	1/2	Tussi laborabat		24	left row 3	
+4358	left row 14	6 Januarii	1804-01-06	6	Joannes filius Thimki Hruszczak	Catholica	M	1	Inflammatione laborabat		24	left row 4	
+4358	left row 15	d 9 Jan	1804-01-09	57	Joannes Leskiw [?]	Catholica	M	50	Ordinaria		24	left row 5	
+4358	right row 1	Januarius d11	1804-01-11	13	Maria filia Georgii Hruszczak	Catholica	F	1	Tussi laboravit		24	left row 6	
+4358	right row 2	d16	1804-01-16	64	Petrus Fediw	Catholica	M	80	Ordinaria		24	left row 7	
+4358	right row 3	d20	1804-01-20	5	Demion filius Andrei Stebelski	Catholica	M	5	Tussi laborabat		24	left row 8	
+4358	right row 4	d4 Februarii	1804-02-04	65	Katherina filia Joannis Necypor	Catholica	F	6	Inflammatione		24	left row 9	Parallel house65 vs original68.
+4358	right row 5	d6 Februarii	1804-02-06	61	Katherina uxor Gregorii Kowal	Catholica	F	50	Pthisi laborabat		24	left row 10	
+4358	right row 6	d21 Februarii	1804-02-21	23	Paulus filius Gwozdziak	Catholica	M	2	Inflammatione		24	left row 11	Parallel omits father given name Kosmi.
+4358	right row 7	d28 Februarii	1804-02-28	78	Pelagia filia Joannis Kowala	Catholica	F	4	Inflammatione		24	left row 12	
+4358	right row 8	d3 Martii	1804-03-03	109	Theodosia filia Zawalnicki	Catholica	F	4	Tussi laborabat		24	left row 13	Parallel 3 March vs original 2 February.
+4358	right row 9	d14 Martii	1804-03-14	72	Marta filia Theodori Kowalow	Catholica	F	7	Pthisi laborabat		24	left row 14	
+4358	right row 10	d16	1804-03-16	33	Eva Necyporyna	Catholica	F	64	Ordinaria		24	right row 1	
+4358	right row 11	d17	1804-03-17	4	Andreas filius Pauli Terlecki	Catholica	M	1/2	Tussi laborabat		24	right row 2	
+4358	right row 12	21	1804-03-21	73	Mathias filius Joannis Kowalow	Catholica	M	3	Inflammatione		24	right row 3	
+4358	right row 13	d23	1804-03-23	25	Daniel Sakala	Catholica	M	40	Tussi laborabat		24	right row 4	
+4358	right row 14	d26	1804-03-26	70	Filina Necyporka	Catholica	F	60	Ordinaria		24	right row 5	Parallel given name Filina/Helina qualified.
+4358	right row 15	d8 Aprilis	1804-04-08	16	Eva Hodymowa	Catholica	F	45	Ordinaria		24	right row 6	
+4358	right row 16	d11 Aprilis	1804-04-11	47	Anasthasia filia Michaelis Lew	Catholica	F	1/2	Tussi laborabat		24	right row 7	
+4358	right row 17	15	1804-04-15	145	Theodorus filius Martini Fedenkow	Catholica	M	14	Tussi laborabat		24	right row 8	
+4358	right row 18	d1 Maji	1804-05-01	22	Catharina Manastyrska	Catholica	F	56	Ordinaria		24	right row 9	
+4358	right row 19	d8 Maji	1804-05-08	101	Eva filia Demioni Terszak	Catholica	F	16	Pthisi laborabat		24	right row 10	Parallel Eva age16 vs original Anna age10; date house parent and sequence match, do not override identity or age.
+4358	right row 20	18	1804-05-18	12	Catharina Maciakowa [?]	Catholica	F	45	Ordinaria		24	right row 11	
+4358	right row 21	26 Augusti	1804-08-26	13	Joannes filius Jacobi Gwozdziak	Catholica	M	12	Pthisi laborabat		24	right row 12	Parallel house13 vs original12.

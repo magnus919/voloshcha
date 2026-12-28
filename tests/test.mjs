@@ -181,16 +181,17 @@ const copyRows=d.records.filter(r=>r.record_type==='death_copy');
 assert.equal(copyRows.length,212);
 const originalDecadeDeaths=d.events.filter(e=>e.event_type==='death' && /^179[1-9]|^1800/.test(e.date_normalized||''));
 assert.equal(originalDecadeDeaths.length,212);
-assert.equal(new Set(d.record_equivalence.map(x=>x.original_record_id)).size,212);
+assert.equal(new Set(d.record_equivalence.filter(x=>x.relationship==='certified_copy_of').map(x=>x.original_record_id)).size,212);
 assert(originalDecadeDeaths.every(e=>d.record_equivalence.some(x=>x.original_record_id===e.source_record_id)));
-assert.equal(d.record_equivalence.length,copyRows.length);
-assert(!d.events.some(e=>copyRows.some(r=>r.id===e.source_record_id)));
+const parallelRows=d.records.filter(r=>r.record_type==='death_parallel');
+assert.equal(d.record_equivalence.length,copyRows.length+parallelRows.length);
+assert(!d.events.some(e=>[...copyRows,...parallelRows].some(r=>r.id===e.source_record_id)));
 const barbaraCopy=copyRows.find(r=>r.page_locator==='Image 4346'&&r.row_locator==='right row 4');
 assert(barbaraCopy&&barbaraCopy.exact_transcription.includes('Szakalio consors'));
 const barbaraOriginal=d.record_equivalence.find(r=>r.comparison_record_id===barbaraCopy.id).original_record_id;
 assert(ix.records.get(barbaraOriginal).comparison_record_ids.includes(barbaraCopy.id));
 assert.equal(d.events.filter(e=>e.source_record_id===barbaraOriginal).length,1);
-assert.equal(d.coverage.comparison_records,copyRows.length);
+assert.equal(d.coverage.comparison_records,copyRows.length+parallelRows.length);
 console.log('Historical death copies preserve their own row citations without adding duplicate events or people.');
 
 const nextMarriageRows=d.records.filter(r=>r.archive_ref==='TsDIAL 201/4a/953 — Voloshcha marriages 1801–1810');
@@ -203,3 +204,14 @@ const joachimId=d.observations.find(o=>o.source_record_id===joachimWedding.sourc
 const joachimTimeline=ix.profile(joachimId).timeline;
 assert(joachimTimeline.some(e=>e.event_type==='death'&&e.date_normalized==='1808-04-15'&&e.role==='spouse'));
 console.log('Complete 1801–1810 marriage series, duplicate film excluded, and widower continuity verified.');
+
+const andriiID='e4a1291d-1af8-5dcd-a13b-2ef3da8a6fdb';
+const andriiGED=gedcom(d,andriiID);
+const andriiIndividual=andriiGED.split(/\n0 @I\d+@ INDI\n/).find(x=>x.includes('1 UID '+andriiID));
+const deathBlock=andriiIndividual.match(/1 DEAT\n(?:[2-9] [^\n]+\n)+/)[0];
+assert.equal((deathBlock.match(/2 SOUR @S\d+@/g)||[]).length,2);
+assert(deathBlock.includes('Image 4350; left row 1'));
+assert(deathBlock.includes('Certified copy of the same event; not independent evidence.'));
+assert(andriiGED.includes('https://archium.tsdial.archives.gov.ua/file-viewer/138212#file-1012494'));
+assert.equal(d.events.filter(e=>e.event_type==='death'&&e.date_normalized.startsWith('1810')&&e.source_record_id&&ix.records.get(e.source_record_id).archive_ref==='Voloshcha school museum 2-18').length,17);
+console.log('1810 final original page and multiple GEDCOM citations for one death verified.');
