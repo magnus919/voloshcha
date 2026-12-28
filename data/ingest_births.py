@@ -16,6 +16,8 @@ IMAGES={
 4320:('1012519','5fd977e0e750c343048bb7651245ba3fc4fddaaf4c650835485d2ccc983bf0d9',29),
 4321:('1012576','4fb5fd2930e0e1e5c1472fa9de9fe2c1a335740e9e633c6f49e9abc2a05c23e9',28),
 4322:('1012529','17526806e53a071dc122d77418c40686a5cea9896a7f961b12813777642b2503',34),
+4328:('1012467','d6eb64458253eec337a7e54e0fb035d06999cbd7aa2378f1e057f3a8ba712f21',17),
+4329:('1012518','e8de8b161375420db592a7bc863bf133a5c243dc8cc1b5fcc7cc1ea99f0994a2',32),
 4323:('1012577','4a029904b63d596d406678cd5e3bb3aa15ddf42ae5f94e496516f809e62bef06',21),
 }
 # Explicitly re-reviewed source rows: update the transcription and literal name
@@ -178,11 +180,12 @@ def precision(v):
  return {4:'year',7:'month',10:'day'}[len(v)]
 def ingest(c,path,img):
  fileid,sha,expected=IMAGES[img]
- pg=uid('page:'+str(img));sid=uid('source');link=URL+'#file-'+fileid
+ pg=uid('page:'+str(img));sid=uid('source' if img<=4323 else 'source:1791-1800');link=URL+'#file-'+fileid
+ ref,title=(REF,TITLE) if img<=4323 else ('TsDIAL 201/4a/953 — Voloshcha births 1791–1800','Extractus ex libris metricalibus natorum ab anno 1791 ad 1800 inclusive, Woloszcza Greek Catholic parish')
  rows=list(csv.DictReader(path.open(),delimiter='\t'))
  assert len(rows)==expected and len({r['row'] for r in rows})==expected
- c.execute('INSERT OR IGNORE INTO source VALUES(?,?,?,?,?,?,?,?)',(sid,REF,TITLE,URL,None,'certified_copy','Latn','Link only; historical copy, not independent evidence of original event.'))
- note='All visible birth entries indexed; original Latin/Polish spelling retained; 1837 certification concludes image 4323.'
+ c.execute('INSERT OR IGNORE INTO source VALUES(?,?,?,?,?,?,?,?)',(sid,ref,title,URL,None,'certified_copy','Latn','Link only; historical copy, not independent evidence of original event.'))
+ note='All visible birth entries indexed; original Latin/Polish spelling retained; 1837 certification concludes image 4323.' if img<=4323 else 'All visible birth entries indexed; 1791–1800 birth series title image 4327; explicit village heading preserved.'
  c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(pg,sid,f'Image {img}',link,sha,'transcribed',expected,note))
  for r in rows:
   rid=uid(f'{img}:{r["row"]}'); events={k:uid(rid+':'+k) for k in ('birth','baptism')}
@@ -196,7 +199,7 @@ def ingest(c,path,img):
   for k,eid in events.items():
    d=r[k+'_normalized'];lit=r[k+'_literal']
    # Parish heading, not necessarily exact village; names may say ex Mainicz.
-   c.execute('INSERT OR IGNORE INTO event VALUES(?,?,?,?,?,?,?,?,?,?)',(eid,k,lit,d,precision(d),'Gregorian (assumed)',r['locality_literal'],'Voloshcha parish (individual village not established)',house,rid))
+   c.execute('INSERT OR IGNORE INTO event VALUES(?,?,?,?,?,?,?,?,?,?)',(eid,k,lit,d,precision(d),'Gregorian (assumed)',r['locality_literal'],('Voloshcha' if r['locality_literal'].startswith('Ex Villa Woloszcza') else 'Voloshcha parish (individual village not established)'),house,rid))
   for k,val in r.items():
    if k in {'image','row','notes','birth_normalized','baptism_normalized'}:continue
    normalized={'birth_literal':r['birth_normalized'],'baptism_literal':r['baptism_normalized'],'sex':{'M':'male','F':'female'}[r['sex']]}.get(k)
