@@ -17,6 +17,8 @@ IMAGES={
 4321:('1012576','4fb5fd2930e0e1e5c1472fa9de9fe2c1a335740e9e633c6f49e9abc2a05c23e9',28),
 4322:('1012529','17526806e53a071dc122d77418c40686a5cea9896a7f961b12813777642b2503',34),
 4328:('1012467','d6eb64458253eec337a7e54e0fb035d06999cbd7aa2378f1e057f3a8ba712f21',17),
+4333:('1012431','aaa091ff6d1d350b069d003131f1e4984e9659638443f6b40538d622fefc8a9b',34),
+4332:('1012541','96d0d539a9e248a61f796d97fe9301c5d3c16597debf34b22af3ed7f44aafef2',36),
 4331:('1012520','d1640254d58a1d9f99cb1cd137c620d4edd445b67bd5f13f1794f443b9ff340d',35),
 4330:('1012445','d4efb224ce0ded0e4afc15ac3eddf8ed640440170178f3f3d9bbfcbfcaafee2e',34),
 4329:('1012518','e8de8b161375420db592a7bc863bf133a5c243dc8cc1b5fcc7cc1ea99f0994a2',32),
@@ -30,7 +32,7 @@ def given(cy,latin,sex,*forms):
  for f in forms:G[f.casefold().rstrip(':')]=(cy,latin,sex)
 given('Іван','Ivan','M','Joannes','Joannis','Joanne','Joan','Jan','Jana','Iwana','Joanni')
 given('Андрій','Andrii','M','Andreas','Andreae','Andrea','Andrzey','Andreuch','Andrej')
-given('Олексій','Oleksii','M','Alexius','Alexii','Alexio','Alexi')
+given('Олексій','Oleksii','M','Alexius','Alexii','Alexio','Alexi','Alexa','Olexa','Lexko')
 given('Олександр','Oleksandr','M','Alexander','Alexandri','Alexandro')
 given('Степан','Stepan','M','Stephanus','Stephani','Stephano','Stephan','Stefan','Stefana','Stefanus')
 given('Федір','Fedir','M','Theodorus','Teodorus','Theodor','Theodori','Theodoro','Fedor','Fedora','Fedia','Teodor','Teodora')
@@ -38,7 +40,7 @@ given('Василь','Vasyl','M','Bazylius','Basilius','Bazylii','Basilii','Bazy
 given('Григорій','Hryhorii','M','Gregorius','Gregorii','Gregorio','Grzegorz','Gregori')
 given('Петро','Petro','M','Petrus','Petri','Petro','Petra')
 given('Микола','Mykola','M','Nicolaus','Nicolai','Nicolaï','Nicola','Mikolay','Mykolay','Mikolaja')
-given('Микита','Mykyta','M','Nicetius','Nicetae','Nicetas','Myketa','Mykity','Niketa')
+given('Микита','Mykyta','M','Nicetius','Nicetus','Nicetae','Nicetas','Myketa','Mykity','Niketa')
 given('Яків','Yakiv','M','Jacobus','Jacobi','Jacobo','Jacob','Jacko','Jacoba','Jakob')
 given('Михайло','Mykhailo','M','Michael','Michaelis','Mich','Michail','Michaeli','Michaelii')
 given('Гавриїл','Havryil','M','Gabriel','Gabrielis')
@@ -78,20 +80,20 @@ given('Анна','Anna','F','Anna','Annka','Anka')
 given('Марія','Mariia','F','Maria','Mari','Mar')
 given('Маріанна','Marianna','F','Marianna','Marian­na')
 given('Катерина','Kateryna','F','Catharina','Catharyna','Katarzyna','Catharinae')
-given('Олена','Olena','F','Helena','Helene')
+given('Олена','Olena','F','Helena','Helene','Olena')
 given('Феодосія','Feodosiia','F','Theodosia','Thedosia','Teodosia','Theodofia')
 given('Настасія','Anastasiia','F','Anastasia','Anastazia','Anastazya','Nastazia','Nastazya','Nasthasia','Nasthazia','Nastasia')
-given('Параскевія','Paraskeviia','F','Parascevia','Parasceva','Parascewia','Parascewa','Parascavia','Paraskeva','Parascewa','Parasceviae')
+given('Параскевія','Paraskeviia','F','Parascevia','Parasceva','Parascewia','Parascewa','Parascavia','Paraskeva','Parascewa','Parasceviae','Praxeda','Paraxeda','Praseda','Paraseda')
 given('Пелагія','Pelahiia','F','Pelagia','Pellagia','Pelahia')
 given('Єва','Yeva','F','Eva','Ewa')
 given('Тетяна','Tetiana','F','Thatianna','Tathia')
-given('Ксенія','Kseniia','F','Xenia')
+given('Ксенія','Kseniia','F','Xenia','Xenka','Xeska')
 given('Магдалина','Mahdalyna','F','Magdalena','Magdalenna')
 given('Агнеса','Ahnesa','F','Agnes','Agna','Agniga')
 given('Агафія','Ahafiia','F','Agatha','Agafia','Ahasia','Haska')
 given('Євдокія','Yevdokiia','F','Eudocia','Eudofia')
 given('Юстина','Yustyna','F','Justyna','Krystyna')
-given('Февронія','Fevroniia','F','Feuronthia')
+given('Февронія','Fevroniia','F','Feuronthia','Fewrona','Feurona','Fewronia')
 given('Варвара','Varvara','F','Barbara')
 given('Софія','Sofiia','F','Zophia')
 given('Марта','Marta','F','Marta')
@@ -130,10 +132,10 @@ sur('Кульчицький','Kulchytskyi','Kulczycki','Kulczycka')
 def norm_g(token):return G.get(token.casefold().rstrip(':,.;'))
 def norm_s(token):
  token=token.strip('.,:;')
- if not token or '[' in token or token.casefold() in {'de','e','ex','a','z','filia','nata','parente','uxor','consors','zona','corka','diak','patre','mater'}:return None
+ if not token or '[' in token or token.casefold() in {'de','e','ex','a','z','filia','filius','filii','nata','parente','uxor','consors','zona','corka','diak','patre','mater'}:return None
  return S.get(token.casefold())
 def raw_surname(token):
- return bool(re.fullmatch(r"[A-Za-zÀ-ž'’-]+",token)) and token.casefold() not in {'de','e','ex','a','z','filia','nata','parente','uxor','consors','zona','corka','diak','patre','mater','rndi'} and not norm_g(token)
+ return bool(re.fullmatch(r"[A-Za-zÀ-ž'’-]+",token)) and token.casefold() not in {'de','e','ex','a','z','filia','filius','filii','nata','parente','uxor','consors','zona','corka','diak','patre','mater','rndi'} and not norm_g(token)
 def surname_token(raw):
  t=raw.split()
  return t[1] if len(t)>1 and raw_surname(t[1]) else None
@@ -163,9 +165,9 @@ def referenced_name(raw,mode):
  t=raw.split()
  if len(t)<3:return None
  if mode=='father':
-  if not re.search(r'\b(filia|nata|corka|ex patre)\b',raw,re.I):return None
+  if not re.search(r'\b(filia|filius|nata|corka|ex patre)\b',raw,re.I):return None
   rest=t[1:]
-  while rest and rest[0].casefold() in {'filia','a','ex','de','patre','nata','corka'}:rest.pop(0)
+  while rest and rest[0].casefold() in {'filia','filius','a','ex','de','patre','nata','corka'}:rest.pop(0)
  elif mode=='spouse':
   if not re.search(r'\b(uxor|consors|zona)\b',raw,re.I):return None
   rest=t[1:]
@@ -217,7 +219,13 @@ def ingest(c,path,img):
    c.execute('INSERT OR IGNORE INTO observation VALUES(?,?,?,?,?,?,?,?)',(oid,rid,pid,role,raw,'Latn',None,refnote))
    if corrected and role=='mother':
     c.execute('UPDATE observation SET name_as_written=? WHERE id=?',(raw,oid))
-   actual=c.execute('SELECT person_id FROM observation WHERE id=?',(oid,)).fetchone()[0]
+   actual,existing_role=c.execute('SELECT person_id,role FROM observation WHERE id=?',(oid,)).fetchone()
+   # A newly recognized given-name form can refine generic sponsor to a
+   # sex-specific role without creating a second observation or UUID.
+   if existing_role=='sponsor' and role in ('godfather','godmother'):
+    c.execute('UPDATE observation SET role=? WHERE id=?',(role,oid))
+    c.execute("DELETE FROM event_participation WHERE observation_id=? AND role='sponsor'",(oid,))
+   else:role=existing_role
    original_pids[actual]=pid
    for k in eventtypes:c.execute('INSERT OR IGNORE INTO event_participation VALUES(?,?,?)',(events[k],oid,role))
    c.execute('INSERT OR IGNORE INTO name_form VALUES(?,?,?,?,?,?,?,?,?)',(uid(oid+'as_written'),actual,oid,raw,'Latn',None,'as_written','observed',None))
@@ -231,7 +239,8 @@ def ingest(c,path,img):
   def rel(a,verb,b,k,extra=None):
    if a and b and a!=b:
     c.execute('INSERT OR IGNORE INTO relationship_assertion VALUES(?,?,?,?,?,?,?,?)',(uid(rid+':'+verb+':'+original_pids[a]+':'+original_pids[b]),a,verb,b,events[k],rid,'observed',extra))
-  f_surname=surname_token(r['father'])
+  dad_of_dad=referenced_name(r['father'],'father') if re.search(r'\bfilius\b',r['father'],re.I) else None
+  f_surname=surname_token(dad_of_dad or r['father'])
   child=add('child','child',r['child'],events,f_surname)
   dad=add('father','father',r['father'],events,f_surname)
   dad_of_mom=referenced_name(r['mother'],'father')
@@ -239,6 +248,9 @@ def ingest(c,path,img):
   if not dad_of_mom and len(r['mother'].split())==2: m_surname=surname_token(r['mother']) # explicit recorded surname form, maiden status unestablished
   mom=add('mother','mother',r['mother'],events,m_surname)
   rel(dad,'father_of',child,'birth');rel(mom,'mother_of',child,'birth')
+  if dad_of_dad:
+   grandfather=add('paternal_grandfather_reference','paternal-grandfather',dad_of_dad,['birth'],f_surname,'Explicit father-of-father phrase; presence or residence not asserted.')
+   rel(grandfather,'father_of',dad,'birth','Explicit paternal filius phrase.')
   if dad_of_mom:
    grandfather=add('maternal_grandfather_reference','maternal-grandfather',dad_of_mom,['birth'],m_surname,'Mentioned in maternal phrase; presence or residence at event not asserted.')
    rel(grandfather,'father_of',mom,'birth','Explicit maternal paternal-name phrase.')
@@ -248,6 +260,8 @@ def ingest(c,path,img):
    s_surname=surname_token(raw) if not mentioned and not re.search(r'\b(uxor|consors|zona|filia)\b',raw,re.I) else None
    sponsor=add(role,f'sponsor-{i}',raw,['baptism'],s_surname)
    rel(sponsor,role+'_of',child,'baptism')
+   if role in ('godfather','godmother') and sponsor and child:
+    c.execute("DELETE FROM relationship_assertion WHERE record_id=? AND event_id=? AND subject_person_id=? AND object_person_id=? AND predicate='sponsor_of'",(rid,events['baptism'],sponsor,child))
    if mentioned:
     spouse=add('sponsor_spouse_reference',f'sponsor-{i}-spouse',mentioned,['baptism'],surname_token(mentioned),'Named as spouse of sponsor; presence or residence not asserted.')
     rel(spouse,'spouse_of',sponsor,'baptism','Explicit spouse phrase.')
