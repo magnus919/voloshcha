@@ -1,0 +1,39 @@
+image	row	date_literal	date_normalized	house	name_phrase	religion	sex	age	cause	locality_literal	original_page	original_row	notes
+4348	left row 1	16 Junii	1795-06-16		Elias filius Basilii Terszakow	Catholica	M	4	Bod		16	left row 3	
+4348	left row 2	21 dito	1795-06-21	44	Zacharius Joannis Stebelski filius	Catholica	M	17	ordinario		16	left row 4	
+4348	left row 3	dito	1795-06-21		Maria Theodori Terszak filia	Catholica	F	1/2	Bod		16	left row 5	
+4348	left row 4	30 dito	1795-06-30		Stephanus Danielis Melka	Catholica	M	1/2	Bod		16	left row 6	
+4348	left row 5	4 Julii	1795-07-04		Michael Alexandri Pawucki [?]	Catholica	M	3	dito		16	left row 7	
+4348	left row 6	29 dito	1795-07-29		Catharina Theodori Terszaka	Catholica	F	2 1/3	dito		16	left row 8	
+4348	left row 7	9 Sptbris	1795-09-09		Theodorus Georgii Pinczakow	Catholica	M	17	dito		16	left row 9	
+4348	left row 8	10 dito	1795-09-10		Diomeda Oleni filius	Catholica	M	1 mens	dito		16	left row 10	Copy day 10 vs original 16; parent Oleni, original adds uncertain surname.
+4348	left row 9	17 dito	1795-09-17	96	Fevronia Lucae Duryz [?]	Catholica	F	14	dito		16	left row 11	
+4348	left row 10	20 Nbris	1795-11-20	29	Anna Jacobi Dorotyn [?]	Catholica	F	4	dito		16	left row 12	
+4348	left row 11	24 dito	1795-11-24	79	Theodorus Michaelis Porij	Catholica	M	4	dito		16	left row 13	
+4348	left row 12	9 Dbris	1795-12-09		Theodorus Zabat [?]	Catholica	M	90	dito		16	right row 1	
+4348	left row 13	dito	1795-12-09	62	Maria Joannis Iwaczyn	Catholica	F	49	dito		16	right row 2	
+4348	left row 14	14 Februarii	1796-02-14	14	Eva filia Joannis Stebelski	Catholica	F	5	Bod		16	right row 3	Copy day 14 vs original 7.
+4348	left row 15	17 Martii	1796-03-17	50	Magdalena filia Petri Diderscali [?]	Catholica	F	1	ordinario		16	right row 4	
+4348	left row 16	dito	1796-03-17	132	Joannes filius Stanislai Sydor	Catholica	M	1	dito		16	right row 5	
+4348	left row 17	23 dito	1796-03-23	57	Nicolaus Pawluch	Catholica	M	60	dito		16	right row 6	Copy day 23 vs original 25.
+4348	left row 18	16 Aprilis	1796-04-16	58	Theodosia Joanni Lew	Catholica	F	57	dito		16	right row 7	Copy house 58 vs original 50.
+4348	left row 19	dito	1796-04-16	92	Olena filia Alex. Pinczak	Catholica	F	1	dito		16	right row 8	
+4348	right row 1	13 Aprilis	1796-04-13	74	Maria filia Theodori Terszak	Catholica	F	1	ordinario		17	left row 1	Copy day 13 vs original 15.
+4348	right row 2	16 dito	1796-04-16	73	Joannes filius Michaelis Necypor	Catholica	M	4	dito		17	left row 2	Copy age 4 house 73 vs original age 3 and house 78.
+4348	right row 3	26 dito	1796-04-26	69	Catharina filia Theodori Terszak	Catholica	F	4	dito		17	left row 3	
+4348	right row 4	6 Junii	1796-06-06	26	Simeon filius Joannis Zelig [?]	Catholica	M	12	dito		17	left row 4	
+4348	right row 5	12 dito	1796-06-12	38	Mikita filius viduae Joanna Kowal	Catholica	M	17	dito		17	left row 5	Copy house 38 vs original 58.
+4348	right row 6	4 Julii	1796-07-04	9	Catharina filia Jacobi Steciak	Catholica	F	8	dito		17	left row 6	Copy house 9 vs original 4.
+4348	right row 7	20 dito	1796-07-20		Maria filia Theodori Lew	Catholica	F	1	dito		17	left row 7	
+4348	right row 8	3 Sptbris	1796-09-03		Adamus filius Onufri Necypor	Catholica	M	1	dito		17	left row 8	
+4348	right row 9	11 8bris	1796-10-11		Katarzyna uxor Andrea Hrusnicz [?]	Catholica	F	53	dito		17	left row 9	Copy Katarzyna vs original Baska; same age and spouse; uncertain surname.
+4348	right row 10	11 9bris	1796-11-11	13	Feska Joannis Masiak	Catholica	F	49	dito		17	left row 10	Copy house 13 vs original 15.
+4348	right row 11	13 dito	1796-11-13		Catharina Georgii Krawcow	Catholica	F	60	dito		17	right row 1	
+4348	right row 12	17 dito	1796-11-17		Hasia filia Andrea Krupacz	Catholica	F	2	dito		17	right row 2	Copy day 17 vs original 14.
+4348	right row 13	9 Dbris	1796-12-09		Nicolaus filius Joannis Worelow [?]	Catholica	M	2	dito		17	right row 3	Copy day 9 vs original 17.
+4348	right row 14	13 dito	1796-12-13		Joannes Sutor Mostenski	Catholica	M	63	dito		17	right row 4	Copy day 13 vs original 18; Sutor may indicate shoemaker.
+4348	right row 15	23 dito	1796-12-23		Juska Joannis Bodnik uxor	Catholica	F	50	dito		17	right row 5	Copy day 23 vs original 25.
+4348	right row 16	dito	1796-12-23		Basilius filius Mikiti Terszak	Catholica	M	1	dito		17	right row 6	Copy supplies day absent in original.
+4348	right row 17	dito	1796-12-23		Theodorus Hudima	Catholica	M	61	dito		17	right row 7	Copy supplies day absent in original.
+4348	right row 18	10 Februarii	1797-02-10		Theodosia uxor Petri Lew	Catholica	F	71	dito		17	right row 8	Copy day 10 vs original 16.
+4348	right row 19	23 Martii	1797-03-23		Catharina Lewi Rewuki	Catholica	F	55	dito		17	right row 9	
