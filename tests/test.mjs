@@ -313,8 +313,8 @@ assert(twoBilinskiBirths.every(e=>ix.records.get(e.source_record_id).notes.inclu
 console.log('1810 marriage-to-birth family continuity and unresolved short birth interval verified.');
 
 const marriages1811=d.records.filter(r=>r.archive_ref==='TsDIAL 201/4a/953 — Voloshcha marriages 1811–1820');
-assert.equal(marriages1811.length,61);
-assert.equal(d.events.filter(e=>e.event_type==='marriage'&&marriages1811.some(r=>r.id===e.source_record_id)).length,61);
+assert.equal(marriages1811.length,82);
+assert.equal(d.events.filter(e=>e.event_type==='marriage'&&marriages1811.some(r=>r.id===e.source_record_id)).length,82);
 const widowEva=d.events.find(e=>e.event_type==='marriage'&&e.date_normalized==='1812-05-23'&&e.house_number_original==='76');
 assert(widowEva);
 const widowEvaRoles=ix.roleRows.get(widowEva.id);
@@ -349,3 +349,22 @@ assert(kuzmaG.timeline.some(e=>e.event_type==='birth'&&e.date_normalized==='1810
 assert(kuzmaG.timeline.some(e=>e.event_type==='death'&&e.date_normalized==='1804-02-21'&&e.role==='father'));
 assert.notEqual(kuzmaG.id,ix.profile('83bdc3dc-f16d-5ceb-8c51-f8a7b4f9e30c').id);
 console.log('Three-register father/daughter life history, distinct same-name deaths, and 1797 marriage/1810 births verified.');
+
+const wedding1818=d.events.find(e=>e.event_type==='marriage'&&e.date_normalized==='1818-01-25'&&e.house_number_original==='24');
+assert(wedding1818);
+const w1818roles=ix.roleRows.get(wedding1818.id);
+const groom1818=w1818roles.find(o=>o.role==='groom');const bride1818=w1818roles.find(o=>o.role==='bride');
+const gm1818=w1818roles.find(o=>o.role==='groom_mother');const bm1818=w1818roles.find(o=>o.role==='bride_mother');
+assert.equal(gm1818.name_as_written,'Agatha de Badeckich');
+assert.equal(bm1818.name_as_written,'Catharina');
+assert(ix.profile(gm1818.person_id).relationships.some(r=>r.predicate==='mother_of'&&r.object_person_id===groom1818.person_id));
+assert(ix.profile(bm1818.person_id).relationships.some(r=>r.predicate==='mother_of'&&r.object_person_id===bride1818.person_id));
+const r1816=d.events.find(e=>e.event_type==='marriage'&&e.date_normalized==='1816-02-25'&&e.house_number_original==='35');
+assert(ix.roleRows.get(r1816.id).some(o=>o.role==='bride_prior_spouse'&&o.name_as_written==='Alexii Tanczyn'));
+const andrii1795wed=ix.profile('8e4232e9-290c-536d-826e-582124d55b75');
+assert(andrii1795wed.timeline.some(e=>e.event_type==='birth'&&e.date_normalized==='1795-08-01'));
+assert(andrii1795wed.timeline.some(e=>e.event_type==='marriage'&&e.date_normalized==='1817-11-16'&&e.house_number_original==='144'));
+const mykytaFather=ix.profile('8e8b7576-2db6-56ff-a357-39b61bfdf9c5');
+assert(mykytaFather.timeline.some(e=>e.event_type==='birth'&&e.date_normalized==='1808-11-07'&&e.house_number_original==='144'));
+assert(mykytaFather.timeline.some(e=>e.event_type==='marriage'&&e.date_normalized==='1817-11-16'&&e.role==='groom_father'));
+console.log('1818 mothers and 1816 prior spouse are explicit graph roles, 1795 Andrii reconciled across house move and marriage.');

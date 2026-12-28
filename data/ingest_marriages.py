@@ -8,6 +8,7 @@ REF='TsDIAL 201/4a/953 — Voloshcha marriages 1791–1800'
 TITLE='Extractus ex libris metricalibus copulatorum ab anno 1791 ad 1800 inclusive, Woloszcza Greek Catholic parish'
 def uid(key):return str(uuid.uuid5(uuid.NAMESPACE_URL,'voloshcha-tsdial-201-4a-953-marriages:'+key))
 IMAGES={
+4380:("1012517","448a6c16187a4ab5dbc9192ad52eb7cd65d0f932a477b5f0dedd6c0e9eb2d12d",21),
 4379:("1012488","3248e4ddf41e2596d85d498953237a4bb523551ec41c0e3cf84b38f06e96d3e7",24),
 4377:("1012537","4758884a9aaf89c80aeb4ff99d8405ece7a9abbf4adc0653531922a432e6fa11",12),
 4378:("1012443","0a29fb1abd48fc94179f44865247e2f443a567c20482779e765cdef2b9ea8030",25),
@@ -31,7 +32,7 @@ def ingest(c,path,img):
  c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(pg,sid,f'Image {img}',link,sha,'transcribed',expected,'All visible marriage entries indexed; register beginning 1811 on image 4377 right, following title image 4375. Source rows preserve exact spellings, age, marital status, parents and witnesses.' if third else 'All visible marriage entries indexed; later register beginning image 4351 right. Source rows preserve exact spellings, age, marital status, parents and witnesses.' if later else 'All visible marriage entries indexed; title image 4326; certification dated 10 December 1837 on image 4343. Source rows preserve exact spellings, age, marital status, parents and witnesses.'))
  for r in rows:
   rid=uid(f'{img}:{r["row"]}');eid=uid(rid+':marriage')
-  literal_keys=[k for k in r if k not in ('image','row','date_normalized','notes','groom_father','bride_father')]
+  literal_keys=[k for k in r if k not in ('image','row','date_normalized','notes','groom_father','bride_father','groom_mother','bride_mother','groom_prior_spouse','bride_prior_spouse')]
   transcript=' | '.join(f'{k}: {r[k] or "[blank]"}' for k in literal_keys)
   conf='qualified' if r['notes'] or '[' in transcript.replace('[blank]','') else 'clear'
   c.execute('INSERT OR IGNORE INTO record VALUES(?,?,?,?,?,?,?,?)',(rid,pg,r['row'],'marriage',transcript,'Latn',conf,r['notes'] or None))
@@ -70,12 +71,19 @@ def ingest(c,path,img):
    if third and r[role+'_status'] in ('Vidua','Viduus') and not prior:
     # The 1812 entry explicitly uses 'uxor' beside the widow mark.
     prior=re.search(r'\buxor\s+(.+)',r[role],re.I)
-   surname=surname_token(father or r[role]) if not prior else None
+   prior_raw=r.get(role+'_prior_spouse') or (prior.group(1) if prior else '')
+   surname=surname_token(father or r[role]) if not prior_raw else None
    spouses[role]=add(role,role,r[role],r[role+'_age'],surname)
    f=add(role+'_father',role+'-father',father,None,surname_token(father),'Explicitly named father in spouse phrase; presence or residence not asserted.')
    rel(f,'father_of',spouses[role],'Explicit paternal name in spouse phrase.')
-   if prior:
-    raw=prior.group(1);previous=add(role+'_prior_spouse',role+'-prior-spouse',raw,None,surname_token(raw),'Explicitly named former spouse in widow/widower phrase; presence not asserted.')
+   mother=r.get(role+'_mother','')
+   mother_surname=surname_token(mother)
+   if not mother_surname and len(mother.split())==3 and mother.split()[1].casefold() in ('de','z','a'):
+    mother_surname=mother.split()[2]
+   m=add(role+'_mother',role+'-mother',mother,None,mother_surname,'Explicitly named mother in spouse phrase; presence or residence not asserted.')
+   rel(m,'mother_of',spouses[role],'Explicit maternal name in spouse phrase.')
+   if prior_raw:
+    raw=prior_raw;previous=add(role+'_prior_spouse',role+'-prior-spouse',raw,None,surname_token(raw),'Explicitly named former spouse in widow/widower phrase; presence not asserted.')
     rel(previous,'former_spouse_of',spouses[role],'Named prior spouse of widow/widower; not a parent or participant in this wedding.')
   rel(spouses['groom'],'spouse_of',spouses['bride'])
   for i in (1,2):
