@@ -17,12 +17,33 @@ export function indexData(data){
   return years.length>0&&Math.min(...years)<=y&&Math.max(...years)>=y;
  }
  const matchPeople=(query='',filters={})=>{const terms=normalize(query).trim().split(/\s+/).filter(Boolean);const n=String(filters.house||'').trim();return sorted.filter(p=>terms.every(t=>searchText.get(p.id).includes(t))&&(!n||(individualRows.get(p.id)||[]).some(o=>(eventHouses.get(o.event_id)||[]).some(h=>h.number_literal===n)))&&(!filters.year||aliveIn(p,filters.year)))};
- const find=(query='',limit=50,filters={})=>matchPeople(query,filters).slice(0,Math.max(1,Math.min(Number(limit)||50,200)));
+ const searchMatches=(query='',filters={})=>{
+  const terms=normalize(query).replace(/[,]/g,' ').trim().split(/\s+/).filter(Boolean),exactSurname=normalize(filters.surname||'');
+  const result=matchPeople(query.replace(/,/g,' '),filters),direct=[],mentions=[];
+  for(const p of result){
+   const aliases=p.names.filter(n=>['canonical_ukrainian','latin_alias','other_alias'].includes(n.kind)).map(n=>normalize(n.name));
+   if(exactSurname){if(aliases.some(n=>n.trim().split(/\s+/).at(-1)===exactSurname))direct.push(p);continue}
+   const idMatch=terms.length===1&&(p.id===terms[0]||data.redirects?.[terms[0]]===p.id);
+   const ownAlias=aliases.some(n=>terms.every(t=>n.includes(t)));
+   const rawDirect=p.names.filter(n=>n.kind==='as_written').some(n=>{const raw=normalize(n.name),first=raw.trim().split(/\s+/)[0];return terms.some(t=>first.startsWith(t))&&terms.every(t=>raw.includes(t))});
+   (!terms.length||idMatch||ownAlias||rawDirect?direct:mentions).push(p);
+  }return {direct,mentions}
+ };
+ const find=(query='',limit=50,filters={})=>{const m=searchMatches(query,filters);return [...m.direct,...m.mentions].slice(0,Math.max(1,Math.min(Number(limit)||50,200)))};
  const findHouses=(query='',limit=50)=>[...houses.values()].filter(h=>normalize(h.number_literal+' '+h.locality_scope+' '+h.id).includes(normalize(query))).sort((a,b)=>a.number_literal.localeCompare(b.number_literal,undefined,{numeric:true})).slice(0,Math.max(1,Math.min(Number(limit)||50,200)));
  const houseTimeline=id=>{const h=houses.get(id);if(!h)return null;const timeline=(houseRows.get(id)||[]).map(o=>({...o,event:events.get(o.event_id),participants:roleRows.get(o.event_id)||[],record:records.get(o.record_id)})).sort((a,b)=>a.event.date_normalized.localeCompare(b.event.date_normalized));return {...h,timeline}};
  const profile=id=>{id=data.redirects?.[id]||id;const p=people.get(id);if(!p)return null;const seen=new Set(), timeline=[];for(const o of individualRows.get(id)||[]){if(seen.has(o.event_id))continue;seen.add(o.event_id);const event=events.get(o.event_id);timeline.push({...event,role:o.role,participants:roleRows.get(o.event_id),record:records.get(event.source_record_id)})}timeline.sort((a,b)=>a.date_normalized.localeCompare(b.date_normalized));return {...p,timeline,identity_decisions:(data.identity_decisions||[]).filter(d=>(d.resolved_person_id||d.candidate_person_id)===id),relationships:data.relationships.filter(r=>r.subject_person_id===id||r.object_person_id===id)}};
  const neighborhood=(id,depth=1)=>{id=data.redirects?.[id]||id;if(!people.has(id))return null;let known=new Set([id]),front=[id];const d=Math.max(1,Math.min(Number(depth)||1,3));for(let i=0;i<d;i++){const next=[];for(const r of data.relationships){if(r.status==='rejected')continue;let t=front.includes(r.subject_person_id)?r.object_person_id:front.includes(r.object_person_id)?r.subject_person_id:null;if(t&&!known.has(t)){known.add(t);next.push(t)}}front=next}return {people:[...known].map(x=>people.get(x)),relationships:data.relationships.filter(r=>known.has(r.subject_person_id)&&known.has(r.object_person_id))}};
- return {people,records,events,find,matchPeople,sortName,profile,neighborhood,roleRows,houses,findHouses,houseTimeline,eventHouses};
+ // Group presentation only: never collapse UUIDs or assert same-person identity
+ // based on a matching name. A single unanchored mention remains independently addressable.
+ const anchor=p=>p.status==='reconciled'||(individualRows.get(p.id)||[]).some(o=>['child','deceased','groom','bride'].includes(o.role));
+ const groupMatches=matches=>{const parent=new Map(matches.map(p=>[p.id,p.id])),seen=new Map();
+  const root=id=>{let r=id;while(parent.get(r)!==r)r=parent.get(r);while(parent.get(id)!==id){const n=parent.get(id);parent.set(id,r);id=n}return r};
+  for(const p of matches){for(const n of p.names.filter(n=>['canonical_ukrainian','latin_alias'].includes(n.kind))){if(n.name.trim().split(/\s+/).length<2||n.name.includes('['))continue;const k=normalize(n.name),q=seen.get(k);if(q)parent.set(root(p.id),root(q));else seen.set(k,p.id)}}
+  const groups=new Map();for(const p of matches){const key=root(p.id);let g=groups.get(key);if(!g){g={key,name:p,anchored:[],unresolved:[]};groups.set(key,g)}(anchor(p)?g.anchored:g.unresolved).push(p)}
+  for(const g of groups.values())if(g.anchored.length)g.name=g.anchored[0];
+  return [...groups.values()]};
+ return {people,records,events,find,matchPeople,searchMatches,sortName,profile,neighborhood,roleRows,houses,findHouses,houseTimeline,eventHouses,groupMatches};
 }
 const months=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
 function dateGed(s){const [y,m,d]=s.split('-');return d?Number(d)+' '+months[Number(m)-1]+' '+y:m?months[Number(m)-1]+' '+y:y}
