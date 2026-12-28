@@ -18,6 +18,7 @@ IMAGES={
 4322:('1012529','17526806e53a071dc122d77418c40686a5cea9896a7f961b12813777642b2503',34),
 4328:('1012467','d6eb64458253eec337a7e54e0fb035d06999cbd7aa2378f1e057f3a8ba712f21',17),
 4333:('1012431','aaa091ff6d1d350b069d003131f1e4984e9659638443f6b40538d622fefc8a9b',34),
+4334:('1012567','2920abfdc7cd10cc3eec371bfbb0143765868406870d876c193776b93b75b3e3',30),
 4332:('1012541','96d0d539a9e248a61f796d97fe9301c5d3c16597debf34b22af3ed7f44aafef2',36),
 4331:('1012520','d1640254d58a1d9f99cb1cd137c620d4edd445b67bd5f13f1794f443b9ff340d',35),
 4330:('1012445','d4efb224ce0ded0e4afc15ac3eddf8ed640440170178f3f3d9bbfcbfcaafee2e',34),
@@ -80,7 +81,7 @@ given('Анна','Anna','F','Anna','Annka','Anka')
 given('Марія','Mariia','F','Maria','Mari','Mar')
 given('Маріанна','Marianna','F','Marianna','Marian­na')
 given('Катерина','Kateryna','F','Catharina','Catharyna','Katarzyna','Catharinae')
-given('Олена','Olena','F','Helena','Helene','Olena')
+given('Олена','Olena','F','Helena','Hellena','Helene','Olena')
 given('Феодосія','Feodosiia','F','Theodosia','Thedosia','Teodosia','Theodofia')
 given('Настасія','Anastasiia','F','Anastasia','Anastazia','Anastazya','Nastazia','Nastazya','Nasthasia','Nasthazia','Nastasia')
 given('Параскевія','Paraskeviia','F','Parascevia','Parasceva','Parascewia','Parascewa','Parascavia','Paraskeva','Parascewa','Parasceviae','Praxeda','Paraxeda','Praseda','Paraseda')
@@ -206,7 +207,7 @@ def ingest(c,path,img):
    c.execute('INSERT OR IGNORE INTO event VALUES(?,?,?,?,?,?,?,?,?,?)',(eid,k,lit,d,precision(d),'Gregorian (assumed)',r['locality_literal'],('Voloshcha' if r['locality_literal'].startswith('Ex Villa Woloszcza') else 'Voloshcha parish (individual village not established)'),house,rid))
   for k,val in r.items():
    if k in {'image','row','notes','birth_normalized','baptism_normalized'}:continue
-   normalized={'birth_literal':r['birth_normalized'],'baptism_literal':r['baptism_normalized'],'sex':{'M':'male','F':'female'}[r['sex']]}.get(k)
+   normalized={'birth_literal':r['birth_normalized'],'baptism_literal':r['baptism_normalized'],'sex':{'M':'male','F':'female'}.get(r['sex'])}.get(k)
    c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(rid,k,val or None,normalized,'blank' if not val else 'qualified' if '[' in val or (k in ('birth_literal','baptism_literal') and len(normalized or '')<10) else 'clear',None))
    if corrected and k=='mother':
     c.execute("UPDATE record_field SET value_as_written=?,verification=? WHERE record_id=? AND field_key='mother'",(val,'qualified',rid))
@@ -241,7 +242,7 @@ def ingest(c,path,img):
     c.execute('INSERT OR IGNORE INTO relationship_assertion VALUES(?,?,?,?,?,?,?,?)',(uid(rid+':'+verb+':'+original_pids[a]+':'+original_pids[b]),a,verb,b,events[k],rid,'observed',extra))
   dad_of_dad=referenced_name(r['father'],'father') if re.search(r'\bfilius\b',r['father'],re.I) else None
   f_surname=surname_token(dad_of_dad or r['father'])
-  child=add('child','child',r['child'],events,f_surname)
+  child=add('child','child',r['child'] or '[name not recorded]',events,f_surname, None if r['child'] else 'The child name cell is blank; editorial placeholder, not a literal name.')
   dad=add('father','father',r['father'],events,f_surname)
   dad_of_mom=referenced_name(r['mother'],'father')
   m_surname=surname_token(dad_of_mom or '') # only documented paternal name, not husband's
