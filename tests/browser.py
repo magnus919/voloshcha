@@ -66,6 +66,15 @@ with sync_playwright() as p:
    assert timeline['house']['timeline']
    print('All seven native WebMCP tools executed successfully.')
   except Exception as e: print('Native execution unavailable:',str(e)[:500]);raise
+
+ page.goto(url.rstrip('/')+'/people/e4a1291d-1af8-5dcd-a13b-2ef3da8a6fdb/')
+ page.locator('#person .profile').wait_for()
+ copy=page.locator('#person .copy-record').first
+ copy.wait_for()
+ copy.locator('summary').click()
+ assert 'Image 4350' in copy.inner_text()
+ assert copy.locator('a[target="_blank"]').get_attribute('href').endswith('#file-1012494')
+ print('Certified copy links and exact row citation verified on person profile.')
  page.screenshot(path='/tmp/voloshcha-mobile-pilot.png')
  assert not errors,errors
  b.close()

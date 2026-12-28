@@ -1,0 +1,35 @@
+image	row	date_literal	date_normalized	house	name_phrase	religion	sex	age	cause	locality_literal	original_page	original_row	notes
+4350	left row 1	5 Aprilis	1799-04-05	80	Andreas filius Michaelis Necypor	Catholica	M	7	ordinario		19	right row 7	
+4350	left row 2	8 dito	1799-04-08	17	Maria filia Jacobi Hruszczak	Catholica	F	5 M	dito		19	right row 8	Copy female vs original male column; filia in both.
+4350	left row 3	17 dito	1799-04-17	2	Anastasia filia Theodori Gwozdziak	Catholica	F	2	dito		19	right row 9	
+4350	left row 4	17 dito	1799-04-17	112	Maria filia Olexii Dudycz	Catholica	F	2	dito		19	right row 10	
+4350	left row 5	18 dito	1799-04-18	59	Sophia Hruszczaczka	Catholica	F	65	dito		19	right row 11	
+4350	left row 6	3 Maji	1799-05-03	41	Anastasia filia Joannis Stebelski	Catholica	F	1	dito		19	right row 12	
+4350	left row 7	15 dito	1799-05-15	76	Pelagia filia Olexii Lanowy	Catholica	F	18	dito		20	left row 1	
+4350	left row 8	9 Junii	1799-06-09	108	Hryn Paranczyn	Catholica	M	69	dito		20	left row 2	
+4350	left row 9	18 Julii	1799-07-18	81	Adamus filius Nikitii Terszak	Catholica	M	18	dito		20	left row 3	Copy Adamus vs original Joannes, same father age house and date.
+4350	left row 10	27 dito	1799-07-27	6	Kozma Lew	Catholica	M	20	dito		20	left row 4	
+4350	left row 11	6 Augusti	1799-08-06	55	Maria filia Lucae Pawluk	Catholica	F	1/3 Monat	dito		20	left row 5	Copy house55 vs original58.
+4350	left row 12	17 dito	1799-08-17	46	Iwan Lew	Catholica	M	56	dito		20	left row 6	
+4350	left row 13	5 7bris	1799-09-05		Nicolaus Gwozdziak	Catholica	M	67	dito		20	left row 7	
+4350	left row 14	10 8bris	1799-10-10	14	Parascevia uxor Eliasii Dorotin	Catholica	M	21	dito		20	left row 8	Copy male tick despite wife and female in original.
+4350	left row 15	26 dito	1799-10-26		Matvij filius Joannis Fedenkow	Catholica	M	2	dito		20	left row 9	
+4350	left row 16	9 Januarii	1800-01-09	36	Maria filia Irzy Lew	Catholica	F	1/2	ord.		20	left row 10	
+4350	right row 1	18 Januarii	1800-01-18	36	Xenia filia Joannis Lew	Catholica	F	2	ordinario		20	left row 11	Copy supplies day18, original 1[5/8].
+4350	right row 2	15 Februarii	1800-02-15		Maria filia Harasimi Gwozdziak	Catholica	F	11 M	dito		20	left row 12	Copy Gwozdziak vs original Krawick [?].
+4350	right row 3	22 Februarii	1800-02-22	32	Eustachius Szyk	Catholica	M	63	dito		20	left row 13	
+4350	right row 4	14 Martii	1800-03-14	114	Anna Hrynia uxor	Catholica	F	46	dito		20	left row 14	Copy omits surname from original.
+4350	right row 5	dito	1800-03-14	9	Stephan filius Wasyli Gwozdziak	Catholica	M	2 Woche	dito		20	right row 1	Copy date March14 vs original uncertain day/month.
+4350	right row 6	15 dito	1800-03-15	100	Anastasia uxor Pantaleoni Iwachi	Catholica	F	86	dito		20	right row 2	
+4350	right row 7	16 dito	1800-03-16	9	Maria uxor Wasyli Gwozdziak	Catholica	F	28	dito		20	right row 3	Copy age28 vs original29.
+4350	right row 8	17 dito	1800-03-17	46	Stefanus filius Petri Petruszczak	Catholica	M	4 M	dito		20	right row 4	Copy Catholic tick, original religion blank.
+4350	right row 9	17 dito	1800-03-17	85	Michailo Paryc	Catholica	M	54	dito		20	right row 5	
+4350	right row 10	20 dito	1800-03-20	102	Eudokia corka Wasyla Fedenkowego	Catholica	F	15	dito		20	right row 6	Copy age15 vs original5.
+4350	right row 11	9 Aprilis	1800-04-09		Basilius filius Sidorii Stebelski	Catholica	M	4	dito		20	right row 7	Copy ditto ordinary vs original Ospa.
+4350	right row 12	13 dito	1800-04-13	6	Eva consors Stanislai Melka	Catholica	F	58	dito		20	right row 8	
+4350	right row 13	19 dito	1800-04-19	41	Demetrius Stebelski filius Sidorii	Catholica	M	1/2	ospa		20	right row 9	
+4350	right row 14	23 dito	1800-04-23	41	Ahaphia Joannis Stebelski filia	Catholica	F	1/2	dito		20	right row 10	Copy day23 vs original29.
+4350	right row 15	23 Maji	1800-05-23	38	Xenia Olexii Tanczyn filia	Catholica	F	3	dito		20	right row 11	
+4350	right row 16	27 dito	1800-05-27	104	Jakow filius Semonis Wodiak	Catholica	M	1/2	dito		20	right row 12	
+4350	right row 17	dito	1800-05-27	4	Petrus filius Joannis Terlecki	Catholica	M	7	dito		21	left row 1	Copy house4 vs original1.
+4350	right row 18	30 dito	1800-05-30	84	Pelagia Petri Iwachow filia	Catholica	F	1	dito		21	left row 2	

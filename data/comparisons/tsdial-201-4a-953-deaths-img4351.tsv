@@ -1,0 +1,17 @@
+image	row	date_literal	date_normalized	house	name_phrase	religion	sex	age	cause	locality_literal	original_page	original_row	notes
+4351	left row 1	1 Junii	1800-06-01	18	Maria Basilii Hawrylow filia	Catholica	F	2	ospa		21	left row 3	
+4351	left row 2	9 dito	1800-06-09	7	Romanus Eliasii Necypor filius	Catholica	M	1/2	dito		21	left row 4	
+4351	left row 3	11 dito	1800-06-11	11	Danilo filius Ilko Masick	Catholica	M	1/6	dito		21	left row 5	Copy supplies day11 and house11 vs original unclear day and 1[?].
+4351	left row 4	16 dito	1800-06-16	20	Joannes filius Leontii Karwacki	Catholica	M	1/2	dito		21	left row 6	Copy supplies father Leontii, unclear in original.
+4351	left row 5	18 dito	1800-06-18	117	Anna uxor Joannis Necypor	Catholica	F	38	ordinario		21	left row 7	
+4351	left row 6	20 dito	1800-06-20	46	Timotheus filius Stephani Stebelski	Catholica	M	3 1/2	ospa		21	left row 8	Copy day20 vs original23.
+4351	left row 7	30 dito	1800-06-30	8	Maria filia Jacobi Gwozdziak	Catholica	F	4 1/2	dito		21	left row 9	
+4351	left row 8	6 Julii	1800-07-06	85	Tatianna filia Wasilis Parycia	Catholica	F	1/2	ordinario		21	left row 10	Copy age1/2 vs original1/4.
+4351	left row 9	13 dito	1800-07-13	74 1/4 [?]	Nicolaus filius Joannis Necypor	Catholica	M	1 1/2	ospa		21	left row 11	Copy house appears 74 1/4, age1 1/2 vs original77[?], age1/4.
+4351	left row 10	11 Augusti	1800-08-11	54	Andreas Theodori Malek filius	Catholica	M	3 1/2	dito		21	left row 12	Copy day11 and Malek vs original day4 and Atyk [?].
+4351	left row 11	13 dito	1800-08-13	107	Pawlo Andrea Woitow filius	Catholica	M	1/2	dito		21	left row 13	
+4351	left row 12	14 dito	1800-08-14	58	Makratynna Joannis Necypor filia	Catholica	F	1	dito		21	right row 1	Copy house58 vs original88.
+4351	left row 13	19 dito	1800-08-19	103	Ilko Hruspis	Catholica	M	78	ordinario		21	right row 2	Copy name and age differ from original Joao Krucyk [?] age70; correspondence inferred from sequence, date, house, sex, unresolved reading.
+4351	left row 14	6 Octobris	1800-10-06	94	Anna Zachariae Terszak filia	Catholica	F	1/2	ospa		21	right row 3	Copy age1/2 vs original2/7 [?].
+4351	left row 15	29 dito	1800-10-29	6	Eustachius Melko	Catholica	M	65	ordinario		21	right row 4	
+4351	left row 16	26 Nbris	1800-11-26	79	Anastasia Theodori Necypor uxor	Catholica	F	59	dito		21	right row 5	

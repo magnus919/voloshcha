@@ -178,7 +178,11 @@ assert(exactSurnameMatches.direct.every(p=>p.names.some(n=>n.kind==='latin_alias
 assert.equal(exactSurnameMatches.mentions.length,0);
 console.log('Direct name and exact surname searches separate mentions of others in relational phrases.');
 const copyRows=d.records.filter(r=>r.record_type==='death_copy');
-assert(copyRows.length>=53);
+assert.equal(copyRows.length,212);
+const originalDecadeDeaths=d.events.filter(e=>e.event_type==='death' && /^179[1-9]|^1800/.test(e.date_normalized||''));
+assert.equal(originalDecadeDeaths.length,212);
+assert.equal(new Set(d.record_equivalence.map(x=>x.original_record_id)).size,212);
+assert(originalDecadeDeaths.every(e=>d.record_equivalence.some(x=>x.original_record_id===e.source_record_id)));
 assert.equal(d.record_equivalence.length,copyRows.length);
 assert(!d.events.some(e=>copyRows.some(r=>r.id===e.source_record_id)));
 const barbaraCopy=copyRows.find(r=>r.page_locator==='Image 4346'&&r.row_locator==='right row 4');

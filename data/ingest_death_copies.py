@@ -10,7 +10,7 @@ REF='TsDIAL 201/4a/953 — Voloshcha deaths 1791–1800'
 TITLE='Extractus ex libris metricalibus mortuorum ab 1791 ad 1800 inclusive, Woloszcza Greek Catholic parish'
 URL='https://archium.tsdial.archives.gov.ua/file-viewer/138212'
 def uid(key):return str(uuid.uuid5(uuid.NAMESPACE_URL,'voloshcha-tsdial-201-4a-953-death-copies:'+key))
-IMAGES={4345:("1012545","87c856ca4f4ab8ca4c3127522eaaf6aef84f4221cd9943ad8f76eded2cfba067",17),4346:("1012453","179f3b9c2496aef5700c26037eb133040f03169676b85fe0c002dd1539890dd3",36),4347:("1012462","8101e53e0b7aa195233c35dd0a9c84f6f7e8cd5d0c83a2c34dab2c9f4e407d57",36),4348:("1012464","e7588257cf8cc54acc3a4d2634ea1802119df3a253f91d9dc967e5da9c28526e",38)}
+IMAGES={4345:("1012545","87c856ca4f4ab8ca4c3127522eaaf6aef84f4221cd9943ad8f76eded2cfba067",17),4346:("1012453","179f3b9c2496aef5700c26037eb133040f03169676b85fe0c002dd1539890dd3",36),4347:("1012462","8101e53e0b7aa195233c35dd0a9c84f6f7e8cd5d0c83a2c34dab2c9f4e407d57",36),4348:("1012464","e7588257cf8cc54acc3a4d2634ea1802119df3a253f91d9dc967e5da9c28526e",38),4349:("1012479","ca1a9d509215fd607d9de30c8627738de92e0bed6c6a47e886e55314df2dca50",35),4350:("1012494","fc6e6c85336c17ad16c06b300290744026904edfece77adcc58452f8c5a71c3c",34),4351:("1012553","8bf1268e6e5ef3381f2b83306a3818ea15de3b1600ba305806fcb401b4dd7f9c",16)}
 def schema(c):
  c.execute("""CREATE TABLE IF NOT EXISTS record_equivalence (
   comparison_record_id TEXT PRIMARY KEY REFERENCES record(id),
