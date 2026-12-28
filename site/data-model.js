@@ -1,6 +1,6 @@
 export const normalize=s=>String(s??'').normalize('NFKD').replace(/\p{M}/gu,'').toLocaleLowerCase();
 export function indexData(data){
- const people=new Map(data.people.map(p=>[p.id,p])), records=new Map(data.records.map(r=>[r.id,r])), events=new Map(data.events.map(e=>[e.id,e]));
+ const people=new Map(data.people.map(p=>[p.id,p])), records=new Map(data.records.map(r=>[r.id,{...r,fields:[]}])), events=new Map(data.events.map(e=>[e.id,e]));
  const roleRows=new Map(), individualRows=new Map();
  for(const f of data.fields||[]){const r=records.get(f.record_id);if(r)(r.fields??=[]).push(f)}
  for(const o of data.observations){if(!roleRows.has(o.event_id))roleRows.set(o.event_id,[]);roleRows.get(o.event_id).push(o);if(!individualRows.has(o.person_id))individualRows.set(o.person_id,[]);individualRows.get(o.person_id).push(o)}

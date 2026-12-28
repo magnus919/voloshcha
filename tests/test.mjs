@@ -11,6 +11,12 @@ const f=ix.find('Theodorus Necypor').find(p=>ix.profile(p.id).timeline.some(e=>e
 assert(f);assert(ix.profile(f.id).timeline.some(e=>e.event_type==='marriage'));assert(ix.profile(f.id).relationships.some(r=>r.predicate==='mother_of'&&r.status==='hypothesis'));
 assert(ix.neighborhood(f.id,2).people.length>=7);
 assert(gedcom(d,f.id).includes('1 UID '+f.id));assert(gedcom(d).includes('0 TRLR'));
+const deaths=d.events.filter(e=>e.event_type==='death'&&e.date_normalized>='1785-01-01'&&e.date_normalized<='1789-12-31');
+assert.equal(deaths.length,74);
+assert(deaths.some(e=>e.locality_original==='de Maynicz'));
+assert(deaths.some(e=>ix.records.get(e.source_record_id).fields.some(f=>f.field_key==='comparison_source')));
+assert(!gedcom(d).includes('2 PLAC null'));
+
 for(const p of d.people)assert(fs.existsSync(new URL('../dist/people/'+p.id+'/index.html',import.meta.url)));
 assert.equal(detectLanguage(['pl-PL']),'pl');assert.equal(detectLanguage(['uk-UA']),'uk');assert.equal(detectLanguage(['fr-FR']),'en');assert.equal(detectLanguage(['ru-RU'],'en'),'en');
 for(const t of Object.values(translations))assert.deepEqual(Object.keys(t).sort(),Object.keys(translations.en).sort());
