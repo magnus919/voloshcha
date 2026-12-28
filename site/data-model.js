@@ -8,6 +8,9 @@ export function indexData(data){
  for(const o of data.observations){if(!roleRows.has(o.event_id))roleRows.set(o.event_id,[]);roleRows.get(o.event_id).push(o);if(!individualRows.has(o.person_id))individualRows.set(o.person_id,[]);individualRows.get(o.person_id).push(o)}
  const sortName=p=>{const n=p.names.find(n=>n.kind==='latin_alias')?.name||p.latin_name;const parts=String(n||'').trim().split(/\s+/);return parts.length>1&&!n.includes('[')?parts.at(-1)+', '+parts.slice(0,-1).join(' '):n||''};
  const sorted=[...data.people].sort((a,b)=>sortName(a).localeCompare(sortName(b),'en',{sensitivity:'base'}));
+ // Expand only explicitly curated surname spellings, never make a relationship phrase an own-name assertion.
+ const surnameAliases=new Map(Object.entries(data.surname_aliases||{}).map(([k,v])=>[normalize(k),normalize(v)]));
+ const termMatches=(text,t)=>text.includes(t)||(surnameAliases.has(t)&&text.includes(surnameAliases.get(t)));
  const searchText=new Map(sorted.map(p=>[p.id,normalize([p.id,p.display_name,p.latin_name,...Object.keys(data.redirects||{}).filter(k=>data.redirects[k]===p.id),...p.names.map(n=>n.name)].join(' '))]));
  function aliveIn(p,year){const y=Number(year);if(!Number.isInteger(y)||y<1500||y>1900)return false;
   const dated=(individualRows.get(p.id)||[]).map(o=>({o,e:events.get(o.event_id)})).filter(({o,e})=>e&&e.date_normalized&&(['child','deceased','groom','bride','godfather','godmother','witness'].includes(o.role)));
@@ -16,15 +19,15 @@ export function indexData(data){
   // Never infer an unbounded lifespan from a missing birth or death.
   return years.length>0&&Math.min(...years)<=y&&Math.max(...years)>=y;
  }
- const matchPeople=(query='',filters={})=>{const terms=normalize(query).trim().split(/\s+/).filter(Boolean);const n=String(filters.house||'').trim();return sorted.filter(p=>terms.every(t=>searchText.get(p.id).includes(t))&&(!n||(individualRows.get(p.id)||[]).some(o=>(eventHouses.get(o.event_id)||[]).some(h=>h.number_literal===n)))&&(!filters.year||aliveIn(p,filters.year)))};
+ const matchPeople=(query='',filters={})=>{const terms=normalize(query).trim().split(/\s+/).filter(Boolean);const n=String(filters.house||'').trim();return sorted.filter(p=>terms.every(t=>termMatches(searchText.get(p.id),t))&&(!n||(individualRows.get(p.id)||[]).some(o=>(eventHouses.get(o.event_id)||[]).some(h=>h.number_literal===n)))&&(!filters.year||aliveIn(p,filters.year)))};
  const searchMatches=(query='',filters={})=>{
-  const terms=normalize(query).replace(/[,]/g,' ').trim().split(/\s+/).filter(Boolean),exactSurname=normalize(filters.surname||'');
+  const terms=normalize(query).replace(/[,]/g,' ').trim().split(/\s+/).filter(Boolean),requestedSurname=normalize(filters.surname||''),exactSurname=surnameAliases.get(requestedSurname)||requestedSurname;
   const result=matchPeople(query.replace(/,/g,' '),filters),direct=[],mentions=[];
   for(const p of result){
    const aliases=p.names.filter(n=>['canonical_ukrainian','latin_alias','other_alias'].includes(n.kind)).map(n=>normalize(n.name));
    if(exactSurname){if(aliases.some(n=>n.trim().split(/\s+/).at(-1)===exactSurname))direct.push(p);continue}
    const idMatch=terms.length===1&&(p.id===terms[0]||data.redirects?.[terms[0]]===p.id);
-   const ownAlias=aliases.some(n=>terms.every(t=>n.includes(t)));
+   const ownAlias=aliases.some(n=>terms.every(t=>termMatches(n,t)));
    const rawDirect=p.names.filter(n=>n.kind==='as_written').some(n=>{const raw=normalize(n.name),first=raw.trim().split(/\s+/)[0];return terms.some(t=>first.startsWith(t))&&terms.every(t=>raw.includes(t))});
    (!terms.length||idMatch||ownAlias||rawDirect?direct:mentions).push(p);
   }return {direct,mentions}

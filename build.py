@@ -4,6 +4,7 @@ import csv, json, sqlite3, shutil, sys, uuid
 from pathlib import Path
 from html import escape
 from collections import defaultdict
+from data.ingest_births import S as SURNAME_VARIANTS
 BASE=Path(__file__).parent
 DB=BASE/'data/voloshcha.sqlite'
 OUT=BASE/'dist'
@@ -97,7 +98,7 @@ def main():
  if OUT.exists():shutil.rmtree(OUT)
  OUT.mkdir()
  shutil.copytree(BASE/'site',OUT,dirs_exist_ok=True)
- dataset={'version':1,'people':people,'redirects':redirects,'identity_decisions':decisions,'events':events,'observations':obs,'records':records,'record_equivalence':comparisons,'relationships':edges,'fields':fields,'houses':houses,'house_observations':house_obs,'coverage':{'pages':len({r['page_id'] for r in records}),'records':len(records),'primary_records':len(primary_rids),'comparison_records':len(rids-primary_rids),'people':len(people),'reconciled_people':sum(p['status']=='reconciled' for p in people),'merged_uuid_count':len(redirects),'events':len(events),'house_designations':len(houses),'house_number_observations':len(house_obs),'status':'Pilot / work in progress. Selected records; not a complete village transcription.'}}
+ dataset={'version':1,'surname_aliases':{k:v[1] for k,v in sorted(SURNAME_VARIANTS.items())},'people':people,'redirects':redirects,'identity_decisions':decisions,'events':events,'observations':obs,'records':records,'record_equivalence':comparisons,'relationships':edges,'fields':fields,'houses':houses,'house_observations':house_obs,'coverage':{'pages':len({r['page_id'] for r in records}),'records':len(records),'primary_records':len(primary_rids),'comparison_records':len(rids-primary_rids),'people':len(people),'reconciled_people':sum(p['status']=='reconciled' for p in people),'merged_uuid_count':len(redirects),'events':len(events),'house_designations':len(houses),'house_number_observations':len(house_obs),'status':'Pilot / work in progress. Selected records; not a complete village transcription.'}}
  (OUT/'data.json').write_text(json.dumps(dataset,ensure_ascii=False,separators=(',',':')))
  (OUT/'coverage.json').write_text(json.dumps(dataset['coverage'],ensure_ascii=False,indent=2)+'\n')
  template=(BASE/'site/index.html').read_text()
