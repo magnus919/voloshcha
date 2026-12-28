@@ -16,6 +16,14 @@ assert.equal(deaths.length,74);
 assert(deaths.some(e=>e.locality_original==='de Maynicz'));
 assert(deaths.some(e=>ix.records.get(e.source_record_id).fields.some(f=>f.field_key==='comparison_source')));
 assert(!gedcom(d).includes('2 PLAC null'));
+assert(d.houses.length>0&&d.house_observations.length>0);
+const houses=ix.findHouses('65');assert(houses.length>0);assert(ix.houseTimeline(houses[0].id).timeline.length>0);
+assert(ix.matchPeople('',{house:'65'}).length>0);
+assert(ix.matchPeople('',{year:1824}).some(p=>p.id===f.id));
+assert(!ix.matchPeople('',{year:1800}).some(p=>p.id===f.id));
+for (const h of d.houses) assert(fs.existsSync(new URL('../dist/houses/'+h.id+'/index.md',import.meta.url)));
+assert(fs.existsSync(new URL('../dist/llms.txt',import.meta.url)));
+
 
 for(const p of d.people)assert(fs.existsSync(new URL('../dist/people/'+p.id+'/index.html',import.meta.url)));
 assert.equal(detectLanguage(['pl-PL']),'pl');assert.equal(detectLanguage(['uk-UA']),'uk');assert.equal(detectLanguage(['fr-FR']),'en');assert.equal(detectLanguage(['ru-RU'],'en'),'en');

@@ -19,6 +19,7 @@ jobs:
       - name: Check database dump
         run: |
           python3 data/ingest_deaths.py
+          python3 data/ingest_houses.py
           python3 dump.py
           git diff --exit-code -- data/voloshcha.sql
       - name: Build static site

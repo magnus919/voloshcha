@@ -21,6 +21,9 @@ def main():
  names=[n for n in rows("SELECT person_id,name,script,kind,verification FROM name_form") if n['person_id'] in pids]
  records=[r for r in rows("SELECT r.id,r.record_type,r.exact_transcription,r.source_script,r.confidence,r.notes,p.canonical_url citation,p.locator page_locator,r.row_locator,s.archive_ref,s.title source_title FROM record r JOIN page p ON p.id=r.page_id JOIN source s ON s.id=p.source_id") if r['id'] in rids]
  fields=[f for f in rows("SELECT * FROM record_field") if f['record_id'] in rids]
+ house_obs=[o for o in rows('SELECT * FROM house_number_observation') if o['event_id'] in eid]
+ hids={o['designation_id'] for o in house_obs}
+ houses=[h for h in rows('SELECT * FROM house_designation') if h['id'] in hids]
  edges=[r for r in rows("SELECT subject_person_id,predicate,object_person_id,status,record_id,notes FROM relationship_assertion") if r['subject_person_id'] in pids and r['object_person_id'] in pids and r['record_id'] in rids]
  bynames=defaultdict(list)
  for n in names:bynames[n['person_id']].append(n)
@@ -30,22 +33,60 @@ def main():
   p['display_name']=next((n['name'] for n in ns if n['kind']=='canonical_ukrainian'),next((n['name'] for n in ns if n['kind']=='as_written'),'Unknown'))
   p['latin_name']=next((n['name'] for n in ns if n['kind']=='latin_alias'),next((n['name'] for n in ns if n['kind']=='as_written'),''))
  people.sort(key=lambda p:(p['latin_name'].casefold(),p['id']))
+ evmap={e['id']:e for e in events}; recmap={r['id']:r for r in records}; pmap={p['id']:p for p in people}
+ byperson=defaultdict(list); byevent=defaultdict(list); byhouse=defaultdict(list); byrecord=defaultdict(list)
+ for o in obs: byperson[o['person_id']].append(o); byevent[o['event_id']].append(o)
+ for o in house_obs: byhouse[o['designation_id']].append(o)
+ for f in fields: byrecord[f['record_id']].append(f)
  for p in people:
-  p['dates']=sorted({e['date_normalized'] for e in events if any(o['event_id']==e['id'] and o['person_id']==p['id'] for o in obs)})
+  p['dates']=sorted({evmap[o['event_id']]['date_normalized'] for o in byperson[p['id']]})
+ for h in houses: h['observation_count']=len(byhouse[h['id']])
+
  assert len({p['id'] for p in people})==len(people)
  for p in people: uuid.UUID(p['id'])
  for r in records: assert r['citation'].startswith('https://')
  if OUT.exists():shutil.rmtree(OUT)
  OUT.mkdir()
  shutil.copytree(BASE/'site',OUT,dirs_exist_ok=True)
- dataset={'version':1,'people':people,'events':events,'observations':obs,'records':records,'relationships':edges,'fields':fields,'coverage':{'pages':len({e['page_id'] for e in events}),'records':len(records),'people':len(people),'events':len(events),'status':'Pilot / work in progress. Selected records; not a complete village transcription.'}}
+ dataset={'version':1,'people':people,'events':events,'observations':obs,'records':records,'relationships':edges,'fields':fields,'houses':houses,'house_observations':house_obs,'coverage':{'pages':len({e['page_id'] for e in events}),'records':len(records),'people':len(people),'events':len(events),'house_designations':len(houses),'house_number_observations':len(house_obs),'status':'Pilot / work in progress. Selected records; not a complete village transcription.'}}
  (OUT/'data.json').write_text(json.dumps(dataset,ensure_ascii=False,separators=(',',':')))
+ (OUT/'coverage.json').write_text(json.dumps(dataset['coverage'],ensure_ascii=False,indent=2)+'\n')
+ template=(BASE/'site/index.html').read_text()
+ def citation(e):
+  r=recmap[e['source_record_id']]
+  return f"[{r['archive_ref']}; {r['source_title']}; {r['page_locator']}; {r['row_locator']}]({r['citation']})"
+ def event_line(e):
+  location=', '.join(x for x in (e['locality_normalized'] or e['locality_original'], ('house '+e['house_number_original']) if e['house_number_original'] else None) if x)
+  return f"- {e['date_normalized']} · {e['event_type']} · {location or 'locality not stated'} · {citation(e)}"
+ def write_profile(dest,title,lines):
+  dest.mkdir(parents=True,exist_ok=True)
+  (dest/'index.html').write_text(template.replace('<title>Voloshcha | Волоща</title>',f'<title>{escape(title)} | Волоща</title>').replace('</head>','<link rel="alternate" type="text/markdown" href="index.md">\n</head>'))
+  (dest/'index.md').write_text('\n'.join(lines)+'\n')
+
  # Persistent, shareable static URL per person; no server-side routing required.
  for p in people:
-  dest=OUT/'people'/p['id'];dest.mkdir(parents=True)
-  template=(BASE/'site/index.html').read_text()
-  (dest/'index.html').write_text(template.replace('<title>Voloshcha | Волоща</title>',f'<title>{escape(p["display_name"])} | Волоща</title>'))
- for key,table in [('people',people),('events',events),('observations',obs),('relationships',edges),('records',records),('fields',fields)]:
+  dest=OUT/'people'/p['id']
+  lines=[f"# {p['display_name']}",f"UUID: {p['id']} · Status: {p['status']}",'','## Names']
+  lines.extend(f"- {n['name']} ({n['kind']}; {n['verification']})" for n in p['names'])
+  lines+=['','## Events']
+  for o in sorted(byperson[p['id']],key=lambda o:evmap[o['event_id']]['date_normalized']):
+   e=evmap[o['event_id']];lines.append(event_line(e)+f" · role: {o['role']} · as written: {o['name_as_written']}")
+  lines+=['','## Relationships']
+  for r in edges:
+   if p['id'] not in (r['subject_person_id'],r['object_person_id']): continue
+   other=r['object_person_id'] if r['subject_person_id']==p['id'] else r['subject_person_id'];record=recmap[r['record_id']]
+   direction='outgoing' if r['subject_person_id']==p['id'] else 'incoming'
+   lines.append(f"- {direction}: {r['predicate']} [{pmap[other]['display_name']}](/people/{other}/index.md) ({r['status']}); [source]({record['citation']})")
+  write_profile(dest,p['display_name'],lines)
+ for h in houses:
+  title='House number '+h['number_literal']
+  lines=[f"# {title}",f"UUID: {h['id']}",f"Recorded locality scope: {h['locality_scope']}",f"Numbering era: {h['numbering_era']}",'','Provisional grouping of recorded number observations; not proof of shared physical building, household, or continuous residence.','','## Recorded events']
+  for o in sorted(byhouse[h['id']],key=lambda o:evmap[o['event_id']]['date_normalized']):
+   e=evmap[o['event_id']];lines.append(event_line(e))
+   for participant in byevent[e['id']]:
+    pid=participant['person_id'];lines.append(f"  - [{pmap[pid]['display_name']}](/people/{pid}/index.md): {participant['role']}")
+  write_profile(OUT/'houses'/h['id'],title,lines)
+ for key,table in [('people',people),('events',events),('observations',obs),('relationships',edges),('records',records),('fields',fields),('houses',houses),('house_observations',house_obs)]:
   flat=[{k:json.dumps(v,ensure_ascii=False) if isinstance(v,(dict,list)) else v for k,v in r.items()} for r in table]
   if flat:
    with (OUT/f'{key}.csv').open('w',newline='') as f:
