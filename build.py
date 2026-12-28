@@ -18,6 +18,10 @@ def main():
  obs=[o for o in rows("SELECT o.*,ep.event_id FROM observation o JOIN event_participation ep ON ep.observation_id=o.id") if o['event_id'] in eid]
  pids={o['person_id'] for o in obs}
  people=[p for p in rows("SELECT id,status,redirected_to FROM person") if p['id'] in pids]
+ redirects={p['id']:p['redirected_to'] for p in rows("SELECT id,redirected_to FROM person WHERE status='redirected'") if p['redirected_to'] in pids}
+ decisions=[d for d in rows("SELECT id,source_observation_id,candidate_person_id,disposition,reason FROM identity_decision WHERE disposition='accepted'") if d['candidate_person_id'] in pids]
+ for d in decisions:
+  d['evidence']=[r['record_id'] for r in rows("SELECT decision_id,record_id FROM decision_evidence") if r['decision_id']==d['id'] and r['record_id'] in rids]
  names=[n for n in rows("SELECT person_id,name,script,kind,verification FROM name_form") if n['person_id'] in pids]
  records=[r for r in rows("SELECT r.id,r.record_type,r.exact_transcription,r.source_script,r.confidence,r.notes,p.canonical_url citation,p.locator page_locator,r.row_locator,s.archive_ref,s.title source_title FROM record r JOIN page p ON p.id=r.page_id JOIN source s ON s.id=p.source_id") if r['id'] in rids]
  fields=[f for f in rows("SELECT * FROM record_field") if f['record_id'] in rids]
@@ -48,7 +52,7 @@ def main():
  if OUT.exists():shutil.rmtree(OUT)
  OUT.mkdir()
  shutil.copytree(BASE/'site',OUT,dirs_exist_ok=True)
- dataset={'version':1,'people':people,'events':events,'observations':obs,'records':records,'relationships':edges,'fields':fields,'houses':houses,'house_observations':house_obs,'coverage':{'pages':len({e['page_id'] for e in events}),'records':len(records),'people':len(people),'events':len(events),'house_designations':len(houses),'house_number_observations':len(house_obs),'status':'Pilot / work in progress. Selected records; not a complete village transcription.'}}
+ dataset={'version':1,'people':people,'redirects':redirects,'identity_decisions':decisions,'events':events,'observations':obs,'records':records,'relationships':edges,'fields':fields,'houses':houses,'house_observations':house_obs,'coverage':{'pages':len({e['page_id'] for e in events}),'records':len(records),'people':len(people),'reconciled_people':sum(p['status']=='reconciled' for p in people),'merged_uuid_count':len(redirects),'events':len(events),'house_designations':len(houses),'house_number_observations':len(house_obs),'status':'Pilot / work in progress. Selected records; not a complete village transcription.'}}
  (OUT/'data.json').write_text(json.dumps(dataset,ensure_ascii=False,separators=(',',':')))
  (OUT/'coverage.json').write_text(json.dumps(dataset['coverage'],ensure_ascii=False,indent=2)+'\n')
  template=(BASE/'site/index.html').read_text()
@@ -71,6 +75,9 @@ def main():
   lines+=['','## Events']
   for o in sorted(byperson[p['id']],key=lambda o:evmap[o['event_id']]['date_normalized']):
    e=evmap[o['event_id']];lines.append(event_line(e)+f" · role: {o['role']} · as written: {o['name_as_written']}")
+  for decision in decisions:
+   if decision['candidate_person_id']==p['id']:
+    lines+=['','## Identity reconciliation',decision['reason']]+[f"- [{recmap[rid]['row_locator']}]({recmap[rid]['citation']})" for rid in decision['evidence']]
   lines+=['','## Relationships']
   for r in edges:
    if p['id'] not in (r['subject_person_id'],r['object_person_id']): continue
@@ -78,6 +85,12 @@ def main():
    direction='outgoing' if r['subject_person_id']==p['id'] else 'incoming'
    lines.append(f"- {direction}: {r['predicate']} [{pmap[other]['display_name']}](/people/{other}/index.md) ({r['status']}); [source]({record['citation']})")
   write_profile(dest,p['display_name'],lines)
+ for old,canonical in redirects.items():
+  dest=OUT/'people'/old
+  dest.mkdir(parents=True,exist_ok=True)
+  target=f'/people/{canonical}/'
+  (dest/'index.html').write_text(f'<!doctype html><meta charset="UTF-8"><meta http-equiv="refresh" content="0; url={target}"><link rel="canonical" href="{target}"><a href="{target}">Reconciled person profile</a>')
+  (dest/'index.md').write_text(f'# Reconciled identity\nUUID {old} redirects to [{canonical}]({target}index.md).\n')
  for h in houses:
   title='House number '+h['number_literal']
   lines=[f"# {title}",f"UUID: {h['id']}",f"Recorded locality scope: {h['locality_scope']}",f"Numbering era: {h['numbering_era']}",'','Provisional grouping of recorded number observations; not proof of shared physical building, household, or continuous residence.','','## Recorded events']
