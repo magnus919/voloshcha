@@ -7,6 +7,8 @@ URL='https://archium.tsdial.archives.gov.ua/file-viewer/138212'
 REF='TsDIAL 201/4a/953 — Voloshcha births 1808–1810 parallel register'
 TITLE='Woloszcza Greek Catholic parish parallel birth and baptism register'
 IMAGES={
+4374:('1012532','c4c207e1e7f6c5fcef6c8e9eb88a841ea9f7f0bdb642ab7d8f01b9ce1433d47b',16),
+4375:('1012557','d4e359c80a2bc4bd16c70d26301b596943c60e29192955e8aca78271a816eda6',8),
 4373:('1012508','98bd914cb189a4ad41d9b604b10b3c075d7986ddbb4ceac26a6e265deb87a6e3',17),
 4371:('1012432','a20c6b41d0b6efe16a3d1d2c1030c3aa589cdc6eaf62a254d6fa045aac3ef950',8),
 4372:('1012485','d0087c393cf6a48d1475215ecd35a69ee25b9d78a1a72d5bea5eb60530a47562',14),
@@ -62,5 +64,6 @@ if __name__=='__main__':
     with sqlite3.connect(BASE/'voloshcha.sqlite') as c:
         c.execute('PRAGMA foreign_keys=ON')
         for img in sorted(IMAGES):print(img,ingest(c,BASE/'comparisons'/f'tsdial-201-4a-953-births-img{img}.tsv',img))
+        c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(uid('page:4376'),uid('source'),'Image 4376',URL+'#file-1012486','b5f91d196d173b224535f6c84bcffcedad03893ccd00bb45cd7b72cde5943680','non_record',0,'Refilmed duplicate of image 4375, same birth rows and facing marriage title; not indexed again.'))
         assert not c.execute('PRAGMA foreign_key_check').fetchall()
         assert c.execute('PRAGMA integrity_check').fetchone()[0]=='ok'

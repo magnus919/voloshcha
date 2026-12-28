@@ -255,10 +255,10 @@ assert(priest1803.timeline.some(e=>e.event_type==='death'&&e.role==='father'&&e.
 console.log('1803–1804 visible births, cross-register life-event identity, priest-linked records and distinct namesakes passed.');
 
 const museumBirthRows=d.records.filter(r=>r.archive_ref==='Voloshcha school museum 2-22');
-assert.equal(museumBirthRows.length,135);
+assert.equal(museumBirthRows.length,167);
 const museumBirthEvents=d.events.filter(e=>museumBirthRows.some(r=>r.id===e.source_record_id));
-assert.equal(museumBirthEvents.filter(e=>e.event_type==='birth').length,135);
-assert.equal(museumBirthEvents.filter(e=>e.event_type==='baptism'&&e.date_normalized===null&&e.date_precision==='unknown').length,130);
+assert.equal(museumBirthEvents.filter(e=>e.event_type==='birth').length,167);
+assert.equal(museumBirthEvents.filter(e=>e.event_type==='baptism'&&e.date_normalized===null&&e.date_precision==='unknown').length,162);
 const onufrii1807=ix.profile('c0879be2-883f-57ce-989d-2652dfebbba9');
 assert(onufrii1807.timeline.some(e=>e.event_type==='birth'&&e.date_normalized==='1807-07-11'));
 assert(onufrii1807.timeline.some(e=>e.event_type==='baptism'&&e.date_normalized===null));
@@ -270,8 +270,8 @@ assert(!onufriiBlock.includes('1 BAPM\n2 DATE'));
 assert(museumBirthEvents.filter(e=>e.event_type==='baptism').every(e=>!e.house_number_original));
 console.log('Museum births with undated baptisms: complete source roles and no fabricated date or house in GEDCOM.');
 
-assert.equal(birthParallelRows.length,39);
-assert.equal(new Set(d.record_equivalence.filter(x=>birthParallelRows.some(r=>r.id===x.comparison_record_id)).map(x=>x.original_record_id)).size,38);
+assert.equal(birthParallelRows.length,63);
+assert.equal(new Set(d.record_equivalence.filter(x=>birthParallelRows.some(r=>r.id===x.comparison_record_id)).map(x=>x.original_record_id)).size,62);
 const eufimia1808=ix.profile('71645e22-565c-5312-ab21-9d7fc72533cd');
 assert(eufimia1808.timeline.some(e=>e.event_type==='birth'&&e.date_normalized==='1808-08-07'&&e.record.comparison_record_ids.length===1));
 assert(eufimia1808.timeline.some(e=>e.event_type==='death'&&e.date_normalized==='1809-02-11'));
@@ -302,3 +302,12 @@ assert.equal(new Set(bokataTwins.flatMap(e=>ix.roleRows.get(e.id).filter(o=>o.ro
 assert(bokataTwins.every(e=>!e.record_notes?.includes('unresolved')));
 assert(museumBirthEvents.some(e=>e.event_type==='baptism'&&e.date_normalized==='1810-01-05'));
 console.log('Conflicting twins kept separate; unresolved parallel citation available without invented equivalence.');
+
+const damian1810=ix.profile('a0a04a55-fed7-5516-bed7-fcd4433bc441');
+assert(damian1810.timeline.some(e=>e.event_type==='marriage'&&e.date_normalized==='1803-05-08'));
+assert(damian1810.timeline.some(e=>e.event_type==='birth'&&e.date_normalized==='1810-03-22'&&e.role==='father'));
+const twoBilinskiBirths=museumBirthEvents.filter(e=>e.event_type==='birth'&&e.house_number_original==='152'&&['1810-08-15','1810-10-12'].includes(e.date_normalized));
+assert.equal(twoBilinskiBirths.length,2);
+assert.equal(new Set(twoBilinskiBirths.flatMap(e=>ix.roleRows.get(e.id).filter(o=>o.role==='child').map(o=>o.person_id))).size,2);
+assert(twoBilinskiBirths.every(e=>ix.records.get(e.source_record_id).notes.includes('unusually short')));
+console.log('1810 marriage-to-birth family continuity and unresolved short birth interval verified.');
