@@ -84,6 +84,15 @@ with sync_playwright() as p:
  assert 'Дата не вказана' in page.locator('#person .timeline').inner_text()
  page.select_option('#language','en')
  print('Undated baptism correctly displayed in English/Ukrainian; birth and death dates intact.')
+ page.goto(url.rstrip('/')+'/people/1b957f12-2ac0-5f72-ad4d-de6c0ce4abc7/')
+ page.locator('#person .profile').wait_for()
+ assert '1809-02-26' in page.locator('#person .timeline').inner_text()
+ assert page.locator('#person .copy-record').count()>=1
+ copy=page.locator('#person .copy-record').first
+ copy.locator('summary').click()
+ assert 'Image 4372' in copy.inner_text()
+ assert copy.locator('a[target="_blank"]').get_attribute('href').endswith('#file-1012485')
+ print('Parallel baptism date and exact archival row link verified on person profile.')
  page.screenshot(path='/tmp/voloshcha-mobile-pilot.png')
  assert not errors,errors
  b.close()
