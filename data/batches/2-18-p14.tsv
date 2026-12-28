@@ -1,0 +1,22 @@
+row	date	date_literal	house	name	sex	age	cause	related_role	related_name	cyrillic	latin	related_cyrillic	related_latin	confidence	notes	locality	name_phrase
+left row 1	1793-11-27	27.	86	Theodorus	M	1		father	Damiani Tereczczak [?]	Федір Тершак	Fedir Tershak	Дам'ян Тершак	Damian Tershak	qualified	Month carried from preceding page; surname variant tentative.		Theodorus Damiani Tereczczak Filius
+left row 2	1793-12-06	6.	10	Theodorus Lew	M	40				Федір Лев	Fedir Lev			clear			Theodorus Lew
+left row 3	1793-12-06	Eod.	46	Magdalena	F	3		father	Joannis Lewa	Магдалина Лев	Mahdalyna Lev	Іван Лев	Ivan Lev	clear			Magdalena Joannis Lewa Filia
+left row 4	1793-12-13	13.	46	Pelagia	F	1		father	Joannis Lewa	Пелагія Лев	Pelahiia Lev	Іван Лев	Ivan Lev	qualified	Relation implied by genitive; possible sibling of preceding entry.		Pelagia Joannis Lewa
+left row 5	1793-12-23	23.	81	Theodorus Terszak	M	40				Федір Тершак	Fedir Tershak			clear			Theodorus Terszak
+left row 6	1793-12-24	24.	133	Anna	F	14		father	Stephani Pawluch	Анна Павлюх	Anna Pavliukh	Степан Павлюх	Stepan Pavliukh	clear			Anna Stephani Pawluch Filia
+left row 7	1793-12-24	Eod.	24	Andrzej	M	6		father	Andrzeja Krupacza	Андрій Крупач	Andrii Krupach	Андрій Крупач	Andrii Krupach	qualified	Polish phrasing; surname tentative.		Andrzej Andrzeja Krupacza syn
+left row 8	1793-12-24	Eod.	32	Anna	M	4		father	Andrzeja Lewa	Анна Лев	Anna Lev	Андрій Лев	Andrii Lev	uncertain	Original marks male column and appears to say syn, despite given name Anna; retain contradiction.		Anna Andrzeja Lewa syn
+left row 9	1793-12-26	26.	31	Joannes	M	1		father	Andrea Gwozdziak	Іван Гвоздзяк	Ivan Hvozdziak	Андрій Гвоздзяк	Andrii Hvozdziak	clear			Joannes Andrea Gwozdziak Filius
+left row 10	1793-12-26	Eod.	36	Anna	F	3		father	Joannis Hromianski [?]	Анна	Anna			uncertain	Surname reading tentative.		Anna Joannis Hromianski [?] Filia
+left row 11	1793-12-28	28.	24	Parascevia	F	2		father	Andrea Krupacz	Параскева Крупач	Paraskeva Krupach	Андрій Крупач	Andrii Krupach	clear	Potential same father as Andrzej, not merged.		Parascevia Andrea Krupacz Filia
+right row 1	1793-12-29	29.	133	Basilius	M	5		father	Stephani Pawluchow	Василь Павлюх	Vasyl Pavliukh	Степан Павлюх	Stepan Pavliukh	qualified	Month from preceding page; possible sibling of Anna h133.		Basilius Stephani Pawluchow Filius
+right row 2	1794-01-05	5.	36	Anastasia	F	33		spouse	Joannis Hromianski [?]	Анастасія	Anastasiia			uncertain	Surname tentative; possible connection to daughter Anna at same number.		Anastasia Joannis Hromianski [?] Consors
+right row 3	1794-01-09	9.	36	Marianna	F	3		father	Hromianski [?]	Маріанна	Marianna			uncertain	No clear given name for father.		Marianna Hromianski [?] Filia
+right row 4	1794-01-15	15.	35	Marianna	F	2		father	Nicolai Stecyszyn	Маріанна Стецишин	Marianna Stetsyshyn	Микола Стецишин	Mykola Stetsyshyn	qualified	Surname tentative.		Marianna Nicolai Stecyszyn Filia
+right row 5	1794-01-19	19.	120	Magdalena	F	3		father	Joannis Czayka	Магдалина Чайка	Mahdalyna Chaika	Іван Чайка	Ivan Chaika	clear			Magdalena Joannis Czayka Filia
+right row 6	1794-01-24	24.	99	Joannes Hruspis	M	83				Іван Груспіс	Ivan Hruspis			qualified	Surname tentative.		Joannes Hruspis
+right row 7	1794-01-30	30.	99	Sophia	F	3		mother	Marianny Tarudadychi [?]	Софія	Sofiia			uncertain	Genitive female name, relation implied; surname uncertain.		Sophia Marianny Tarudadychi [?]
+right row 8	1794-02-20	20	45	Euphrosina	F	26		spouse	Joannis Udiak	Єфросинія	Yefrosyniia	Іван Удяк	Ivan Udiak	clear			Euphrosina Joannis Udiak Consors
+right row 9	1794-03-10	10	1	Basilius	M	30		father	Laurentii Chrenik [?]	Василь	Vasyl			uncertain	Surname difficult.		Basilius Laurentii Chrenik [?] Filius
+right row 10	1794-03-16	16.	99	Simeon Hruszczak	M	29				Симеон Грущак	Symeon Hrushchak			qualified	Surname end tentative; age 29.		Simeon Hruszczak
