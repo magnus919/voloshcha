@@ -43,7 +43,7 @@ def main():
  if c.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='record_equivalence'").fetchone():
   comparisons=[r for r in rows('SELECT * FROM record_equivalence') if r['original_record_id'] in primary_rids]
   rids.update(r['comparison_record_id'] for r in comparisons)
-  rids.update(r['id'] for r in rows("SELECT r.id FROM record r JOIN page p ON p.id=r.page_id JOIN source s ON s.id=p.source_id WHERE r.record_type='death_copy' AND s.archive_ref='TsDIAL 201/4a/953 — Voloshcha deaths 1791–1800'"))
+  rids.update(r['id'] for r in rows("SELECT r.id FROM record r JOIN page p ON p.id=r.page_id JOIN source s ON s.id=p.source_id WHERE (r.record_type='death_copy' AND s.archive_ref='TsDIAL 201/4a/953 — Voloshcha deaths 1791–1800') OR (r.record_type='birth_parallel' AND EXISTS (SELECT 1 FROM record_field f WHERE f.record_id=r.id AND f.field_key='comparison_status' AND f.verification='uncertain'))"))
  
  obs=[o for o in rows("SELECT o.*,ep.event_id FROM observation o JOIN event_participation ep ON ep.observation_id=o.id") if o['event_id'] in eid]
  pids={o['person_id'] for o in obs}
