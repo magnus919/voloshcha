@@ -76,3 +76,8 @@ assert.equal(new Set(familyDeaths.map(e=>ix.roleRows.get(e.id).find(o=>o.role===
 assert(decadeDeaths.some(e=>e.date_normalized==='1809-07-15'&&e.house_number_original==='107'&&ix.roleRows.get(e.id).some(o=>o.age_literal==='99')));
 assert(decadeDeaths.some(e=>e.date_normalized==='1809-01-02'&&ix.records.get(e.source_record_id).fields.some(f=>f.field_key==='cause_of_death'&&f.value_as_written==='Epidemicus')));
 console.log('Complete 1800–1809 death coverage and reconciled household passed.');
+const priest=ix.profile('03be5042-3a29-558f-b776-5b0c8b1d6ab7');
+assert(priest.timeline.some(e=>e.role==='deceased'&&e.date_normalized==='1795-02-28'));
+assert(priest.timeline.filter(e=>e.role==='sponsor_spouse_reference').length>=7);
+assert(d.coverage.merged_uuid_count>=226);
+console.log('Full-corpus evidence-backed reconciliation preserves priest identity and source references.');
