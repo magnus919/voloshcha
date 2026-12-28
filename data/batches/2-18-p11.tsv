@@ -1,0 +1,22 @@
+row	date	date_literal	house	name	sex	age	cause	related_role	related_name	cyrillic	latin	related_cyrillic	related_latin	confidence	notes	locality	name_phrase
+left row 1	1790-09-26	26ta	112	Catharina	F	1	Ord	father	Joannis Necypor	Катерина Нечипор	Kateryna Nechypor	Іван Нечипор	Ivan Nechypor	clear	Copy img4314 confirms.		Catharina Joannis Necypor filia
+left row 2	1790-10-24	24.	8	Maria	F	1/2	dito	father	Jacobi Gwozdziak	Марія Гвоздзяк	Mariia Hvozdziak	Яків Гвоздзяк	Yakiv Hvozdziak	clear	Copy confirms.	e Maynicz	Maria Jacobi Gwozdziak filia e Maynicz
+left row 3	1790-11-07	7ma	18	Anna	F	29	dito	spouse	Joannis Stebelski	Анна	Anna	Іван Стебельський	Ivan Stebelskyi	clear	Copy confirms.	e Maynicz	Anna Joannis Stebelski uxor e Maynicz
+left row 4	1790-11-14	14.	23	Joannes	M	1	dito	father	Gregorii Szabalcio [?]	Іван	Ivan			uncertain	Copy confirms date/house; surname difficult.	e Maynicz	Joannes Gregorii Szabalcio [?] filius e Maynicz
+left row 5	1790-11-16	16.	50	Joannes	M	1/2	dito	father	Petri Tanczyn	Іван Танчин	Ivan Tanchyn	Петро Танчин	Petro Tanchyn	clear	Copy confirms.		Joannes Petri Tanczyn filius
+left row 6	1790-11-19	19.	21	Gregorius Kobylk [?]	M	67	dito			Григорій	Hryhorii			qualified	Copy confirms date, surname tentative.	e Maynicz	Gregorius Kobylk [?] e Maynicz
+left row 7	1790-12-19	19.	38	Fedko Lew	M	70	dito			Федько Лев	Fedko Lev			clear	Copy confirms.		Fedko Lew
+left row 8	1791-01-06	6ta	39	Stephanus	M	4	dito	father	Alexii Tanczyn	Степан Танчин	Stepan Tanchyn	Олексій Танчин	Oleksii Tanchyn	qualified	Relationship implied by genitive.		Stephanus Alexii Tanczyn
+left row 9	1791-01-20	20a	49	Magdalena	F	dierum 10	dito	father	Martini Fedenka	Магдалина Феденко	Mahdalyna Fedenko	Мартин Феденко	Martyn Fedenko	qualified	Relationship implied by genitive, age ten days.		Magdalena Martini Fedenka
+left row 10	1791-01-29	29	63	Paraxeda	F	2	dito	father	Theodori Kalimona	Параскева Каламон	Paraskeva Kalamon	Федір Каламон	Fedir Kalamon	qualified	Relationship implied by genitive.		Paraxeda Theodori Kalimona
+left row 11	1791-02-14	14ta	11	Bartholomeus	M	[?]	dito	father	Nicolai Stychko [?]	Варфоломій	Varfolomii			uncertain	Father surname and age hard to read; relationship implied.		Bartholomeus Nicolai Stychko [?]
+left row 12	1791-02-15	15ta		Jacobus	M	1	dito	father	Theodori Terszaka	Яків Тершак	Yakiv Tershak	Федір Тершак	Fedir Tershak	qualified	House blank; relationship implied.		Jacobus Theodori Terszaka
+left row 13	1791-02-18	18va	7	Joannes Gwozdziak	M	66	dito			Іван Гвоздзяк	Ivan Hvozdziak			qualified	Age reading 66; adjacent village.	e Maynicz	Joannes Gwozdziak e Maynicz
+right row 1	1791-03-01	1ma	23	Magdalena	F	20	Ord	father	Danielis Sahalcia [?]	Магдалина	Mahdalyna			uncertain	Surname uncertain, relationship implied.		Magdalena Danielis Sahalcia [?]
+right row 2	1791-03-10	10	17	Maria	F	30	dito	spouse	Gregorii Hudymy	Марія	Mariia	Григорій Гудима	Hryhorii Hudyma	qualified	Relationship inferred from genitive; no explicit uxor.	de Maynicz	Maria Greg. Hudymy de Maynicz
+right row 3	1791-03-11	11ma	53	Eva	F	1	dito	father	Alexii Terlecka	Єва Терлецька	Yeva Terletska	Олексій Терлецький	Oleksii Terletskyi	qualified	Relationship implied by genitive.		Eva Alexii Terlecka
+right row 4	1791-08-15	15.	119	Marianna	F	20	Ordinaria	spouse	Gregorii Necypor	Маріанна	Marianna	Григорій Нечипор	Hryhorii Nechypor	clear	Explicit consors.		Marianna Gregorii Necypor Consors
+right row 5	1791-10-22	22.	17	Dimetrius	M	1	Ordinaria	father	Gregorii Hudymy	Дмитро Гудима	Dmytro Hudyma	Григорій Гудима	Hryhorii Hudyma	clear	Exact filius; compare prior wife Maria, not merged.		Dimetrius Gregorii Hudymy filius
+right row 6	1791-10-28	28.	74	Joannes Kalimon	M	60	Ordinaria			Іван Каламон	Ivan Kalamon			clear			Joannes Kalimon
+right row 7	1791-11-16	16.	83	Theodorus	M	1	dito	father	Harazimi Czayka	Федір Чайка	Fedir Chaika	Гарасим Чайка	Harasym Chaika	qualified	Given name Harazimi tentative.		Theodorus Harazimi Czayka filius
+right row 8	1791-11-28	28.	29	Magdalena	F	1	dito	father	Theodori Gwozdziak	Магдалина Гвоздзяк	Mahdalyna Hvozdziak	Федір Гвоздзяк	Fedir Hvozdziak	qualified	Surname partly overlaps column border.		Magdalena Theodori Gwozdziak filia

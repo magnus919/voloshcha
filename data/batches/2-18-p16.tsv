@@ -1,0 +1,22 @@
+row	date	date_literal	house	name	sex	age	cause	related_role	related_name	cyrillic	latin	related_cyrillic	related_latin	confidence	notes	locality	name_phrase
+left row 1	1795-04-03	3a Aprilis 795		Anastasia	F	71	Ordinarius			Анастасія	Anastasiia			clear	Only given name recorded.		Anastasia
+left row 2	1795-05-09	9. Maji	2	Katharina	F	30	Ordinarius	related	Danieli Melkow	Катерина	Kateryna	Данило Мелко	Danylo Melko	qualified	Genitive name, relationship unspecified.		Katharina Danieli Melkow
+left row 3	1795-06-16	16 Junij		Elias	M	4	Bod [?]	father	Basilii Terszakow	Ілля Тершак	Illia Tershak	Василь Тершак	Vasyl Tershak	qualified	Cause abbreviation uncertain.		Elias filius Basilii Terszakow
+left row 4	1795-06-21	21 Do	44	Zacharius	M	17	ordinarius	father	Joannis Stebelski	Захар Стебельський	Zakhar Stebelskyi	Іван Стебельський	Ivan Stebelskyi	clear			Zacharius Joannis Stebelski filius
+left row 5	1795-06-21	Do		Maria	F	1/2	Bod [?]	father	Theodori Terszak	Марія Тершак	Mariia Tershak	Федір Тершак	Fedir Tershak	qualified	Cause abbreviation uncertain.		Maria Theodori Terszak Filia
+left row 6	1795-06-30	30 Do		Stephanus	M	1/2	dito	father	Danieli Melka	Степан Мелко	Stepan Melko	Данило Мелко	Danylo Melko	qualified	Relationship implied by genitive name.		Stephanus Danieli Melka
+left row 7	1795-07-04	4a Julij		Michaelus	M	3	dito	father	Alexandri Pawucki [?]	Михайло	Mykhailo			uncertain	Surname uncertain; father implied by genitive.		Michaelus Alexandri Pawucki [?]
+left row 8	1795-07-29	29 Do		Katharina	F	2 1/3	dito	father	Theodori Terszak	Катерина Тершак	Kateryna Tershak	Федір Тершак	Fedir Tershak	qualified	Relationship implied; age fraction tentative.		Katharina Theodori Terszak
+left row 9	1795-09-09	9 7bri		Teodorus	M	17	dito	father	Georgii Pinczak	Федір Пінчак	Fedir Pinchak	Юрій Пінчак	Yurii Pinchak	qualified	Relationship implied by genitive.		Teodorus Georgii Pinczak
+left row 10	1795-09-16	16 Do		Diomeda	M	mense 1	dito ordinarium	related	Olemini Fediuk [?]	Діомид	Diomyd			uncertain	Given name, related name and age unclear; relation not stated.		Diomeda Olemini Fediuk [?]
+left row 11	1795-09-17	17 Do	96	Fewronia	F	14	ordinarius	related	Luka Dunicz [?]	Февронія	Fevroniia			uncertain	Related name tentative; relationship not stated.		Fewronia Luka Dunicz [?]
+left row 12	1795-11-20	20 9bri	29	Anna	F	4	ordinarius	father	Jacobi Borat [?]	Анна	Anna			uncertain	Surname uncertain; relationship implied.		Anna Jacobi Borat [?]
+left row 13	1795-11-24	24 Do	79	Todor	M	4	ordinarius	father	Michaeli Pory [?]	Федір	Fedir			uncertain	Surname unclear; relationship implied.		Todorus Michaeli Pory [?]
+right row 1	1795-12-09	9 Xbri		Teodorus Zabat [?]	M	90	ordinarius			Федір	Fedir			uncertain	Surname clipped at column edge.		Teodorus Zabat [?]
+right row 2	1795-12-09	Do	62	Marja	F	49	ordinarius	related	Joannis Iwaczyn [?]	Марія	Mariia			uncertain	Related name tentative; relationship unspecified.		Marja Joannis Iwaczyn [?]
+right row 3	1796-02-07	Februarij 7	14	Eva	F	5	Bod [?]	father	Joannis Stebelski	Єва Стебельська	Yeva Stebelska	Іван Стебельський	Ivan Stebelskyi	qualified	Cause abbreviation uncertain.		Eva Filia Joannis Stebelski
+right row 4	1796-03-17	Martius 17	50	Magdalena	F	1	ordinaria	father	Petri Wiodackali [?]	Магдалина	Mahdalyna			uncertain	Father surname hard to read.		Magdalena Filia Petri Wiodackali [?]
+right row 5	1796-03-17	Do Martii 17	132	Joannes	M	1	ordinaria	father	Stanislai Sydorak	Іван Сидорак	Ivan Sydorak	Станіслав Сидорак	Stanislav Sydorak	clear			Joannes Filius Stanislai Sydorak
+right row 6	1796-03-25	Do 25	57	Nikolaus Pawluch	M	60	ordinaria			Микола Павлюх	Mykola Pavliukh			clear			Nikolaus Pawluch
+right row 7	1796-04-16	Aprili d16	50	Teodosia	F	57	ordinaria	related	Joanni Lew	Феодосія	Feodosiia	Іван Лев	Ivan Lev	qualified	Related name, role unspecified.		Teodosia Joanni Lew
+right row 8	1796-04-16	Do	92	Olena	F	1	ordinaria	father	Alexandri Pinczak	Олена Пінчак	Olena Pinchak	Олександр Пінчак	Oleksandr Pinchak	clear			Olena Filia Alexandri Pinczak

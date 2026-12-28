@@ -1,0 +1,19 @@
+row	date	date_literal	house	name	sex	age	cause	related_role	related_name	cyrillic	latin	related_cyrillic	related_latin	confidence	notes	locality	name_phrase
+left row 1	1791-12-14	14.	80	Anastasia	F	1	Ordinaria	father	Theodori Terszak	Анастасія Тершак	Anastasiia Tershak	Федір Тершак	Fedir Tershak	clear			Anastasia Theodori Terszak filia
+left row 2	1791-12-15	15.	85	Pantaleon Iwach	M	70	Ordinaria			Пантелеймон Івах	Panteleimon Ivakh			qualified	Surname tentative.		Pantaleon Iwach
+left row 3	1791-12-15	Eod.	136	Magdalena	F	1	dito	father	Alexii Hruszczak	Магдалина Грущак	Mahdalyna Hrushchak	Олексій Грущак	Oleksii Hrushchak	clear			Magdalena Alexii Hruszczak filia
+left row 4	1791-12-23	23.	112	Marta	F	1	dito	father	Joannis Necypor	Марта Нечипор	Marta Nechypor	Іван Нечипор	Ivan Nechypor	clear			Marta Joannis Necypor filia
+left row 5	1792-01-04	4	7	Joannes Gwozdiak	M	68	dito			Іван Гвоздзяк	Ivan Hvozdziak			clear	Adjacent village.	e Maynicz	Joannes Gwozdiak e Maynicz
+left row 6	1792-02-14	14	79	Theodosia	F	63	dito	spouse	Theodori Sary [?]	Феодосія	Feodosiia			uncertain	Husband surname uncertain.		Theodosia Theodori Sary [?] Consors
+left row 7	1792-02-18	18.	67	Anna	F	7	dito	father	Theodori Pawluch	Анна Павлюх	Anna Pavliukh	Федір Павлюх	Fedir Pavliukh	clear			Anna Theodori Pawluch filia
+left row 8	1792-02-21	21	17	Marianna	F	23	dito	spouse	Gregorii Hudyma	Маріанна	Marianna	Григорій Гудима	Hryhorii Hudyma	qualified	Possible connection to earlier Hudyma family, not merged.		Marianna Gregorii Hudyma uxor
+left row 9	1792-02-25	25	36	Anastasia	F	67	dito	spouse	Joannis Zabaturny [?]	Анастасія	Anastasiia			uncertain	Husband surname qualified, age appears 67.		Anastasia Joannis Zabaturny [?] uxor
+right row 1	1792-04-05	5.	58	Paulus	M	1		father	Gregorii Pawluch	Павло Павлюх	Pavlo Pavliukh	Григорій Павлюх	Hryhorii Pavliukh	clear			Paulus Gregorii Pawluch Filius
+right row 2	1792-04-06	6.	87	Marianna	F	76		spouse	Stanislai Fedenko	Маріанна	Marianna	Станіслав Феденко	Stanislav Fedenko	qualified	Spouse surname tentative.		Marianna Stanislai Fedenko Consors
+right row 3	1792-08-03	3.	61	Paulus	M	1		father	Joannis Necypor	Павло Нечипор	Pavlo Nechypor	Іван Нечипор	Ivan Nechypor	clear			Paulus Joannis Necypor Filius
+right row 4	1792-08-17	17.	153	Catharina	F	2		father	Joannis Necypor	Катерина Нечипор	Kateryna Nechypor	Іван Нечипор	Ivan Nechypor	clear			Catharina Joannis Necypor Filia
+right row 5	1792-09-26	26	26	Stephanus Terlecki	M	76				Степан Терлецький	Stepan Terletskyi			clear			Stephanus Terlecki
+right row 6	1792-10-16	16.	81	Marianna	F	63		spouse	Gregorii Terszak	Маріанна	Marianna	Григорій Тершак	Hryhorii Tershak	clear	Possible spouse of Gregorius died 1789 h81, not reconciled.		Marianna Gregorii Terszak Consors
+right row 7	1792-10-16	Eod.	32	Pelagia	F	1		father	Andrea Lew	Пелагія Лев	Pelahiia Lev	Андрій Лев	Andrii Lev	clear			Pelagia Andrea Lew Filia
+right row 8	1792-12-06	6	77	Gregorius Halkow	M	53				Григорій Гальків	Hryhorii Halkiv			qualified	Surname tentative.		Gregorius Halkow
+right row 9	1792-12-08	8.	33	Theodosia	F	66		spouse	Alexii Karwacki	Феодосія	Feodosiia	Олексій Карвацький	Oleksii Karvatskyi	qualified	Surname tentative.		Theodosia Alexii Karwacki Consors

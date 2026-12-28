@@ -1,0 +1,25 @@
+row	date	date_literal	house	name	sex	age	cause	related_role	related_name	cyrillic	latin	related_cyrillic	related_latin	confidence	notes	locality	name_phrase
+left row 1	1798-04-11	Aprili d11		Anna	F	4	ordinaria	father	Alexii Lanowy	Анна Ланова	Anna Lanova	Олексій Ланів	Oleksii Laniv	qualified	Entered out of date sequence after preceding page May.		Anna Filia Alexii Lanowy
+left row 2	1798-05-24	Majus d24	7	Annastasia	F	1	ordinaria	father	Bazili Gwozdiaka	Анастасія Гвоздзяк	Anastasiia Hvozdziak	Василь Гвоздзяк	Vasyl Hvozdziak	clear			Annastasia Bazili Gwozdiaka Filia
+left row 3	1798-06-09	Junius d9	35	Maria	F	30	ordinaria	spouse	Basilii Lew	Марія	Mariia	Василь Лев	Vasyl Lev	clear			Maria Basilii Lew Uxor
+left row 4	1798-07-13	Julius d13	10	Sophia	F	1	przypadek [?]	father	Nicolai Soyko [?]	Софія	Sofiia			uncertain	Father surname and cause reading tentative.		Sophia Nicolai Soyko [?] Filia
+left row 5	1798-07-22	22.	100	Feodorius	M	1	ordinaria	father	Hrihorij Hawrylkow [?]	Федір	Fedir			uncertain	Father surname uncertain.		Feodorius Hrihorij Hawrylkow [?] Filius
+left row 6	1798-08-14	Augustus d14	107	Anna	F	1/2	ordinaria	father	Ignatii Necypor	Анна Нечипор	Anna Nechypor	Ігнатій Нечипор	Ihnatii Nechypor	clear			Anna Ignatii Necypor Filia
+left row 7	1798-09-16	September d16	70	Fevronia	F	1/2	ordinaria	father	Bazilii Hawrylkow	Февронія Гаврилко	Fevroniia Havrylko	Василь Гаврилко	Vasyl Havrylko	qualified	Father surname tentative.		Fevronia Bazilii Hawrylkow Filia
+left row 8	1798-10-22	October d22	41	Onofri	M	1/2	ordinaria	father	Joanni Stebelski	Онуфрій Стебельський	Onufrii Stebelskyi	Іван Стебельський	Ivan Stebelskyi	qualified	Relation implied by genitive.		Onofri Joanni Stebelski
+left row 9	1798-11-13	13 9bris	85	Hryni	M	2/3 Mens	ordinaria	father	Tymoftey Harasimi Sidor [?]	Гринь	Hryn			uncertain	Additional patronymic words unclear, no assumption of identity.		Hryni Tymoftey Harasimi Sidor [?]
+left row 10	1798-12-22	22 10bris	47	Anna	F	45	ordinaria	spouse	Andrea Lew	Анна	Anna	Андрій Лев	Andrii Lev	qualified	Literal 10bris conventionally December; original month notation retained.		Anna Uxor Andrea Lew
+left row 11	1798	30 11bris	90	Xenia	F	25	ordinaria	spouse	Ignatii Nieczypor	Ксенія	Kseniia	Ігнатій Нечипор	Ihnatii Nechypor	uncertain	Literal 11bris is anomalous after 10bris; month unresolved, year retained.		Xenia Uxor Ignatii Nieczypor
+left row 12	1799-02-11	11 Februarii 1799	93	Anna	F	14	ordinaria	father	Teodori Terszak	Анна Тершак	Anna Tershak	Федір Тершак	Fedir Tershak	clear			Anna Filia Teodori Terszak
+right row 1	1799-02-26	26ma Februarii	78	Stefan	M	7 Monats	ordinaria	father	Joanni Pawluch	Степан Павлюх	Stepan Pavliukh	Іван Павлюх	Ivan Pavliukh	clear			Stefan filius Joanni Pawluch
+right row 2	1799-03-12	12 Martii	67	Parascevia	F	1	ordinaria	father	Joanni Kalimow	Параскева Каламон	Paraskeva Kalamon	Іван Каламон	Ivan Kalamon	qualified	Surname tentative.		Parascevia Filia Joanni Kalimow
+right row 3	1799-03-23	23 Martii	67	Fedory	M	2	ordinaria	father	Stephani Kowalow	Федір Коваль	Fedir Koval	Степан Коваль	Stepan Koval	clear			Fedory Stephani Kowalow Filius
+right row 4	1799-03-24	24 d[?]	114	Anna	F	3 Monats	ordinaria	mother	Matki Chrinni [?]	Анна	Anna			uncertain	Polish term matki, mother; name uncertain.		Anna Matki Chrinni [?] Filia
+right row 5	1799-04-02	2da Aprilis	99	Semeon	M	3	ordinaria	mother	Katarzyna [surname unclear]	Симеон	Symeon	Катерина	Kateryna	qualified	Mother surname unclear.		Semeon Filius Katarzyna [surname unclear]
+right row 6	1799-04-03	3a Kwietnia	76	Theodosya	F	2	ordinaria	father	Alexii Lanowy	Феодосія Ланова	Feodosiia Lanova	Олексій Ланів	Oleksii Laniv	qualified	Polish month; surname tentative.		Theodosya Filia Alexii Lanowy
+right row 7	1799-04-05	5a Kwietnia	80	Andrej	M	7	ordinaria	father	Michaelya Necypor	Андрій Нечипор	Andrii Nechypor	Михайло Нечипор	Mykhailo Nechypor	clear			Andrej Filius Michaelya Necypor
+right row 8	1799-04-08	8a Aprilis	17	Maria	M	5 Monats	ordinaria	father	Jacobi Hruszczak	Марія Грущак	Mariia Hrushchak	Яків Грущак	Yakiv Hrushchak	uncertain	Original sex mark appears in male column despite explicit Filia; preserve inconsistency.		Maria Filia Jacobi Hruszczak
+right row 9	1799-04-17	17 Aprilis	2	Anastasia	F	2	ordinaria	father	Theodori Gwozdiak	Анастасія Гвоздзяк	Anastasiia Hvozdziak	Федір Гвоздзяк	Fedir Hvozdziak	clear			Anastasia Filia Theodori Gwozdiak
+right row 10	1799-04-17	17 Aprilis	112	Maria	F	2	ordinaria	father	Oleksy Dudycza	Марія Дудич	Mariia Dudych	Олексій Дудич	Oleksii Dudych	qualified	Polish term corka, daughter.		Maria Corka Oleksy Dudycza
+right row 11	1799-04-18	18 Aprilis	59	Sophia Hruszczaczka	F	65	ordinaria			Софія Грущачка	Sofiia Hrushchachka			qualified	Surname feminine form, maiden surname not established.		Sophia Hruszczaczka
+right row 12	1799-05-03	3 Maj	41	Anastasia	F	1	ordinaria	father	Joanni Stebelski	Анастасія Стебельська	Anastasiia Stebelska	Іван Стебельський	Ivan Stebelskyi	qualified	First digit of house obscured.		Anastasia Filia Joanni Stebelski

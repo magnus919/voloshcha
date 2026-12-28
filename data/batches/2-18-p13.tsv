@@ -1,0 +1,18 @@
+row	date	date_literal	house	name	sex	age	cause	related_role	related_name	cyrillic	latin	related_cyrillic	related_latin	confidence	notes	locality	name_phrase
+left row 1	1792-12-24	Ejusd 24	30	Anna	F	76		spouse	Jacobi Lew	Анна	Anna	Яків Лев	Yakiv Lev	clear	Month carried from preceding page December.		Anna Jacobi Lew Consors
+left row 2	1793-01-16	16	62	Joannes	M	2		father	Alexii Necypor	Іван Нечипор	Ivan Nechypor	Олексій Нечипор	Oleksii Nechypor	clear			Joannes Alexii Necypor Filius
+left row 3	1793-01-17	17.	100	Joannes	M	15		father	Joannis Bilinski	Іван Білінський	Ivan Bilinskyi	Іван Білінський	Ivan Bilinskyi	clear			Joannes Joannis Bilinski Filius
+left row 4	1793-02-02	2.	38	Paulus Woytow	M	33				Павло Войтів	Pavlo Voitiv			clear			Paulus Woytow
+left row 5	1793-03-16	16.	33	Parascevia	F	66		spouse	Joannis Parczak	Параскева	Paraskeva	Іван Парчак	Ivan Parchak	qualified	Spouse surname tentative.		Parascevia Joannis Parczak Consors
+left row 6	1793-03-25	25	23	Barbara	F	24		spouse	Danielis Szabalio	Варвара	Varvara	Данило Шабалій	Danylo Shabalii	qualified	Spouse surname tentative.		Barbara Danielis Szabalio Consors
+left row 7	1793-03-28	28.	100	Pantaleon Bilinski	M	24				Пантелеймон Білінський	Panteleimon Bilinskyi			clear			Pantaleon Bilinski
+left row 8	1793-04-22	22	89	Thimotheus Udiak	M	66				Тимофій Удяк	Tymofii Udiak			qualified	Surname tentative.		Thimotheus Udiak
+right row 1	1793-06-12	12	21	Eva	F	53		spouse	Basilii Hawrylko	Єва	Yeva	Василь Гаврилко	Vasyl Havrylko	qualified	Spouse surname tentative.		Eva Basilii Hawrylko Consors
+right row 2	1793-06-16	16.	86	Catharina	F	1		father	Damiani Terszak	Катерина Тершак	Kateryna Tershak	Дам'ян Тершак	Damian Tershak	clear			Catharina Damiani Terszak Filia
+right row 3	1793-06-30	30.	23	Theodorus	M	1		father	Danielis Szabalio	Федір Шабалій	Fedir Shabalii	Данило Шабалій	Danylo Shabalii	qualified	Surname tentative, possible same household as Barbara above.		Theodorus Danielis Szabalio Filius
+right row 4	1793-08-28	28	11	Joannes	M	4		father	Michaelis Stoyko	Іван Стойко	Ivan Stoiko	Михайло Стойко	Mykhailo Stoiko	clear			Joannes Michaelis Stoyko Filius
+right row 5	1793-09-01	1.	67	Joannes	M	4		father	Joannis Pawluch	Іван Павлюх	Ivan Pavliukh	Іван Павлюх	Ivan Pavliukh	clear			Joannes Joannis Pawluch Filius
+right row 6	1793-09-08	8.	67	Jacobus	M	1		father	Joannis Pawluchow	Яків Павлюх	Yakiv Pavliukh	Іван Павлюх	Ivan Pavliukh	clear	Potential shared father with preceding record, not reconciled.		Jacobus Joannis Pawluchow Filius
+right row 7	1793-11-13	13.	87	Anastasia	F	1		father	Stephani Fedenki	Анастасія Феденко	Anastasiia Fedenko	Степан Феденко	Stepan Fedenko	qualified	Date appears 13; surname inflected.		Anastasia Stephani Fedenki Filia
+right row 8	1793-11-19	19.	52	Anna	F	2		father	Theodori Kopaczyk	Анна Копачик	Anna Kopachyk	Федір Копачик	Fedir Kopachyk	clear			Anna Theodori Kopaczyk Filia
+right row 9	1793-11-16	16.	153	Basilius	M	2		father	Petri Iwacha	Василь Івах	Vasyl Ivakh	Петро Івах	Petro Ivakh	qualified	Original order after Nov19, date 16 appears as written.		Basilius Petri Iwacha Filius

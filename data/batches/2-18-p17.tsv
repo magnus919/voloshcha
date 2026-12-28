@@ -1,0 +1,20 @@
+row	date	date_literal	house	name	sex	age	cause	related_role	related_name	cyrillic	latin	related_cyrillic	related_latin	confidence	notes	locality	name_phrase
+left row 1	1796-04-15	Aprili 15	74	Maria	F	1	ordinaria	father	Teodori Terszak	Марія Тершак	Mariia Tershak	Федір Тершак	Fedir Tershak	clear			Maria Filia Teodori Terszak
+left row 2	1796-04-16	Do 16	78	Joannes	M	3	ordinaria	father	Michaelis Nieczypor	Іван Нечипор	Ivan Nechypor	Михайло Нечипор	Mykhailo Nechypor	clear			Joannes Filius Michaelis Nieczypor
+left row 3	1796-04-26	Do 26	69	Catharina	F	4	dito	father	Theodori Terszak	Катерина Тершак	Kateryna Tershak	Федір Тершак	Fedir Tershak	clear			Catharina Filia Theodori Terszak
+left row 4	1796-06-06	6a Junij	26	Simeon	M	12	dito	father	Joannis Zelck [?]	Симеон	Symeon			uncertain	Surname tentative.		Simeon Filius Joannis Zelck [?]
+left row 5	1796-06-12	12a Do	58	Mykita	M	17	dito	mother	Vidua Joanna Kowal	Микита Коваль	Mykyta Koval	Йоанна Коваль	Yoanna Koval	qualified	Source explicitly son of widow Joanna Kowal.		Mykita filius Vidua Joanna Kowal
+left row 6	1796-07-04	4 Julij	4	Catharina	F	8	dito	father	Jacobi Steciak	Катерина Стецяк	Kateryna Stetsiak	Яків Стецяк	Yakiv Stetsiak	qualified	Surname tentative.		Catharina filia Jacobi Steciak
+left row 7	1796-07-20	20a Julij		Maria	F	1	dito	father	Theodori Lew	Марія Лев	Mariia Lev	Федір Лев	Fedir Lev	clear			Maria filia Theodori Lew
+left row 8	1796-09-03	3 7bri		Adamus	M	1	dito	father	Onufriusa Nieczypora	Адам Нечипор	Adam Nechypor	Онуфрій Нечипор	Onufrii Nechypor	clear			Adamus Filius Onufriusa Nieczypora
+left row 9	1796-10-11	11 8bri		Baska	F	53	dito	spouse	Andrej Hruspis [?]	Васка	Vaska			uncertain	Date and surname tentative.		Baska Uxor Andrej Hruspis [?]
+left row 10	1796-11-11	11 9bri	15	Feska	F	49	dito	related	Jan Masiak	Феська	Feska	Іван Масяк	Ivan Masiak	qualified	Relationship not explicit.		Feska Jan Masiak
+right row 1	1796-11-13	9bri 13		Katarzyna	F	60	ordinaria	related	Georgi Krawcow	Катерина	Kateryna	Юрій Кравців	Yurii Kravtsiv	qualified	Related name and role unspecified.		Katarzyna Georgi Krawcow
+right row 2	1796-11-14	Do 9bri d14		Hasia	F	2	ordinaria	father	Andrej Krupacz	Гасія Крупач	Hasiia Krupach	Андрій Крупач	Andrii Krupach	clear			Hasia Filia Andrej Krupacz
+right row 3	1796-12-17	Xbri 17		Nikolaus	M	2	dito	father	Joanni Wozow [?]	Микола	Mykola			uncertain	Surname unclear.		Nikolaus Filius Joanni Wozow [?]
+right row 4	1796-12-18	Do Xbri 18		Joanis Satermostenski [?]	M	63	dito			Іван	Ivan			uncertain	Surname uncertain.		Joanis Satermostenski [?]
+right row 5	1796-12-25	Do Xbri 25		Josefka	F	50	dito ordinaria	spouse	Joanni Bodnyk	Йосефка	Josefka	Іван Бодник	Ivan Bodnyk	qualified	Age and given name tentative.		Josefka Joanni Bodnyk Uxor
+right row 6	1796-12	Do Xbri		Bazylius	M	1	ordinaria	father	Mykita Terszak	Василь Тершак	Vasyl Tershak	Микита Тершак	Mykyta Tershak	qualified	No day repeated.		Bazylius Filius Mykita Terszak
+right row 7	1796-12	Do Xbri		Teodorus Hudyma	M	61	ordinaria			Федір Гудима	Fedir Hudyma			qualified	No day repeated.		Teodorus Hudyma
+right row 8	1797-02-16	Februarij d16		Teodosia	F	71	ordinaria	spouse	Petri Lew	Феодосія	Feodosiia	Петро Лев	Petro Lev	clear			Teodosia Uxor Petri Lew
+right row 9	1797-03-23	Martius d23		Katcharina	F	55	ordinaria	related	Lesia Rewucki	Катерина	Kateryna	Лесь Ревуцький	Les Revutskyi	qualified	Related name tentative, relation unspecified.		Katcharina Lesia Rewucki

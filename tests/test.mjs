@@ -13,6 +13,7 @@ assert(ix.neighborhood(f.id,2).people.length>=7);
 assert(gedcom(d,f.id).includes('1 UID '+f.id));assert(gedcom(d).includes('0 TRLR'));
 const deaths=d.events.filter(e=>e.event_type==='death'&&e.date_normalized>='1785-01-01'&&e.date_normalized<='1789-12-31');
 assert.equal(deaths.length,74);
+assert.equal(d.events.filter(e=>e.event_type==='death'&&e.date_normalized.slice(0,4)>='1790'&&e.date_normalized.slice(0,4)<='1799').length,208);
 assert(deaths.some(e=>e.locality_original==='de Maynicz'));
 assert(deaths.some(e=>ix.records.get(e.source_record_id).fields.some(f=>f.field_key==='comparison_source')));
 assert(!gedcom(d).includes('2 PLAC null'));

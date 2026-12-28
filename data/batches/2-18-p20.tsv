@@ -1,0 +1,10 @@
+row	date	date_literal	house	name	sex	age	cause	related_role	related_name	cyrillic	latin	related_cyrillic	related_latin	confidence	notes	locality	name_phrase
+left row 1	1799-05-15	15 Maj	76	Pelagia	F	18	ordinaria	father	Alexii Lanowy	Пелагія Ланова	Pelahiia Lanova	Олексій Ланів	Oleksii Laniv	qualified	Surname tentative.		Pelagia Filia Alexii Lanowy
+left row 2	1799-06-09	9na Junij	108	Hrynk[o] Paranczyn [?]	M	69	ordinaria			Гринь	Hryn			uncertain	Surname unclear.		Hrynko Paranczyn [?]
+left row 3	1799-07-18	18 Julij	81	Joannes	M	18	ordinaria	father	Nykity Terszak	Іван Тершак	Ivan Tershak	Микита Тершак	Mykyta Tershak	clear			Joannes Filius Nykity Terszak
+left row 4	1799-07-27	27 Julij	6	Kozma Lew	M	20	ordinaria			Кузьма Лев	Kuzma Lev			clear			Kozma Lew
+left row 5	1799-08-06	6ta Augusti	58	Maria	F	1/3 Mens	ordinaria	father	Luca Pawluch	Марія Павлюх	Mariia Pavliukh	Лука Павлюх	Luka Pavliukh	qualified	Original religion columns have both a tick and cross; Catholic assumed entry mark.		Maria Filia Luka Pawluch
+left row 6	1799-08-17	17 Aug	46	Joan Lew	M	56	ordinaria			Іван Лев	Ivan Lev			clear			Joan Lew
+left row 7	1799-09-05	5ta 7bris		Nykolay Gwozdiak	M	67	ordinaria			Микола Гвоздзяк	Mykola Hvozdziak			clear			Nykolay Gwozdiak
+left row 8	1799-10-10	10 8bris	14	Parascevia	F	21	ordinaria	spouse	Eliae Dorokin [?]	Параскева	Paraskeva			uncertain	Spouse surname uncertain.		Parascevia Uxor Eliae Dorokin [?]
+left row 9	1799-10-26	26 8bris		Matey	M	2	ordinaria	father	Joanni Fedenkow	Матвій Феденко	Matvii Fedenko	Іван Феденко	Ivan Fedenko	clear			Matey Filius Joanni Fedenkow

@@ -21,7 +21,7 @@ node tests/test.mjs
 python3 -m http.server --directory dist 8000
 ```
 
-For browser checks install Playwright; on Mac use `python3 tests/browser.py` (uses installed Chrome, enables WebMCP preview only for the isolated browser test). The first complete decade of the museum death register (1785–1789) contains 74 entries across PDF pages 6–9, including explicit references to neighboring villages. Source observations plus the selected demonstration births and marriage yield 129 provisional or reconstructed people. This is not a count of unique reconciled historical persons. Page coverage is incomplete; numbers are generated from the database, not hard-coded on the website.
+For browser checks install Playwright; on Mac use `python3 tests/browser.py` (uses installed Chrome, enables WebMCP preview only for the isolated browser test). The museum death register is indexed from its first surviving entries in 1785 through 1799 (282 death entries across PDF pages 6–20, with page 20 partial at the 1800 boundary). Explicit neighboring village references are preserved. Counts in the generated coverage report include provisional identities, not necessarily unique reconciled people. Page coverage is incomplete; numbers are generated from the database, not hard-coded on the website.
 
 ## Contributing a source batch
 
