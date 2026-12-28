@@ -88,3 +88,8 @@ assert(h35.timeline.filter(e=>e.role==='father'&&e.event_type==='birth').length>
 assert.equal(ix.profile('f7f13008-4856-5059-936f-84562da453c2').id,'7b9515ee-f738-545d-bbd8-8c12664dc30e');
 assert.equal(new Set(['3e788576-5887-513f-8229-7e9d8ee5f050','7b9515ee-f738-545d-bbd8-8c12664dc30e','e4a1291d-1af8-5dcd-a13b-2ef3da8a6fdb','d694cab7-616c-59e3-9b8d-4a2971549007','e2f686f9-d32d-5a06-be0e-e2976dd9efb4'].map(id=>ix.profile(id).id)).size,5);
 console.log('Andrii Nechypor: five distinct profiles retained after evidence review.');
+const mayTwins=d.events.filter(e=>e.event_type==='birth'&&e.house_number_original==='94'&&['1793-05-11','1793-05-12'].includes(e.date_normalized));
+assert.equal(mayTwins.length,2);
+for(const role of ['father','mother'])assert.equal(new Set(mayTwins.map(e=>ix.roleRows.get(e.id).find(o=>o.role===role).person_id)).size,1);
+assert.equal(new Set(mayTwins.map(e=>ix.roleRows.get(e.id).find(o=>o.role==='child').person_id)).size,2);
+console.log('1793 twins remain separate children with the same parent identities.');

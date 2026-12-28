@@ -17,6 +17,8 @@ IMAGES={
 4321:('1012576','4fb5fd2930e0e1e5c1472fa9de9fe2c1a335740e9e633c6f49e9abc2a05c23e9',28),
 4322:('1012529','17526806e53a071dc122d77418c40686a5cea9896a7f961b12813777642b2503',34),
 4328:('1012467','d6eb64458253eec337a7e54e0fb035d06999cbd7aa2378f1e057f3a8ba712f21',17),
+4331:('1012520','d1640254d58a1d9f99cb1cd137c620d4edd445b67bd5f13f1794f443b9ff340d',35),
+4330:('1012445','d4efb224ce0ded0e4afc15ac3eddf8ed640440170178f3f3d9bbfcbfcaafee2e',34),
 4329:('1012518','e8de8b161375420db592a7bc863bf133a5c243dc8cc1b5fcc7cc1ea99f0994a2',32),
 4323:('1012577','4a029904b63d596d406678cd5e3bb3aa15ddf42ae5f94e496516f809e62bef06',21),
 }
@@ -71,7 +73,7 @@ given('Захар','Zakhar','M','Zacharia')
 given('Войцех','Voitsekh','M','Woiciech')
 given('Альберт','Albert','M','Alberto','Alberti')
 given('Борис','Borys','M','Borys')
-given('Пантелеймон','Panteleimon','M','Pantelemon','Panteleimon')
+given('Пантелеймон','Panteleimon','M','Pantelemon','Panteleimon','Pantaleon','Pantaleonis')
 given('Анна','Anna','F','Anna','Annka','Anka')
 given('Марія','Mariia','F','Maria','Mari','Mar')
 given('Маріанна','Marianna','F','Marianna','Marian­na')
