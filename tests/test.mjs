@@ -252,3 +252,19 @@ assert(priest1803.timeline.some(e=>e.event_type==='baptism'&&e.role==='godfather
 assert(priest1803.timeline.some(e=>e.event_type==='birth'&&e.role==='father'&&e.date_normalized==='1803-11-21'));
 assert(priest1803.timeline.some(e=>e.event_type==='death'&&e.role==='father'&&e.date_normalized==='1806-12-19'));
 console.log('1803–1804 visible births, cross-register life-event identity, priest-linked records and distinct namesakes passed.');
+
+const museumBirthRows=d.records.filter(r=>r.archive_ref==='Voloshcha school museum 2-22');
+assert.equal(museumBirthRows.length,55);
+const museumBirthEvents=d.events.filter(e=>museumBirthRows.some(r=>r.id===e.source_record_id));
+assert.equal(museumBirthEvents.filter(e=>e.event_type==='birth').length,55);
+assert.equal(museumBirthEvents.filter(e=>e.event_type==='baptism'&&e.date_normalized===null&&e.date_precision==='unknown').length,55);
+const onufrii1807=ix.profile('c0879be2-883f-57ce-989d-2652dfebbba9');
+assert(onufrii1807.timeline.some(e=>e.event_type==='birth'&&e.date_normalized==='1807-07-11'));
+assert(onufrii1807.timeline.some(e=>e.event_type==='baptism'&&e.date_normalized===null));
+assert(onufrii1807.timeline.some(e=>e.event_type==='death'&&e.date_normalized==='1807-08-10'));
+const onufriiGed=gedcom(d,onufrii1807.id);
+const onufriiBlock=onufriiGed.split(/\n0 @I\d+@ INDI\n/).find(x=>x.includes('1 UID '+onufrii1807.id));
+assert(onufriiBlock.match(/1 BAPM\n2 (?:PLAC|SOUR)/));
+assert(!onufriiBlock.includes('1 BAPM\n2 DATE'));
+assert(museumBirthEvents.filter(e=>e.event_type==='baptism').every(e=>!e.house_number_original));
+console.log('Museum births with undated baptisms: complete source roles and no fabricated date or house in GEDCOM.');

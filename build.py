@@ -34,7 +34,9 @@ def main():
  assert not c.execute("PRAGMA foreign_key_check").fetchall()
  def rows(q):return [dict(r) for r in c.execute(q)]
  # Only curated historical source material 1900 and earlier. Do not ship the working DB.
- events=rows("SELECT e.*,r.page_id,r.row_locator,r.confidence,r.notes record_notes,p.canonical_url citation,s.archive_ref,s.title source_title FROM event e JOIN record r ON r.id=e.source_record_id JOIN page p ON p.id=r.page_id JOIN source s ON s.id=p.source_id WHERE substr(e.date_normalized,1,4) BETWEEN '1500' AND '1900'")
+ events=rows("SELECT e.*,r.page_id,r.row_locator,r.confidence,r.notes record_notes,p.canonical_url citation,s.archive_ref,s.title source_title FROM event e JOIN record r ON r.id=e.source_record_id JOIN page p ON p.id=r.page_id JOIN source s ON s.id=p.source_id WHERE substr(e.date_normalized,1,4) BETWEEN '1500' AND '1900' OR (e.date_normalized IS NULL AND EXISTS (SELECT 1 FROM event dated WHERE dated.source_record_id=e.source_record_id AND substr(dated.date_normalized,1,4) BETWEEN '1500' AND '1900'))")
+ dated_by_record={e['source_record_id']:e['date_normalized'] for e in events if e['event_type']=='birth' and e['date_normalized']}
+ for e in events:e['sort_date']=e['date_normalized'] or dated_by_record.get(e['source_record_id'],'')
  eid={e['id'] for e in events}; primary_rids={e['source_record_id'] for e in events}; rids=set(primary_rids)
  # Curated historical copy rows are independently source-addressable but have no second event.
  comparisons=[]
@@ -86,7 +88,7 @@ def main():
  for o in house_obs: byhouse[o['designation_id']].append(o)
  for f in fields: byrecord[f['record_id']].append(f)
  for p in people:
-  p['dates']=sorted({evmap[o['event_id']]['date_normalized'] for o in byperson[p['id']]})
+  p['dates']=sorted({evmap[o['event_id']]['date_normalized'] for o in byperson[p['id']] if evmap[o['event_id']]['date_normalized']})
  for h in houses: h['observation_count']=len(byhouse[h['id']])
 
  assert len({p['id'] for p in people})==len(people)
@@ -104,11 +106,11 @@ def main():
   primary=f"[{r['archive_ref']}; {r['source_title']}; {r['page_locator']}; {r['row_locator']}]({r['citation']})"
   copies=[]
   for rid in r['comparison_record_ids']:
-   cr=recmap[rid];copies.append(('parallel register: ' if cr['record_type']=='death_parallel' else 'certified copy: ')+f"[{cr['archive_ref']}; {cr['page_locator']}; {cr['row_locator']}]({cr['citation']})")
+   cr=recmap[rid];copies.append(('parallel register: ' if cr['record_type'].endswith('_parallel') else 'certified copy: ')+f"[{cr['archive_ref']}; {cr['page_locator']}; {cr['row_locator']}]({cr['citation']})")
   return primary+(' · '+', '.join(copies) if copies else '')
  def event_line(e):
   location=', '.join(x for x in (e['locality_normalized'] or e['locality_original'], ('house '+e['house_number_original']) if e['house_number_original'] else None) if x)
-  return f"- {e['date_normalized']} · {e['event_type']} · {location or 'locality not stated'} · {citation(e)}"
+  return f"- {e['date_normalized'] or 'Date not recorded'} · {e['event_type']} · {location or 'locality not stated'} · {citation(e)}"
  def write_profile(dest,title,lines):
   dest.mkdir(parents=True,exist_ok=True)
   (dest/'index.html').write_text(template.replace('<title>Voloshcha | Волоща</title>',f'<title>{escape(title)} | Волоща</title>').replace('</head>','<link rel="alternate" type="text/markdown" href="index.md">\n</head>'))
@@ -120,7 +122,7 @@ def main():
   lines=[f"# {p['display_name']}",f"UUID: {p['id']} · Status: {p['status']}",'','## Names']
   lines.extend(f"- {n['name']} ({n['kind']}; {n['verification']})" for n in p['names'])
   lines+=['','## Events']
-  for o in sorted(byperson[p['id']],key=lambda o:evmap[o['event_id']]['date_normalized']):
+  for o in sorted(byperson[p['id']],key=lambda o:evmap[o['event_id']]['sort_date']):
    e=evmap[o['event_id']];lines.append(event_line(e)+f" · role: {o['role']} · as written: {o['name_as_written']}")
   for decision in decisions:
    if decision['resolved_person_id']==p['id']:
@@ -141,7 +143,7 @@ def main():
  for h in houses:
   title='House number '+h['number_literal']
   lines=[f"# {title}",f"UUID: {h['id']}",f"Recorded locality scope: {h['locality_scope']}",f"Numbering era: {h['numbering_era']}",'','Provisional grouping of recorded number observations; not proof of shared physical building, household, or continuous residence.','','## Recorded events']
-  for o in sorted(byhouse[h['id']],key=lambda o:evmap[o['event_id']]['date_normalized']):
+  for o in sorted(byhouse[h['id']],key=lambda o:evmap[o['event_id']]['sort_date']):
    e=evmap[o['event_id']];lines.append(event_line(e))
    for participant in byevent[e['id']]:
     pid=participant['person_id'];lines.append(f"  - [{pmap[pid]['display_name']}](/people/{pid}/index.md): {participant['role']}")
