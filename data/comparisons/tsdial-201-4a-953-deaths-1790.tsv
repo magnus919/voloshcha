@@ -1,0 +1,32 @@
+image	row	date_literal	normalized_date	house	name_phrase	sex	age	death_cause	locality_literal	notes
+4313	right row 13	Januarius 13tia	1790-01-13	61	Joannes Stephani Necypor filius	M	3	—		1790 heading
+4313	right row 14	Januarius 20ma	1790-01-20	61	Anastasia Elia[e?] Necypor Uxor	F	27	—		Husband given name appears Elias; retain genitive form.
+4313	right row 15	Januarius 25ta	1790-01-25	12	Eva Blazii Woitowicz Uxor	F	65	—		Surname reading qualified.
+4314	left row 1	Februarius 19na	1790-02-19	66	Maria Joannis Necypor filia	F	1	—		
+4314	left row 2	Februarius 27ma	1790-02-27	5	Martha Michaelis Hruszczak filia de Mainicz	F	10	—	de Mainicz	
+4314	left row 3	Martius 4ta	1790-03-04	91	Maria Andrea Muzow [?] uxor	F	25	—		Surname uncertain.
+4314	left row 4	Martius 8ma	1790-03-08	39	Catharina Alexii Tanczyn Uxor	F	30	—		
+4314	left row 5	Aprilis 1ma	1790-04-01	32	Eufemia Andrea Lewa filia	F	21	—		
+4314	left row 6	Aprilis 3tia [?]	1790-04	46	Helena Joannis Lewa filia	F	1	—		
+4314	left row 7	Majus 9na	1790-05-09	75	Maria Joannis Lanowego Theodori filia	F	10	—		Phrase unclear or redundant paternal names; do not assign identity.
+4314	left row 8	Majus 25ta	1790-05-25	6	Theodorus Hrusacki [?] de Mainicz	M	33	—	de Mainicz	Surname tentative.
+4314	left row 9	16ta	1790	75	Parascevia Theodori Lanio [?]	F	3	Ordinaria		16 appears after May25; month may actually be June, do not normalize day/month until original compared.
+4314	left row 10	Julius 2da	1790-07-02	15	Theodorus Joannis Hruszczak	M	1	dito		Paternal relationship implied, not explicitly filius.
+4314	left row 11	Julius 7ma	1790-07-07	61	Theodorus Joannis Necypor filius	M	4	dito		
+4314	left row 12	Julius 20ma	1790-07-20	98	Jacobus Jacobi Steciuk filius	M	1	dito		Surname tentative.
+4314	left row 13	Augustus 1ma	1790-08-01	7	Gabriel Gwozdiak	M	27	Aquis se submersit		
+4314	left row 14	Augustus 1ma	1790-08-01	78	Pellagia Joannis Bodnik filia	F	5	Ordinaria		Surname tentative.
+4314	left row 15	Augustus 18ma	1790-08-18	91	Bazylius	M		—		Only given name; age blank.
+4314	right row 1	Augustus 20ma	1790-08-20	86	Jacobus Bazylii Terszak filius	M	1	Ordinaria		
+4314	right row 2	Augustus 22da	1790-08-22	13	Anna Jacobi Rygel filia	F	8	dito		
+4314	right row 3	Augustus 28va	1790-08-28	15	Magdalena Gabrielis Necypor filia	F	7	dito		Do not merge Gabriel with 1785 elderly individual.
+4314	right row 4	Septembris 13tia	1790-09-13	—	Maria Theodori Terszak filia	F	5	dito		
+4314	right row 5	Septembris 15ta	1790-09-15	19	Maria Caspari Terczyk filia	F	1/2	dito		Surname tentative.
+4314	right row 6	Septembris 17ma	1790-09-17	3	Anna Danielis Melka filia e Mainicz	F	2	dito	e Mainicz	
+4314	right row 7	Septembris 26ta	1790-09-26	112	Catharina Joannis Necypor filia	F	1	dito		
+4314	right row 8	Octobris 24ta	1790-10-24	8	Maria Jacobi Gwozdiak filia e Mainicz	F	1/2	dito	e Mainicz	
+4314	right row 9	Novembris 7ma	1790-11-07	18	Anna Joannis Stebelski uxor e Mainicz	F	29	dito	e Mainicz	Age first digit appears 2 but ink blot.
+4314	right row 10	Novembris 14ta	1790-11-14	23	Joannes Gregorii Szabalis [?] filius e Mainicz	M	1	dito	e Mainicz	Surname uncertain.
+4314	right row 11	Novembris 16ta	1790-11-16	50	Joannes Petri Tanczyn filius	M	1/2	dito		
+4314	right row 12	Novembris 19na	1790-11-19	21	Gregorius Kobylk [?] ex Mainicz	M	67	dito	ex Mainicz	Surname tentative.
+4314	right row 13	Decembris 19na	1790-12-19	38	Tedko Lew	M	70	dito		
