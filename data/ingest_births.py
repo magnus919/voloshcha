@@ -22,6 +22,7 @@ IMAGES={
 4335:('1012565','c9065fa1a8421177aba643e1a53451cc424cccb12add1d5486cba40fd86cab31',38),
 4336:('1012474','4e539af3255dd9136739a3a1ae2f1ec153c14af04922b34e563300df3e763ff1',38),
 4337:('1012496','8dd034958f1049ee51df3d32eeba4b9710d2191069562cf24211abd3ddb4033b',39),
+4338:('1012509','3a5529b75cfaf75c5b3d7070875d0b3247282160cce70d7825779fb3bd6a0139',27),
 4332:('1012541','96d0d539a9e248a61f796d97fe9301c5d3c16597debf34b22af3ed7f44aafef2',36),
 4331:('1012520','d1640254d58a1d9f99cb1cd137c620d4edd445b67bd5f13f1794f443b9ff340d',35),
 4330:('1012445','d4efb224ce0ded0e4afc15ac3eddf8ed640440170178f3f3d9bbfcbfcaafee2e',34),
@@ -34,73 +35,73 @@ CORRECTED_ROWS={(4319,'left row 3'),(4320,'left row 7')}
 G={}
 def given(cy,latin,sex,*forms):
  for f in forms:G[f.casefold().rstrip(':')]=(cy,latin,sex)
-given('Іван','Ivan','M','Joannes','Joannis','Joanne','Joan','Jan','Jana','Iwana','Joanni')
-given('Андрій','Andrii','M','Andreas','Andreae','Andrea','Andrzey','Andreuch','Andrej')
+given('Іван','Ivan','M','Joannes','Joannis','Joanne','Joan','Jan','Jana','Iwana','Joanni','Iwan','Iwas','Iwasko','Iwaszko','Johann')
+given('Андрій','Andrii','M','Andreas','Andreae','Andrea','Andrzey','Andreuch','Andrej','Andrey','Andruch','Andr','Andrij')
 given('Олексій','Oleksii','M','Alexius','Alexii','Alexio','Alexi','Alexa','Olexa','Lexko')
 given('Олександр','Oleksandr','M','Alexander','Alexandri','Alexandro')
 given('Степан','Stepan','M','Stephanus','Stephani','Stephano','Stephan','Stefan','Stefana','Stefanus')
-given('Федір','Fedir','M','Theodorus','Teodorus','Theodor','Theodori','Theodoro','Fedor','Fedora','Fedia','Teodor','Teodora')
+given('Федір','Fedir','M','Theodorus','Teodorus','Theodor','Theodori','Theodoro','Fedor','Fedora','Fedia','Teodor','Teodora','Fed','Fedko','Fedorij')
 given('Василь','Vasyl','M','Bazylius','Basilius','Bazylii','Basilii','Bazylio','Wasyl','Was','Baz','Bazyli')
-given('Григорій','Hryhorii','M','Gregorius','Gregorii','Gregorio','Grzegorz','Gregori')
+given('Григорій','Hryhorii','M','Gregorius','Gregorii','Gregorio','Grzegorz','Gregori','Hryc','Hryn','Hrycko','Hrechory','Hryhor')
 given('Петро','Petro','M','Petrus','Petri','Petro','Petra')
-given('Микола','Mykola','M','Nicolaus','Nicolai','Nicolaï','Nicola','Mikolay','Mykolay','Mikolaja')
-given('Микита','Mykyta','M','Nicetius','Nicetus','Nicetae','Nicetas','Myketa','Mykity','Niketa')
-given('Яків','Yakiv','M','Jacobus','Jacobi','Jacobo','Jacob','Jacko','Jacoba','Jakob')
-given('Михайло','Mykhailo','M','Michael','Michaelis','Mich','Michail','Michaeli','Michaelii')
+given('Микола','Mykola','M','Nicolaus','Nicolai','Nicolaï','Nicola','Mikolay','Mykolay','Mikolaja','Nikolaj','Mikola','Mikolaj')
+given('Микита','Mykyta','M','Nicetius','Nicetus','Nicetae','Nicetas','Myketa','Mykity','Niketa','Mikita','Miketa','Mykita','Mikota')
+given('Яків','Yakiv','M','Jacobus','Jacobi','Jacobo','Jacob','Jacko','Jacoba','Jakob','Jakow','Iakow','Jaków','Jakub')
+given('Михайло','Mykhailo','M','Michael','Michaelis','Mich','Michail','Michaeli','Michaelii','Michailo','Michalko')
 given('Гавриїл','Havryil','M','Gabriel','Gabrielis')
 given('Ілля','Illia','M','Elias','Eliae','Elia','Ilko')
-given('Дмитро','Dmytro','M','Dimitrius','Demetrius','Dimitrio','Demetri','Demetrii')
+given('Дмитро','Dmytro','M','Dimitrius','Demetrius','Dimitrio','Demetri','Demetrii','Demitry','Demitriy','Demytr')
 given('Семен','Semen','M','Simeon','Simeonis','Symeon','Symeone','Semionis','Simeoni','Simeone','Semion')
 given('Станіслав','Stanislav','M','Stanislaus','Stanislai','Stanislao','Stanisław')
-given('Данило','Danylo','M','Daniel','Danielis','Danieli')
+given('Данило','Danylo','M','Daniel','Danielis','Danieli','Danylo','Danito','Danyto')
 given('Лука','Luka','M','Lucas','Luca','Lukas','Luczi')
 given('Йосип','Yosyp','M','Josephus','Josephi','Joseph','Jozef')
 given('Антон','Anton','M','Antonius','Antoni','Antonii')
-given('Даміан','Damian','M','Damion','Damiani','Damianus')
-given('Павло','Pavlo','M','Paulus','Pauli','Paulo','Pau')
+given('Даміан','Damian','M','Damion','Damiani','Damianus','Demian','Domian','Damian')
+given('Павло','Pavlo','M','Paulus','Pauli','Paulo','Pau','Pawlo')
 given('Гарасим','Harasym','M','Harasimus','Harasimi','Harafirimus')
 given('Кирило','Kyrylo','M','Cirilus','Cyrillus')
 given('Климент','Klyment','M','Clemens')
 given('Костянтин','Kostiantyn','M','Constantinus')
-given('Онуфрій','Onufrii','M','Onofrius')
-given('Йоаким','Yoakym','M','Joachimus')
+given('Онуфрій','Onufrii','M','Onofrius','Onuphrius','Onuphrius','Onufry','Onufrius')
+given('Йоаким','Yoakym','M','Joachimus','Joachim','Jakim')
 given('Максиміліан','Maksymilian','M','Maximilianus')
-given('Матвій','Matvii','M','Matthias','Mathiae','Mathii','Mathias','Matthei')
-given('Марк','Mark','M','Markus','Marcus')
+given('Матвій','Matvii','M','Matthias','Mathiae','Mathii','Mathias','Matthei','Matwij','Matvij','Matfiej')
+given('Марк','Mark','M','Markus','Marcus','Marko')
 given('Гнат','Hnat','M','Ignatius','Ignatii')
 given('Леонтій','Leontii','M','Leontius','Leontii')
-given('Юрій','Yurii','M','Georgius','Georgii')
+given('Юрій','Yurii','M','Georgius','Georgii','Jurko','Iurko')
 given('Владислав','Vladyslav','M','Vladislaus')
 given('Никодим','Nykodym','M','Nicodemus')
 given('Варфоломій','Varfolomii','M','Bartholomeus')
 given('Каспер','Kasper','M','Gasparus')
 given('Феліціан','Felitsian','M','Felicianus')
-given('Захар','Zakhar','M','Zacharia')
+given('Захар','Zakhar','M','Zacharia','Zacharias')
 given('Войцех','Voitsekh','M','Woiciech')
 given('Альберт','Albert','M','Alberto','Alberti')
 given('Борис','Borys','M','Borys')
 given('Пантелеймон','Panteleimon','M','Pantelemon','Panteleimon','Pantaleon','Pantaleonis')
 given('Анна','Anna','F','Anna','Annka','Anka')
-given('Марія','Mariia','F','Maria','Mari','Mar')
+given('Марія','Mariia','F','Maria','Mari','Mar','Maryja','Maryszka','Maryya')
 given('Маріанна','Marianna','F','Marianna','Marian­na')
-given('Катерина','Kateryna','F','Catharina','Catharyna','Katarzyna','Catharinae')
+given('Катерина','Kateryna','F','Catharina','Catharyna','Katarzyna','Catharinae','Katharina','Catarina','Katar','Kat','Kaska')
 given('Олена','Olena','F','Helena','Hellena','Helene','Olena')
 given('Феодосія','Feodosiia','F','Theodosia','Thedosia','Teodosia','Theodofia')
 given('Настасія','Anastasiia','F','Anastasia','Anastazia','Anastazya','Nastazia','Nastazya','Nasthasia','Nasthazia','Nastasia')
 given('Параскевія','Paraskeviia','F','Parascevia','Parasceva','Parascewia','Parascewa','Parascavia','Paraskeva','Parascewa','Parasceviae','Praxeda','Paraxeda','Praseda','Paraseda')
-given('Пелагія','Pelahiia','F','Pelagia','Pellagia','Pelahia')
+given('Пелагія','Pelahiia','F','Pelagia','Pellagia','Pelahia','Plagia','Pelazia','Palag')
 given('Єва','Yeva','F','Eva','Ewa')
-given('Тетяна','Tetiana','F','Thatianna','Tathia')
+given('Тетяна','Tetiana','F','Thatianna','Tathia','Tatianna','Tatiana')
 given('Ксенія','Kseniia','F','Xenia','Xenka','Xeska')
 given('Магдалина','Mahdalyna','F','Magdalena','Magdalenna')
 given('Агнеса','Ahnesa','F','Agnes','Agna','Agniga')
-given('Агафія','Ahafiia','F','Agatha','Agafia','Ahasia','Haska')
-given('Євдокія','Yevdokiia','F','Eudocia','Eudofia')
+given('Агафія','Ahafiia','F','Agatha','Agafia','Ahasia','Haska','Ahafia','Ahaphia')
+given('Євдокія','Yevdokiia','F','Eudocia','Eudofia','Eudokia')
 given('Юстина','Yustyna','F','Justyna','Krystyna')
-given('Февронія','Fevroniia','F','Feuronthia','Fewrona','Feurona','Fewronia')
-given('Варвара','Varvara','F','Barbara')
-given('Софія','Sofiia','F','Zophia')
-given('Марта','Marta','F','Marta')
+given('Февронія','Fevroniia','F','Feuronthia','Fewrona','Feurona','Fewronia','Jewrona','Fewrona')
+given('Варвара','Varvara','F','Barbara','Varwara','Warwara','Barvara')
+given('Софія','Sofiia','F','Zophia','Sophia','Sofia')
+given('Марта','Marta','F','Marta','Martha')
 # Known recurring surname variants: proposed normalization only. No marital
 # surname becomes a maiden name; the original role phrase remains intact.
 S={}
@@ -142,6 +143,7 @@ def raw_surname(token):
  return bool(re.fullmatch(r"[A-Za-zÀ-ž'’-]+",token)) and token.casefold() not in {'de','e','ex','a','z','filia','filius','filii','nata','parente','uxor','consors','zona','corka','diak','patre','mater','rndi'} and not norm_g(token)
 def surname_token(raw):
  t=raw.split()
+ if t and t[0].casefold().rstrip('.:') in {'r','rdi','rndi','jm'}:t.pop(0)
  return t[1] if len(t)>1 and raw_surname(t[1]) else None
 def surname_guess(token):
  # Proposed transliteration only for otherwise unmapped historical Latin
@@ -159,6 +161,7 @@ def surname_guess(token):
 
 def person_name(raw,surname=None):
  parts=raw.split()
+ if parts and parts[0].casefold().rstrip('.:') in {'r','rdi','rndi','jm'}:parts.pop(0)
  if not parts:return None
  g=norm_g(parts[0]); s=surname_guess(surname) if surname else None
  if not g:return None
@@ -193,8 +196,9 @@ def ingest(c,path,img):
  rows=list(csv.DictReader(path.open(),delimiter='\t'))
  assert len(rows)==expected and len({r['row'] for r in rows})==expected
  c.execute('INSERT OR IGNORE INTO source VALUES(?,?,?,?,?,?,?,?)',(sid,ref,title,URL,None,'certified_copy','Latn','Link only; historical copy, not independent evidence of original event.'))
- note='All visible birth entries indexed; original Latin/Polish spelling retained; 1837 certification concludes image 4323.' if img<=4323 else 'All visible birth entries indexed; 1791–1800 birth series title image 4327; explicit village heading preserved.'
+ note='All visible birth entries indexed; original Latin/Polish spelling retained; 1837 certification concludes image 4323.' if img<=4323 else 'All visible birth entries indexed; 1791–1800 birth series title image 4327; explicit village heading preserved; original certification concludes image 4338 (10 December 1837).'
  c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(pg,sid,f'Image {img}',link,sha,'transcribed',expected,note))
+ if img>=4328:c.execute('UPDATE page SET notes=? WHERE id=?',(note,pg))
  for r in rows:
   rid=uid(f'{img}:{r["row"]}'); events={k:uid(rid+':'+k) for k in ('birth','baptism')}
   notes=r['notes'] or None
