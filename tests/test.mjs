@@ -192,3 +192,14 @@ assert(ix.records.get(barbaraOriginal).comparison_record_ids.includes(barbaraCop
 assert.equal(d.events.filter(e=>e.source_record_id===barbaraOriginal).length,1);
 assert.equal(d.coverage.comparison_records,copyRows.length);
 console.log('Historical death copies preserve their own row citations without adding duplicate events or people.');
+
+const nextMarriageRows=d.records.filter(r=>r.archive_ref==='TsDIAL 201/4a/953 — Voloshcha marriages 1801–1810');
+assert.equal(nextMarriageRows.length,51);
+assert.equal(d.events.filter(e=>e.event_type==='marriage'&&nextMarriageRows.some(r=>r.id===e.source_record_id)).length,51);
+assert(!nextMarriageRows.some(r=>r.page_locator==='Image 4352'));
+const joachimWedding=d.events.find(e=>e.event_type==='marriage'&&e.date_normalized==='1808-06-12'&&e.house_number_original==='70');
+assert(joachimWedding);
+const joachimId=d.observations.find(o=>o.source_record_id===joachimWedding.source_record_id&&o.role==='groom').person_id;
+const joachimTimeline=ix.profile(joachimId).timeline;
+assert(joachimTimeline.some(e=>e.event_type==='death'&&e.date_normalized==='1808-04-15'&&e.role==='spouse'));
+console.log('Complete 1801–1810 marriage series, duplicate film excluded, and widower continuity verified.');
