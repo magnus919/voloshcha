@@ -1,0 +1,59 @@
+"""Regression for redirect A→B→C and evidence survival; never modifies project data."""
+import json, shutil, sqlite3, subprocess, sys, tempfile, unittest, uuid
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT))
+import build
+from data.reconcile import apply
+def test_uid(n):return str(uuid.uuid5(uuid.NAMESPACE_URL,'voloshcha-regression-fixture:'+n))
+A,B,C=[test_uid(n) for n in ('a','b','c')]
+def add_fixture(c):
+    stamp='2026-12-28T00:00:00Z'
+    src=test_uid('source');page=test_uid('page')
+    c.execute("INSERT INTO source VALUES(?,?,?,?,?,?,?,?)",(src,'TEST ONLY','Synthetic fixture','https://example.invalid/source',None,'other','Latn','Test only'))
+    c.execute("INSERT INTO page VALUES(?,?,?,?,?,?,?,?)",(page,src,'1','https://example.invalid/source',None,'transcribed',3,'Test only'))
+    for i,pid in enumerate((A,B,C)):
+        r,e,o,n=[test_uid(pid+role) for role in ('record','event','observation','name')]
+        date=f'1700-01-0{i+1}'
+        c.execute("INSERT INTO person VALUES(?,?,?,NULL)",(pid,stamp,'provisional'))
+        c.execute("INSERT INTO record VALUES(?,?,?,?,?,?,?,?)",(r,page,str(i+1),'death','Test-only synthetic citation','Latn','clear',None))
+        c.execute("INSERT INTO event VALUES(?,?,?,?,?,?,?,?,?,?)",(e,'death',date,date,'day','Gregorian','Test','Test','999',r))
+        c.execute("INSERT INTO observation VALUES(?,?,?,?,?,?,?,?)",(o,r,pid,'father','Test Name','Latn',None,None))
+        c.execute("INSERT INTO event_participation VALUES(?,?,?)",(e,o,'father'))
+        c.execute("INSERT INTO name_form VALUES(?,?,?,?,?,?,?,?,?)",(n,pid,o,'Test Name','Latn','en','as_written','observed',None))
+class Chains(unittest.TestCase):
+    def test_chain_and_evidence(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            original=(build.DB,build.OUT)
+            try:
+                build.DB=Path(tmp)/'fixture.sqlite'
+                build.OUT=Path(tmp)/'dist'
+                shutil.copy2(original[0],build.DB)
+                with sqlite3.connect(build.DB) as c:
+                    c.execute('PRAGMA foreign_keys=ON')
+                    # Synthetic regression only; not a genealogical claim.
+                    add_fixture(c)
+                    apply(c,B,A,'TEST ONLY: simulated first merge')
+                    apply(c,C,B,'TEST ONLY: simulated second merge')
+                    expected={r[0] for r in c.execute("SELECT record_id FROM decision_evidence WHERE decision_id IN (SELECT id FROM identity_decision WHERE candidate_person_id IN (?,?))",(B,C))}
+                build.main()
+                d=json.loads((build.OUT/'data.json').read_text())
+                for old in A,B:
+                    self.assertEqual(d['redirects'][old],C)
+                    self.assertIn('/people/'+C+'/',(build.OUT/'people'/old/'index.html').read_text())
+                decisions=[x for x in d['identity_decisions'] if x['resolved_person_id']==C]
+                self.assertEqual({x['candidate_person_id'] for x in decisions},{B,C})
+                self.assertEqual({rid for x in decisions for rid in x['evidence']},expected)
+                self.assertEqual(len({x['source_record_id'] for x in d['observations'] if x['person_id']==C}),3)
+                for rid in expected:
+                    record=next(r for r in d['records'] if r['id']==rid)
+                    self.assertIn(record['citation'],(build.OUT/'people'/C/'index.md').read_text())
+                js="""import fs from 'fs';import {indexData} from './site/data-model.js';const d=JSON.parse(fs.readFileSync(process.argv[1]));const ix=indexData(d);const [a,b,c]=process.argv.slice(2);for(const id of [a,b,c]){if(ix.profile(id).id!==c||ix.profile(id).identity_decisions.length!==3||ix.find(id)[0].id!==c)throw Error(id)}"""
+                subprocess.run(['node','--input-type=module','-e',js,str(build.OUT/'data.json'),A,B,C],cwd=ROOT,check=True)
+            finally:
+                build.DB,build.OUT=original
+    def test_invalid_graphs(self):
+        def person(id,target=None,status='redirected'):return dict(id=id,redirected_to=target,status=status)
+        for bad in [[person('a','missing')],[person('a','b'),person('b','a')],[person('a')],[person('a','b','provisional'),person('b',None,'reconciled')]]:
+            with self.assertRaises(ValueError):build.resolve_identity_targets(bad)
+if __name__=='__main__':unittest.main()
