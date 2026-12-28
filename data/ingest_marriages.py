@@ -8,6 +8,8 @@ REF='TsDIAL 201/4a/953 — Voloshcha marriages 1791–1800'
 TITLE='Extractus ex libris metricalibus copulatorum ab anno 1791 ad 1800 inclusive, Woloszcza Greek Catholic parish'
 def uid(key):return str(uuid.uuid5(uuid.NAMESPACE_URL,'voloshcha-tsdial-201-4a-953-marriages:'+key))
 IMAGES={
+4377:("1012537","4758884a9aaf89c80aeb4ff99d8405ece7a9abbf4adc0653531922a432e6fa11",12),
+4378:("1012443","0a29fb1abd48fc94179f44865247e2f443a567c20482779e765cdef2b9ea8030",25),
 4339:('1012524','88aee261f8cbd38613d468a085ba52ec0b26cff4cedab89fda5fb17219bdefa6',12),
 4340:('1012571','382e516102be90393c094e9f9a53354c25c8553013e1773ff9466950365f43cb',19),
 4341:('1012516','b43a23d371f7379fdaa5692a6e9341fbd7ecaa3f45ac6fcae45e4fcd04d5ba3f',20),
@@ -20,11 +22,12 @@ IMAGES={
 def ingest(c,path,img):
  fileid,sha,expected=IMAGES[img]
  later=img>=4351
- sid=uid('source:1801-following' if later else 'source');pg=uid('page:'+str(img));link=URL+'#file-'+fileid
+ third=img>=4377
+ sid=uid('source:1811-1820' if third else 'source:1801-following' if later else 'source');pg=uid('page:'+str(img));link=URL+'#file-'+fileid
  rows=list(csv.DictReader(path.open(),delimiter='\t'))
  assert len(rows)==expected and len({r['row'] for r in rows})==expected
- c.execute('INSERT OR IGNORE INTO source VALUES(?,?,?,?,?,?,?,?)',(sid,REF if not later else 'TsDIAL 201/4a/953 — Voloshcha marriages 1801–1810',TITLE if not later else 'Woloszcza Greek Catholic parish marriage register 1801–1810',URL,None,'original' if later else 'certified_copy','Latn','Link only; historical source, exact original wording retained.' if later else 'Link only; historical copy, not independent evidence of original event.'))
- c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(pg,sid,f'Image {img}',link,sha,'transcribed',expected,'All visible marriage entries indexed; later register beginning image 4351 right. Source rows preserve exact spellings, age, marital status, parents and witnesses.' if later else 'All visible marriage entries indexed; title image 4326; certification dated 10 December 1837 on image 4343. Source rows preserve exact spellings, age, marital status, parents and witnesses.'))
+ c.execute('INSERT OR IGNORE INTO source VALUES(?,?,?,?,?,?,?,?)',(sid,'TsDIAL 201/4a/953 — Voloshcha marriages 1811–1820' if third else REF if not later else 'TsDIAL 201/4a/953 — Voloshcha marriages 1801–1810','Woloszcza Greek Catholic parish marriage register 1811–1820' if third else TITLE if not later else 'Woloszcza Greek Catholic parish marriage register 1801–1810',URL,None,'original' if later else 'certified_copy','Latn','Link only; historical source, exact original wording retained.' if later else 'Link only; historical copy, not independent evidence of original event.'))
+ c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(pg,sid,f'Image {img}',link,sha,'transcribed',expected,'All visible marriage entries indexed; register beginning 1811 on image 4377 right, following title image 4375. Source rows preserve exact spellings, age, marital status, parents and witnesses.' if third else 'All visible marriage entries indexed; later register beginning image 4351 right. Source rows preserve exact spellings, age, marital status, parents and witnesses.' if later else 'All visible marriage entries indexed; title image 4326; certification dated 10 December 1837 on image 4343. Source rows preserve exact spellings, age, marital status, parents and witnesses.'))
  for r in rows:
   rid=uid(f'{img}:{r["row"]}');eid=uid(rid+':marriage')
   literal_keys=[k for k in r if k not in ('image','row','date_normalized','notes','groom_father','bride_father')]
@@ -63,6 +66,9 @@ def ingest(c,path,img):
   spouses={}
   for role in ('groom','bride'):
    father=r[role+'_father'];prior=re.search(r'\bvidu[au]s?\s+(.+)',r[role],re.I)
+   if third and r[role+'_status'] in ('Vidua','Viduus') and not prior:
+    # The 1812 entry explicitly uses 'uxor' beside the widow mark.
+    prior=re.search(r'\buxor\s+(.+)',r[role],re.I)
    surname=surname_token(father or r[role]) if not prior else None
    spouses[role]=add(role,role,r[role],r[role+'_age'],surname)
    f=add(role+'_father',role+'-father',father,None,surname_token(father),'Explicitly named father in spouse phrase; presence or residence not asserted.')
