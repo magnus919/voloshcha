@@ -1,0 +1,33 @@
+image	row	birth_literal	baptism_literal	birth_normalized	baptism_normalized	house	child	sex	religion	legitimacy	father	mother	parents_condition	sponsor_1	sponsor_2	sponsor_condition	locality_literal	notes
+4318	left row 1	7	7	1785-04-07	1785-04-07	19	Nicetius	M	Catholica	Legitimi	Joannes Mohkanka [?]	Anna nata parente	Rustici	Joannes Gwozdiak	Parasceva Szermity [?]	Subditi	Woloszcza	Father and sponsor surnames tentative.
+4318	left row 2	7	7	1785-04-07	1785-04-07	10	Gregorius	M	Catholica	Legitimi	Jacobus Gwozdiak	Eva nata parente	dito	Petrus Tanczyn	Eva Bokaticzka	dito	Woloszcza	
+4318	left row 3	9	9	1785-04-09	1785-04-09	32	Maria	F	Catholica	Legitimi	Andreas Lew	Nastazia nata parente	dito	Joannes Zetyk [?]	Catharina Stupnicka [?]	dito	Woloszcza	
+4318	left row 4	14	14	1785-04-14	1785-04-14	72	Maria	F	Catholica	Legitimi	Michael Nieczypor	Helena nata parente	dito	Joannes Lew	Theodosia Tanczyna	dito	Woloszcza	
+4318	left row 5	20	20	1785-04-20	1785-04-20	20	Maria	F	Catholica	Legitimi	Joannes Hruszczak	Tathia nata parente	dito	Joannes Nieczypor	Maria Lewa	dito	Woloszcza	Mother name tentative.
+4318	left row 6	11	11	1785-05-11	1785-05-11	3	Nicolaus	M	Catholica	Legitimi	Dimitrius Petruszczak	Maria nata parente	dito	Petrus Walkow [?]	Maria Wasiaczka [?]	dito	Woloszcza	
+4318	left row 7	15	15	1785-05-15	1785-05-15	46	Theodorus	M	Catholica	Legitimi	Joannes Lew	Agnes nata parente	dito	Luca Dudyc [?]	Parasceva Sydoraczka	dito	Woloszcza	
+4318	left row 8	22	22	1785-05-22	1785-05-22	61	Constantinus	M	Catholica	Legitimi	Stephanus Nieczypor	Anna nata parente	dito	Luca Dudyc [?]	Catharina Szaka[u?]na	dito	Woloszcza	Potential match to death Sep5 1785 h61; compare ages rather than merge automatically.
+4318	left row 9	30	30	1785-05-30	1785-05-30	22	Nicetius	M	Catholica	Legitimi	Alexius Bokata	Eva nata parente	dito	Joannes Gwozdiak	Catharina Szakalowa [?]	dito	Woloszcza	
+4318	left row 10	12	12	1785-06-12	1785-06-12	83	Onofrius	M	Catholica	Legitimi	Harafirimus [?] Czayka	Maria nata parente	dito	Vladislaus Kropiwnicki [?]	Maria Zalowska; Maria Wiszniowska	Nobilis	Woloszcza	Three sponsor names; preserve extra in second field provisionally, split into separate roles at ingestion. Father's given name difficult.
+4318	left row 11	14	14	1785-06-14	1785-06-14	45	Nasthazia	F	Catholica	Legitimi	Bazylius Lew	Pellagia nata parente	dito	Petrus Tanczyn	Nastazia Nieczyporka	Subditi	Woloszcza	
+4318	left row 12	30	30	1785-06-30	1785-06-30	81	Feuronthia	F	Catholica	Legitimi	Gregorius Terszak	Maria nata parente	dito	Petrus Nieczypor	Thatianna Nieczyporka	dito	Woloszcza	
+4318	left row 13	25	25	1785-07-25	1785-07-25	80	Anna	F	Catholica	Legitimi	Theodorus Nieczypor	Helena nata parente	dito	Theodorus Lew	Maria Terszaczka	dito	Woloszcza	
+4318	left row 14	28	28	1785-07-28	1785-07-28	89	Stephanus	M	Catholica	Legitimi	Simeon Udiak	Parascevia	dito	Andreas Stecyszyn	Theodosia Siennicka [?]	dito	Woloszcza	
+4318	left row 15	2	2	1785-09-02	1785-09-02		Simeon	M	Catholica	Legitimi	Jacobus Terlecki	Pelagia	dito	Theodorus Stebelski	Maria Zalowska	dito	Woloszcza	House not stated.
+4318	left row 16	5	5	1785-09-05	1785-09-05	26	Anna	F	Catholica	Legitimi	Jacobus Terlecki	Pelagia	dito	Theodorus Stebelski	Maria Kulczycka	dito	Woloszcza	Different given name; potential shared parents from row15, not automatically merged.
+4318	left row 17	5	5	1785-09-05	1785-09-05	26	Maria	F	Catholica	Legitimi	Andreas Kuffnis [?]	Catharina	dito	Elias	Maria Kulczycka	dito	Woloszcza	Father surname unclear, sponsor Elias given name only.
+4318	right row 1	20	20	1785-09-20	1785-09-20	63	Nasthasia	F	Catholica	Legitimi	Theodorus Kalimon	Maria nata parente	Rustici	Petrus Tanczyn	Anna Nieczypor	Subditi	Woloszcza (continued heading)	
+4318	right row 2	22	22	1785-09-22	1785-09-22	34	Joannes	M	Catholica	Legitimi	Paulus Moskal	Maria nata parente	dito	Stanislaus Fedenko	Anna Stebelska	dito	Woloszcza (continued heading)	
+4318	right row 3	19	19	1785-10-19	1785-10-19	69	Maria	F	Catholica	Legitimi	Theodorus Terszak	Anna nata parente	dito	Joannes Hruszczak	Anna Nieczypor	dito	Woloszcza (continued heading)	
+4318	right row 4	20	20	1785-10-20	1785-10-20		Pelagia	F	Catholica	Legitimi	Joannes Bodnik	Eva nata parente	dito	Paulus Wuytyk [?]	Maria Nieczyporka	dito	Woloszcza (continued heading)	House blank.
+4318	right row 5	2	2	1785-11-02	1785-11-02		Dimitrius	M	Catholica	Legitimi	Joannes Mikitiak	Nastazya	dito	Petrus Tanczyn	Theodosia Dudyczka	dito	Woloszcza (continued heading)	
+4318	right row 6	8	8	1785-11-08	1785-11-08	66	Anna	F	Catholica	Legitimi	Joannes Nieczypor	Helena nata parente	dito	Demetrius Terszak	Helena Nieczyporka	dito	Woloszcza (continued heading)	
+4318	right row 7	10	10	1785-12-10	1785-12-10	31	Anna	F	Catholica	Legitimi	Andreas Gwozdiak	Helena nata parente	dito	Bazylius Terszak	Theodosia Tanczyna	dito	Woloszcza (continued heading)	
+4318	right row 8	5	5	1786-01-05	1786-01-05		Nasthasia	F	Catholica	Legitimi	Elias Hruspis [?]	Anna nata parente	dito	Theodorus Zalawski	Maria Terszaczka poddali [?]	dito	Woloszcza (continued heading)	
+4318	right row 9	27	27	1786-01-27	1786-01-27		Anna	F	Catholica	Legitimi	Joannes Fedenkow	Nastazia nata parente	dito	Bazylius Hawrylkow [?]	Maria Lanowa poddani [?]	dito	Woloszcza (continued heading)	
+4318	right row 10	28	28	1786-01-28	1786-01-28		Petrus	M	Catholica	Legitimi	Joannes Pawluch	Pelagia nata parente	dito	Petrus Tanczyn	Maria Kulczycka	Subditus; Nobilis	Woloszcza (continued heading)	
+4318	right row 11	4	4	1786-03-04	1786-03-04	14	Bazylius	M	Catholica	Legitimi	Joannes Stebelski	Catharina nata parente	dito	Petrus Pinczak	Thatianna Tanczanska [?]	Subditi	Woloszcza (continued heading)	
+4318	right row 12	15	15	1786-03-15	1786-03-15	81	Bazylius	M	Catholica	Legitimi	Theodorus Terszak	Pelagia nata parente	dito	Andreas Lewow	Helena Nieczyporka	dito	Woloszcza (continued heading)	
+4318	right row 13	28	28	1786-03-28	1786-03-28	92	Alexius	M	Catholica	Legitimi	Alexius Hruszczak	Nastazia nata parente	dito	Theodorus Terszak	Maria Nieczypor	dito	Woloszcza (continued heading)	
+4318	right row 14	5	5	1786-04-05	1786-04-05	58	Maria	F	Catholica	Legitimi	Stephanus Pawluchow	Maria Simeonis Steczow e Hruszow filia [?]	dito	Theodorus Gwozdziak	Marianna Michaelis Kulczycki consors	Subditus; parochi [?]	Woloszcza (continued heading)	Additional signs and sponsor status noted; mother's paternal name and origin tentative. Sponsor signature cross marks.
+4318	right row 15	14	14	1786-04-14	1786-04-14	5	Maria	F	Catholica	Legitimi	Daniel Melko e Mainicz	Catharina Stanislai Bilinski filia	dito	Luca Melko	Eva Joannis Gwozdiak consors	Subditus; subdita	Woloszcza (continued heading)	Father from Mainicz; maternal grandfather Stanislaus Bilinski explicit; sponsor cross marks and condition suffix difficult.
