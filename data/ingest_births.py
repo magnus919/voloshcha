@@ -127,6 +127,7 @@ given('Текля','Teklia','F','Tekla')
 given('Регiна'.replace('i','і'),'Rehina','F','Regina')
 given('Єфросинія','Yefrosyniia','F','Jefrosynia','Eufrosinia','Jefrosinia')
 given('Томa'.replace('a','а'),'Toma','M','Thomas')
+given('Себастіян','Sebastiian','M','Sebastianus')
 given('Тереза','Tereza','F','Teresa')
 given('Амвросій','Amvrosii','M','Ambrosius')
 given('Розалія','Rozaliia','F','Rozalia')
@@ -225,6 +226,8 @@ MUSEUM_URL='https://kamenyar.info/wp-content/uploads/2025/01/2-22-stysneno.pdf'
 MUSEUM_REF='Voloshcha school museum 2-22'
 MUSEUM_TITLE='Liber natorum, Tom II, Voloshcha Greek Catholic parish, 1807–1821'
 MUSEUM_PAGES={
+11:('11','2f3572db30e7e6f2d25cd709533404c40b8b97ba2a96098893f45c43fd386bc8',17),
+12:('12','5f65c6867d640dc4233cf7457b768ee594b339fe883d59542fe5879570aa7892',16),
 8:('8','bb8b26e8830166808b3cf2967f4d72570d2f28d5792b684391ed347398097736',16),
 9:('9','b4f8c0f22f744a22eea85a0469fbe4afa3c83d1b379e295c85f53bcf601dc812',15),
 10:('10','1dfab890e5d1ac398d4ec6b285beae844aca420ec93eebc0c612e23e827bdd2d',16),

@@ -7,6 +7,7 @@ URL='https://archium.tsdial.archives.gov.ua/file-viewer/138212'
 REF='TsDIAL 201/4a/953 — Voloshcha births 1808–1810 parallel register'
 TITLE='Woloszcza Greek Catholic parish parallel birth and baptism register'
 IMAGES={
+4373:('1012508','98bd914cb189a4ad41d9b604b10b3c075d7986ddbb4ceac26a6e265deb87a6e3',17),
 4371:('1012432','a20c6b41d0b6efe16a3d1d2c1030c3aa589cdc6eaf62a254d6fa045aac3ef950',8),
 4372:('1012485','d0087c393cf6a48d1475215ecd35a69ee25b9d78a1a72d5bea5eb60530a47562',14),
 }
@@ -27,6 +28,18 @@ def ingest(c,path,img):
         for k in keys:
             norm=r['birth_normalized'] if k=='birth_literal' else r['baptism_normalized'] if k=='baptism_literal' else None
             v=r[k];c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(rid,k,v or None,norm or None,'blank' if not v else 'qualified' if '[' in v else 'clear',None))
+        if not r['original_page']:
+            # A parallel record may not resolve to exactly one original, e.g. twins.
+            # Keep the source record discoverable and both candidate citations without
+            # joining either childhood event or adding a new person/event.
+            assert r['notes']
+            c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(rid,'comparison_status','Unresolved parallel record',None,'uncertain',r['notes']))
+            if img==4373 and r['row']=='right row 9':
+                for candidate_row in ('right row 2','right row 3'):
+                    candidate=birth_uid(f'museum-2-22:12:{candidate_row}')
+                    assert c.execute('SELECT id FROM record WHERE id=?',(candidate,)).fetchone()
+                    c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(rid,'candidate_'+candidate_row.replace(' ','_'),f'Voloshcha school museum 2-22; PDF page 12; {candidate_row}','https://kamenyar.info/wp-content/uploads/2025/01/2-22-stysneno.pdf#page=12','uncertain','Possible twin attribution; no event or identity equivalence asserted.'))
+            continue
         oid=birth_uid(f'museum-2-22:{r["original_page"]}:{r["original_row"]}')
         rec=c.execute("SELECT r.id FROM record r JOIN page p ON p.id=r.page_id JOIN source s ON s.id=p.source_id WHERE r.id=? AND s.archive_ref='Voloshcha school museum 2-22'",(oid,)).fetchone()
         assert rec,(r,oid)
