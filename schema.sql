@@ -76,3 +76,39 @@ CREATE TABLE IF NOT EXISTS record_field (
   value_as_written TEXT, value_normalized TEXT, verification TEXT NOT NULL CHECK(verification IN('clear','qualified','uncertain','blank','not_applicable')),
   notes TEXT, PRIMARY KEY(record_id,field_key)
 );
+-- A recorded number is not a physical building identity. A designation is
+-- scoped to the source-reported locality and known numbering era; unknown
+-- locality/era groups are explicitly provisional search buckets.
+CREATE TABLE IF NOT EXISTS house_designation (
+  id TEXT PRIMARY KEY CHECK(length(id)=36),
+  number_literal TEXT NOT NULL,
+  locality_scope TEXT NOT NULL,
+  numbering_era TEXT NOT NULL,
+  status TEXT NOT NULL CHECK(status IN('provisional','verified')),
+  UNIQUE(number_literal,locality_scope,numbering_era)
+);
+CREATE TABLE IF NOT EXISTS house_number_observation (
+  id TEXT PRIMARY KEY CHECK(length(id)=36),
+  designation_id TEXT NOT NULL REFERENCES house_designation(id),
+  event_id TEXT NOT NULL REFERENCES event(id),
+  record_id TEXT NOT NULL REFERENCES record(id),
+  number_literal TEXT NOT NULL,
+  locality_original TEXT,
+  role TEXT NOT NULL DEFAULT 'unspecified',
+  UNIQUE(event_id,number_literal)
+);
+-- Reserved for evidence-supported reconstruction of actual physical houses.
+CREATE TABLE IF NOT EXISTS historical_house (
+  id TEXT PRIMARY KEY CHECK(length(id)=36),
+  status TEXT NOT NULL CHECK(status IN('provisional','reconciled')),
+  notes TEXT
+);
+CREATE TABLE IF NOT EXISTS house_identity_assertion (
+  id TEXT PRIMARY KEY CHECK(length(id)=36),
+  designation_id TEXT NOT NULL REFERENCES house_designation(id),
+  house_id TEXT NOT NULL REFERENCES historical_house(id),
+  record_id TEXT NOT NULL REFERENCES record(id),
+  status TEXT NOT NULL CHECK(status IN('hypothesis','confirmed','rejected')),
+  notes TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS house_observation_designation_idx ON house_number_observation(designation_id);

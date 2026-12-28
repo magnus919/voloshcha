@@ -1,0 +1,28 @@
+# Voloshcha Historical Atlas
+
+> A source-backed historical population knowledge graph of Voloshcha (Wołoszcza, Волоща), Galicia, Ukraine. The atlas is a growing index of parish and other archival records, not a complete census or definitive family tree.
+
+Base URL: https://voloshcha.brandyapple.com/
+
+Use the current coverage report before interpreting missing records. People and recorded house-number designations have permanent UUIDs; observations and source records retain their own identities. Names are indexed in Cyrillic and Latin with original spellings and proposed normalization distinguished. Similar names and house numbers do not establish identity or kinship.
+
+In a WebMCP-capable browser, open the atlas and discover its read-only tools (search_people, get_person, get_relationships, get_citation, get_coverage, search_house_numbers, get_house_timeline). A standard HTTP client can use the structured static files below instead. There is no remote MCP server or login requirement.
+
+## Research resources
+
+- [Agent research guide](agent-guide.md): Data schema, provenance, uncertainty and recommended retrieval workflow.
+- [Current coverage](coverage.json): Machine-readable counts and known completeness.
+- [Knowledge graph](data.json): People, original observations, events, typed relationships, sources, house designations and evidence.
+- [People index](people.csv): Searchable UUIDs and name aliases.
+- [Recorded events](events.csv): Dates, source IDs, localities and original house numbers.
+- [Source records](records.csv): Archival citations and literal transcriptions.
+- [House-number designations](houses.csv): Number, scope, unresolved numbering era and UUID.
+- [House-number observations](house_observations.csv): Event-to-number evidence.
+- [Original observations](observations.csv): Source-specific person roles and names.
+- [Relationship statements](relationships.csv): Status-qualified relationships linked to source records.
+- [Record fields](fields.csv): Literal values, qualifications and duplicate-source comparisons.
+
+## Project
+
+- [Public project repository](https://github.com/magnus919/voloshcha): Schema, build process and data contribution workflow.
+- [Data license](https://creativecommons.org/licenses/by/4.0/): Contributed historical indexes and transcriptions; originals remain with archives.

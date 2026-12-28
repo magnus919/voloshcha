@@ -234,6 +234,174 @@ INSERT INTO "event_participation" VALUES('4f8a4721-6bf7-5475-9821-c020ad37354b',
 INSERT INTO "event_participation" VALUES('4f8a4721-6bf7-5475-9821-c020ad37354b','6555e78f-8544-510b-a13d-f6fa01c22968','spouse');
 INSERT INTO "event_participation" VALUES('175308c6-8832-54b3-83b1-c6c2bf3cc775','6c90ac30-d1f0-56d9-81b5-e707202c8798','deceased');
 INSERT INTO "event_participation" VALUES('175308c6-8832-54b3-83b1-c6c2bf3cc775','bfc47425-0770-5c39-b11e-dca5121bbd8d','father');
+CREATE TABLE historical_house (
+  id TEXT PRIMARY KEY CHECK(length(id)=36),
+  status TEXT NOT NULL CHECK(status IN('provisional','reconciled')),
+  notes TEXT
+);
+CREATE TABLE house_designation (
+  id TEXT PRIMARY KEY CHECK(length(id)=36),
+  number_literal TEXT NOT NULL,
+  locality_scope TEXT NOT NULL,
+  numbering_era TEXT NOT NULL,
+  status TEXT NOT NULL CHECK(status IN('provisional','verified')),
+  UNIQUE(number_literal,locality_scope,numbering_era)
+);
+INSERT INTO "house_designation" VALUES('6b6944ea-955d-5e95-bada-330e7e279e65','70','Parish; locality not stated','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('ad678cac-cc19-58c9-b88d-34191535a8fc','10','Parish; locality not stated','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('493e1821-82ce-5224-bbb1-4ba588a05ee7','12','e Pago Hruszow','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('336f1348-04dc-575b-8b39-091e44890f09','15','Mainych','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('4ea37d2c-e0d3-5d18-89ae-5423ff681f77','101','Voloshcha','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('881404bb-b122-5573-a037-62b73a4f7915','70','Voloshcha','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('c874d93e-ff99-55ed-a5a9-f1ea123016a2','34','Parish; locality not stated','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('0efb8007-d713-5c05-a592-28655b2f982f','66','Parish; locality not stated','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('ef6e88de-fa1b-535a-947f-57c5c88a9a86','52','Voloshcha parish','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('3190ea2c-16d5-536a-af0d-6bdf8a71265b','57','Voloshcha','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('8ea6dbed-5344-5620-bba3-deb06416ced4','15','de Hruszow','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('c9dd1259-e8e4-587c-b485-db69f24f1d3b','3','Parish; locality not stated','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('cd3ffedb-f4c1-5efa-9ad6-a93a864b40bd','86','Parish; locality not stated','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('b61fc8ab-b4e4-53d5-ba23-2a08d638df0e','56','Parish; locality not stated','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('206faf5e-0dfa-59a3-a6f5-b7bd713cff1e','88','Parish; locality not stated','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('57768724-bf3b-561b-9452-d1d222528588','29','Parish; locality not stated','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('14dda3d0-9e38-5586-aab1-e6299a9a62a3','51','Parish; locality not stated','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('98689859-09f1-5ce6-9bd5-a4289bb85b20','45','Parish; locality not stated','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('2693ae53-2806-5c81-a942-522adc4ed5c3','61','Parish; locality not stated','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('aa77872a-c06f-58bb-9a8e-e9f6cbdd0720','88','Voloshcha parish','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('d7d82d99-9053-57f3-b505-d91431f7c7f7','2','Parish; locality not stated','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('ae989a8d-b415-5f27-ac39-b17bf65cced2','7','Mainych','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('4410bef1-96b1-5173-a7c0-fc1ee3b71efd','13','Parish; locality not stated','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('8bf4c94d-c447-5d26-a16c-1d3b360ec27a','65','Voloshcha','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('22e2fd14-4693-5628-a221-036c29dbe8c0','22','Mainych','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('7c88a987-cdb5-5fd8-a688-ade13f7d9b22','9','Mainych','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('4c73d4f7-711d-5e67-933e-1dd5e00d40a9','31','Parish; locality not stated','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('9bb46d67-e1fc-5e61-81cd-db10055316bb','59','Parish; locality not stated','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('c620f577-aace-52a8-a6b9-dc73fdfded7f','119','Parish; locality not stated','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('94336fa4-11a9-5e5e-9f8f-c222bb856442','57','Parish; locality not stated','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('2e3c898b-3ecb-5276-ae03-a4b6b0857e0b','22','Parish; locality not stated','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('b343f9e0-e783-5a06-88ac-6b7fe0fd2078','7','Voloshcha parish','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('7a424f13-ae77-565f-bd1f-2c3b29153ca7','35','Parish; locality not stated','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('d888cfb2-975d-5c59-be0c-bc599c9e5460','68','Voloshcha parish','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('3f92a5a3-b5f7-584e-a555-9cd785191dab','72','Parish; locality not stated','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('57e985b3-51e0-5646-8ff9-5852237872d5','81','Parish; locality not stated','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('d2bf7f6a-9d07-511b-b52e-148377833c20','44','Parish; locality not stated','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('cfb72c06-99f5-516c-954e-a4b1b97907f4','110','Parish; locality not stated','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('478cff69-d68e-56c3-b8e9-73088d53d6f3','121','Parish; locality not stated','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('5a6b5270-c63a-5d01-9456-af1f1772ffbb','16','Parish; locality not stated','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('e193e0cf-9acb-5af7-95b5-c137d11cc59d','87','Parish; locality not stated','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('93f26b25-eb99-57ac-8d3e-86ffb6cef134','18','Voloshcha parish','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('2e8ee0b4-db3d-5150-8e60-3f4bd5fa9e88','14','Voloshcha parish','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('23fcfe48-3757-55d6-82b1-3e5182eff369','99','Parish; locality not stated','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('e9b34ab7-8d3f-5cd0-8a17-69dac9de0d80','97','Parish; locality not stated','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('b9a251ff-7b9b-5fe6-a242-60fdba62ee5d','84','Parish; locality not stated','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('3a1efde5-46a2-5f13-9e84-84762813aa4b','1','Parish; locality not stated','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('313bcee8-0064-5a3f-aff3-e4178d95d624','62','Voloshcha parish','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('af682143-1d7d-54a0-bee8-f130545a0734','3','Mainych','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('0a779880-a8d1-5089-866a-e6bf98f5187c','7','Parish; locality not stated','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('a01baf3a-aecb-5646-9242-745a3ff4f34d','88','Mainych','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('c848be7d-871e-5bf4-b409-bb36141f9a48','44','Voloshcha parish','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('c0438f6e-37f0-5277-b1fa-c9e50764cc62','65','Voloshcha parish','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('a73b3f7e-4ebc-572e-84fc-d2590e484867','79','Parish; locality not stated','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('173e2e0e-2e6e-5003-be69-f8e81eae306a','115','Parish; locality not stated','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('832fb432-a067-5b8f-9af0-08dd8e4a2e58','14','Parish; locality not stated','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('4f6e9b0d-9344-5a64-99cc-720050d8d841','41','Parish; locality not stated','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('aa4b6e84-8a83-562a-890c-9df3c4587326','26','Parish; locality not stated','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('772ac672-75ed-528d-be4f-9f7c1c36a809','100','Parish; locality not stated','Numbering era unresolved','provisional');
+CREATE TABLE house_identity_assertion (
+  id TEXT PRIMARY KEY CHECK(length(id)=36),
+  designation_id TEXT NOT NULL REFERENCES house_designation(id),
+  house_id TEXT NOT NULL REFERENCES historical_house(id),
+  record_id TEXT NOT NULL REFERENCES record(id),
+  status TEXT NOT NULL CHECK(status IN('hypothesis','confirmed','rejected')),
+  notes TEXT NOT NULL
+);
+CREATE TABLE house_number_observation (
+  id TEXT PRIMARY KEY CHECK(length(id)=36),
+  designation_id TEXT NOT NULL REFERENCES house_designation(id),
+  event_id TEXT NOT NULL REFERENCES event(id),
+  record_id TEXT NOT NULL REFERENCES record(id),
+  number_literal TEXT NOT NULL,
+  locality_original TEXT,
+  role TEXT NOT NULL DEFAULT 'unspecified',
+  UNIQUE(event_id,number_literal)
+);
+INSERT INTO "house_number_observation" VALUES('0b48bab3-7b13-5f68-b92f-89a569bc3cd8','6b6944ea-955d-5e95-bada-330e7e279e65','05b6d963-a261-5b49-8d61-c6a5935638bf','adc9edab-0f7f-515b-8b78-dfa6a0691d80','70',NULL,'unspecified');
+INSERT INTO "house_number_observation" VALUES('2db2dbb7-5890-5371-9bf9-dabdf4f1f152','ad678cac-cc19-58c9-b88d-34191535a8fc','0ec2b80d-eba6-5259-add4-d96655cb55c1','82a8025e-5c1c-5d27-9aca-da80e4651863','10',NULL,'unspecified');
+INSERT INTO "house_number_observation" VALUES('e6fddcee-99a9-5922-85c7-c30ca7fd40b8','493e1821-82ce-5224-bbb1-4ba588a05ee7','132fba9f-c077-57d0-b4b1-eb60730ace30','4c5dceff-711b-5292-9a6d-c69020501412','12','e Pago Hruszow','unspecified');
+INSERT INTO "house_number_observation" VALUES('51f61020-9275-5e16-a1f0-5b1f71cdeb4c','336f1348-04dc-575b-8b39-091e44890f09','175308c6-8832-54b3-83b1-c6c2bf3cc775','d607e10b-8908-5662-8c18-58796e542b64','15','e Maynicz','unspecified');
+INSERT INTO "house_number_observation" VALUES('b6483fb2-c51d-505d-988b-1e1b263cbf69','4ea37d2c-e0d3-5d18-89ae-5423ff681f77','19d18fd1-c5bf-5030-bfae-caafa3e5371f','94cf76a4-aed9-54ac-8235-d81e7139649a','101','Voloshcha','unspecified');
+INSERT INTO "house_number_observation" VALUES('5f90a9c0-31fe-5df9-bcb1-1b3595288027','881404bb-b122-5573-a037-62b73a4f7915','19d18fd1-c5bf-5030-bfae-caafa3e5371f','94cf76a4-aed9-54ac-8235-d81e7139649a','70','Voloshcha','unspecified');
+INSERT INTO "house_number_observation" VALUES('d174b4f0-925b-5930-9e5d-4c3382fe24dd','c874d93e-ff99-55ed-a5a9-f1ea123016a2','1a0b63fa-bb3e-53db-9a8f-8b15a514c069','646ba6fd-7559-5842-a583-0adb360e599f','34',NULL,'unspecified');
+INSERT INTO "house_number_observation" VALUES('3701224d-5d9f-58c9-b62d-b312368ed2aa','0efb8007-d713-5c05-a592-28655b2f982f','1eb279d6-3e5e-5f41-924f-7305da896f76','e0737c4f-9508-5704-a90e-6d623ea0b378','66',NULL,'unspecified');
+INSERT INTO "house_number_observation" VALUES('671dea84-9c44-5598-bb44-f3e71f06cfb1','ef6e88de-fa1b-535a-947f-57c5c88a9a86','26bc7b0c-7d0f-5ff9-88d3-9a0d14aea376','6b047d03-5114-5cc0-90af-30b2980ec3bd','52','Voloshcha parish','unspecified');
+INSERT INTO "house_number_observation" VALUES('adb81688-8851-53c7-8a8c-dd91aecded89','3190ea2c-16d5-536a-af0d-6bdf8a71265b','2f015489-0d76-5a51-8d97-308aef4f26c2','33fc2758-5d5b-5d2a-b844-2bc2e09d55a4','57','Voloshcha','unspecified');
+INSERT INTO "house_number_observation" VALUES('d94d4450-a7cd-56e4-adb8-3fc511021333','8ea6dbed-5344-5620-bba3-deb06416ced4','2f1577ba-1509-56cd-add6-e5d44703ae10','d8881149-92cb-5448-a509-d0e0b7a123df','15','de Hruszow','unspecified');
+INSERT INTO "house_number_observation" VALUES('8fc61745-a4d6-511e-815b-37db2b41c34f','c9dd1259-e8e4-587c-b485-db69f24f1d3b','33529143-8f5c-5401-aecf-979982a7f88d','f853c1b8-42a0-5c59-807a-8543bfbff661','3',NULL,'unspecified');
+INSERT INTO "house_number_observation" VALUES('90deebb0-5528-5917-8b29-fe967b2a8a3a','cd3ffedb-f4c1-5efa-9ad6-a93a864b40bd','34fc3e5a-6d0e-5ea8-9dca-3fbc508fecd8','770d69ca-1c4c-514f-a8d3-95f9c54a6283','86',NULL,'unspecified');
+INSERT INTO "house_number_observation" VALUES('881fae60-b78b-51b6-92e6-a396a2fe9a7e','b61fc8ab-b4e4-53d5-ba23-2a08d638df0e','3975a661-cd52-59ec-a319-af48840a7454','bf414f48-7da3-5e0b-b302-0ccf53781975','56',NULL,'unspecified');
+INSERT INTO "house_number_observation" VALUES('a6ae2143-1709-5fae-b371-7b6f11afbc3b','206faf5e-0dfa-59a3-a6f5-b7bd713cff1e','39ca24f0-9d99-5a3b-9176-2473108e4709','a1aa6c0e-6842-5ec2-9896-a3ed005a3af3','88',NULL,'unspecified');
+INSERT INTO "house_number_observation" VALUES('ed3eadbd-f079-5f0e-836f-e68693aa5608','57768724-bf3b-561b-9452-d1d222528588','3ad5aa2b-dedd-55ca-85a9-5a1864dcb2b4','bf98c83f-77b0-5e7d-a521-4e47b5310967','29',NULL,'unspecified');
+INSERT INTO "house_number_observation" VALUES('c30a2e1d-b814-5318-a8d1-5709d9f63819','14dda3d0-9e38-5586-aab1-e6299a9a62a3','3bec486f-87e7-5be3-a21e-c6b3640485d8','7c85bb5e-3834-5434-93cb-f6108115254c','51',NULL,'unspecified');
+INSERT INTO "house_number_observation" VALUES('4acf8254-c1f9-5fab-abaa-f397c69bd139','98689859-09f1-5ce6-9bd5-a4289bb85b20','3d9fcfa3-2901-5ecb-9c2b-28534638288b','6c3489b0-da2b-5748-9614-dc5bec0f2f94','45',NULL,'unspecified');
+INSERT INTO "house_number_observation" VALUES('fc23dedc-374b-5b8b-abaf-83e18eef6fb8','2693ae53-2806-5c81-a942-522adc4ed5c3','3f69c9d3-cf49-5162-a819-194a515e775c','8328bc02-e484-5635-83bc-af85e8913b24','61',NULL,'unspecified');
+INSERT INTO "house_number_observation" VALUES('54716585-6382-5db5-9413-1c159e74ad0a','aa77872a-c06f-58bb-9a8e-e9f6cbdd0720','42cddec5-392c-56f2-8917-58b6b72c1848','97cec038-a9bc-5184-85e4-f25c443d57c3','88','Voloshcha parish','unspecified');
+INSERT INTO "house_number_observation" VALUES('09885f6c-3357-568b-a4f4-6c4e6b27a46e','b61fc8ab-b4e4-53d5-ba23-2a08d638df0e','446a3bba-3b8b-5d96-851b-b9685783c05b','bb725a9b-f3ee-53ee-a215-61a226370766','56',NULL,'unspecified');
+INSERT INTO "house_number_observation" VALUES('cc04cbe7-5da6-583e-b8d3-0844bec5e8f3','d7d82d99-9053-57f3-b505-d91431f7c7f7','4a13b8b0-e9d8-5540-86a9-0e44f6948a03','664d12ba-9143-5c4c-8386-a83cf07a679b','2',NULL,'unspecified');
+INSERT INTO "house_number_observation" VALUES('6a8f42f1-6f08-5956-b1a4-f751c73a8906','ae989a8d-b415-5f27-ac39-b17bf65cced2','4e940b4c-e42e-5be5-96e6-0df0b039a0c9','091d46f6-3756-5e7e-bd3c-479f2e3c808e','7','de Maynicz','unspecified');
+INSERT INTO "house_number_observation" VALUES('4193c930-dd39-5f8e-8143-d0924ca8ec42','4410bef1-96b1-5173-a7c0-fc1ee3b71efd','4f8a4721-6bf7-5475-9821-c020ad37354b','e56eb35e-701f-5eff-8669-6a021829655e','13',NULL,'unspecified');
+INSERT INTO "house_number_observation" VALUES('c8ee5329-b811-5fc6-b3d4-82a7cf8ba32d','8bf4c94d-c447-5d26-a16c-1d3b360ec27a','56c97b7c-e019-539a-931d-3bf59d906224','3ec635e5-58b2-5b13-9ef5-0de9222b188b','65','Voloshcha','unspecified');
+INSERT INTO "house_number_observation" VALUES('2d454eb6-d2a0-5fb0-a02e-b4823db22991','22e2fd14-4693-5628-a221-036c29dbe8c0','56cf87b4-8c1e-5bd2-afaa-6d14192f00b3','c7ec4388-44d5-52c8-86bd-7415cfeafddb','22','e Maynicz','unspecified');
+INSERT INTO "house_number_observation" VALUES('0b0832ff-4147-5c59-ba14-fa24b5a0abdb','22e2fd14-4693-5628-a221-036c29dbe8c0','5e14b172-53f6-5235-964d-370f4d32201a','8966a6b7-66b4-5c3f-bc68-b0e6b3174df2','22','e Maynicz','unspecified');
+INSERT INTO "house_number_observation" VALUES('b2f1137d-85c8-5511-9556-22f0ea7ea5e3','7c88a987-cdb5-5fd8-a688-ade13f7d9b22','62316cca-08cc-53a8-adc9-5ea0a60dae45','ba222785-b178-5616-922e-be64e5b92f0c','9','de Maynicz','unspecified');
+INSERT INTO "house_number_observation" VALUES('11550fe7-3a1b-5e6f-91dd-cd9ef565b586','4c73d4f7-711d-5e67-933e-1dd5e00d40a9','62906e13-1846-53a5-91e4-36344a436da3','d3c3cc78-299e-5060-8ca9-9a4ec60da30e','31',NULL,'unspecified');
+INSERT INTO "house_number_observation" VALUES('da12503d-9c95-5fc4-8319-c58a569446f1','57768724-bf3b-561b-9452-d1d222528588','62db6875-7270-5cdb-8443-895c13f8daa8','cc265c59-a162-5ea5-b256-3412a82d7bbd','29',NULL,'unspecified');
+INSERT INTO "house_number_observation" VALUES('2872d111-e750-5581-ad65-bea4aa0e6e4d','9bb46d67-e1fc-5e61-81cd-db10055316bb','635f19ea-6b62-5cfe-819c-fc5e76cf3e49','6e9849cf-2964-5117-a12d-d8636cd32c78','59',NULL,'unspecified');
+INSERT INTO "house_number_observation" VALUES('0ec35480-3bce-5371-8e18-4ba5a8290e2b','c620f577-aace-52a8-a6b9-dc73fdfded7f','650a82ef-54c8-5533-b407-6b2ca830501e','3f7bfb95-2b51-557f-83ab-442515d230f8','119',NULL,'unspecified');
+INSERT INTO "house_number_observation" VALUES('0aad9efa-f34d-5e72-9120-3afeffee5a1b','8bf4c94d-c447-5d26-a16c-1d3b360ec27a','6e789258-81c7-5f0a-b78d-f6a6a37d81f1','22d4a01d-6d28-5b35-8104-3e895c4d4249','65','Voloshcha','unspecified');
+INSERT INTO "house_number_observation" VALUES('dc72f0c2-0995-53aa-8f0e-8e4f2e7962aa','94336fa4-11a9-5e5e-9f8f-c222bb856442','6ff4df2b-8b36-5133-9969-a0a0e49b7415','90d6a2a3-b49e-5abb-836c-35f192af62df','57',NULL,'unspecified');
+INSERT INTO "house_number_observation" VALUES('f096c1af-e7a5-5e4b-a056-9b60df18f315','2e3c898b-3ecb-5276-ae03-a4b6b0857e0b','7039af35-4677-59f3-b6b5-31e3687c3b1b','458941c2-6547-5729-a3e5-9142635abd38','22',NULL,'unspecified');
+INSERT INTO "house_number_observation" VALUES('63aaf28d-9ea1-5576-8ed4-2640e13b478f','b343f9e0-e783-5a06-88ac-6b7fe0fd2078','710371a8-69c5-58e8-9206-747c7948b500','1ebd25f5-2b5f-5096-a2ba-9795265863cb','7','Voloshcha parish','unspecified');
+INSERT INTO "house_number_observation" VALUES('1245d96a-9d44-566d-9078-5bd08ea0a87f','7a424f13-ae77-565f-bd1f-2c3b29153ca7','75b59f13-b5dd-56a4-a76e-c2c8d845ea1b','a71f0458-ff7b-5274-878b-fe02018f84cb','35',NULL,'unspecified');
+INSERT INTO "house_number_observation" VALUES('6208bf9a-f497-5f73-8ced-e3a5daae6a64','d888cfb2-975d-5c59-be0c-bc599c9e5460','774e3a53-3dfd-5495-951b-996f5f1fd42a','4a065559-9308-5994-9815-fcb68863f36b','68','Voloshcha parish','unspecified');
+INSERT INTO "house_number_observation" VALUES('43afbbce-2b6e-5493-99de-7bfa5cdea1b4','3f92a5a3-b5f7-584e-a555-9cd785191dab','8aa98043-5715-5021-bd23-f6365cd331e1','b4a12ab3-fe85-592b-87e3-720363638b8c','72',NULL,'unspecified');
+INSERT INTO "house_number_observation" VALUES('e2bd7fe7-f06d-5f53-b0df-98557d045e2b','57e985b3-51e0-5646-8ff9-5852237872d5','8de5504c-784a-57ac-8bb3-039d7362c39d','52bb5684-78ef-5dff-b9f1-37f191c60a4d','81',NULL,'unspecified');
+INSERT INTO "house_number_observation" VALUES('8a288a6a-652c-5e0c-80ef-aa42849acda1','8bf4c94d-c447-5d26-a16c-1d3b360ec27a','94e45fd4-91ec-5968-b28f-cc49656f4af3','3ec635e5-58b2-5b13-9ef5-0de9222b188b','65','Voloshcha','unspecified');
+INSERT INTO "house_number_observation" VALUES('a4a81cb0-9dec-5aa5-a3af-bbed26bd4632','7a424f13-ae77-565f-bd1f-2c3b29153ca7','95cb01e5-655c-50de-9f38-fd61300bbb67','f37ead47-0331-5974-acfc-cb21b0c0f78f','35',NULL,'unspecified');
+INSERT INTO "house_number_observation" VALUES('2ca08b53-ac51-53a2-8b5b-c30667b7887e','b343f9e0-e783-5a06-88ac-6b7fe0fd2078','9ba94208-0b4d-5975-ac7e-d5d4e2c61456','30d21b8a-9f77-5ad1-928e-1886c56af09a','7','Voloshcha parish','unspecified');
+INSERT INTO "house_number_observation" VALUES('a14e652d-759c-58dc-ab85-0a21480a7304','d2bf7f6a-9d07-511b-b52e-148377833c20','9c6aae54-8418-5b43-b2cb-fd770862cfe1','32981905-7711-5489-bdd0-1973f2fc7355','44',NULL,'unspecified');
+INSERT INTO "house_number_observation" VALUES('230e2856-0ef2-50f0-92a3-0fd31424d543','cfb72c06-99f5-516c-954e-a4b1b97907f4','a237429e-b258-5d40-bb95-40ee1737e3ab','42311253-1ad7-5b7f-9124-72ace076dbe6','110',NULL,'unspecified');
+INSERT INTO "house_number_observation" VALUES('e118b713-abb0-5ddd-8687-0312c061e1d3','478cff69-d68e-56c3-b8e9-73088d53d6f3','a28b0ef5-7940-5b9c-9d1e-38fae29e2ebf','fea1e754-e136-5a97-a5c6-b8618df74dec','121',NULL,'unspecified');
+INSERT INTO "house_number_observation" VALUES('2c8427cc-602f-510b-bc40-6430c8560737','5a6b5270-c63a-5d01-9456-af1f1772ffbb','a4d7c251-2cd6-50bf-a5d7-b6b26cd40ee9','ffe8616c-9e24-557b-b887-205494976003','16',NULL,'unspecified');
+INSERT INTO "house_number_observation" VALUES('d875b2d7-28fc-5f67-81b3-bb1ca08f520c','e193e0cf-9acb-5af7-95b5-c137d11cc59d','a8957f52-a7a8-531c-9a6e-778e5b3ffa5a','b4b881cb-3daf-56d5-a8bc-c14abf58452b','87',NULL,'unspecified');
+INSERT INTO "house_number_observation" VALUES('e1d66415-386b-594b-8f7f-b8f870588df5','93f26b25-eb99-57ac-8d3e-86ffb6cef134','abb50622-d176-5ed1-89ea-f67d9aa75679','47105ec2-3ef5-5971-995c-b6cab2b38e50','18','Voloshcha parish','unspecified');
+INSERT INTO "house_number_observation" VALUES('9edc3877-0c7f-542c-a27b-e684852c9372','3f92a5a3-b5f7-584e-a555-9cd785191dab','b3129def-661f-5989-8b6a-4cd05f3bbe6b','44f1ec59-3042-55ad-aa2d-611011ca5a5c','72',NULL,'unspecified');
+INSERT INTO "house_number_observation" VALUES('daf09578-754e-51a2-8499-7ef9ba93b6b3','57768724-bf3b-561b-9452-d1d222528588','b3ea9988-f885-5718-b516-89222d8dfd52','492f2608-ec35-5538-a936-d99770347d24','29',NULL,'unspecified');
+INSERT INTO "house_number_observation" VALUES('c942ad3a-becc-541c-8566-d0dabc2f570c','2e8ee0b4-db3d-5150-8e60-3f4bd5fa9e88','b72d568d-ea38-562e-8060-6b1dbb6d75b5','6b6d9ec2-d506-548e-ab7d-8e2ded2c61b5','14','Voloshcha parish','unspecified');
+INSERT INTO "house_number_observation" VALUES('f0171943-534f-5020-885c-8958e21e35f0','23fcfe48-3757-55d6-82b1-3e5182eff369','b7666c98-1f45-5f5a-b9fa-a1111a75d95c','323602eb-f21f-58a4-877a-a72b4a9bd4a3','99',NULL,'unspecified');
+INSERT INTO "house_number_observation" VALUES('9ea1e86c-aaa1-5c2a-90f7-7f337c2ffb6b','e9b34ab7-8d3f-5cd0-8a17-69dac9de0d80','bb28ab2e-4e51-5163-ae36-a1adbc01ee0c','146c5d38-ee0b-5bcd-978f-2f3504bc5ea0','97',NULL,'unspecified');
+INSERT INTO "house_number_observation" VALUES('3be355a7-7842-5f87-bb62-e7eb8346da2e','b9a251ff-7b9b-5fe6-a242-60fdba62ee5d','bd0b272e-2544-5199-9f47-ef776b6933cd','fbe86cb1-d987-55d6-a62a-8548e6a0faaf','84',NULL,'unspecified');
+INSERT INTO "house_number_observation" VALUES('7e322c99-f110-5b1a-a1c1-e7036b3000e1','3a1efde5-46a2-5f13-9e84-84762813aa4b','c0e12294-fffb-5f37-98b3-78316509b098','7c34b669-61f0-5823-8575-ee880727b7d5','1',NULL,'unspecified');
+INSERT INTO "house_number_observation" VALUES('771cdc37-ab68-53ab-a4cb-ffa3993ebd55','313bcee8-0064-5a3f-aff3-e4178d95d624','c3cd3ee9-02f3-5623-85f1-00dbe024f067','2ffa5f51-2e5b-55ea-b649-5d833447d0f5','62','Voloshcha parish','unspecified');
+INSERT INTO "house_number_observation" VALUES('3fc4ead4-2196-5655-ab28-0749749eea52','6b6944ea-955d-5e95-bada-330e7e279e65','c4faa5b6-03cc-57cb-8569-c1dd1523ef91','5272e4aa-aa03-5be3-8f7a-de92de2c13c6','70',NULL,'unspecified');
+INSERT INTO "house_number_observation" VALUES('2f412f0d-5d73-551f-b953-4e8387ccc6a3','af682143-1d7d-54a0-bee8-f130545a0734','c5176ed8-d0bb-50e7-98b5-6639e7231c8a','68d80551-cabd-58a4-aebe-974fc0af7229','3','e Maynicz','unspecified');
+INSERT INTO "house_number_observation" VALUES('14d9f60e-c315-5940-ba78-b05d481b1957','0a779880-a8d1-5089-866a-e6bf98f5187c','c60cf335-0d10-5fb3-b172-0fc69e46c7f3','4641bcc3-4c0f-58a2-959f-206121887519','7',NULL,'unspecified');
+INSERT INTO "house_number_observation" VALUES('b6e6a53c-ec31-59d6-a735-b7d9f2e85168','e193e0cf-9acb-5af7-95b5-c137d11cc59d','c9d2174a-a59b-5252-8fab-82bdeffea745','c990d732-d671-5046-97c0-06726c5bdefc','87',NULL,'unspecified');
+INSERT INTO "house_number_observation" VALUES('a76bdd06-3554-5b4c-bbac-f83672067df8','c874d93e-ff99-55ed-a5a9-f1ea123016a2','d02f0384-cb48-5ba0-9480-d0dbe5e92b52','144fca4d-2ccf-5bfb-a29c-b1905b87e862','34',NULL,'unspecified');
+INSERT INTO "house_number_observation" VALUES('c32f031a-f35a-54c3-bedc-37e7ef8d5443','a01baf3a-aecb-5646-9242-745a3ff4f34d','d5327265-6b2f-567b-ab25-237726d389ac','6e245671-1035-5e57-a056-f90233af81a4','88','de Maynicz','unspecified');
+INSERT INTO "house_number_observation" VALUES('65c7c537-3e0a-56a7-8247-dc1391b84d76','cd3ffedb-f4c1-5efa-9ad6-a93a864b40bd','d698772c-9b5c-51fc-a1ab-1e66ed703ddd','15a2c40f-ec7c-5a8f-8488-e546a7d36d01','86',NULL,'unspecified');
+INSERT INTO "house_number_observation" VALUES('7d3dadda-99b5-50ae-a680-629ca11b23b1','c848be7d-871e-5bf4-b409-bb36141f9a48','d6e39660-23da-5343-8790-1daf30430d0f','28f35ec6-5010-5a43-91aa-70b2ac4ab026','44','Voloshcha parish','unspecified');
+INSERT INTO "house_number_observation" VALUES('f192c2de-02a0-5688-b829-374e44b7ea50','c0438f6e-37f0-5277-b1fa-c9e50764cc62','de56bee1-7edf-5e10-a682-b594eaee02df','6cdf607f-4369-514b-a86e-75b195f11294','65','Voloshcha parish','unspecified');
+INSERT INTO "house_number_observation" VALUES('6f3ab154-7406-5f4b-8637-2c3cb9e7e4e1','57768724-bf3b-561b-9452-d1d222528588','e0e9157b-a829-5af2-bbab-048af45bcdb8','d74d8b64-daab-5acc-8d63-a61cdac661f0','29',NULL,'unspecified');
+INSERT INTO "house_number_observation" VALUES('51886c05-cfde-5809-8e56-371ec98a9a55','2e8ee0b4-db3d-5150-8e60-3f4bd5fa9e88','e4fdc944-9108-57ee-8c3c-bf5ebce6b5b9','12e99619-2238-5e9a-9b90-9b85b3da4b14','14','Voloshcha parish','unspecified');
+INSERT INTO "house_number_observation" VALUES('8af2a7c8-d87e-5473-804f-42d30534659f','a73b3f7e-4ebc-572e-84fc-d2590e484867','ecab27c8-d05c-5126-9070-bd59d91bbd39','7d33bc45-2955-5d81-a986-8e8d85ed5fb0','79',NULL,'unspecified');
+INSERT INTO "house_number_observation" VALUES('444dc2e5-c11f-510a-a52e-b2d3534dc584','173e2e0e-2e6e-5003-be69-f8e81eae306a','ed400855-e071-5e9c-8ad4-63bc6d061bbc','4a39de05-8bfd-5d89-8afe-17e8350b2cdb','115',NULL,'unspecified');
+INSERT INTO "house_number_observation" VALUES('142d6961-72a9-5c69-9d15-ca3cb5dcbe99','832fb432-a067-5b8f-9af0-08dd8e4a2e58','f2ea242c-9e60-5053-bb82-1abfc3e25825','924289a2-7918-57bc-aa80-9efc8de92eee','14',NULL,'unspecified');
+INSERT INTO "house_number_observation" VALUES('f358a1b4-874f-53a9-acd8-0c38810c559e','2693ae53-2806-5c81-a942-522adc4ed5c3','f2f78dfb-a623-51a2-a798-f85cb65c851a','63346768-b02c-5316-8d80-3b6711d05825','61',NULL,'unspecified');
+INSERT INTO "house_number_observation" VALUES('cd949c38-8908-585c-8e08-ecbc77d0b4a0','4f6e9b0d-9344-5a64-99cc-720050d8d841','f5e38185-e908-54a3-828f-8f531376ef5a','a87636b7-9736-5659-b765-f1b772914aaa','41',NULL,'unspecified');
+INSERT INTO "house_number_observation" VALUES('95bfe0e5-81d8-5386-a75e-f95ea485b49c','d2bf7f6a-9d07-511b-b52e-148377833c20','f75fea66-124e-5746-abac-6b2efbcc5870','f1130e5d-17e1-5758-8f30-30ea3c1fd5f4','44',NULL,'unspecified');
+INSERT INTO "house_number_observation" VALUES('72177d2a-04e1-5466-968f-341a9d72cd82','aa4b6e84-8a83-562a-890c-9df3c4587326','f76a4cda-9b71-5c2d-b587-14c67fea6932','cb1c8893-b423-572a-973d-8bf4f2729940','26',NULL,'unspecified');
+INSERT INTO "house_number_observation" VALUES('342f1d9f-62e4-5951-b419-14d757013d88','57768724-bf3b-561b-9452-d1d222528588','f8da1f62-7742-522b-9fd8-bbcc2900bca9','eda3c1f2-be59-5d99-8573-d16715086078','29',NULL,'unspecified');
+INSERT INTO "house_number_observation" VALUES('0569d5ea-c237-53dd-9f84-18bf2c1d5694','772ac672-75ed-528d-be4f-9f7c1c36a809','fad6078d-4605-5bf9-abad-429400178d36','da4afa09-3f98-5320-94d5-e588878a20e9','100',NULL,'unspecified');
+INSERT INTO "house_number_observation" VALUES('dd17f085-7dcf-5ffb-8478-190e27264cc2','14dda3d0-9e38-5586-aab1-e6299a9a62a3','fb4d128a-644a-540b-94fe-5f31aee6da71','19e7f1b2-399f-5052-a879-99a66a19739c','51',NULL,'unspecified');
 CREATE TABLE identity_decision (
   id TEXT PRIMARY KEY CHECK(length(id)=36), source_observation_id TEXT NOT NULL REFERENCES observation(id),
   candidate_person_id TEXT NOT NULL REFERENCES person(id),
@@ -1590,4 +1758,5 @@ CREATE VIEW graph_edges AS
 SELECT p.person_id AS source, 'participates:'||ep.role AS predicate, ep.event_id AS target, p.source_record_id AS evidence, 'observed' AS status
 FROM event_participation ep JOIN observation p ON p.id=ep.observation_id
 UNION ALL SELECT subject_person_id, predicate, object_person_id, record_id, status FROM relationship_assertion;
+CREATE INDEX house_observation_designation_idx ON house_number_observation(designation_id);
 COMMIT;

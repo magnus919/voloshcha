@@ -11,6 +11,8 @@ A community historical-population index for Voloshcha (Wołoszcza), Galicia, Ukr
 - Static Python generator, no server database requirement. Permanent UUID pages, browser search, event and relationship navigation, GEDCOM 7 family exports, CSV and JSON datasets. GEDCOM intentionally excludes uncertain/disputed parent claims and non-family roles.
 - WebMCP tools exposed in the browser only, implementing the [WebMCP Dec 24 2026 draft](https://webmachinelearning.github.io/webmcp/) and current Chromium preview API by feature detection. Read-only, using the same search and traversal implementation as the UI.
 
+The site publishes an [agent guide](https://voloshcha.brandyapple.com/llms.txt), Markdown profiles, machine-readable coverage, and stable UUIDs for provisional house-number designations. House-number records are linked to original events, not assumed to represent the same physical building across renumbering.
+
 ## Build
 
 ```

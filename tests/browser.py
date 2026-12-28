@@ -10,10 +10,17 @@ with sync_playwright() as p:
  ctx=b.new_context(locale='pl-PL',viewport={'width':390,'height':844})
  page=ctx.new_page()
  errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
- page.goto(url);page.locator('#results .card').first.wait_for()
+ page.goto(url);page.locator('#stats .stat').first.wait_for()
+ assert page.locator('#results .card').count()==0
+ assert page.locator('#source-list .source').count()<=24
  assert page.locator('html').get_attribute('lang')=='pl'
  page.select_option('#language','en'); assert page.locator('h1').inner_text()=='Every name has a story.'
  page.fill('#search','Нечипор');assert page.locator('#results .card').count()>=4
+ page.fill('#search','');page.fill('#filter-house','65');assert page.locator('#results .card').count()>0
+ page.fill('#filter-house','');page.fill('#filter-year','1824');assert page.locator('#results .card').count()>0
+ page.fill('#filter-year','');assert page.locator('#results .card').count()==0
+ page.fill('#house-search','65');page.locator('#house-results .card').first.click();page.locator('#house-profile .profile').wait_for();assert page.locator('#house-profile .timeline li').count()>0
+ page.goto(url);page.locator('#stats .stat').first.wait_for()
  page.fill('#search','Theodorus Necypor');page.locator('#results .card').first.click()
  page.locator('#person .profile').wait_for();assert page.locator('#person .timeline li').count()>0
  assert page.locator('#person a[target="_blank"]').count()>0
@@ -40,7 +47,13 @@ with sync_playwright() as p:
    cov=page.evaluate('''async()=>{const api=document.modelContext;const tool=(await api.getTools()).find(x=>x.name==='get_coverage');return await api.executeTool(tool,{})}''')
    cov=json.loads(cov) if isinstance(cov,str) else cov
    assert cov['people']>=26
-   print('All five native WebMCP tools executed successfully.')
+   h=page.evaluate("async()=>{const api=document.modelContext;const t=(await api.getTools()).find(x=>x.name==='search_house_numbers');return await api.executeTool(t,{query:'65'})}")
+   h=json.loads(h) if isinstance(h,str) else h
+   assert h['houses']
+   timeline=page.evaluate("async(id)=>{const api=document.modelContext;const t=(await api.getTools()).find(x=>x.name==='get_house_timeline');return await api.executeTool(t,{id})}",h['houses'][0]['id'])
+   timeline=json.loads(timeline) if isinstance(timeline,str) else timeline
+   assert timeline['house']['timeline']
+   print('All seven native WebMCP tools executed successfully.')
   except Exception as e: print('Native execution unavailable:',str(e)[:500]);raise
  page.screenshot(path='/tmp/voloshcha-mobile-pilot.png')
  assert not errors,errors
