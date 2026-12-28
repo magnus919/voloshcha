@@ -1,0 +1,59 @@
+"""Ingest visually reviewed museum 2-18 death pages; IDs stable per source row/role."""
+import csv, sqlite3, uuid, sys
+from pathlib import Path
+from datetime import date
+BASE=Path(__file__).parent
+SOURCE='9312e4d5-848e-5c07-a3e2-9f2ef06cad57'
+def uid(key): return str(uuid.uuid5(uuid.NAMESPACE_URL,'voloshcha-museum-2-18:'+key))
+def ingest(c,filename,pageno):
+    page=uid('page:'+str(pageno))
+    with filename.open() as f: rows=list(csv.DictReader(f,delimiter='\t'))
+    assert len({r['row'] for r in rows})==len(rows)
+    src=c.execute('SELECT canonical_url,artifact_sha256 FROM source WHERE id=?',(SOURCE,)).fetchone()
+    crosscheck={7:'1785 rows compared with TsDIAL 201/4a/953 image 4312.',8:'Final July–November 1788 rows compared with TsDIAL 201/4a/953 image 4313.',9:'Compared all overlapping entries with TsDIAL 201/4a/953 image 4313; no duplicate individuals created.'}
+    note='Every visible death row transcribed; individual locality often unstated. '+crosscheck.get(pageno,'')+' Some readings qualified; identity reconciliation pending.'
+    c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(page,SOURCE,f'PDF page {pageno}',src[0]+f'#page={pageno}',src[1],'transcribed',len(rows),note))
+    for r in rows:
+        date.fromisoformat(r['date'])
+        rid=uid(f'{pageno}:{r["row"]}')
+        eid=uid(rid+':death')
+        combined=r['name']
+        if r['related_name']: combined += ' | '+r['related_name']
+        combined=r.get('name_phrase') or combined
+        locality=r.get('locality') or None
+        locality_normalized='Mainych' if locality and 'Maynicz' in locality else None
+        transcript=' | '.join([r['date_literal'],r['house'] or '[blank]',combined,'Catholica',r['sex'],r['age'] or '[blank]',r['cause'] or '[blank]'])
+        c.execute('INSERT OR IGNORE INTO record VALUES(?,?,?,?,?,?,?,?)',(rid,page,r['row'],'death',transcript,'Latn',r['confidence'],r['notes'] or None))
+        c.execute('INSERT OR IGNORE INTO event VALUES(?,?,?,?,?,?,?,?,?,?)',(eid,'death',r['date_literal'],r['date'],'day','Gregorian (assumed)',locality,locality_normalized,r['house'] or None,rid))
+        def person(role,name,cy,latin,age=None):
+            pid=uid(rid+':person:'+role); oid=uid(rid+':observation:'+role)
+            c.execute('INSERT OR IGNORE INTO person VALUES(?,?,?,NULL)',(pid,'2026-12-28T00:00:00Z','provisional'))
+            c.execute('INSERT OR IGNORE INTO observation VALUES(?,?,?,?,?,?,?,?)',(oid,rid,pid,role,name,'Latn',age,None))
+            c.execute('INSERT OR IGNORE INTO event_participation VALUES(?,?,?)',(eid,oid,role))
+            for n,script,kind,verification,language in [(name,'Latn','as_written','observed',None),(cy,'Cyrl','canonical_ukrainian','proposed','uk'),(latin,'Latn','latin_alias','proposed','uk')]:
+                if n: c.execute('INSERT OR IGNORE INTO name_form VALUES(?,?,?,?,?,?,?,?,?)',(uid(oid+kind),pid,oid,n,script,language,kind,verification,'Normalization is proposed; original spelling retained.' if verification=='proposed' else None))
+            return pid
+        deceased=person('deceased',r['name'],r['cyrillic'],r['latin'],r['age'] or None)
+        if r['related_name']:
+            related=person(r['related_role'],r['related_name'],r['related_cyrillic'],r['related_latin'])
+            c.execute('INSERT OR IGNORE INTO relationship_assertion VALUES(?,?,?,?,?,?,?,?)',(uid(rid+':relation'),related,r['related_role']+'_of',deceased,eid,rid,'hypothesis' if r['confidence']=='uncertain' or 'implied' in r['notes'] else 'observed',r['notes'] or None))
+        for key,val,norm in [('religion','Catholica','Catholic (register column)'),('sex',r['sex'],{'M':'male','F':'female'}[r['sex']]),('age',r['age'],None),('cause_of_death',r['cause'],None),('house_number',r['house'],None),('locality',locality,locality_normalized)]:
+            c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(rid,key,val or None,norm,'blank' if not val else ('uncertain' if '[' in val else 'clear'),None))
+        comparison=None
+        if pageno==7 and r['date'].startswith('1785'): comparison=('4312','1012463')
+        if pageno==8 and r['date']>='1788-07-18': comparison=('4313','1012433')
+        if pageno==9: comparison=('4313','1012433')
+        if comparison:
+            c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(rid,'comparison_source','TsDIAL 201/4a/953, image '+comparison[0],'https://archium.tsdial.archives.gov.ua/file-viewer/138212#file-'+comparison[1],'clear','Historical duplicate copy; not independent corroboration.'))
+    assert c.execute('SELECT count(*) FROM record WHERE page_id=?',(page,)).fetchone()[0]==len(rows)
+    return len(rows)
+if __name__=='__main__':
+    with sqlite3.connect(BASE/'voloshcha.sqlite') as c:
+        c.execute('PRAGMA foreign_keys=ON')
+        # Second visual review of already-published pilot page. Preserve all existing IDs.
+        c.execute("UPDATE page SET status='transcribed',notes=? WHERE source_id=? AND locator='PDF page 6'",("All 11 visible death rows transcribed and compared with historical certified copy TsDIAL 201/4a/953, image 4312 (https://archium.tsdial.archives.gov.ua/file-viewer/138212#file-1012463). Copy combines Voloshcha and Mainicz; exact individual localities are not stated. Qualified spelling readings retained.",SOURCE))
+        c.execute("INSERT OR IGNORE INTO record_field SELECT r.id,'comparison_source','TsDIAL 201/4a/953, image 4312','https://archium.tsdial.archives.gov.ua/file-viewer/138212#file-1012463','clear','Historical duplicate copy; not independent corroboration.' FROM record r JOIN page p ON r.page_id=p.id WHERE p.source_id=? AND p.locator='PDF page 6'",(SOURCE,))
+        for filename in sorted((BASE/'batches').glob('2-18-p*.tsv')):
+            print(filename.name,ingest(c,filename,int(filename.stem.split('-p')[-1])))
+        assert c.execute('PRAGMA integrity_check').fetchone()[0]=='ok'
+        assert not c.execute('PRAGMA foreign_key_check').fetchall()

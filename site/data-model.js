@@ -1,7 +1,8 @@
 export const normalize=s=>String(s??'').normalize('NFKD').replace(/\p{M}/gu,'').toLocaleLowerCase();
 export function indexData(data){
- const people=new Map(data.people.map(p=>[p.id,p])), records=new Map(data.records.map(r=>[r.id,r])), events=new Map(data.events.map(e=>[e.id,e]));
+ const people=new Map(data.people.map(p=>[p.id,p])), records=new Map(data.records.map(r=>[r.id,{...r,fields:[]}])), events=new Map(data.events.map(e=>[e.id,e]));
  const roleRows=new Map(), individualRows=new Map();
+ for(const f of data.fields||[]){const r=records.get(f.record_id);if(r)(r.fields??=[]).push(f)}
  for(const o of data.observations){if(!roleRows.has(o.event_id))roleRows.set(o.event_id,[]);roleRows.get(o.event_id).push(o);if(!individualRows.has(o.person_id))individualRows.set(o.person_id,[]);individualRows.get(o.person_id).push(o)}
  const find=(query='',limit=50)=>{const terms=normalize(query).trim().split(/\s+/).filter(Boolean);return data.people.filter(p=>{const text=normalize([p.id,p.display_name,p.latin_name,...p.names.map(n=>n.name)].join(' '));return terms.every(t=>text.includes(t))}).slice(0,Math.max(1,Math.min(Number(limit)||50,200)))};
  const profile=id=>{const p=people.get(id);if(!p)return null;const seen=new Set(), timeline=[];for(const o of individualRows.get(id)||[]){if(seen.has(o.event_id))continue;seen.add(o.event_id);const event=events.get(o.event_id);timeline.push({...event,role:o.role,participants:roleRows.get(o.event_id),record:records.get(event.source_record_id)})}timeline.sort((a,b)=>a.date_normalized.localeCompare(b.date_normalized));return {...p,timeline,relationships:data.relationships.filter(r=>r.subject_person_id===id||r.object_person_id===id)}};
@@ -25,7 +26,7 @@ export function gedcom(data,selected=null){
  const fentries=[...families.values()].map((f,i)=>({...f,id:'F'+(i+1)}));
  const lines=['0 HEAD','1 SOUR VOLOSHCHA','1 GEDC','2 VERS 7.0'];
  for(const p of plist){lines.push('0 @'+ptr.get(p.id)+'@ INDI','1 UID '+p.id,'1 NAME '+clean(p.display_name));if(p.latin_name&&p.latin_name!==p.display_name)lines.push('1 NAME '+clean(p.latin_name));
- const prof=ix.profile(p.id);for(const e of prof.timeline){let tag=e.role==='child'?(e.event_type==='birth'?'BIRT':e.event_type==='baptism'?'BAPM':null):e.role==='deceased'?'DEAT':null;if(!tag)continue;lines.push('1 '+tag,'2 DATE '+dateGed(e.date_normalized),'2 PLAC '+clean(e.locality_normalized||'Voloshcha'),'2 SOUR @'+rptr.get(e.source_record_id)+'@');if(e.house_number_original)lines.push('3 PAGE '+clean(e.row_locator+'; house '+e.house_number_original))}
+ const prof=ix.profile(p.id);for(const e of prof.timeline){let tag=e.role==='child'?(e.event_type==='birth'?'BIRT':e.event_type==='baptism'?'BAPM':null):e.role==='deceased'?'DEAT':null;if(!tag)continue;lines.push('1 '+tag,'2 DATE '+dateGed(e.date_normalized),...(e.locality_normalized||e.locality_original?['2 PLAC '+clean(e.locality_normalized||e.locality_original)]:[]),'2 SOUR @'+rptr.get(e.source_record_id)+'@');if(e.house_number_original)lines.push('3 PAGE '+clean(e.row_locator+'; house '+e.house_number_original))}
  for(const f of fentries){if(f.a===p.id||f.b===p.id)lines.push('1 FAMS @'+f.id+'@');if(f.children.has(p.id))lines.push('1 FAMC @'+f.id+'@')}
  }
  for(const f of fentries){lines.push('0 @'+f.id+'@ FAM');if(f.a&&ptr.has(f.a))lines.push('1 HUSB @'+ptr.get(f.a)+'@');if(f.b&&ptr.has(f.b))lines.push('1 WIFE @'+ptr.get(f.b)+'@');for(const child of f.children)lines.push('1 CHIL @'+ptr.get(child)+'@');if(f.date){lines.push('1 MARR','2 DATE '+dateGed(f.date),'2 SOUR @'+rptr.get(f.source)+'@')}}

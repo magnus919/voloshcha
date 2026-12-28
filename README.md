@@ -19,7 +19,7 @@ node tests/test.mjs
 python3 -m http.server --directory dist 8000
 ```
 
-For browser checks install Playwright; on Mac use `python3 tests/browser.py` (uses installed Chrome, enables WebMCP preview only for the isolated browser test). The pilot has 26 provisional or reconstructed people, 15 records and 16 events across five source pages. Page coverage is incomplete; numbers are generated from the database, not hard-coded on the website.
+For browser checks install Playwright; on Mac use `python3 tests/browser.py` (uses installed Chrome, enables WebMCP preview only for the isolated browser test). The first complete decade of the museum death register (1785–1789) contains 74 entries across PDF pages 6–9, including explicit references to neighboring villages. Source observations plus the selected demonstration births and marriage yield 129 provisional or reconstructed people. This is not a count of unique reconciled historical persons. Page coverage is incomplete; numbers are generated from the database, not hard-coded on the website.
 
 ## Contributing a source batch
 
