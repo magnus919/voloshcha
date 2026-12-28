@@ -1,0 +1,25 @@
+row	date	date_literal	house	name	sex	age	cause	related_role	related_name	cyrillic	latin	related_cyrillic	related_latin	confidence	notes	locality	name_phrase
+left row 1	1808-12-18	Die 18 Xbris	70	Justina	F	1	Phtisis	father	Joachimi Hawrilow	Юстина Гаврилів	Yustyna Havryliv	Йоаким Гаврилів	Yoakym Havryliv	qualified	Surname qualified.		Justina filia Joachimi Hawrilow
+left row 2	1808-12-28	Die 28 Xbris	14	Andreas Mekitiak	M	76	Epidemicus			Андрій Микитяк	Andrii Mykytiak			clear			Andreas Mekitiak
+left row 3	1809-01-02	Die 2 Januarij	32	Eva Polinowa	F	80	Ordinaria			Єва Полін	Yeva Polin			qualified	Surname feminine form, qualified.		Eva Polinowa
+left row 4	1809-01-02	Die 2 Ditto	5	Stanislaus	M	16	Epidemicus	father	Danielis Melkow	Станіслав Мелько	Stanislav Melko	Данило Мелько	Danylo Melko	qualified	House ink damaged, 5 probable.		Stanislaus filius Danielis Melkow
+left row 5	1809-01-07	Die 7ma Januarij	22	Joannes Zelik	M	80	Ordinaria			Іван Зелик	Ivan Zelyk			clear			Joannes Zelik
+left row 6	1809-01-09	Die 9ma Januarij	46	Paulus	M	10 dies	Epidemicus	father	Theod: Stebelski	Павло Стебельський	Pavlo Stebelskyi	Федір Стебельський	Fedir Stebelskyi	clear			Paulus filius Theod: Stebelski
+left row 7	1809-01-22	Die 22 Januarij	49	Andreas Kuspiec	M	70	Ordinaria			Андрій Куспець	Andrii Kuspets			qualified	Surname qualified.		Andreas Kuspiec
+left row 8	1809-01-25	Die 25 Januarij	12	Demetrius	M	4	Epidemicus	father	Georgij Humnak	Дмитро Гумнак	Dmytro Humnak	Юрій Гумнак	Yurii Humnak	qualified	Surname qualified.		Demetrius filius Georgij Humnak
+left row 9	1809-02-02	Die 2da Februarii	12	Praseda	F	1	Epidemicus	father	Joanis Stebelski	Параскева Стебельська	Paraskeva Stebelska	Іван Стебельський	Ivan Stebelskyi	clear			Praseda filia Joanis Stebelski
+left row 10	1809-02-11	Die 11 Februarii	58	Jefimia	F	1/2	Epidemicus	father	Danielis Sidoruk	Єфимія Сидорук	Yefymiia Sydoruk	Данило Сидорук	Danylo Sydoruk	clear			Jefimia filia Danielis Sidoruk
+left row 11	1809-02-11	Ditto 11 Feb	98	Pelagia Kowalka	F	4	Venereus			Пелагія Коваль	Pelahiia Koval			qualified	Cause appears Venereus; retain literal without interpretation; feminine surname.		Pelagia Kowalka
+left row 12	1809-02-12	Die 12 Februarii	47	Barbara	F	1	Epidemicus	father	Michaelis Lew	Варвара Лев	Varvara Lev	Михайло Лев	Mykhailo Lev	clear			Barbara filia Michaelis Lew
+right row 1	1809-02-25	Die 25 Februarij	65	Anna	F	80	Ordinaria	spouse	Stephani Necypor	Анна	Anna	Степан Нечипор	Stepan Nechypor	qualified	Maiden surname unstated.		Anna uxor Stephani Necypor
+right row 2	1809-03-03	Die 3tia Mar	20	Joannes	M	12	Epidemicus	father	Matthæi Kobyłk	Іван Кобилк	Ivan Kobylk	Матвій Кобилк	Matvii Kobylk	qualified	Surname qualified.		Joannes filius Matthæi Kobyłk
+right row 3	1809-03-04	Die 4ta Ditto	18	Maria	F	1/4	Epidemicus	father	Romani Hawryłow	Марія Гаврилів	Mariia Havryliv	Роман Гаврилів	Roman Havryliv	clear			Maria filia Romani Hawryłow
+right row 4	1809-03-09	Die 9 Ditto	57	Petrus Pinczak	M	52	Ordinaria			Петро Пінчак	Petro Pinchak			qualified	Miles (soldier) recorded after surname; house 57 with extra ink below.		Petrus Pinczak Miles
+right row 5	1809-03-15	Die 15 Mar	4	Pelagia	F	14	Ordinaria	father	Simeonis Woytowicz	Пелагія Войтович	Pelahiia Voitovych	Семен Войтович	Semen Voitovych	clear			Pelagia filia Simeonis Woytowicz
+right row 6	1809-03-18	Die 18 Martij	147	Matrona	F	3	Epidemicus	father	Joanis Necypor	Матрона Нечипор	Matrona Nechypor	Іван Нечипор	Ivan Nechypor	clear			Matrona filia Joanis Necypor
+right row 7	1809-04-05	Die 5 Aprilis	7	Elias Necypor	M	48	Ordinaria			Ілля Нечипор	Illia Nechypor			clear			Elias Necypor
+right row 8	1809-04-15	Die 15 Aprilis	56	Catharina Janowska	F	50	Ordinaria			Катерина Яновська	Kateryna Yanovska			clear			Catharina Janowska
+right row 9	1809-06-03	Die 3 Junij	58	Maria Sydonczka	F	24	Ordinaria			Марія Сидончак	Mariia Sydonchak			qualified	Surname qualified.		Maria Sydonczka
+right row 10	1809-06-08	Die 8 Junij	87	Theodosia Bodniaka	F	48	Ordinaria			Феодосія Бодняк	Feodosiia Bodniak			qualified	Age overwritten, appears 48; feminine surname.		Theodosia Bodniaka
+right row 11	1809-06-12	Die 12 Junij	85	Carolus	M	1	Epidemicus	father	Mekitij Pazij	Кароль Пазій	Karol Pazii	Микита Пазій	Mykyta Pazii	qualified	House first digit inked, appears 85.		Carolus filius Mekitij Pazij
+right row 12	1809-07-12	Die 12 Julij	47	Tatiana	F	6	Epidemicus	father	Michaelis Lew	Тетяна Лев	Tetiana Lev	Михайло Лев	Mykhailo Lev	clear			Tatiana filia Michaelis Lew

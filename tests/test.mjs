@@ -66,3 +66,13 @@ assert(earlyEventIds.some(e=>e.event_type==='birth'&&e.date_normalized==='1785-0
 assert(birthRows.filter(r=>ix.records.get(r.id).fields.some(f=>f.field_key==='legitimacy'&&f.value_as_written==='Illegitimi')).length===2);
 for(const e of earlyEventIds.filter(e=>e.event_type==='birth'))assert(!ix.roleRows.get(e.id).some(o=>o.role==='godfather'||o.role==='godmother'));
 console.log('Complete 1785–1790 birth/baptism coverage, documented cross-batch matches, twins, source precision, and role separation passed.');
+const decadeDeaths=d.events.filter(e=>e.event_type==='death'&&e.date_normalized.slice(0,4)>='1800'&&e.date_normalized.slice(0,4)<='1809');
+assert.equal(decadeDeaths.length,269);
+const familyDeaths=decadeDeaths.filter(e=>e.house_number_original==='121'&&['1807-10-20','1807-10-26','1807-11-04'].includes(e.date_normalized));
+assert.equal(familyDeaths.length,3);
+const prokip=familyDeaths.map(e=>ix.roleRows.get(e.id).find(o=>['father','spouse'].includes(o.role)).person_id);
+assert.equal(new Set(prokip).size,1);
+assert.equal(new Set(familyDeaths.map(e=>ix.roleRows.get(e.id).find(o=>o.role==='deceased').person_id)).size,3);
+assert(decadeDeaths.some(e=>e.date_normalized==='1809-07-15'&&e.house_number_original==='107'&&ix.roleRows.get(e.id).some(o=>o.age_literal==='99')));
+assert(decadeDeaths.some(e=>e.date_normalized==='1809-01-02'&&ix.records.get(e.source_record_id).fields.some(f=>f.field_key==='cause_of_death'&&f.value_as_written==='Epidemicus')));
+console.log('Complete 1800–1809 death coverage and reconciled household passed.');
