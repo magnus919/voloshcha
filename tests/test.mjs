@@ -30,3 +30,16 @@ for(const p of d.people)assert(fs.existsSync(new URL('../dist/people/'+p.id+'/in
 assert.equal(detectLanguage(['pl-PL']),'pl');assert.equal(detectLanguage(['uk-UA']),'uk');assert.equal(detectLanguage(['fr-FR']),'en');assert.equal(detectLanguage(['ru-RU'],'en'),'en');
 for(const t of Object.values(translations))assert.deepEqual(Object.keys(t).sort(),Object.keys(translations.en).sort());
 console.log('Search, network, GEDCOM, persistent URLs and language tests passed.');
+
+const old='6e6f1682-4869-59c0-8862-f7ef849e6063', canonical='b669a1c9-e3c0-5658-85d1-9e217a4cfd46';
+assert.equal(ix.profile(old).id,canonical);
+assert.equal(ix.profile(canonical).timeline.length,2);
+assert.equal(ix.profile(canonical).identity_decisions.length,1);
+assert.equal(ix.profile(canonical).identity_decisions[0].evidence.length,2);
+assert.equal(ix.find(old)[0].id,canonical);
+assert(!d.people.some(p=>p.id===old));
+assert(fs.existsSync(new URL('../dist/people/'+old+'/index.html',import.meta.url)));
+assert(ix.profile('d7df3a63-df21-54d3-9c70-c0333da093da').timeline.some(e=>e.role==='deceased'));
+assert.equal(ix.profile('29042330-369a-54e9-afbd-0aa06f066dd4').id,'62e6b094-bf97-5f4f-a7e2-9dbdeecfc09f');
+assert.notEqual(ix.profile('d7df3a63-df21-54d3-9c70-c0333da093da').id,ix.profile('29042330-369a-54e9-afbd-0aa06f066dd4').id);
+console.log('Identity redirects, evidence and distinct same-name father/child passed.');
