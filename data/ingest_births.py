@@ -18,6 +18,9 @@ IMAGES={
 4322:('1012529','17526806e53a071dc122d77418c40686a5cea9896a7f961b12813777642b2503',34),
 4323:('1012577','4a029904b63d596d406678cd5e3bb3aa15ddf42ae5f94e496516f809e62bef06',21),
 }
+# Explicitly re-reviewed source rows: update the transcription and literal name
+# forms on re-ingest, never the identity pointer or source locator.
+CORRECTED_ROWS={(4319,'left row 3'),(4320,'left row 7')}
 G={}
 def given(cy,latin,sex,*forms):
  for f in forms:G[f.casefold().rstrip(':')]=(cy,latin,sex)
@@ -187,6 +190,8 @@ def ingest(c,path,img):
   transcript=' | '.join(f'{k}: {r[k] or "[blank]"}' for k in ('birth_literal','baptism_literal','house','child','sex','religion','legitimacy','father','mother','parents_condition','sponsor_1','sponsor_2','sponsor_condition','locality_literal'))
   conf='qualified' if notes or '[' in transcript.replace('[blank]','') else 'clear'
   c.execute('INSERT OR IGNORE INTO record VALUES(?,?,?,?,?,?,?,?)',(rid,pg,r['row'],'birth_and_baptism',transcript,'Latn',conf,notes))
+  corrected=(img,r['row']) in CORRECTED_ROWS
+  if corrected:c.execute('UPDATE record SET exact_transcription=?,confidence=?,notes=? WHERE id=?',(transcript,conf,notes,rid))
   house=r['house'] or None
   for k,eid in events.items():
    d=r[k+'_normalized'];lit=r[k+'_literal']
@@ -196,6 +201,8 @@ def ingest(c,path,img):
    if k in {'image','row','notes','birth_normalized','baptism_normalized'}:continue
    normalized={'birth_literal':r['birth_normalized'],'baptism_literal':r['baptism_normalized'],'sex':{'M':'male','F':'female'}[r['sex']]}.get(k)
    c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(rid,k,val or None,normalized,'blank' if not val else 'qualified' if '[' in val or (k in ('birth_literal','baptism_literal') and len(normalized or '')<10) else 'clear',None))
+   if corrected and k=='mother':
+    c.execute("UPDATE record_field SET value_as_written=?,verification=? WHERE record_id=? AND field_key='mother'",(val,'qualified',rid))
   original_pids={}
   def add(role,key,raw,eventtypes,surname=None,refnote=None):
    if not raw:return None
@@ -203,10 +210,14 @@ def ingest(c,path,img):
    c.execute('INSERT OR IGNORE INTO person VALUES(?,?,?,NULL)',(pid,'2026-12-28T00:00:00Z','provisional'))
    # Never overwrite previously reconciled observation pointers on reingestion.
    c.execute('INSERT OR IGNORE INTO observation VALUES(?,?,?,?,?,?,?,?)',(oid,rid,pid,role,raw,'Latn',None,refnote))
+   if corrected and role=='mother':
+    c.execute('UPDATE observation SET name_as_written=? WHERE id=?',(raw,oid))
    actual=c.execute('SELECT person_id FROM observation WHERE id=?',(oid,)).fetchone()[0]
    original_pids[actual]=pid
    for k in eventtypes:c.execute('INSERT OR IGNORE INTO event_participation VALUES(?,?,?)',(events[k],oid,role))
    c.execute('INSERT OR IGNORE INTO name_form VALUES(?,?,?,?,?,?,?,?,?)',(uid(oid+'as_written'),actual,oid,raw,'Latn',None,'as_written','observed',None))
+   if corrected and role=='mother':
+    c.execute("UPDATE name_form SET name=? WHERE id=?",(raw,uid(oid+'as_written')))
    normalized=person_name(raw,surname)
    if normalized:
     for value,script,kind in [(normalized[0],'Cyrl','canonical_ukrainian'),(normalized[1],'Latn','latin_alias')]:
