@@ -1,0 +1,30 @@
+name: Build historical atlas
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check database dump
+        run: |
+          python3 dump.py
+          git diff --exit-code -- data/voloshcha.sql
+      - name: Build static site
+        run: python3 build.py
+      - name: Test search, genealogy, language and stable URLs
+        run: node tests/test.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voloshcha-static
+          path: dist

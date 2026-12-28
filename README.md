@@ -1,0 +1,28 @@
+# Voloshcha Historical Atlas / Волоща
+
+A community historical-population index for Voloshcha (Wołoszcza), Galicia, Ukraine. The public site is [voloshcha.brandyapple.com](https://voloshcha.brandyapple.com). This is a bounded pilot, not a complete parish index.
+
+## Scope and approach
+
+- Evidence-first SQLite with permanent person UUIDs, separate source observations, events, typed participation, relationship assertions and identity decisions. Model is aligned conceptually with [PiCo](https://personsincontext.org/model/); formal RDF conformance is future work.
+- Canonical Ukrainian Cyrillic names, Latin aliases and exact historical source names are separate fields. Proposed normalizations are labeled. Women use maiden names when documented. The identity of same-named people is not assumed, and uncertain relationships are labeled.
+- All original records are referenced by holding institution/collection or book, folio or digital page, entry/row, event date (where known), and links. No scans, private family materials, or archive credentials are stored in this repo or hosted on the site.
+- English default/fallback; automatic browser-language matching with manual switching: English, Ukrainian, Polish, Russian. Historical content remains in the original language/script and citation links remain unchanged.
+- Static Python generator, no server database requirement. Permanent UUID pages, browser search, event and relationship navigation, GEDCOM 7 family exports, CSV and JSON datasets. GEDCOM intentionally excludes uncertain/disputed parent claims and non-family roles.
+- WebMCP tools exposed in the browser only, implementing the [WebMCP Dec 24 2026 draft](https://webmachinelearning.github.io/webmcp/) and current Chromium preview API by feature detection. Read-only, using the same search and traversal implementation as the UI.
+
+## Build
+
+```
+python3 build.py
+node tests/test.mjs
+python3 -m http.server --directory dist 8000
+```
+
+For browser checks install Playwright; on Mac use `python3 tests/browser.py` (uses installed Chrome, enables WebMCP preview only for the isolated browser test). The pilot has 26 provisional or reconstructed people, 15 records and 16 events across five source pages. Page coverage is incomplete; numbers are generated from the database, not hard-coded on the website.
+
+## Contributing a source batch
+
+Add data atomically to `data/voloshcha.sqlite` using an auditable ingestion script, logically one archival volume or decade at a time. Include a deterministic SQL dump (`python3 dump.py`) to make changes reviewable. Do not create names from guesses without labeling; distinguish historical readings, proposed normalization and established identities. Use page coverage to track complete vs partial transcription. Cite original record links instead of adding image files. Only carefully reviewed historical data are eligible for public export; avoid recent records or data about living persons. CI automatically validates the database and builds the static artifact on pull requests and commits to main.
+
+Data and contributed transcriptions are licensed CC BY 4.0; original archive materials are not licensed by this project. Code MIT.

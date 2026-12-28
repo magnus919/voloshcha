@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {indexData,gedcom} from '../site/data-model.js';
+import {detectLanguage,translations} from '../site/i18n.js';
+const d=JSON.parse(fs.readFileSync(new URL('../dist/data.json',import.meta.url),'utf8'));
+const ix=indexData(d);
+assert(d.coverage.people >= 26);
+assert(ix.find('Нечипор').length>=4);
+assert(ix.find('Necypor').length>=4);
+const f=ix.find('Theodorus Necypor').find(p=>ix.profile(p.id).timeline.some(e=>e.date_normalized==='1824-06-18'));
+assert(f);assert(ix.profile(f.id).timeline.some(e=>e.event_type==='marriage'));assert(ix.profile(f.id).relationships.some(r=>r.predicate==='mother_of'&&r.status==='hypothesis'));
+assert(ix.neighborhood(f.id,2).people.length>=7);
+assert(gedcom(d,f.id).includes('1 UID '+f.id));assert(gedcom(d).includes('0 TRLR'));
+for(const p of d.people)assert(fs.existsSync(new URL('../dist/people/'+p.id+'/index.html',import.meta.url)));
+assert.equal(detectLanguage(['pl-PL']),'pl');assert.equal(detectLanguage(['uk-UA']),'uk');assert.equal(detectLanguage(['fr-FR']),'en');assert.equal(detectLanguage(['ru-RU'],'en'),'en');
+for(const t of Object.values(translations))assert.deepEqual(Object.keys(t).sort(),Object.keys(translations.en).sort());
+console.log('Search, network, GEDCOM, persistent URLs and language tests passed.');

@@ -1,0 +1,38 @@
+from playwright.sync_api import sync_playwright
+from pathlib import Path
+import json,threading,http.server,functools
+root=Path(__file__).resolve().parents[1]
+server=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(http.server.SimpleHTTPRequestHandler,directory=str(root/'dist')))
+threading.Thread(target=server.serve_forever,daemon=True).start()
+url=f'http://127.0.0.1:{server.server_address[1]}'
+with sync_playwright() as p:
+ b=p.chromium.launch(executable_path='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless=True,args=['--enable-features=WebMCP','--enable-blink-features=WebMCP'])
+ ctx=b.new_context(locale='pl-PL',viewport={'width':390,'height':844})
+ page=ctx.new_page()
+ errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
+ page.goto(url);page.locator('#results .card').first.wait_for()
+ assert page.locator('html').get_attribute('lang')=='pl'
+ page.select_option('#language','en'); assert page.locator('h1').inner_text()=='Every name has a story.'
+ page.fill('#search','Нечипор');assert page.locator('#results .card').count()>=4
+ page.fill('#search','Theodorus Necypor');page.locator('#results .card').first.click()
+ page.locator('#person .profile').wait_for();assert page.locator('#person .timeline li').count()>0
+ assert page.locator('#person a[target="_blank"]').count()>0
+ with page.expect_download():page.locator('#person button').click()
+ print('Mobile browser search, language switch, person profile, source link, download passed.')
+ api=page.evaluate("({manager:!!window.toolManager,legacy:!!document.modelContext,registered:document.documentElement.dataset.webmcp})")
+ print('Native WebMCP capability:',api)
+ if api['legacy']:
+  try:
+   print('Native tools:',page.evaluate("async()=>{const a=document.modelContext;return typeof a.getTools==='function'?(await a.getTools()).map(x=>x.name):[]}") )
+   result=page.evaluate('''async()=>{const api=document.modelContext;const tools=await api.getTools();const tool=tools.find(x=>x.name==='search_people');const out=await api.executeTool(tool,{query:'Necypor'});return typeof out==='string'?JSON.parse(out):out}''')
+   print('Native WebMCP search result type:',type(result).__name__)
+   assert result and len(result.get('people',[]))>=4,result
+   person=result['people'][0]['id']
+   res=page.evaluate('''async(id)=>{const api=document.modelContext;const tool=(await api.getTools()).find(x=>x.name==='get_person');const out=await api.executeTool(tool,{id});return typeof out==='string'?JSON.parse(out):out}''',person)
+   assert res['person']['id']==person and res['person']['timeline']
+   print('Native WebMCP search and person lookup succeeded.')
+  except Exception as e: print('Native execution unavailable:',str(e)[:500]);raise
+ page.screenshot(path='/tmp/voloshcha-mobile-pilot.png')
+ assert not errors,errors
+ b.close()
+server.shutdown()

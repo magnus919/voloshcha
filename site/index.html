@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A source-backed historical population atlas of Voloshcha, Galicia, Ukraine. Search people, events, households and original archival citations.">
+<title>Voloshcha | Волоща</title><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<header><div class="bar"><a class="brand" href="/">Волоща <span>VOLOSHCHA</span></a><nav><a href="/#people">People</a><a href="/#sources">Sources</a><a href="/#exports">Data</a></nav></div></header>
+<main>
+<section class="hero"><p class="kicker">A COMMUNITY HISTORY OF GALICIA</p><h1>Every name has a story.</h1><p>A growing, source-backed historical population atlas for Voloshcha, Ukraine. Discover people, households, relationships, and the records they left behind.</p><div class="stats" id="stats"></div><p id="status" class="note"></p></section>
+<section id="person" hidden aria-live="polite"></section>
+<section id="people"><div class="heading"><h2>Find a person <span lang="uk">Знайти особу</span></h2><span id="resultcount"></span></div><label class="sr" for="search">Search people by name or UUID</label><input id="search" type="search" placeholder="Search in Cyrillic or Latin · Нечипор, Necypor…" autocomplete="off"><div id="results" class="cards" aria-live="polite"></div></section>
+<section id="sources"><h2>Original evidence</h2><p>Every record points back to its holding institution. Published observations retain historical spellings; normalized names are labeled when tentative.</p><div id="source-list"></div></section>
+<section id="exports"><h2>Explore the data</h2><p>Download the reconstructed family network or its component tables. GEDCOM exports only supported family relationships; spiritual relationships and uncertain claims remain in the CSV dataset.</p><div class="export-btns"><button id="ged-all">Whole dataset · GEDCOM</button><a class="button" href="/people.csv" download>People CSV</a><a class="button" href="/events.csv" download>Events CSV</a><a class="button" href="/observations.csv" download>Observations CSV</a><a class="button" href="/relationships.csv" download>Relationships CSV</a><a class="button" href="/records.csv" download>Records CSV</a><a class="button" href="/data.json" download>JSON dataset</a></div><p class="note">Contributed data and transcriptions: CC BY 4.0. Original archival materials remain with their respective institutions.</p></section></main>
+<footer><a href="/">Voloshcha Historical Atlas</a> · <a href="https://github.com/magnus919/voloshcha">Project on GitHub</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></footer>
+</body></html>
