@@ -1,0 +1,39 @@
+image	row	date_literal	date_normalized	house	name_phrase	religion	sex	age	cause	locality_literal	original_page	original_row	notes
+4359	left row 1	d28 8bris	1804-10-28	101	Michael filius Demioni Terszak	Catholica	M	1/2	Tussi laborabat		24	right row 13	
+4359	left row 2	d16 9bris	1804-11-16	12	Joannes Masiak	Catholica	M	80	Ordinaria		25	left row 1	
+4359	left row 3	18 Detto	1804-11-18	63	Stefan Pinczak	Catholica	M	60	Ordinaria		25	left row 2	
+4359	left row 4	25 Xbris	1804-12-25	8	Simeon Gwozdziak	Catholica	M	30	dito		25	left row 3	
+4359	left row 5	27 Detto	1804-12-27	34	Joannes Zakaluzny	Catholica	M	80	dito		25	left row 4	
+4359	left row 6	29 dito	1804-12-29	36	Tatianna Lewowa	Catholica	F	80	dito		25	left row 5	
+4359	left row 7	Anno1805 d26 Januarii	1805-01-26	151	Theodosia Iwaczowa	Catholica	F	60	dito		25	left row 6	Parallel specifies day26, original day uncertain.
+4359	left row 8	9 Februarii	1805-02-09	160	Petro Pankow	Catholica	M	60	dito		25	left row 7	
+4359	left row 9	6 Martij	1805-03-06	67	Stanislaus filius Joannis Kalimon	Catholica	M	2	Pthisi laboravit		25	left row 8	
+4359	left row 10	12 Martij	1805-03-12	160	Joannes filius Nicolai Iwachow	Catholica	M	2	Morbus extraordinarius		25	left row 9	
+4359	left row 11	25 Martij	1805-03-25	45	Wasyl Lew	Catholica	M	70	Ordinaria		25	left row 10	
+4359	left row 12	3 Aprilis	1805-04-03	60	Marianna Kalimonowa	Catholica	F	60	dito		25	left row 11	
+4359	left row 13	15 Aprilis	1805-04-15		Theodorus defuncti Sakala	Catholica	M	4	dito		25	left row 12	
+4359	left row 14	20 April	1805-04-20	absque	Eva Alexij Tanczyn	Catholica	F	1	dito		25	right row 1	Parallel explicitly writes absque (without house number), original blank.
+4359	left row 15	27 dito	1805-04-27	20	Mekita filius Mathei Kobyk	Catholica	M	6 dies	dito		25	right row 2	
+4359	left row 16	29 Detto	1805-04-29	absque	Eva Kucharycha	Catholica	F	70	dito		25	right row 3	Parallel writes absque, original blank.
+4359	left row 17	d4ta Maj	1805-05-04	16	Simeon filius defuncti Hudima	Catholica	M	20	dito		25	right row 4	
+4359	left row 18	13 Maji	1805-05-13	15	Gabriel Necypor	Catholica	M	70	Extra ordinarius morbus		25	right row 5	
+4359	left row 19	dito	1805-05-13	15	Anna uxor ejusdem	Catholica	F	60	Extra ordinarius		25	right row 6	
+4359	left row 20	20 Maji	1805-05-20	40	Theodosia Badecka	Catholica	F	60	Extra ordinaria		25	right row 7	
+4359	left row 21	7 Junij	1805-06-07	8	Tatiana filia Jacobi Gwozdziak	Catholica	F	3 Monat	Tussi laborabat		25	right row 8	
+4359	right row 1	d11 Junij	1805-06-11	12	Josephus filius Jacobi Kalimon	Catholica	M	2 M	Convulsione laborabat		25	right row 9	
+4359	right row 2	d12	1805-06-12	96	Michael filius Onufrij Czajka	Catholica	M	1 hebdomada	Detto		25	right row 10	
+4359	right row 3	d14ta 7bris	1805-09-14	108	Anasthasia Pinczaczka	Catholica	F	80	Ordinaria		25	right row 11	
+4359	right row 4	d25 10bris	1805-12-25	102	Bazilius Fedenkow	Catholica	M	67	dito		25	right row 12	
+4359	right row 5	26a Febr 806	1806-02-26	10	Nicolaus Czayko	Catholica	M	70	dito		25	right row 13	Parallel gives clear house10 and surname Czayko vs original unclear house and S[unclear].
+4359	right row 6	4a Maji	1806-05-04	10	Joannes Dudycz	Catholica	M	80	dito		26	left row 1	Parallel writes Maji, original March; order before April entries supports original March.
+4359	right row 7	11 dito	1806-05-11		Maximilianus Stebelski	Catholica	M	35	dito		26	left row 2	Parallel month May inherited vs original March and age35 vs25.
+4359	right row 8	22 dito	1806-05-22	1	Catharina Lewandowski filia	Catholica	F	4 mense	dito		26	left row 3	Parallel May inherited vs original March.
+4359	right row 9	6 April	1806-04-06	148	Anasthasia Carwoczycha [?]	Catholica	F	84	dito		26	left row 5	Parallel reverses order of same-day deaths.
+4359	right row 10	6 April	1806-04-06	35	Basilius Lew	Catholica	M	54	Fame periit		26	left row 4	Parallel reverses order of same-day deaths.
+4359	right row 11	d14 April	1806-04-14	72	Theodorus Pawluch	Catholica	M	80	Ordinaria		26	left row 6	
+4359	right row 12	5a Maji	1806-05-05	85	Praxeda filia Mykity Pary	Catholica	F	4 1/2	Pthisi laborabat		26	left row 7	
+4359	right row 13	17 Maji	1806-05-17	109	Joannes filius Stanislai Dudycz	Catholica	M	1/2	Ordinaria		26	left row 8	
+4359	right row 14	23 Maji	1806-05-23	155	Theodosia filia Sydori Stebelski	Catholica	F	2	dito		26	left row 9	
+4359	right row 15	28 Maji	1806-05-28	165	Eva uxor Sydori Stebelski	Catholica	F	28	Pthisi laborabat		26	left row 10	
+4359	right row 16	d29 8bris [?]	1806-10-29	34	Theodosia filia Joannis Rumencki	Catholica	F	7	Ordinaria		26	left row 11	Parallel date appears 8bris (October), original May29; order between May and June supports original May.
+4359	right row 17	29 dito	1806-10-29	114	Joannes Eustachij Dudycz	Catholica	M	3/4	Tussi laborabat		26	left row 12	Parallel inherited October vs original May.

@@ -104,8 +104,8 @@ def main():
   primary=f"[{r['archive_ref']}; {r['source_title']}; {r['page_locator']}; {r['row_locator']}]({r['citation']})"
   copies=[]
   for rid in r['comparison_record_ids']:
-   cr=recmap[rid];copies.append(f"[{cr['archive_ref']}; {cr['page_locator']}; {cr['row_locator']}]({cr['citation']})")
-  return primary+(' · certified copy: '+', '.join(copies) if copies else '')
+   cr=recmap[rid];copies.append(('parallel register: ' if cr['record_type']=='death_parallel' else 'certified copy: ')+f"[{cr['archive_ref']}; {cr['page_locator']}; {cr['row_locator']}]({cr['citation']})")
+  return primary+(' · '+', '.join(copies) if copies else '')
  def event_line(e):
   location=', '.join(x for x in (e['locality_normalized'] or e['locality_original'], ('house '+e['house_number_original']) if e['house_number_original'] else None) if x)
   return f"- {e['date_normalized']} · {e['event_type']} · {location or 'locality not stated'} · {citation(e)}"

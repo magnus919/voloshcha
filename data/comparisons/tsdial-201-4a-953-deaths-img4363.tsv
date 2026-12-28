@@ -1,0 +1,34 @@
+image	row	date_literal	date_normalized	house	name_phrase	religion	sex	age	cause	locality_literal	original_page	original_row	notes
+4363	left row 1	d22 April	1808-04-22	85	Eva uxor Mykity Parij	Catholica	F	24	Ordinaria		29	left row 7	
+4363	left row 2	22 dito	1808-04-22	27	Anasthasia filia Jacobi Dorotij	Catholica	F	1/2	Tussi laborabat		29	left row 8	Parallel Dorotij vs original Sorotin.
+4363	left row 3	24 dito	1808-04-24	165	Cosmanus filius Jacobi [unclear/corrected] Gregorii Pawluch	Catholica	M	6 dies	Ordinaria		29	left row 9	Father phrase contains an apparent correction; original Gregorij.
+4363	left row 4	25 dito	1808-04-25	165	Semion filius Gregorii Pawluch	Catholica	M	7 dies	dito		29	left row 10	
+4363	left row 5	d14 Junij	1808-06-14	112	Anna Dudyczowa	Catholica	F	60	dito		29	right row 1	
+4363	left row 6	d20 dito	1808-06-20	142	Romanus filius Martini Fedenkow	Catholica	M	1	dito		29	right row 2	
+4363	left row 7	d7 Julij	1808-07-07	47	Andreas Lew	Catholica	M	60	dito		29	right row 3	
+4363	left row 8	11 dito	1808-07-11	67	Joannes Kalimon	Catholica	M	30	in aqua suffocatus		29	right row 4	
+4363	left row 9	2 Augusti	1808-08-02	137	Michael Bodnik	Catholica	M	60	Ordinaria		29	right row 5	
+4363	left row 10	15 7bris	1808-09-15	62	Maria uxor Stefani Pawluch	Catholica	F	50	dito		29	right row 6	
+4363	left row 11	10a 8bris	1808-10-10	11	Anna Eliz Masiak	Catholica	F	30	dito		29	right row 7	
+4363	left row 12	13a 8bris	1808-10-13	11	Constantinus filius Eliz Masiak	Catholica	M	1	dito		29	right row 8	
+4363	left row 13	15a dito	1808-10-15	94	Michael filius Zacharii Terszak	Catholica	F	70	dito		29	right row 9	Parallel age70 and female tick conflicts with original age1/2 and male.
+4363	left row 14	14a 9bris	1808-11-14	152	Anasthasia Bilinska	Catholica	F	70	dito		29	right row 10	
+4363	left row 15	15a dito	1808-11-15	80	Helena Necyporowa	Catholica	F	40	dito		29	right row 11	
+4363	left row 16	23 dito	1808-11-23	106	Eva Gregorii Lewiak	Catholica	F	60	dito		29	right row 12	
+4363	right row 1	d14a Xbris	1808-12-14	49	Semion filius Romanowi Hruspis	Catholica	M	1/4	Epidemicus		29	right row 13	Parallel house49 vs47 and father Hruspis vs Wey [?].
+4363	right row 2	18a Xbris	1808-12-18	70	Justina filia Joachimi Hawrilow	Catholica	F	1	Pthisis		30	left row 1	
+4363	right row 3	28a dito	1808-12-28	14	Andreas Mekitiak	Catholica	M	76	Epidemicus		30	left row 2	
+4363	right row 4	809 d2a Januarii	1809-01-02	32	Eva Polinowa	Catholica	F	80	Ordinaria		30	left row 3	
+4363	right row 5	d2a dito	1809-01-02	5	Stanislaus filius Danielis Melkow	Catholica	M	16	Epidemicus		30	left row 4	
+4363	right row 6	7a dito	1809-01-07	22	Joannes Zelik	Catholica	M	80	Ordinaria		30	left row 5	
+4363	right row 7	9a dito	1809-01-09	46	Paulus filius Theod. Stebelski	Catholica	M	10 dies	Epidemicus		30	left row 6	
+4363	right row 8	23a dito	1809-01-23	49	Andreas Hruspis	Catholica	M	70	Ordinaria		30	left row 7	Parallel day23 vs original22, surname Hruspis vs Kuspiec.
+4363	right row 9	25a dito	1809-01-25	13	Demetrius filius Gregorii Hruszczak	Catholica	M	4	Epidemicus		30	left row 8	Parallel house13 and father Gregorius Hruszczak vs original12 and Georgij Humnak.
+4363	right row 10	2a Februarii	1809-02-02	12	Praxeda filia Joannis Stebelski	Catholica	F	1	dito		30	left row 9	
+4363	right row 11	11a dito	1809-02-11	58	Jefimia filia Danielij Sidorik	Catholica	M/F	1/2	dito		30	left row 10	Parallel ticks both sexes; original female.
+4363	right row 12	11a dito	1809-02-11	98	Pelagia Kowalka	Catholica	F	4	Venereus		30	left row 11	
+4363	right row 13	13a dito	1809-02-13	47	Barbara filia Michaelis Lew	Catholica	F	1	Epidemicus		30	left row 12	Parallel day13 vs original12.
+4363	right row 14	25a dito	1809-02-25	65	Anna uxor Stephani Necypor	Catholica	F	80	Ordinaria		30	right row 1	
+4363	right row 15	3a Martii	1809-03-03	20	Joannes filius Mathei Kobyk	Catholica	M	12	Epidemicus		30	right row 2	
+4363	right row 16	4a dito	1809-03-04	18	Maria filia Romani Hawrylow	Catholica	F	1/4	Epidemicus		30	right row 3	
+4363	right row 17	9a dito	1809-03-09	57	Petrus Pinczak Miles	Catholica	M	52	Ordinaria		30	right row 4	

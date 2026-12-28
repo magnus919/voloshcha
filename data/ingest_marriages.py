@@ -35,6 +35,12 @@ def ingest(c,path,img):
   for k in literal_keys:
    v=r[k];normalized=r['date_normalized'] if k=='date_literal' else None
    c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(rid,k,v or None,normalized,'blank' if not v else 'qualified' if '[' in v else 'clear',None))
+  if img==4354 and r['row']=='right row 7':
+   # Correct a visually re-reviewed published house transcription in place.
+   c.execute('UPDATE record SET exact_transcription=?,notes=?,confidence=? WHERE id=?',(transcript,r['notes'],conf,rid))
+   c.execute('UPDATE event SET house_number_original=? WHERE id=?',(r['house'],eid))
+   c.execute("UPDATE record_field SET value_as_written=? WHERE record_id=? AND field_key='house'",(r['house'],rid))
+   c.execute("DELETE FROM house_number_observation WHERE event_id=? AND number_literal='81'",(eid,))
   original_pids={}
   def add(role,key,raw,age=None,surname=None,notes=None):
    if not raw:return None

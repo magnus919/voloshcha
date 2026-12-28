@@ -1,0 +1,33 @@
+image	row	date_literal	date_normalized	house	name_phrase	religion	sex	age	cause	locality_literal	original_page	original_row	notes
+4357	left row 1	Julius 19	1801-07-19		Ahafia filia Joanni Necypor	Catholica	M/F	4	Ordinaria		22	right row 1	Both sex columns ticked; original female.
+4357	left row 2	26	1801-07-26	10	Theodosia Dudyczka	Catholica	F	75	dito		22	right row 2	
+4357	left row 3	Augustus 21	1801-08-21	103	Hryn Kuspir	Catholica	M	16	dito		22	right row 3	
+4357	left row 4	7ber 9	1801-09-09		Maria Harasymicka	Catholica	F	36	dito		22	right row 4	
+4357	left row 5	8ber 2	1801-10-02		Iwas filius Andrei Dudycz	Catholica	M	3	dito		22	right row 5	
+4357	left row 6	7	1801-10-07	92	Jakow filius Petri Necypor	Catholica	M	8 Monat	dito		22	right row 6	
+4357	left row 7	9ber 9	1801-11-09	26	Anna filia Andrei Bakata	Catholica	F	8	dito		22	right row 7	
+4357	left row 8	18	1801-11-18	28	Michal Basilii Sedecka filius	Catholica	M	1	dito		22	right row 8	
+4357	left row 9	23	1801-11-23	18	Tatianna filia Basilii Hawrylkow	Catholica	F	2	dito		22	right row 9	
+4357	left row 10	30	1801-11-30	87	Maria filia Onufrii Necypor	Catholica	F	2	dito		22	right row 10	
+4357	left row 11	December 3	1801-12-03	119	Iwas filius Andrei Dudycz	Catholica	M	2	dito		22	right row 11	
+4357	left row 12	6	1801-12-06	94	Warwara filia Hryhori Terszak	Catholica	F	2	dito		22	right row 12	Parallel house94 clearer than original [9?]4.
+4357	left row 13	9	1801-12-09	57	Fed. Teodori Krupacz						23	left row 1	Sex, religion, age and cause blank on parallel; original male reading qualified.
+4357	left row 14	14	1801-12-14	36	Iwas filius Andrei Gwozdziak	Catholica	M	1	dito		23	left row 2	Parallel register continues December1801 without new heading; original explicitly February1802; preserve divergent dates.
+4357	left row 15	14	1801-12-14		Pelagia Marynka [?]	Catholica	F	70	dito		23	left row 3	Parallel register continues December1801; original February1802.
+4357	left row 16	15	1801-12-15	11	Michal filius Joanni Masiak	Catholica	M	3	dito		23	left row 4	Parallel register continues December1801; original February1802.
+4357	right row 1	d 23 Februarii	1803-02-23	9	Gregorius Gwozdziak	Catholica	M	80	Ordinaria		23	left row 5	
+4357	right row 2	25 Febr.	1803-02-25	31	Anastasia Lewowa	Catholica	F	55	dito		23	left row 6	
+4357	right row 3	7 Martij	1803-03-07	8	Theodorus Gwozdziak	Catholica	M	77	dito		23	left row 7	
+4357	right row 4	d 14	1803-03-14	14	Palahia Dorotyna	Catholica	F	60	dito		23	left row 8	
+4357	right row 5	20	1803-03-20	64	Anna filia Necypora	Catholica	F	1/2	dito		23	left row 9	
+4357	right row 6	29	1803-03-29	2	Lucas filius Theodori Gwozdziak	Catholica	M	1	Tussi laborabat		23	left row 10	
+4357	right row 7	30	1803-03-30	71	Theodosia Gregorii Necypor	Catholica	F	64	Ordinaria		23	left row 11	
+4357	right row 8	2 Aprilis	1803-04-02	35	Prasedia uxor defuncti Terlecki	Catholica	F	68	Ordinaria		23	left row 12	
+4357	right row 9	3 Aprilis	1803-04-03	101	Prasedia uxor Terszaka	Catholica	F	31	Pthisi laboravit		23	left row 13	
+4357	right row 10	6 Aprilis	1803-04-06	8	Anasthasia uxor Gwozdiak	Catholica	F	39	Ordinaria		23	right row 1	
+4357	right row 11	16	1803-04-16		Antoni Krawal [?]	Catholica	M	70	Ordinaria		23	right row 2	
+4357	right row 12	16	1803-04-16	69	Gregorius filius Joanni Necypor	Catholica	M	1	Pthisi laborabat		23	right row 3	
+4357	right row 13	23	1803-04-23	12	Chrynia uxor Jacoby Kalimon	Catholica	F	46	Pthisi laborabat		23	right row 4	
+4357	right row 14	6 Maji	1803-05-06	134	Catharina uxor Harasymy Gwozdziak	Catholica	F	30	Pthisi laborabat		23	right row 5	Parallel house134 vs original124.
+4357	right row 15	13 Maji	1803-05-13	143	Anna filia Maximi Stebelski	Catholica	M	1/2	Ordinaria		23	right row 6	Parallel house143 vs original142 and marks male despite filia; original female.
+4357	right row 16	26 Junii	1803-06-26	39	Gregorius Stebelski	Catholica	M	80	Ordinaria		23	right row 7	

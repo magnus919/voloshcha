@@ -1,0 +1,34 @@
+image	row	date_literal	date_normalized	house	name_phrase	religion	sex	age	cause	locality_literal	original_page	original_row	notes
+4360	left row 1	Junius d2	1806-06-02	22	Procopius filius Leontii Sakala	Catholica	M	1	Ordinaria		26	right row 1	
+4360	left row 2	d21	1806-06-21	157	Juliana filia Romani Curyk	Catholica	F	1 1/2	Pthisi laboravit		26	right row 2	Parallel house157 vs original151.
+4360	left row 3	d5ta 7bris	1806-09-05	91	Joannes filius Simeonis Terszak	Catholica	M	4	Ordinaria		26	right row 3	
+4360	left row 4	16 7bris	1806-09-16	108	Joannes Alexii Pinczak	Catholica	M	1/2	dito		26	right row 4	
+4360	left row 5	17 dito	1806-09-17	absque	Alexius Tanczyn	Catholica	M	60	Inflammatione		26	right row 5	Parallel absque; original blank.
+4360	left row 6	24 dito	1806-09-24	23	Andreas Joannis Lew	Catholica	M	3/4	Ordinaria		26	right row 6	
+4360	left row 7	27 8bris	1806-10-27	98	Justina uxor Gabriel Terlecki	Catholica	F	56	dito		26	right row 7	
+4360	left row 8	21 9bris	1806-11-21		Petrus Necypor	Catholica	M	27	dito		26	right row 8	
+4360	left row 9	26 dito	1806-11-26	23	Tatiana Joannis Lew	Catholica	F	4	ospa		26	right row 9	
+4360	left row 10	14 Xbris	1806-12-14	34	Stanislaus Joannis Rumencki	Catholica	M	1 1/2	ospa		26	right row 10	
+4360	left row 11	d17 dito	1806-12-17	21	Eva Bakaticha filia	Catholica	F	60	Ordinaria		26	right row 11	Parallel age60 and filia vs original age80 and no filia.
+4360	left row 12	d19 Xbris	1806-12-19	54	Maria filia Michaelis Janowski par. Wolosz.	Catholica	F	1/2	ospa		27	left row 1	
+4360	left row 13	d26 dito	1806-12-26	5	Semion Andrei Stebelski	Catholica	M	2	Tussi laborabat		27	left row 2	
+4360	left row 14	1807 die d2 Januarii	1807-01-02	71	Juliana Simeonis Ochim	Catholica	F	3	ospa		27	left row 3	Parallel age3 vs original9.
+4360	left row 15	11 Januarii	1807-01-11	12	Maria Jacobi Luryk	Catholica	F	1/2	ospa		27	left row 4	
+4360	left row 16	15 Januarii	1807-01-15	absque	Xenia Kowalicha	Catholica	F	60	Ordinaria		27	left row 5	Parallel absque; original blank.
+4360	right row 1	d17 Januarii	1807-01-17	67	Gregorius filius Joannis Kalimon	Catholica	M	2	Tussi laboravit		27	left row 6	
+4360	right row 2	d18 Januarii	1807-01-18	11	Eva Eliz Masiak	Catholica	F	3	ospa		27	left row 7	
+4360	right row 3	d18 dito	1807-01-18	145	Maria Jacobi Rudy	Catholica	F	2	ospa		27	left row 8	
+4360	right row 4	d18 dito	1807-01-18	162	Joachimus Pauli Terszak	Catholica	M	2	Tussi laboravit		27	left row 9	
+4360	right row 5	d24 dito	1807-01-24	145	Anasthasia filia Jacobi Rudy	Catholica	F	1/2	ospa		27	left row 10	
+4360	right row 6	dito	1807-01-24	145	Maria Jacobi Rudy	Catholica	F	1 1/2	ospa		27	left row 11	Parallel age1 1/2 vs original2 1/2; distinct row from Maria Jan18.
+4360	right row 7	d26 dito	1807-01-26	145	Anna Jacobi Rudy	Catholica	M	7	ospa		27	left row 12	Male tick despite Anna, same as original.
+4360	right row 8	d26 dito	1807-01-26	36	Maria Andrei Lew	Catholica	F	4	ospa		27	right row 1	
+4360	right row 9	28 dito	1807-01-28	72	Alexius Michaelis Pawluch	Catholica	M	1	ospa		27	right row 2	
+4360	right row 10	7a Februarii	1807-02-07	85	Asafat Joannis Parij	Catholica	M	2	dito		27	right row 3	
+4360	right row 11	7 dito	1807-02-07	112	Nicolaus z Harasymow [?]	Catholica	M	1	dito		27	right row 4	Parallel locality/name after z appears Harasymow vs original Hopanow.
+4360	right row 12	9a Februarii	1807-02-09	11	Pelagia Eliz Dorotij	Catholica	F	4	dito		27	right row 5	Parallel father surname Dorotij vs original Sorotyn.
+4360	right row 13	9a dito	1807-02-09	11	Joannes Eliz Masiak	Catholica	M	6	dito		27	right row 6	
+4360	right row 14	20a dito	1807-02-20	10	Fewrona Theodori Stoyko	Catholica	F	4	dito		27	right row 7	
+4360	right row 15	4a Martii	1807-03-04	22	Joannes Theodori Zelyk	Catholica	M	2	dito		27	right row 8	
+4360	right row 16	15a dito	1807-03-15	18	Nicolaus filius Michi Kostyrkow	Catholica	M	1	dito		27	right row 9	
+4360	right row 17	24a dito	1807-03-24	8	Joannes filius Petri Dolawski	Catholica	M	1	dito		27	right row 10	Parallel age1 vs original6.

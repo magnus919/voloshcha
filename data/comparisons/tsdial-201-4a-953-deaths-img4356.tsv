@@ -1,0 +1,18 @@
+image	row	date_literal	date_normalized	house	name_phrase	religion	sex	age	cause	locality_literal	original_page	original_row	notes
+4356	right row 1	d 24ta Januarii	1801-01-24	94	Catharina Terszaczka	Catholica	F	83	Ordinaria		21	right row 6	
+4356	right row 2	d 30ma	1801-01-30	50	Theodosia Panczycka	Catholica	F	78	dito		21	right row 7	
+4356	right row 3	d 7ma Februarii	1801-02-07	45	Krystyna Kokociowna	Catholica	F	18	dito		21	right row 8	
+4356	right row 4	d 16a	1801-02-16	29	Efrosinia soror Stefani Lew	Catholica		15	dito		21	right row 9	No clear sex tick in parallel register; original female.
+4356	right row 5	d 17	1801-02-17	32	Efrosinia Filia Gregorii Lew	Catholica	F	4	dito		21	right row 10	
+4356	right row 6	d 17	1801-02-17	78	Maria	Catholica	F	86	dito		21	right row 11	
+4356	right row 7	d 18	1801-02-18	18	Dimitri Filius Basilii Hawrylow	Catholica	M	7	dito		21	right row 12	
+4356	right row 8	d 28	1801-02-28	80	Iwas Filius Michailis Necypor	Catholica	M	1 rok [?]	dito		22	left row 1	Parallel register appears to specify age one year.
+4356	right row 9	Martius d 1ma	1801-03-01	99 1/4 [?]	Senko Kalimon	Catholica	M	65	dito		22	left row 2	House numeral with fractional mark matches original qualified transcription.
+4356	right row 10	2	1801-03-02	138	Fedko Senkow	Catholica	M	78	dito		22	left row 3	
+4356	right row 11	7	1801-03-07	34	Marya uxor Joanni Hrom... [?]	Catholica	F	29	dito		22	left row 4	Spouse surname partly faint; original M[unclear].
+4356	right row 12	9	1801-03-09	7	Maria filia Elie Necypor	Catholica	F	13	dito		22	left row 5	Parallel age13 vs museum age15.
+4356	right row 13	10	1801-03-10	56	Pelagia z Gachowskich [?] Rdo Bazylii Chominski Parochi Woloszcz. uxor	Catholica	F	19	dito		22	left row 6	Parallel supplies day10 and clearer maiden surname Gachowskich [?], original Galkowskich [?].
+4356	right row 14	27	1801-03-27	69	Ilko Pawlenko [?] Joanni Necypori servitor	Catholica	M	90	dito		22	left row 7	Parallel appears to identify unnamed original male as Ilko Pawlenko [?], servant of Joanni Necypor; age90 vs original 00/unclear.
+4356	right row 15	Junius 26	1801-06-26	59	Ewa filia Joani Hruszczak	Catholica	M	5 1/2	dito		22	left row 8	Parallel male tick despite female name and filia, original female.
+4356	right row 16	29	1801-06-29	90	Iwas filius Terezia Terlecki	Catholica	M	6 [?]	dito		22	left row 9	
+4356	right row 17	Julii 12	1801-07-12		Maria filia Semeoni Tey... [?]	Catholica	F	4	dito		22	left row 10	Father surname faint.
