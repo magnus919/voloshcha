@@ -12,7 +12,12 @@ def ingest(c,filename,pageno):
     src=c.execute('SELECT canonical_url,artifact_sha256 FROM source WHERE id=?',(SOURCE,)).fetchone()
     crosscheck={7:'1785 rows compared with TsDIAL 201/4a/953 image 4312.',8:'Final July–November 1788 rows compared with TsDIAL 201/4a/953 image 4313.',9:'Compared all overlapping entries with TsDIAL 201/4a/953 image 4313; no duplicate individuals created.',10:'1790 rows compared with certified copy TsDIAL 201/4a/953 images 4313–4314; retain discrepancies and crossed-out entry as uncertain.',11:'1790 rows compared with TsDIAL 201/4a/953 image 4314; dated 1791 entries have no copy comparison yet.'}
     note='Every visible death row transcribed; individual locality often unstated. '+crosscheck.get(pageno,'')+' Some readings qualified; identity reconciliation pending.'
-    c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(page,SOURCE,f'PDF page {pageno}',src[0]+f'#page={pageno}',src[1],'transcribed',len(rows),note))
+    expected=26 if pageno==20 else len(rows)
+    status='partial' if len(rows)<expected else 'transcribed'
+    if status=='partial': note='Partial page: first 9 rows dated 1799 captured; remaining 1800 rows deferred to next decade.'
+    c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(page,SOURCE,f'PDF page {pageno}',src[0]+f'#page={pageno}',src[1],status,expected,note))
+    if pageno==20: c.execute('UPDATE page SET status=?,expected_rows=?,notes=? WHERE id=?',(status,expected,note,page))
+
     for r in rows:
         precision={4:'year',7:'month',10:'day'}[len(r['date'])]
         date.fromisoformat(r['date']+('-01-01' if precision=='year' else '-01' if precision=='month' else ''))
