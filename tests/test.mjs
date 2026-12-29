@@ -255,10 +255,10 @@ assert(priest1803.timeline.some(e=>e.event_type==='death'&&e.role==='father'&&e.
 console.log('1803–1804 visible births, cross-register life-event identity, priest-linked records and distinct namesakes passed.');
 
 const museumBirthRows=d.records.filter(r=>r.archive_ref==='Voloshcha school museum 2-22');
-assert.equal(museumBirthRows.length,591);
+assert.equal(museumBirthRows.length,618);
 const museumBirthEvents=d.events.filter(e=>museumBirthRows.some(r=>r.id===e.source_record_id));
-assert.equal(museumBirthEvents.filter(e=>e.event_type==='birth').length,591);
-assert.equal(museumBirthEvents.filter(e=>e.event_type==='baptism'&&e.date_normalized===null&&e.date_precision==='unknown').length,586);
+assert.equal(museumBirthEvents.filter(e=>e.event_type==='birth').length,618);
+assert.equal(museumBirthEvents.filter(e=>e.event_type==='baptism'&&e.date_normalized===null&&e.date_precision==='unknown').length,613);
 const onufrii1807=ix.profile('c0879be2-883f-57ce-989d-2652dfebbba9');
 assert(onufrii1807.timeline.some(e=>e.event_type==='birth'&&e.date_normalized==='1807-07-11'));
 assert(onufrii1807.timeline.some(e=>e.event_type==='baptism'&&e.date_normalized===null));
@@ -518,3 +518,17 @@ const bokata1820=museumBirthEvents.filter(e=>e.event_type==='birth'&&['1820-01-0
 assert.equal(bokata1820.length,2);
 assert.notEqual(ix.roleRows.get(bokata1820[0].id).find(o=>o.role==='father').person_id,ix.roleRows.get(bokata1820[1].id).find(o=>o.role==='father').person_id);
 console.log('Gregorius birth/death resolves previously ambiguous father, Christmas siblings and distinct Bokata households verified.');
+
+for(const [day,house,death] of [['1820-01-07','24','1820-01-30'],['1819-12-31','80','1820-08-09']]){
+ const b=museumBirthEvents.find(e=>e.event_type==='birth'&&e.date_normalized===day&&e.house_number_original===house);
+ assert(ix.profile(ix.roleRows.get(b.id).find(o=>o.role==='child').person_id).timeline.some(e=>e.event_type==='death'&&e.date_normalized===death));
+}
+const grHruszczak=museumBirthEvents.find(e=>e.event_type==='birth'&&e.date_normalized==='1820-02-03'&&e.house_number_original==='17');
+const eustBirth=museumBirthEvents.find(e=>e.event_type==='birth'&&e.date_normalized==='1820-02-08'&&e.house_number_original==='84');
+const eustBaptism=museumBirthEvents.find(e=>e.event_type==='baptism'&&e.source_record_id===eustBirth.source_record_id);
+assert.equal(ix.roleRows.get(grHruszczak.id).find(o=>o.role==='mother').person_id,ix.roleRows.get(eustBaptism.id).find(o=>o.role==='godmother').person_id);
+assert.equal(ix.roleRows.get(grHruszczak.id).find(o=>o.role==='father').person_id,ix.roleRows.get(eustBaptism.id).find(o=>o.role==='sponsor_spouse_reference').person_id);
+const pantelemon1820=museumBirthEvents.find(e=>e.event_type==='birth'&&e.date_normalized==='1820-04-21'&&e.house_number_original==='12');
+assert(ix.profile(ix.roleRows.get(pantelemon1820.id).find(o=>o.role==='father').person_id).timeline.some(e=>e.event_type==='death'&&e.date_normalized==='1820-05-03'&&e.role==='father'));
+assert(!ix.profile(ix.roleRows.get(pantelemon1820.id).find(o=>o.role==='child').person_id).timeline.some(e=>e.event_type==='death'&&e.date_normalized==='1820-05-03'));
+console.log('Birth/death certainties reconciled, Hafia appears as mother and godmother, conflicting child given names retained.');
