@@ -7,6 +7,8 @@ URL='https://archium.tsdial.archives.gov.ua/file-viewer/138212'
 REF='TsDIAL 201/4a/953 — Voloshcha births 1808–1810 parallel register'
 TITLE='Woloszcza Greek Catholic parish parallel birth and baptism register'
 IMAGES={
+4417:('1012558','9e7619b546a128dd8b138a5b37218591b59747035711c88054af1d86a7a2715e',16),
+4418:('1012560','3c9d57d14d8dba65d751612ef22109d6c16ce56b72b68ebded3b53830f1a575f',16),
 4415:('1012468','2020d4821c5ed6e0babd78be860d46e7a5006d8038f343e7fa3c2537d39b4535',15),
 4416:('1012451','41d56968b31393f7e2e38a956ce84cc00f77008f34eb05e8252f4fda6cd62508',16),
 4413:('1012527','4fcf3bfe2d3eb1d4f2c5ddfba889f007139626c39e875595f87ff97c62fb8956',16),
@@ -51,7 +53,7 @@ def ingest(c,path,img):
     for r in rs:
         rid=uid(f'{img}:{r["row"]}')
         keys=('birth_literal','baptism_literal','house','child','sex','religion','legitimacy','father','mother','parents_condition','sponsor_1','sponsor_2','sponsor_condition','locality_literal')
-        keys+=tuple(k for k in ('midwife','midwife_role_evidence','baptizing_priest') if r.get(k))
+        keys+=tuple(k for k in ('midwife','midwife_role_evidence','baptizing_priest','midwife_approval_as_written') if r.get(k))
         tr=' | '.join(f'{k}: {r[k] or "[blank]"}' for k in keys)
         conf='qualified' if r['notes'] or '[' in tr.replace('[blank]','') else 'clear'
         c.execute('INSERT OR IGNORE INTO record VALUES(?,?,?,?,?,?,?,?)',(rid,pg,r['row'],'birth_parallel',tr,'Latn',conf,r['notes']))
