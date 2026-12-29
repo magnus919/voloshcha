@@ -1,0 +1,16 @@
+image	row	date_literal	date_normalized	house	name_phrase	deceased	deceased_surname	related_role	related_name	religion	sex	age	cause	locality_literal	notes
+4442	left row 1	Die 16ta Augusti	1828-08-16	9	Joannes Kalamon filius Basilij Kalamon	Joannes Kalamon	Kalamon	father	Basilij Kalamon	Catholica	M	1	Tussi laboravit	Woloszcza parish register	
+4442	left row 2	Die 17ta 7bris	1828-09-17	114	Marcus Hrynnik	Marcus Hrynnik	Hrynnik			Catholica	M	83	Ordinario	Woloszcza parish register	
+4442	left row 3	Die 26. 7bris	1828-09-26	18	Joannes Jewczyn filius Romani Jewczyn	Joannes Jewczyn	Jewczyn	father	Romani Jewczyn	Catholica	M	5	Ordinario	Woloszcza parish register	
+4442	left row 4	Die 17a 8bris	1828-10-17	49	Maria Kaspis filia Romani Kaspis	Maria Kaspis	Kaspis	father	Romani Kaspis	Catholica	F	1/4	Ordinario	Woloszcza parish register	
+4442	left row 5	Die 25ta 8bris	1828-10-25	22	Carpo Sakalec filius Leontij Sakalec	Carpo Sakalec	Sakalec	father	Leontij Sakalec	Catholica	M	8 [unclear]	Ordinario	Woloszcza parish register	Age appears 8 with unit too faint to resolve.
+4442	left row 6	Die 26ta 8bris	1828-10-26	11	Theodorus Hruszczak juvenis	Theodorus Hruszczak	Hruszczak			Catholica	M	26	Desinteria	Woloszcza parish register	Described as juvenis.
+4442	left row 7	Die 28ta 8bris	1828-10-28	30	Andreas Gwozdiak	Andreas Gwozdiak	Gwozdiak			Catholica	M	53	Desinteria	Woloszcza parish register	
+4442	left row 8	Die 20 9bris	1828-11-20	184	Eva Kalamon filia Andreae Kalamon	Eva Kalamon	Kalamon	father	Andreae Kalamon	Catholica	F	5	Ordinario	Woloszcza parish register	
+4442	right row 1	Die 24ta 9bris	1828-11-24	81	Anna Necypor  Michaelis Necypor	Anna Necypor	Necypor	related	Michaelis Necypor	Catholica	F	1	Ordinario	Woloszcza parish register	Genitive Michaelis, relationship word omitted; child likely daughter, not asserted as explicit.
+4442	right row 2	Die 30. 9bris	1828-11-30	152	Gregorius Bilinski	Gregorius Bilinski	Bilinski			Catholica	M	48	Ordinario	Woloszcza parish register	
+4442	right row 3	Die 2da Xbris	1828-12-02	41	Julianna Czayka filia Gregorij Czayka	Julianna Czayka	Czayka	father	Gregorij Czayka	Catholica	F	1	Ordinario	Woloszcza parish register	
+4442	right row 4	Die 8va Xbris	1828-12-08	11	Xenia Hruszczak uxor defuncti Joannis Hruszczak	Xenia Hruszczak	Hruszczak	spouse	defuncti Joannis Hruszczak	Catholica	F	63	Ordinario	Woloszcza parish register	Husband explicitly deceased. Married surname.
+4442	right row 5	Die 13a Xbris	1828-12-13	28	Joannes Sakalec filius Joannis Sakalec	Joannes Sakalec	Sakalec	father	Joannis Sakalec	Catholica	M	1	Ordinario	Woloszcza parish register	
+4442	right row 6	Die 15a Xbris	1828-12-15	61	Maria Pawluch uxor Cirili Pawluch	Maria Pawluch	Pawluch	spouse	Cirili Pawluch	Catholica	F	41	Ordinario	Woloszcza parish register	Married surname.
+4442	right row 7	Die 16ta Xbris	1828-12-16	129	Anastasia Sydoryk filia Antonij Sydoryk	Anastasia Sydoryk	Sydoryk	father	Antonij Sydoryk	Catholica	F	6	Ordinario	Woloszcza parish register	
