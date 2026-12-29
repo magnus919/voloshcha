@@ -1,0 +1,18 @@
+row	copy_image	copy_row	date_literal	date_normalized	house	name_phrase	religion	sex	age	cause	locality_literal	notes
+left row 1	4389	right row 27	die 28 9bris	1819-11-28	102	Praeda Fedekowa	Catholica	F	60	Ordinaria	Woloszcza parish register	Original age60 vs copy80; given name appears Praeda.
+left row 2	4390	left row 1	die 13 Januar 820	1820-01-13	13	ex Maynicz Helena Hruszczak uxor Michaelis Hruszczak	Catholica	F	60	Ordinaria	Woloszcza parish register	
+left row 3	4390	left row 2	die 19 Januaris	1820-01-19	104	Gregorius filius Stephani Udiak	Catholica	M	3 menses	Ordinaria	Woloszcza parish register	Original day19 vs copy17.
+left row 4	4390	left row 3	die 21 Detto	1820-01-21	32	Anna Sawacka uxor Andrei Sawacki	Catholica	F	40	Ordinaria	Woloszcza parish register	
+left row 5	4390	left row 4	die 24 Detto	1820-01-24	78	Feuronia uxor Joannis Pawluch	Catholica	F	35	Ordinaria	Woloszcza parish register	
+left row 6	4390	left row 5	die 30 Januaris	1820-01-30	24	Stephanus filius Joanis Bokato	Catholica	M	3 hebdomadae	Ordinaria	Woloszcza parish register	
+left row 7	4390	left row 6	die 27 Februarii	1820-02-27	149	Alexius Necypor	Catholica	M	55	Ordinaria	Woloszcza parish register	Original day27 vs copy24; house stained.
+left row 8	4390	left row 7	die 10 Martij	1820-03-10	18	Joanus Mokrinka	Catholica	M	70	Ordinaria	Woloszcza parish register	
+right row 1	4390	left row 8	die 20 Martij	1820-03-20	104	Simeon Udiak	Catholica	M	70	Ordinaria	Woloszcza parish register	
+right row 2	4390	left row 9	die 2da Aprilis	1820-04-02	6	Stephanus Lew filius	Catholica	M	21	Ordinaria	Woloszcza parish register	
+right row 3	4390	left row 10	die 16 Aprilij	1820-04-16	111	Eustachius filius Pantelemonis Bilinski	Catholica	M	25	Ordinaria	Woloszcza parish register	
+right row 4	4390	left row 11	die 19 Aprilis	1820-04-19	5 [?]	Simeon Woytowicz	Catholica	M	72	Ordinaria	Woloszcza parish register	Original house appears 5 with ink stain, copy3.
+right row 5	4390	left row 12	die 20 Aprilis	1820-04-20	83	Maria filia Basilij Lanowy	Catholica	F	1	Ordinaria	Woloszcza parish register	Original day20 and house83 vs copy day26 house82.
+right row 6	4390	left row 13	die 25ta Aprilis	1820-04-25	19	Ana filia Simeonis Udiak	Catholica	F	2	Ordinaria	Woloszcza parish register	Original day25 vs copy23.
+right row 7	4390	left row 14	die 3 Maij	1820-05-03	36	Catherina uxor Georgii Lew	Catholica	F	46	Ordinaria	Woloszcza parish register	
+right row 8	4390	left row 15	die 3 Maij	1820-05-03	12	Nicitus [?] filius Pantelemonis Stebelski	Catholica	M	1/2 mense	Ordinaria	Woloszcza parish register	Original child name appears Nicitus, copy Nicolaus; original half month vs copy one month.
+right row 9	4390	left row 16	die 11ma Junij	1820-06-11	91	Juliana filia Andreij Terszak	Catholica	F	6	Ordinaria	Woloszcza parish register	

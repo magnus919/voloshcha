@@ -1,0 +1,10 @@
+row	date	date_literal	house	name	sex	age	cause	related_role	related_name	cyrillic	latin	related_cyrillic	related_latin	confidence	notes	locality	name_phrase
+left row 6	1821-02-12	die 12a Februarij	8	Petrus Matyk	M	37	Ordinaria			Петро Матик	Petro Matyk			clear			Petrus Matyk
+left row 7	1821-03-25	die 25ta Martij	121	Joannes Necypor	M	16	Ordinaria	father	Procopii Necypor	Іван Нечипор	Ivan Nechypor	Прокіп Нечипор	Prokip Nechypor	clear			Joannes Necypor filius Procopii Necypor
+right row 1	1821-03-30	die 30 Martij	108	Simeon	M	1/2	Ordinaria	father	Alexii Pinczak	Симеон Пінчак	Symeon Pinchak	Олексій Пінчак	Oleksii Pinchak	qualified	House inked, appears 108.		Simeon filius Alexii Pinczak
+right row 2	1821-03-30	die 30 Martij	115	Eustachius Bilinski	M	1/4	Ordinaria	father	Joannis Bilinski	Остап Білінський	Ostap Bilinskyi	Іван Білінський	Ivan Bilinskyi	clear			Eustachius Bilinski filius Joannis Bilinski
+right row 3	1821-04-25	die 25 Aprilis	28	Regina	F	3/4	Ordinaria	father	Gregorii Mikitiak	Регіна Микитяк	Rehina Mykytiak	Григорій Микитяк	Hryhorii Mykytiak	qualified	Day overwritten, appears 25.		Regina filia Gregorii Mikitiak
+right row 4	1821-04-30	die 30 Aprilis	78	Catherina Stypnicka	F	60	Ordinaria	spouse	Josephi Stypnicki	Катерина Ступницька	Kateryna Stupnytska	Йосип Ступницький	Yosyp Stupnytskyi	qualified	Surname appears Stypnicka; normalization proposed.		Catherina Stypnicka uxor Josephi Stypnicki
+right row 5	1821-05-05	die 5ta Maij	49	Helena	F	40	Ordinaria	spouse	Romani Kaspis	Олена	Olena	Роман Каспіс	Roman Kaspis	clear			Helena uxor Romani Kaspis
+right row 6	1821-06-03	die 3tia Junij	11	Maria	F	24	Phthisi laboravit	father	Eliae Masiak	Марія	Mariia	Ілля Масяк	Illia Masiak	clear			Maria filia Eliae Masiak
+right row 7	1821-06-15	die 15 Junij	49	Maria	F	5 hebdomadae	Phthisi laboravit	father	Romani Kaspis	Марія	Mariia	Роман Каспіс	Roman Kaspis	clear			Maria filia Romani Kaspis

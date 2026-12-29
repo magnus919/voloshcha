@@ -1,0 +1,16 @@
+row	copy_image	copy_row	date_literal	date_normalized	house	name_phrase	religion	sex	age	cause	locality_literal	notes
+left row 1	4389	left row 21	die 22 Junij	1818-06-22	21	Magdalena filia Jakobi Dudycz	Catholica	F	6	Skarlatina	Woloszcza parish register	
+left row 2	4389	left row 22	Detto	1818-06-22	21	Ana filia ejusdem ut supra	Catholica	F	2	Detto	Woloszcza parish register	
+left row 3	4389	left row 23	die 2 Julij	1818-07-02	28	Joannes Mikitiak	Catholica	M	30	Ordinaria	Woloszcza parish register	
+left row 4	4389	left row 24	die 1ma August	1818-08-01	153	Joannes filius Cosmiani Fedeka	Catholica	M	1/2	Skorlat	Woloszcza parish register	
+left row 5	4389	left row 25	die 15 August	1818-08-15	100	Anasthasia filia Joannis Iwachow	Catholica	F	2	Skorlat	Woloszcza parish register	
+left row 6	4389	right row 1	die 26ta August	1818-08-26	3	Stephanus filius spurius Mariae Wozowicz [?]	Catholica	M	1/2	Skorlat	Woloszcza parish register	Original mother surname appears Wozowicz, copy Woytowa; uncertain.
+left row 7	4389	right row 2	die 26ta August	1818-08-26	144	Elias filius Theodori Bilniski	Catholica	M	3 hebdomadae	Skorlat	Woloszcza parish register	House number overwritten, 144 probable.
+left row 8	4389	right row 3	die 19 9bris	1818-11-19	104	Simeon filius Stephani Udiak	Catholica	M	5	Ordinaria	Woloszcza parish register	
+right row 1	4389	right row 4	die 21 9bris	1818-11-21	148	Tatiana filia Ignatij Czerewko	Catholica	F	6	Ordinaria	Woloszcza parish register	Original Tatiana daughter Ignatii Czerewko vs copy Julianna daughter Ignatii Ochrymowicz; preserve conflicting names.
+right row 2	4389	right row 5	die 25 9brij	1818-11-25	50	Joannes filius defuncti Petri Tanczyn	Catholica	M	15	Phthisi laboravit	Woloszcza parish register	
+right row 3	4389	right row 6	die 30 9bris	1818-11-30	33	Justyn filius Josaphati Stecyszyn	Catholica	M	6	Ordinaria	Woloszcza parish register	Original surname Stecyszyn; copy Necyszyn qualified.
+right row 4	4389	right row 7	die 6ta Xbris	1818-12-06	65	Catheryna filia Basilij Necypor	Catholica	F	6	Tussi laboravit	Woloszcza parish register	Original house65 vs copy135.
+right row 5	4389	right row 8	die 14ta Xbris	1818-12-14	33	Eva filia Josaphati Stecyszyn	Catholica	F	1	Detto	Woloszcza parish register	Original surname Stecyszyn; copy Necyszyn qualified.
+right row 6	4389	right row 9	die 1ma Januarij 819	1819-01-01	36	Matrona filia Georgij Lew	Catholica	F	4	Ordinaria	Woloszcza parish register	
+right row 7	4389	right row 10	die 4ta Januar 819	1819-01-04		Marta Boyko	Catholica	F	60	Ordinaria	Woloszcza parish register	House blank.
