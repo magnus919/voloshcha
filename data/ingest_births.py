@@ -285,6 +285,8 @@ MUSEUM23_URL='https://kamenyar.info/wp-content/uploads/2025/01/2-23-stysneno.pdf
 MUSEUM23_REF='Voloshcha school museum 2-23'
 MUSEUM23_TITLE='Liber natorum, Tom III, Voloshcha Greek Catholic parish, 1821–1834'
 MUSEUM23_PAGES={
+29:('29','9ee151c021fe626f1f8db75e952a59924ccf267dc9928d31ba84533f8e564fa8',12),
+30:('30','19f7766a0202f500074856d74fe26353f4c4d43a62fe60892a20671c423c8f58',14),
 26:('26','f4aa357d11ff5955d7c36d677c23b85ec5d8d7d725b733ffe2b9e8c56becc7a0',11),
 27:('27','e0d77dd6b9493f243efd7a2d930c8b7e980c3074f7b581043e3ac621d1589baf',12),
 28:('28','4bc23f2896cf97c3b90c933e7a8096ceedaa91f9f6478f4f079ccbabd589cb7a',12),
@@ -364,6 +366,7 @@ def ingest(c,path,img,museum=False):
   transcript=' | '.join(f'{k}: {r[k] or "[blank]"}' for k in ('birth_literal','baptism_literal','house','child','sex','religion','legitimacy','father','mother','parents_condition','sponsor_1','sponsor_2','sponsor_condition','locality_literal'))
   if r.get('midwife'):transcript+=' | midwife_name: '+r['midwife']+' | midwife_role_evidence: '+r['midwife_role_evidence']
   if r.get('baptizing_priest'):transcript+=' | baptizing_priest: '+r['baptizing_priest']
+  if r.get('midwife_approval_as_written'):transcript+=' | midwife_approval_as_written: '+r['midwife_approval_as_written']
   conf='qualified' if notes or '[' in transcript.replace('[blank]','') else 'clear'
   c.execute('INSERT OR IGNORE INTO record VALUES(?,?,?,?,?,?,?,?)',(rid,pg,r['row'],'birth_and_baptism',transcript,'Latn',conf,notes))
   if fedor:
@@ -459,6 +462,7 @@ def ingest(c,path,img,museum=False):
    explicit=r['midwife_role_evidence']=='explicit'
    role='midwife' if explicit else 'possible_midwife'
    explanation='Obstetrix explicitly identifies the named woman.' if explicit else 'The additional name appears in the same register position as explicitly labelled midwives; occupational role inferred, not explicitly stated in this entry.'
+   if r.get('midwife_approval_as_written'):explanation+=' Source marks approval status as '+r['midwife_approval_as_written']+' (not approved); historical annotation, not a modern determination.'
    attendant=add(role,'midwife',r['midwife'],['birth'],surname_token(r['midwife']),explanation)
    rel(attendant,'midwife_of' if explicit else 'possible_midwife_of',child,'birth',explanation,'observed' if explicit else 'hypothesis')
   if r.get('baptizing_priest'):
