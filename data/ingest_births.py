@@ -42,14 +42,14 @@ def given(cy,latin,sex,*forms):
  for f in forms:G[f.casefold().rstrip(':')]=(cy,latin,sex)
 given('Іван','Ivan','M','Joannes','Joanes','Joannis','Joanne','Joan','Jan','Jana','Iwana','Joanni','Iwan','Iwas','Iwasko','Iwaszko','Johann')
 given('Андрій','Andrii','M','Andreas','Andreae','Andrea','Andrzey','Andreuch','Andrej','Andrey','Andruch','Andr','Andrij')
-given('Олексій','Oleksii','M','Alexius','Alexii','Alexio','Alexi','Alexa','Olexa','Lexko')
+given('Олексій','Oleksii','M','Alexius','Alexii','Alexio','Alexi','Alexa','Olexa','Oleksa','Lexko')
 given('Олександр','Oleksandr','M','Alexander','Alexandri','Alexandro')
 given('Степан','Stepan','M','Stephanus','Stephani','Stephano','Stephan','Stefan','Stefana','Stefanus')
 given('Федір','Fedir','M','Theodorus','Teodorus','Theodor','Theodori','Theodoro','Fedor','Fedora','Fedia','Teodor','Teodora','Fed','Fedko','Fedorij')
 given('Василь','Vasyl','M','Bazylius','Basilius','Bazylii','Basilii','Bazylio','Wasyl','Was','Baz','Bazyli')
 given('Григорій','Hryhorii','M','Gregorius','Gregorii','Gregorio','Grzegorz','Gregori','Hryc','Hryn','Hrycko','Hrechory','Hryhor')
 given('Петро','Petro','M','Petrus','Petri','Petro','Petra')
-given('Микола','Mykola','M','Nicolaus','Nicolai','Nicolaï','Nicola','Mikolay','Mykolay','Mikolaja','Nikolaj','Mikola','Mikolaj')
+given('Микола','Mykola','M','Nicolaus','Nicolai','Nicolaï','Nicola','Mikolay','Mykolay','Mikolaja','Nikolaj','Mikola','Mikolaj','Mykola','Nikola')
 given('Микита','Mykyta','M','Nicetius','Nicitius','Nicetus','Mikila','Mikili','Nicetae','Nicetas','Myketa','Mykity','Niketa','Mikita','Miketa','Mykita','Mikota')
 given('Яків','Yakiv','M','Jacobus','Jacobi','Jacobo','Jacob','Jacko','Jacoba','Jakob','Jakow','Iakow','Jaków','Jakub')
 given('Михайло','Mykhailo','M','Michael','Michaelis','Mich','Michail','Michaeli','Michaelii','Michailo','Michalko')
@@ -70,7 +70,7 @@ given('Кирило','Kyrylo','M','Cirilus','Cyrillus')
 given('Климент','Klyment','M','Clemens')
 given('Костянтин','Kostiantyn','M','Constantinus')
 given('Онуфрій','Onufrii','M','Onofrius','Onuphrius','Onuphrius','Onufry','Onufryus','Onufrius')
-given('Йоаким','Yoakym','M','Joachimus','Joachim','Jakim')
+given('Йоаким','Yoakym','M','Joachimus','Joachim','Jakim','Jakym')
 given('Максиміліан','Maksymilian','M','Maximilianus')
 given('Матвій','Matvii','M','Matthias','Mathiae','Mathii','Mathias','Matthei','Matwij','Matwiy','Matvij','Matfiej')
 given('Марк','Mark','M','Markus','Marcus','Marko')
@@ -114,7 +114,7 @@ given('Атанасій','Atanasii','M','Athanasius')
 given('Мартин','Martyn','M','Martinus')
 given('Луція','Lutsiia','F','Lucia')
 given('Асафат','Asafat','M','Asafat')
-given('Єлизавета','Yelyzaveta','F','Elizabeta','Elisabeta','Elisabetha','Elzbieta')
+given('Єлизавета','Yelyzaveta','F','Elizabeta','Elisabeta','Elisabetha','Elzbieta','Elibieta')
 given('Юліана','Yuliana','F','Juliana','Julyana')
 given('Тимофій','Tymofii','M','Thimotheus','Thymotheus','Timotheus','Tymotheus')
 given('Остап','Ostap','M','Eustachius','Eustachio')
@@ -285,6 +285,9 @@ MUSEUM23_URL='https://kamenyar.info/wp-content/uploads/2025/01/2-23-stysneno.pdf
 MUSEUM23_REF='Voloshcha school museum 2-23'
 MUSEUM23_TITLE='Liber natorum, Tom III, Voloshcha Greek Catholic parish, 1821–1834'
 MUSEUM23_PAGES={
+34:('34','80ff5508134995238f9fdedf3a3c610de93497d947b8fdab0e5212c337f59ebf',18),
+35:('35','943898f3898db6a9b1edefde914520d8e5326d63db6fe0278a0a51a71140831c',21),
+36:('36','81b5d316bb405882a32fa53da3623c8477b092b710029f77cdcc8bae57a3e4fc',11),
 31:('31','e26cbe50f37b79b1c0e49af7c2ea5edb4058e55a4ad0189049bc4c3a206a5d69',12),
 32:('32','331b3983216f7648f614284b4d520deb6228032369115b8d1f412b894ae2c816',13),
 33:('33','762b6db7ee872cfc97e062da116464d4a876f0e82f88f149ef8e494d06095ccc',14),

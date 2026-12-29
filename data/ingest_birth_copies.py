@@ -7,6 +7,9 @@ URL='https://archium.tsdial.archives.gov.ua/file-viewer/138212'
 REF='TsDIAL 201/4a/953 — Voloshcha births 1808–1810 parallel register'
 TITLE='Woloszcza Greek Catholic parish parallel birth and baptism register'
 IMAGES={
+4421:('1012582','f082c9cd9e3ce1e7e8f72015017f9484949a2eee205e86d61fcc9fe0eb78a81f',16),
+4422:('1012471','f3e763d15eed86e9c2c8b36da9d593c2dda8c240486d222f669d8637d6343f0b',17),
+4423:('1012522','09658e392d851f807236ac5076853b996a704f7f5f1a827efc6b272c5e501409',16),
 4419:('1012469','99996f4728a8b7dc428617b56206daecc52f44ce910f88c57e7b7ac9c254cdb7',16),
 4420:('1012481','ff9373fe5874d18d63b724222d57e10f602ada9441ffad2b3f2d23837be52f50',16),
 4417:('1012558','9e7619b546a128dd8b138a5b37218591b59747035711c88054af1d86a7a2715e',16),
@@ -42,6 +45,26 @@ IMAGES={
 4372:('1012485','d0087c393cf6a48d1475215ecd35a69ee25b9d78a1a72d5bea5eb60530a47562',14),
 }
 def uid(key):return str(uuid.uuid5(uuid.NAMESPACE_URL,'voloshcha-tsdial-201-4a-953-birth-parallel:'+key))
+# These original vernacular name forms are explicitly rendered differently in
+# the matching parallel entry, with matching parents/date/house/sponsors.
+# Preserve the copy's exact spelling as an observed alias of the original role;
+# no global equivalence of similar given names or independent people is asserted.
+REVIEWED_VARIANTS={
+ (4422,'right row 1'):('father',),
+ (4422,'right row 3'):('child',),
+ (4422,'right row 4'):('child','father'),
+ (4422,'right row 5'):('child','father'),
+ (4422,'right row 6'):('child','father'),
+ (4423,'left row 4'):('father',),
+ (4423,'left row 5'):('father','mother'),
+ (4423,'left row 6'):('father',),
+ (4423,'left row 7'):('father',),
+ (4423,'left row 8'):('child','father'),
+ (4423,'right row 4'):('father',),
+ (4423,'right row 5'):('child','father'),
+ (4423,'right row 6'):('child','father'),
+ (4423,'right row 7'):('child','father'),
+}
 def ingest(c,path,img):
     fid,sha,expected=IMAGES[img]
     late=img>=4392
@@ -84,6 +107,20 @@ def ingest(c,path,img):
         c.execute('INSERT OR IGNORE INTO record_equivalence VALUES(?,?,?,?)',(rid,oid,'parallel_register_entry',r['notes']))
         k='comparison_copy_'+str(img)+'_'+r['row'].replace(' ','_')
         c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(oid,k,f'{ref}; Image {img}; {r["row"]}',url,'qualified','Parallel register entry; '+tr+' | '+r['notes']))
+        # The original 1829 Anna Misiak row gives the month with no legible
+        # birth day; matching copy independently supplies the exact date.
+        if img==4422 and r['row']=='left row 9':
+            day=r['birth_normalized']
+            assert day and day.startswith('1829-06-') and e[0] in ('1829-06',day)
+            c.execute("UPDATE event SET date_normalized=?,date_original=?,date_precision='day',calendar='Gregorian (assumed)' WHERE source_record_id=? AND event_type='birth'",(day,r['birth_literal'],oid))
+            c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(oid,'birth_date_parallel',r['birth_literal'],day,'clear',f'Original birth day not legible; exact date from parallel register {ref}, Image {img}, {r["row"]}. {url}'))
+        for role in REVIEWED_VARIANTS.get((img,r['row']), ()):
+            obs=c.execute("SELECT id,person_id,name_as_written FROM observation WHERE source_record_id=? AND role=?",(oid,role)).fetchall()
+            if len(obs)!=1 or not r.get(role):continue
+            oid_ob,person,raw=obs[0]
+            alt=r[role].strip()
+            if alt.casefold()==raw.casefold():continue
+            c.execute('INSERT OR IGNORE INTO name_form VALUES(?,?,?,?,?,?,?,?,?)',(uid(rid+':reviewed-variant:'+role),person,oid_ob,alt,'Latn',None,'other_alias','observed',f'Parallel register name as written; {ref}; Image {img}; {r["row"]}; {url}'))
         if r['baptism_normalized']:
             date=r['baptism_normalized'];p=precision(date)
             prior=c.execute("SELECT date_normalized FROM event WHERE source_record_id=? AND event_type='baptism'",(oid,)).fetchone()
