@@ -7,6 +7,8 @@ URL='https://archium.tsdial.archives.gov.ua/file-viewer/138212'
 REF='TsDIAL 201/4a/953 — Voloshcha births 1808–1810 parallel register'
 TITLE='Woloszcza Greek Catholic parish parallel birth and baptism register'
 IMAGES={
+4395:('1012502','a6b983dd4d8e61733e01909d116388e55af83c085a806f35f376f310d1413e4e',14),
+4394:('1012562','5bce5c2e40f47d88344bd19f2384927cc18432e220d4085072ee493632f1ddae',14),
 4392:('1012570','22962ed3664680863793774d08c2fb2443e2e03cbd7f9225df515deb6f56e3bf',5),
 4393:('1012450','16cb1e413f76640c59df2e755b6f377009db0fe307da6f156e04e7b2241f52cc',15),
 4374:('1012532','c4c207e1e7f6c5fcef6c8e9eb88a841ea9f7f0bdb642ab7d8f01b9ce1433d47b',16),
@@ -46,8 +48,9 @@ def ingest(c,path,img):
                     assert c.execute('SELECT id FROM record WHERE id=?',(candidate,)).fetchone()
                     c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(rid,'candidate_'+candidate_row.replace(' ','_'),f'Voloshcha school museum 2-22; PDF page 12; {candidate_row}','https://kamenyar.info/wp-content/uploads/2025/01/2-22-stysneno.pdf#page=12','uncertain','Possible twin attribution; no event or identity equivalence asserted.'))
             continue
-        oid=birth_uid(f'museum-2-22:{r["original_page"]}:{r["original_row"]}')
-        rec=c.execute("SELECT r.id FROM record r JOIN page p ON p.id=r.page_id JOIN source s ON s.id=p.source_id WHERE r.id=? AND s.archive_ref='Voloshcha school museum 2-22'",(oid,)).fetchone()
+        volume='2-23' if img>=4394 else '2-22'
+        oid=birth_uid(f'museum-{volume}:{r["original_page"]}:{r["original_row"]}')
+        rec=c.execute("SELECT r.id FROM record r JOIN page p ON p.id=r.page_id JOIN source s ON s.id=p.source_id WHERE r.id=? AND s.archive_ref=?",(oid,f'Voloshcha school museum {volume}')).fetchone()
         assert rec,(r,oid)
         e=c.execute("SELECT date_normalized,house_number_original FROM event WHERE source_record_id=? AND event_type='birth'",(oid,)).fetchone()
         assert e
@@ -61,7 +64,7 @@ def ingest(c,path,img):
             prior=c.execute("SELECT date_normalized FROM event WHERE source_record_id=? AND event_type='baptism'",(oid,)).fetchone()
             assert prior and (prior[0] is None or prior[0]==date)
             c.execute("UPDATE event SET date_normalized=?,date_original=?,date_precision=?,calendar='Gregorian (assumed)' WHERE source_record_id=? AND event_type='baptism'",(date,r['baptism_literal'],p,oid))
-            c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(oid,'baptism_date_parallel',r['baptism_literal'],date,'clear',f'Date is from parallel register {ref}, Image {img}, {r["row"]}; museum record has birth date only. {url}'))
+            c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(oid,'baptism_date_parallel',r['baptism_literal'],date,'clear',f'Date is confirmed by parallel register {ref}, Image {img}, {r["row"]}; museum record also includes baptism date. {url}' if img>=4394 else f'Date is from parallel register {ref}, Image {img}, {r["row"]}; museum record has birth date only. {url}'))
     assert c.execute('SELECT count(*) FROM record WHERE page_id=?',(pg,)).fetchone()[0]==expected
     return expected
 if __name__=='__main__':
