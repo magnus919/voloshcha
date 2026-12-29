@@ -285,6 +285,9 @@ MUSEUM23_URL='https://kamenyar.info/wp-content/uploads/2025/01/2-23-stysneno.pdf
 MUSEUM23_REF='Voloshcha school museum 2-23'
 MUSEUM23_TITLE='Liber natorum, Tom III, Voloshcha Greek Catholic parish, 1821–1834'
 MUSEUM23_PAGES={
+40:('40','61786c41619613c141eb28b11d4ddc917b64b116a45da1a4580e8a0537a80e30',15),
+41:('41','e6ea4d286c2c03be06896c7670a4144b33513ab5947c06f3d9c2ab92c70da40c',13),
+42:('42','514787b6f7b124de29ee518cd877dd90e6541ebd807f1ce7e926101807f81e53',14),
 37:('37','afd71e12f2321510f79aae850e6e407d6d965c2f60b99ab390fc8ca93002ed53',14),
 38:('38','e0f7fc405585ee3ecaee7eec16e4c8bcbf9a96068ce11288a96fc42e92bcd7b6',14),
 39:('39','e50919bb2107be74a7d1de82e503b10f22d8484fae1969b0896a879ce4f9e6f6',13),
