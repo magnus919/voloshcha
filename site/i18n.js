@@ -38,3 +38,5 @@ for(const [l,labels] of Object.entries({
  pl:{midwife:'Akuszerka',midwife_of:'Akuszerka przy narodzinach',possible_midwife:'Prawdopodobna akuszerka',possible_midwife_of:'Prawdopodobna akuszerka przy narodzinach'},
  ru:{midwife:'Повитуха',midwife_of:'Повитуха при рождении',possible_midwife:'Предполагаемая повитуха',possible_midwife_of:'Предполагаемая повитуха при рождении'}
 })) Object.assign(translations[l],labels);
+
+for(const [l,label] of Object.entries({en:'Recorded as married; wedding date not stated in these banns',uk:'Шлюб позначено як укладений; дату вінчання в цих оголошеннях не зазначено',pl:'Odnotowano zawarcie małżeństwa; daty ślubu nie podano w tych zapowiedziach',ru:'Брак отмечен как заключённый; дата венчания в этих оглашениях не указана'})) translations[l].marriedDateNotStated=label;
