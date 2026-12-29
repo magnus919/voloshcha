@@ -1,0 +1,16 @@
+row	original_page	original_row	date_literal	date_normalized	house	name_phrase	religion	sex	age	cause	locality_literal	notes
+left row 1	53	left row 3	die 4ta 8bris	1826-10-04	47	Joannes Lew v. Styczyszyn	Catholica	M	42	Ordinario	Woloszcza parish register	Explicit surname alias confirmed.
+left row 2	53	left row 4	die 19 8bris	1826-10-19		Theodorus filius Antonii Sydoryk	Catholica	M	6 menses	Ordinario	Woloszcza parish register	
+left row 3	53	left row 5	die 27a 8bris	1826-10-27	72	Melania Pinczak filia Onofrii Pinczak	Catholica	F	9 menses	Ordinario	Woloszcza parish register	
+left row 4	53	left row 6	die 5ta 9bris	1826-11-05	72	Regina Pinczak filia Onofrii Pinczak	Catholica	F	3	Ordinario	Woloszcza parish register	
+left row 5	53	left row 7	die 16ta 9bris	1826-11-16	108	Anna Hruszczak vel Pinczak filia Alexii Pinczak	Catholica	F	3	Ordinario	Woloszcza parish register	Explicit surname alias confirmed.
+left row 6	53	left row 8	die 16a 9bris	1826-11-16	68	Michael Necypor filius Basilij Necypor	Catholica	M	3	Ordinario	Woloszcza parish register	
+left row 7	53	right row 1	die 21a Xbris	1826-12-21	33	Maria Stecyszyn uxor Josaphatij Stecyszyn	Catholica	F	30	Ordinario	Woloszcza parish register	Copy clarifies Maria vs qualified Mafia original.
+left row 8	53	right row 2	die 23 Xbris	1826-12-23	142	Stephanus Fedeko filius Pantelemonis Fedeko	Catholica	M	1/2 anni	Ordinario	Woloszcza parish register	
+right row 1	53	right row 3	die 30 Xbris	1826-12-30	33	Josaphat Stecyszyn	Catholica	M	53	Ordinario	Woloszcza parish register	
+right row 2	53	right row 4	die 30a Xbris	1826-12-30	20	Anna Fedeka filia Stephani Fedeka	Catholica	F	2	Ordinario	Woloszcza parish register	
+right row 3	53	right row 5	die 8a Januar 827	1827-01-08	187	Fewronia Dudycz filia Eustachii Dudycz	Catholica	F	6	Ordinario	Woloszcza parish register	
+right row 4	53	right row 6	die 10a Februar	1827-02-10	24	Anasthasia Bokato uxor Andrij Bokato	Catholica	F	53	Ordinario	Woloszcza parish register	
+right row 5	54	left row 1	die 18a Februar	1827-02-18	33	Praxeda Stecyszyn filia Josaphati Stecyszyn	Catholica	F	20	Ordinario	Woloszcza parish register	Copy day18 vs original15.
+right row 6	54	left row 2	die 7a Martij	1827-03-07	45	Anna Lewowa uxor defuncti Borys Lew	Catholica	F	62	Ordinario	Woloszcza parish register	Copy clarifies late husband Borys.
+right row 7	54	left row 3	die 28 Aprilis	1827-04-28	62	Praxeda Fedeka filia Basilii Fedeka	Catholica	F	7 1/2	Cur	Woloszcza parish register	

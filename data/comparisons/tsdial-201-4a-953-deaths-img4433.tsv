@@ -1,0 +1,17 @@
+row	original_page	original_row	date_literal	date_normalized	house	name_phrase	religion	sex	age	cause	locality_literal	notes
+left row 1	49	right row 9	die 14ta Martij	1824-03-14	171	Elias Sakalec filius Nicolaj Sakalec	Catholica	M	1/2	Ordinario	Woloszcza parish register	
+left row 2	50	left row 1	die 14ta Martij	1824-03-14	172	Petrus Hudyma	Catholica	M	61	Ordinario	Woloszcza parish register	
+left row 3	50	left row 2	die 18ta Martij	1824-03-18	30	Fevronia Mekitiak uxor Joannij Mekitiak	Catholica	F	29	Ordinario	Woloszcza parish register	Confirms original rechecked given name Fewronia.
+left row 4	50	left row 3	die 19ta Martij	1824-03-19	109	Anna Terszak uxor Theodori Terszak	Catholica	F	60	Ordinario	Woloszcza parish register	
+left row 5	50	left row 4	die 24ta Martij	1824-03-24	17	Simeon Stebelski filius Petri Stebelski	Catholica	M	1/2	Ordinario	Woloszcza parish register	
+left row 6	50	left row 5	die 24ta Aprilis	1824-04-24	22	Hafia Sakalec uxor Leontii Sakalec	Catholica	F	39	Ordinario	Woloszcza parish register	Copy day24 vs original21.
+left row 7	50	left row 6	die 14ta Maij	1824-05-14	19	Magdalena Udiak uxor Nicolaj Udiak	Catholica	F	58	Ordinario	Woloszcza parish register	
+left row 8	50	left row 7	die 10a Junij	1824-06-10	347	Constantius Kupczyn filius Thomae Kupczyn a Dorosow	Catholica	M	21	Improvisibilis mors	Woloszcza parish register	Copy clarifies surname and origin phrase.
+right row 1	50	left row 8	die 17a Julij	1824-07-17	32	Theodorus Szych filius Theodorij Szych	Catholica	M	4	Ordinario	Woloszcza parish register	
+right row 2	50	right row 1	die 25ta Julij	1824-07-25	167	Anna Necypor filia Nicolaj Necypor	Catholica	F	1	Tussi laboravit	Woloszcza parish register	
+right row 3	50	right row 2	die 24ta August	1824-08-24	99	Gregorius Terszak	Catholica	M	60	Ordinario	Woloszcza parish register	
+right row 4	50	right row 3	die 5ta 8bris	1824-10-05	49	Theodorus Kaspis filius Romani Kaspis	Catholica	M	1/2	Ordinario	Woloszcza parish register	Copy clarifies age half year vs original appears 2/2, compatible with birth11 Mar1824.
+right row 5	50	right row 4	die 22a 9bris	1824-11-22	142	Maria Sydoryk uxor Antonij Sydoryk	Catholica	F	30	Ordinario	Woloszcza parish register	
+right row 6	50	right row 5	die 14a Xbris	1824-12-14	18	Anna Mokrinka uxor Joannis Mokrinka	Catholica	F	89	Ordinario	Woloszcza parish register	
+right row 7	50	right row 6	die 19a Xbris	1824-12-19	16	Maria Heryk uxor Caspari Heryk	Catholica	F	55	Ordinario	Woloszcza parish register	Copy house16 vs original18.
+right row 8	50	right row 7	die 31a Xbris	1824-12-31	154	Jeremias Gwozdiak filius Harasimi Gwozdiak	Catholica	M	18	Ordinario	Woloszcza parish register	

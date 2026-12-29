@@ -178,10 +178,10 @@ assert(exactSurnameMatches.direct.every(p=>p.names.some(n=>n.kind==='latin_alias
 assert.equal(exactSurnameMatches.mentions.length,0);
 console.log('Direct name and exact surname searches separate mentions of others in relational phrases.');
 const copyRows=d.records.filter(r=>r.record_type==='death_copy');
-assert.equal(copyRows.length,212);
+assert.equal(copyRows.length,351);
 const originalDecadeDeaths=d.events.filter(e=>e.event_type==='death' && /^179[1-9]|^1800/.test(e.date_normalized||''));
 assert.equal(originalDecadeDeaths.length,212);
-assert.equal(new Set(d.record_equivalence.filter(x=>x.relationship==='certified_copy_of').map(x=>x.original_record_id)).size,212);
+assert.equal(new Set(d.record_equivalence.filter(x=>x.relationship==='certified_copy_of').map(x=>x.original_record_id)).size,351);
 assert(originalDecadeDeaths.every(e=>d.record_equivalence.some(x=>x.original_record_id===e.source_record_id)));
 const parallelRows=d.records.filter(r=>r.record_type==='death_parallel');
 const birthParallelRows=d.records.filter(r=>r.record_type==='birth_parallel');
@@ -220,7 +220,7 @@ assert.equal(d.events.filter(e=>e.event_type==='death'&&e.date_normalized.starts
 console.log('1810 final original page and multiple GEDCOM citations for one death verified.');
 
 assert.equal(parallelRows.length,496);
-assert.equal(new Set(d.record_equivalence.filter(x=>x.relationship==='parallel_register_entry'&&parallelRows.some(r=>r.id===x.comparison_record_id)).map(x=>x.original_record_id)).size,496);
+assert.equal(new Set(d.record_equivalence.filter(x=>x.relationship==='parallel_register_entry'&&parallelRows.some(r=>r.id===x.comparison_record_id)).map(x=>x.original_record_id )).size,496);
 const death1810Decade=d.events.filter(e=>e.event_type==='death'&&e.date_normalized.slice(0,4)>='1801'&&e.date_normalized.slice(0,4)<='1810');
 assert.equal(death1810Decade.length,251);
 assert(death1810Decade.every(e=>d.record_equivalence.some(x=>x.original_record_id===e.source_record_id&&x.relationship==='parallel_register_entry')));
@@ -1153,3 +1153,30 @@ const josaphat33=ix.profile('05754b89-7b59-5542-ac9f-c129c968d4ff');
 assert(josaphat33.timeline.some(e=>e.event_type==='death'&&e.date_normalized==='1826-12-30'&&e.role==='deceased'));
 assert(josaphat33.timeline.some(e=>e.event_type==='death'&&e.date_normalized==='1827-02-15'&&e.role==='father'));
 console.log('Final original death entries, exact birth–death matches, sibling separation and source-discrepancy corroboration verified.');
+
+const newDeathCopy=d.records.filter(r=>r.archive_ref==='TsDIAL 201/4a/953 — Voloshcha deaths 1821–1830');
+const newCertified=newDeathCopy.filter(r=>r.record_type==='death_copy');
+assert.equal(newCertified.length,139);
+assert.equal(new Set(d.record_equivalence.filter(x=>newCertified.some(r=>r.id===x.comparison_record_id)&&x.relationship==='certified_copy_of').map(x=>x.original_record_id)).size,139);
+assert.equal(newDeathCopy.filter(r=>r.page_locator==='Image 4437').length,16);
+const newPrimaryDeaths=newDeathCopy.filter(r=>r.record_type==='death');
+assert.equal(newPrimaryDeaths.length,12);
+assert.equal(d.events.filter(e=>newPrimaryDeaths.some(r=>r.id===e.source_record_id)&&e.event_type==='death').length,12);
+for (const [id,birth,death] of [
+ ['61a7b7a1-857e-510d-ac7c-e7347def2016','1824-03-11','1824-10-05'],
+ ['2da8fd80-1a60-5cd9-9006-d0d51e8c0e98','1826-02-21','1827-06-08'],
+ ['d4e21555-7709-516c-83d0-cf5f51af8909','1827-05-20','1827-06-15'],
+ ['d02c90be-6944-5c5a-9c35-2adbdedf27f0','1822-12-22','1827-07-04'],
+ ['5ec39044-0c3c-5ca7-beb7-1cd1fe23fdf5','1821-12-08','1827-07-13'],
+ ['f8570d74-2324-565f-b02f-f627256115ac','1826-10-22','1827-08-01'],
+ ['4e9a0bfe-6dda-58f3-b94a-0fcb7f2fe3bb','1820-09-12','1827-08-08'],
+ ['9826a449-4079-592c-8f4c-40e20e688354','1826-07-06','1827-08-14']
+]) {
+ const profile=ix.profile(id);
+ assert(profile.timeline.some(e=>e.event_type==='birth'&&e.date_normalized===birth&&e.role==='child'));
+ assert(profile.timeline.some(e=>e.event_type==='death'&&e.date_normalized===death&&e.role==='deceased'));
+}
+const eva184=ix.profile('da77d5d4-4ea5-597d-b91e-5adda05cbf88');
+assert(eva184.timeline.some(e=>e.event_type==='birth'&&e.date_normalized==='1825-04-02'&&e.role==='mother'));
+assert(eva184.timeline.some(e=>e.event_type==='death'&&e.date_normalized==='1826-09-02'&&e.role==='deceased'));
+console.log('Certified 1821–1827 copies separated from primary surviving evidence; mixed page and eight child life histories verified.');

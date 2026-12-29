@@ -1,0 +1,18 @@
+row	original_page	original_row	date_literal	date_normalized	house	name_phrase	religion	sex	age	cause	locality_literal	notes
+left row 1	51	left row 1	die 4ta Januar 825	1825-01-04	11	Joannes Hruszczak	Catholica	M	60	Ordinario	Woloszcza parish register	
+left row 2	51	left row 2	die 25 Januar	1825-01-25	147	Martha uxor Joannis Necypor	Catholica	F	44	Ordinario	Woloszcza parish register	
+left row 3	51	left row 3	die 18a Februar	1825-02-18	22	Catherina Zetyk filia Theodori Zetyk	Catholica	F	12	Ordinario	Woloszcza parish register	Copy day18 vs original15.
+left row 4	51	left row 4	die 2a Martij	1825-03-02	9	Martha uxor Leontij Kalamon	Catholica	F	49	Ordinario	Woloszcza parish register	
+left row 5	51	left row 5	die 10a Martij	1825-03-10	102	Stephanus Fedeka	Catholica	M	75	Ordinario	Woloszcza parish register	
+left row 6	51	left row 6	die 10a Martij	1825-03-10	118	Jacobus Steciuk	Catholica	M	85	Ordinario	Woloszcza parish register	
+left row 7	51	left row 7	die 14a Martij	1825-03-14	152	Helena filia Gregorii Bilinski	Catholica	F	4	Ordinario	Woloszcza parish register	
+left row 8	51	left row 8	die 15a Martij	1825-03-15	154	Maria Gwozdiak filia Joannis Gwozdiak	Catholica	F	4 menses	Ordinario	Woloszcza parish register	
+right row 1	51	right row 1	die 30 Martij	1825-03-30	22	Maria uxor Theodori Zetyk	Catholica	F	49	Epidemia	Woloszcza parish register	
+right row 2	51	right row 2	die 5ta Maij	1825-05-05	103	Barbara Kaspis filia Theodori Kaspis	Catholica	F	2	Ordinario	Woloszcza parish register	Copy house103 vs original163.
+right row 3	51	right row 3	die 8a Maij	1825-05-08	69	Procopius Necypor filius Joannis Necypor	Catholica	M	15	Ordinario	Woloszcza parish register	
+right row 4	51	right row 4	die 13a Julij	1825-07-13	89	Joannes Hunka filius Stephani Hunka	Catholica	M	30	Suffocatus in aqua fluvio Stryi casualiter	Woloszcza parish register	Copy surname Hunka vs original read Hanka; confirms Stryi river.
+right row 5	51	right row 5	die 27a Julij	1825-07-27	70	Maria Necypor uxor Joachimi Necypor	Catholica	F	32	Phthisi laboravit	Woloszcza parish register	
+right row 6	51	right row 6	die 6ta August	1825-08-06	117	Joannes Necypor	Catholica	M	8	Ordinario	Woloszcza parish register	Copy age8, original80; no silent reconciliation.
+right row 7	51	right row 7	die 27a August	1825-08-27	33	Elias Kostyrka filius Petri Kostyrka	Catholica	M	5 menses	Sufocatum	Woloszcza parish register	
+right row 8	51	right row 8	die 21 Xbris	1825-12-21	8	Helena Rigel uxor Jacobi Rigel	Catholica	F	70	Ordinario	Woloszcza parish register	Copy Rigel vs original Rizel qualified.
+right row 9	51	right row 9	die 25ta Xbris	1825-12-25	23	Joannes Lew v. Babyn	Catholica	M	53	Ordinario	Woloszcza parish register	Copy clarifies Joannes Lew vel Babyn, original first reading Laurentius Lew ex Bobr [?] needs re-review; preserve both.
