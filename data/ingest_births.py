@@ -62,7 +62,7 @@ given('Данило','Danylo','M','Daniel','Danielis','Danieli','Danylo','Danito
 given('Лука','Luka','M','Lucas','Luca','Lukas','Luczi')
 given('Йосип','Yosyp','M','Josephus','Josephi','Joseph','Jozef')
 given('Антон','Anton','M','Antonius','Antoni','Antonii')
-given('Даміан','Damian','M','Damion','Damiani','Damianus','Demian','Domian','Damian')
+given('Даміан','Damian','M','Damion','Damiani','Damianus','Demian','Demion','Domian','Damian')
 given('Павло','Pavlo','M','Paulus','Pauli','Paulo','Pau','Pawlo')
 given('Гарасим','Harasym','M','Harasimus','Harasimi','Harafirimus','Harasymus')
 given('Кирило','Kyrylo','M','Cirilus','Cyrillus')
@@ -85,7 +85,7 @@ given('Захар','Zakhar','M','Zacharia','Zacharias')
 given('Войцех','Voitsekh','M','Woiciech','Woyciech')
 given('Альберт','Albert','M','Alberto','Alberti')
 given('Борис','Borys','M','Borys')
-given('Пантелеймон','Panteleimon','M','Pantelemon','Panteleimon','Pantaleon','Pantaleonis')
+given('Пантелеймон','Panteleimon','M','Pantelemon','Panteleimon','Pantaleon','Pantaleonis','Pantilemon','Panthelemon','Pantilimon')
 given('Анна','Anna','F','Anna','Annka','Anka','Ana')
 given('Марія','Mariia','F','Maria','Mari','Mar','Maryja','Maryszka','Maryya')
 given('Маріанна','Marianna','F','Marianna','Marian­na')
@@ -228,6 +228,10 @@ MUSEUM_URL='https://kamenyar.info/wp-content/uploads/2025/01/2-22-stysneno.pdf'
 MUSEUM_REF='Voloshcha school museum 2-22'
 MUSEUM_TITLE='Liber natorum, Tom II, Voloshcha Greek Catholic parish, 1807–1821'
 MUSEUM_PAGES={
+22:('22','6e12e5b6a56e16263c271f3203318584bac1448feac1855fdee868fa5474120a',16),
+23:('23','9035f8500e30079de0ade3031bf5a781f42b786817302cea68b955b6f960a562',15),
+24:('24','726c21e4fceadc351f887050f886648193ce80562a1f448533a4c4c1784860ae',13),
+25:('25','43a859ec8714fc36c24035d935690f33bb0b4fe69bb2e588902a913563c76156',14),
 18:('18','c44a3c11b078ecea16acca652e1d5d8eef801fc5fea9772c55d44701dff1adc4',16),
 19:('19','614e848f750574b01d2beafacab83b8a6976eb4622cc6f11f310a5baf37e6d6a',16),
 20:('20','d5d7c755a517480fabd4c1578cbd98f47183d8ad63f539f23ca5c75e518cf53e',17),
@@ -305,7 +309,27 @@ def ingest(c,path,img,museum=False):
    c.execute('INSERT OR IGNORE INTO name_form VALUES(?,?,?,?,?,?,?,?,?)',(uid(oid+'as_written'),actual,oid,raw,'Latn',None,'as_written','observed',None))
    if corrected and role=='mother':
     c.execute("UPDATE name_form SET name=? WHERE id=?",(raw,uid(oid+'as_written')))
+   # A single source may explicitly name a surname alternative (vel, vulgo)
+   # or a child's alternate given name. Preserve the one observation/UUID,
+   # literal phrase, and separately searchable alternate form.
+   alt=re.fullmatch(r"([A-Za-zÀ-ž]+) ([A-Za-zÀ-ž]+) (?:vel|vulgo) ([A-Za-zÀ-ž]+)",raw,re.I)
+   given_alt=re.fullmatch(r"([A-Za-zÀ-ž]+) vel ([A-Za-zÀ-ž]+)",raw,re.I) if role=='child' else None
    normalized=person_name(raw,surname)
+   alias_forms=[]
+   if alt:
+    first,_,other=alt.groups()
+    alias_forms.append((first+' '+other,'Latn',None))
+    alias_normalized=person_name(first,other)
+    if alias_normalized:alias_forms.extend([(alias_normalized[0],'Cyrl','uk'),(alias_normalized[1],'Latn','uk')])
+   if given_alt:
+    first,other=given_alt.groups()
+    alias_forms.append((other,'Latn',None))
+    alias_normalized=person_name(other,surname)
+    if alias_normalized:
+     alias_forms.extend([(alias_normalized[0],'Cyrl','uk'),(alias_normalized[1],'Latn','uk')])
+     if not normalized:normalized=alias_normalized
+   for val,script,language in sorted(set(alias_forms),key=lambda x:(x[0],x[1],x[2] or '')):
+    c.execute('INSERT OR IGNORE INTO name_form VALUES(?,?,?,?,?,?,?,?,?)',(uid(oid+'explicit-alt:'+script+':'+val),actual,oid,val,script,language,'other_alias','proposed','Explicit alternative in source; normalized version may infer child surname from recorded father. Full literal wording retained.'))
    if normalized:
     for value,script,kind in [(normalized[0],'Cyrl','canonical_ukrainian'),(normalized[1],'Latn','latin_alias')]:
      c.execute('INSERT INTO name_form VALUES(?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET name=excluded.name,notes=excluded.notes',(uid(oid+kind),actual,oid,value,script,'uk',kind,'proposed','Proposed normalized or transliterated name; child surname inferred from explicitly named father; maiden name not established merely by surname form. Original phrase retained.'))
