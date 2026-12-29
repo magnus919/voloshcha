@@ -272,8 +272,8 @@ assert(!onufriiBlock.includes('1 BAPM\n2 DATE'));
 assert(museumBirthEvents.filter(e=>e.event_type==='baptism').every(e=>!e.house_number_original));
 console.log('Museum births with undated baptisms: complete source roles and no fabricated date or house in GEDCOM.');
 
-assert.equal(birthParallelRows.length,246);
-assert.equal(new Set(d.record_equivalence.filter(x=>birthParallelRows.some(r=>r.id===x.comparison_record_id)).map(x=>x.original_record_id)).size,245);
+assert.equal(birthParallelRows.length,274);
+assert.equal(new Set(d.record_equivalence.filter(x=>birthParallelRows.some(r=>r.id===x.comparison_record_id)).map(x=>x.original_record_id)).size,273);
 const eufimia1808=ix.profile('71645e22-565c-5312-ab21-9d7fc72533cd');
 assert(eufimia1808.timeline.some(e=>e.event_type==='birth'&&e.date_normalized==='1808-08-07'&&e.record.comparison_record_ids.length===1));
 assert(eufimia1808.timeline.some(e=>e.event_type==='death'&&e.date_normalized==='1809-02-11'));
@@ -557,9 +557,9 @@ assert.notEqual(ix.roleRows.get(dudycz1814.id).find(o=>o.role==='mother').person
 console.log('Complete 52-page museum volume, 20 new cross-linked baptisms, Parij alias, 1821 twins, distinct mother surnames and elder Udiak verified.');
 
 const volume3rows=d.records.filter(r=>r.archive_ref==='Voloshcha school museum 2-23');
-assert.equal(volume3rows.length,174);
+assert.equal(volume3rows.length,200);
 const volume3events=d.events.filter(e=>volume3rows.some(r=>r.id===e.source_record_id));
-assert.equal(volume3events.length,348);
+assert.equal(volume3events.length,400);
 assert(volume3events.every(e=>e.date_normalized));
 const agripina=volume3events.find(e=>e.event_type==='birth'&&e.date_normalized==='1821-06-15'&&e.house_number_original==='104');
 assert.equal(ix.roleRows.get(agripina.id).find(o=>o.role==='father').person_id,'4540866d-44a4-530b-85b5-9c4e1a66caf5');
@@ -577,7 +577,7 @@ for(const [days,house] of [[['1821-06-07','1821-06-16'],'73'],[['1821-08-01','18
  for(const role of ['father','mother']) assert.equal(new Set(b.flatMap(e=>ix.roleRows.get(e.id).filter(o=>o.role===role).map(o=>o.person_id))).size,1);
  assert.equal(new Set(b.flatMap(e=>ix.roleRows.get(e.id).filter(o=>o.role==='child').map(o=>o.person_id))).size,2);
 }
-assert.equal(volume3rows.filter(r=>ix.records.get(r.id).comparison_record_ids.length===1).length,162);
+assert.equal(volume3rows.filter(r=>ix.records.get(r.id).comparison_record_ids.length===1).length,190);
 console.log('Volume III, distinct dates, twin identities, uncertain repeated entries and young Udiak groom verified.');
 
 const kozma=volume3events.find(e=>e.event_type==='birth'&&e.date_normalized==='1821-11-11'&&e.house_number_original==='65');
@@ -640,3 +640,16 @@ const ben=volume3events.find(e=>e.event_type==='birth'&&e.date_normalized==='182
 assert.equal(ix.roleRows.get(ben.id).find(o=>o.role==='father').person_id,'44b59f11-2912-5698-a60f-12c32c3b14d0');
 const benBaptism=volume3events.find(e=>e.event_type==='baptism'&&e.source_record_id===ben.source_record_id);assert(ix.roleRows.get(benBaptism.id).some(o=>o.role==='baptizing_priest'));
 console.log('Seeded Fedor record, event and person UUIDs retained; Kozma earlier transcription superseded and no duplicate birth; baptizing priest separately recorded.');
+
+const masiakTwins=volume3events.filter(e=>e.event_type==='birth'&&e.date_normalized==='1824-12-19'&&e.house_number_original==='11');
+assert.equal(masiakTwins.length,2);
+for(const role of ['child','father','mother'])assert.equal(new Set(masiakTwins.flatMap(e=>ix.roleRows.get(e.id).filter(o=>o.role===role).map(o=>o.person_id))).size,role==='child'?2:1);
+const masiakTwinBaptisms=masiakTwins.map(b=>volume3events.find(e=>e.event_type==='baptism'&&e.source_record_id===b.source_record_id));
+for(const role of ['godfather','godmother'])assert.equal(new Set(masiakTwinBaptisms.flatMap(e=>ix.roleRows.get(e.id).filter(o=>o.role===role).map(o=>o.person_id))).size,role==='godmother'?2:1);
+const shortInterval=volume3events.filter(e=>e.event_type==='birth'&&['1825-01-02','1825-02-06'].includes(e.date_normalized)&&e.house_number_original==='119');
+assert.equal(shortInterval.length,2);
+for(const role of ['child','father','mother']) assert.equal(new Set(shortInterval.flatMap(e=>ix.roleRows.get(e.id).filter(o=>o.role===role).map(o=>o.person_id))).size,role==='child'?2:1);
+const copyPraxeda=birthParallelRows.find(r=>r.page_locator==='Image 4408'&&r.row_locator==='left row 1');
+assert(copyPraxeda.exact_transcription.includes('sex: F'));
+assert.equal(ix.records.get(fedor.source_record_id).comparison_record_ids.length,1);
+console.log('Masiak twins share parents and godfather, distinct godmothers; short interval siblings preserved; Fedor parallel citation and conflicting sex mark verified.');
