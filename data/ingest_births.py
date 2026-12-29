@@ -285,6 +285,9 @@ MUSEUM23_URL='https://kamenyar.info/wp-content/uploads/2025/01/2-23-stysneno.pdf
 MUSEUM23_REF='Voloshcha school museum 2-23'
 MUSEUM23_TITLE='Liber natorum, Tom III, Voloshcha Greek Catholic parish, 1821–1834'
 MUSEUM23_PAGES={
+26:('26','f4aa357d11ff5955d7c36d677c23b85ec5d8d7d725b733ffe2b9e8c56becc7a0',11),
+27:('27','e0d77dd6b9493f243efd7a2d930c8b7e980c3074f7b581043e3ac621d1589baf',12),
+28:('28','4bc23f2896cf97c3b90c933e7a8096ceedaa91f9f6478f4f079ccbabd589cb7a',12),
 24:('24','b5404b87f63d7a013f9b7e93f4f11cfbbb78bcfa9025ef7b959f2eb7a207227a',12),
 25:('25','ba0f9a15b45a942ba487eab7ca7345247cbd5ce0f0b1f7c0579c5fda51cd92e8',13),
 21:('21','387b4388191e3c6a332b2f943beb42d4c0abc3d4a2749c79827e24979edb1485',14),
@@ -359,6 +362,8 @@ def ingest(c,path,img,museum=False):
   events=FEDOR_EVENTS if fedor else {k:uid(rid+':'+k) for k in ('birth','baptism')}
   notes=r['notes'] or None
   transcript=' | '.join(f'{k}: {r[k] or "[blank]"}' for k in ('birth_literal','baptism_literal','house','child','sex','religion','legitimacy','father','mother','parents_condition','sponsor_1','sponsor_2','sponsor_condition','locality_literal'))
+  if r.get('midwife'):transcript+=' | midwife_name: '+r['midwife']+' | midwife_role_evidence: '+r['midwife_role_evidence']
+  if r.get('baptizing_priest'):transcript+=' | baptizing_priest: '+r['baptizing_priest']
   conf='qualified' if notes or '[' in transcript.replace('[blank]','') else 'clear'
   c.execute('INSERT OR IGNORE INTO record VALUES(?,?,?,?,?,?,?,?)',(rid,pg,r['row'],'birth_and_baptism',transcript,'Latn',conf,notes))
   if fedor:
@@ -435,9 +440,9 @@ def ingest(c,path,img,museum=False):
     for value,script,kind in [(normalized[0],'Cyrl','canonical_ukrainian'),(normalized[1],'Latn','latin_alias')]:
      c.execute('INSERT INTO name_form VALUES(?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET name=excluded.name,notes=excluded.notes',(uid(oid+kind),actual,oid,value,script,'uk',kind,'proposed','Proposed normalized or transliterated name; child surname inferred from explicitly named father; maiden name not established merely by surname form. Original phrase retained.'))
    return actual
-  def rel(a,verb,b,k,extra=None):
+  def rel(a,verb,b,k,extra=None,status='observed'):
    if a and b and a!=b:
-    c.execute('INSERT OR IGNORE INTO relationship_assertion VALUES(?,?,?,?,?,?,?,?)',(uid(rid+':'+verb+':'+original_pids[a]+':'+original_pids[b]),a,verb,b,events[k],rid,'observed',extra))
+    c.execute('INSERT OR IGNORE INTO relationship_assertion VALUES(?,?,?,?,?,?,?,?)',(uid(rid+':'+verb+':'+original_pids[a]+':'+original_pids[b]),a,verb,b,events[k],rid,status,extra))
   dad_of_dad=referenced_name(r['father'],'father') if re.search(r'\bfilius\b',r['father'],re.I) else None
   f_surname=surname_token(dad_of_dad or r['father'])
   child=add('child','child',r['child'] or '[name not recorded]',events,f_surname, None if r['child'] else 'The child name cell is blank; editorial placeholder, not a literal name.')
@@ -450,6 +455,15 @@ def ingest(c,path,img,museum=False):
    if len(parts)>=3 and parts[1].casefold() in {'a','ex','de','z'} and raw_surname(parts[-1]):m_surname=parts[-1]
   mom=add('mother','mother',r['mother'],events,m_surname)
   rel(dad,'father_of',child,'birth');rel(mom,'mother_of',child,'birth')
+  if r.get('midwife'):
+   explicit=r['midwife_role_evidence']=='explicit'
+   role='midwife' if explicit else 'possible_midwife'
+   explanation='Obstetrix explicitly identifies the named woman.' if explicit else 'The additional name appears in the same register position as explicitly labelled midwives; occupational role inferred, not explicitly stated in this entry.'
+   attendant=add(role,'midwife',r['midwife'],['birth'],surname_token(r['midwife']),explanation)
+   rel(attendant,'midwife_of' if explicit else 'possible_midwife_of',child,'birth',explanation,'observed' if explicit else 'hypothesis')
+  if r.get('baptizing_priest'):
+   officiant=add('baptizing_priest','baptizing-priest',r['baptizing_priest'],['baptism'],surname_token(r['baptizing_priest']),'Explicit Baptizavit marginal note.')
+   rel(officiant,'baptized_child',child,'baptism','Explicit Baptizavit marginal note; named officiant, not a parent or sponsor.')
   if volume3 and img==15 and r['row']=='left row 3':
    priest=add('baptizing_priest','baptizing-priest','Antonius Kotowicz',['baptism'],'Kotowicz','Margin names Baptizans Antonius Kotowicz, dean of Mokrzany; recorded officiant.')
    rel(priest,'baptized_child',child,'baptism','Named officiant in marginal note; corroborated by parallel register.')
