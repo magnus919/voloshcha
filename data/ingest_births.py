@@ -337,7 +337,7 @@ MUSEUM23_PAGES={
 MUSEUM24_URL='https://kamenyar.info/wp-content/uploads/2025/01/2-24-stysneno.pdf'
 MUSEUM24_REF='Voloshcha school museum 2-24'
 MUSEUM24_TITLE='Liber natorum, Tom IV, Voloshcha Greek Catholic parish, 1834–1842'
-MUSEUM24_PAGES={3:('3','5c1e94388d6336d5b58b225a5a12c556a32d99f515e135de4f137837b5692885',6),4:('4','434433f94e5c6e96b967465ed84678b2b4d6214c85b4754a1762d2c0729a7a4c',13),5:('5','6d2af26d70156c204a78c5c4b0b97028b45b73e441f03455ce5739d41b796230',12),6:('6','dc870d0cb91303fe40437c6cb1d76b51498b08ce28b528d977e5899cba1b0cb2',13),7:('7','29b436ffa425d6e584b718201914e8c915603848f73fdc6488f8035f8841d184',14),8:('8','0695db75b9112b9e280964e9d2b2348020f82c9bc7b227b330fc107af973f38e',13),9:('9','d5e12b5ca0770d58d7da83b91d06fb4de4ba990ade84bf30fe1ae2a39a225356',14),10:('10','1666b9887ed44c282fd37579a7b0ce29b45ef7f81189366e630f026d72a5be71',12),11:('11','d549491b64557f81c3bbb1c577481b87068e2d93fcee1118b58ee790db2ba239',13),12:('12','97f4016e83373e6c5561fbc03d3db3b4cf3da632a840177b25909ce8b983e698',13),13:('13','1b338d40564968afcfbf40aac054c451e9e9fe85f644531fe3452d857e23aa29',14),14:('14','18952c95be667bee8495ef68bde234af2e0eb6af184c1b5b1abd0b792be59e0e',17),15:('15','ec659d4b12c50290ee329434daf2299c9e5060506734dde988824f2703dfa4e1',22)}
+MUSEUM24_PAGES={3:('3','5c1e94388d6336d5b58b225a5a12c556a32d99f515e135de4f137837b5692885',6),4:('4','434433f94e5c6e96b967465ed84678b2b4d6214c85b4754a1762d2c0729a7a4c',13),5:('5','6d2af26d70156c204a78c5c4b0b97028b45b73e441f03455ce5739d41b796230',12),6:('6','dc870d0cb91303fe40437c6cb1d76b51498b08ce28b528d977e5899cba1b0cb2',13),7:('7','29b436ffa425d6e584b718201914e8c915603848f73fdc6488f8035f8841d184',14),8:('8','0695db75b9112b9e280964e9d2b2348020f82c9bc7b227b330fc107af973f38e',13),9:('9','d5e12b5ca0770d58d7da83b91d06fb4de4ba990ade84bf30fe1ae2a39a225356',14),10:('10','1666b9887ed44c282fd37579a7b0ce29b45ef7f81189366e630f026d72a5be71',12),11:('11','d549491b64557f81c3bbb1c577481b87068e2d93fcee1118b58ee790db2ba239',13),12:('12','97f4016e83373e6c5561fbc03d3db3b4cf3da632a840177b25909ce8b983e698',13),13:('13','1b338d40564968afcfbf40aac054c451e9e9fe85f644531fe3452d857e23aa29',14),14:('14','18952c95be667bee8495ef68bde234af2e0eb6af184c1b5b1abd0b792be59e0e',17),15:('15','ec659d4b12c50290ee329434daf2299c9e5060506734dde988824f2703dfa4e1',22),16:('16','6dbf955b4dadb40bba65866ab0973b6bcadee297fcfa87731d5c006d48d8cd94',10),17:('17','5d3fcb39dcfe04015322336403baf76fdd9c5f72c43e67f66a0081df27309cd2',16)}
 GAP954_IMAGES={4472:('1011754','9c95a36da8644910da00d0c5059047094cb07926f795389b2867846fff959353',14,15)}
 def parallel_uid(key):return str(uuid.uuid5(uuid.NAMESPACE_URL,'voloshcha-tsdial-201-4a-953-birth-parallel:'+key))
 MARIA_RECORD='33fc2758-5d5b-5d2a-b844-2bc2e09d55a4'
@@ -393,12 +393,15 @@ def ingest(c,path,img,museum=False,gap954=False):
  if museum:note='Original birth register, distinct birth and baptism date columns; exact dates and parents’ condition retained.' if volume3 or volume4 else 'Original birth register; printed instructions specify birth date only. Baptism date not separately documented; retained as undated event with named godparents.'
  c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(pg,sid,f'PDF page {img}' if museum else f'Image {img}',link,sha,'transcribed',total,note))
  if img>=4328:c.execute('UPDATE page SET notes=? WHERE id=?',(note,pg))
+ if volume4 and img==16:c.execute('UPDATE page SET notes=? WHERE id=?',('Explicit multi-generation parentage; left physical row5 is struck out as duplicate of Feodorus h46 February25, no extra birth. Right first row amended date/house; original literal and comparison retained.',pg))
  for r in rows:
   rid=museum_birth_record_id('2-24' if volume4 else '2-23' if volume3 else '2-22',img,r['row']) if museum else parallel_uid(f'{img}:{r["row"]}') if gap954 else uid(f'{img}:{r["row"]}')
   fedor=rid==FEDOR_RECORD; maria=rid==MARIA_RECORD
   events=FEDOR_EVENTS if fedor else {'birth':MARIA_BIRTH,'baptism':uid(rid+':baptism')} if maria else {k:uid(rid+':'+k) for k in ('birth','baptism')}
   notes=r['notes'] or None
   transcript=' | '.join(f'{k}: {r[k] or "[blank]"}' for k in ('birth_literal','baptism_literal','house','child','sex','religion','legitimacy','father','mother','parents_condition','sponsor_1','sponsor_2','sponsor_condition','locality_literal'))
+  for field in ('paternal_grandfather','paternal_grandmother','maternal_grandfather','maternal_grandmother'):
+   if r.get(field):transcript+=' | '+field+': '+r[field]
   if r.get('midwife'):transcript+=' | midwife_name: '+r['midwife']+' | midwife_role_evidence: '+r['midwife_role_evidence']
   if r.get('baptizing_priest'):transcript+=' | baptizing_priest: '+r['baptizing_priest']
   if r.get('midwife_approval_as_written'):transcript+=' | midwife_approval_as_written: '+r['midwife_approval_as_written']
@@ -459,6 +462,13 @@ def ingest(c,path,img,museum=False,gap954=False):
    alt=re.fullmatch(r"([A-Za-zÀ-ž]+) ([A-Za-zÀ-ž]+) (?:vel|vulgo|recte) ([A-Za-zÀ-ž]+)",raw,re.I)
    given_alt=re.fullmatch(r"([A-Za-zÀ-ž]+) vel ([A-Za-zÀ-ž]+)",raw,re.I) if role=='child' else None
    normalized=person_name(raw,surname)
+   # Latin genitives in explicitly extracted grandparent phrases are not
+   # new given names. Scope these readings to named ancestral references.
+   if not normalized and role in ('paternal_grandfather_reference','paternal_grandmother_reference','maternal_grandfather_reference','maternal_grandmother_reference'):
+    given_genitives={'mariae':'Maria','annae':'Anna','anastasiae':'Anastasia','barbarae':'Barbara','febroniae':'Feuronia','romani':'Romanus','valentini':'Valentinus','jacobi':'Jacobus','alexii':'Alexius','theodori':'Theodorus','pauli':'Paulus','simeonis':'Simeon'}
+    form=given_genitives.get(raw.split()[0].casefold().strip('.,:'))
+    if form:normalized=person_name(form,surname)
+
    alias_forms=[]
    if alt:
     first,_,other=alt.groups()
@@ -481,12 +491,19 @@ def ingest(c,path,img,museum=False,gap954=False):
   def rel(a,verb,b,k,extra=None,status='observed'):
    if a and b and a!=b:
     c.execute('INSERT OR IGNORE INTO relationship_assertion VALUES(?,?,?,?,?,?,?,?)',(uid(rid+':'+verb+':'+original_pids[a]+':'+original_pids[b]),a,verb,b,events[k],rid,status,extra))
-  dad_of_dad=referenced_name(r['father'],'father') if re.search(r'\bfilius\b',r['father'],re.I) else None
-  f_surname=surname_token(dad_of_dad or r['father'])
+  explicit_pedigree='paternal_grandfather' in r
+  dad_of_dad=(r.get('paternal_grandfather') or None) if explicit_pedigree else referenced_name(r['father'],'father') if re.search(r'\bfilius\b',r['father'],re.I) else None
+  def grand_surname(raw):
+   if not raw:return None
+   parts=raw.split()
+   if len(parts)>=3 and parts[1].casefold() in {'a','ex','de','z'} and raw_surname(parts[2]):return parts[2]
+   return surname_token(raw)
+
+  f_surname=(surname_token(r['father']) or grand_surname(dad_of_dad)) if explicit_pedigree else surname_token(dad_of_dad or r['father'])
   child=add('child','child',r['child'] or '[name not recorded]',events,f_surname, None if r['child'] else 'The child name cell is blank; editorial placeholder, not a literal name.')
   dad=add('father','father',r['father'],events,f_surname)
-  dad_of_mom=referenced_name(r['mother'],'father')
-  m_surname=surname_token(dad_of_mom or '') # only documented paternal name, not husband's
+  dad_of_mom=(r.get('maternal_grandfather') or None) if explicit_pedigree else referenced_name(r['mother'],'father')
+  m_surname=(grand_surname(dad_of_mom) if explicit_pedigree else surname_token(dad_of_mom or '')) # only documented paternal name, not husband's
   if not dad_of_mom and len(r['mother'].split())==2: m_surname=surname_token(r['mother']) # explicit recorded surname form, maiden status unestablished
   if museum and not m_surname:
    parts=r['mother'].split()
@@ -515,11 +532,18 @@ def ingest(c,path,img,museum=False,gap954=False):
    rel(claimant,'presumed_father_of',child,'birth','Marginal wording apparently acknowledges the child before his marriage; presumed father, not independently confirmed paternity. '+literal)
    c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(rid,'marginal_paternity_note',literal,None,'qualified','Parallel register contains the same marginal statement; no ordinary father relationship inferred.'))
   if dad_of_dad:
-   grandfather=add('paternal_grandfather_reference','paternal-grandfather',dad_of_dad,['birth'],f_surname,'Explicit father-of-father phrase; presence or residence not asserted.')
+   grandfather=add('paternal_grandfather_reference','paternal-grandfather',dad_of_dad,['birth'],grand_surname(dad_of_dad) if explicit_pedigree else f_surname,'Explicit father-of-father phrase; presence or residence not asserted.')
    rel(grandfather,'father_of',dad,'birth','Explicit paternal filius phrase.')
   if dad_of_mom:
    grandfather=add('maternal_grandfather_reference','maternal-grandfather',dad_of_mom,['birth'],m_surname,'Mentioned in maternal phrase; presence or residence at event not asserted.')
    rel(grandfather,'father_of',mom,'birth','Explicit maternal paternal-name phrase.')
+  if explicit_pedigree:
+   for field,role,parent in [('paternal_grandmother','paternal_grandmother_reference',dad),('maternal_grandmother','maternal_grandmother_reference',mom)]:
+    raw=r.get(field)
+    if raw and parent:
+     grandmother=add(role,field.replace('_','-'),raw,['birth'],grand_surname(raw),'Explicit mother-of-parent phrase; presence, residence and family-name continuity not inferred.')
+     rel(grandmother,'mother_of',parent,'birth','Explicit maternal parentage in multigeneration birth entry.')
+
   for i,raw in enumerate([s.strip() for field in ('sponsor_1','sponsor_2') for s in r[field].split(';') if s.strip()],1):
    g=norm_g(raw.split()[0]); role='godfather' if g and g[2]=='M' else 'godmother' if g and g[2]=='F' else 'sponsor'
    mentioned=referenced_name(raw,'spouse')

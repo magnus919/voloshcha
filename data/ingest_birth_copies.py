@@ -7,6 +7,8 @@ URL='https://archium.tsdial.archives.gov.ua/file-viewer/138212'
 REF='TsDIAL 201/4a/953 — Voloshcha births 1808–1810 parallel register'
 TITLE='Woloszcza Greek Catholic parish parallel birth and baptism register'
 IMAGES={
+4512:("1011729","61ae10202e01db55e44a7cb7d6316d325ac6eb93b8cb142760336b7c78cfcb78",24),
+4513:("1011706","0d12a8bccda615193bd40a084d2203c8999025f4ce72301820e1d594953e87ac",11),
 4511:("1011746","eef8cf196934f26697d266ecb15628e2b0bf04bafe417e02ac52202fd9475918",11),
 4502:('1011650','07f05c1d107d295ccfb0b374ee3552df720c80002728ebb0be0db91fb75f087b',34),
 4503:('1011664','82bc64637cfdfac9de6135968007e6c6a98a84aa8bce9c43f4112a779262707b',10),
@@ -214,5 +216,7 @@ if __name__=='__main__':
         c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(uid('page:4504'),uid('source:954:1836'),'Image 4504','https://archium.tsdial.archives.gov.ua/file-viewer/138213#file-1011719','05ede67250217460b3f569b847448f6a921b696cba3b70b9c0f2cbf109d81e48','non_record',0,'Intentionally refilmed duplicate of image4503, including facing marriage title. No duplicate rows.'))
         c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(uid('page:4510'),uid('source:954:1837'),'Image 4510','https://archium.tsdial.archives.gov.ua/file-viewer/138213#file-1011671','d000603ddb66ca2fe4390ecaa05450abf6b0a39694f45540611858e970e8a2f1','non_record',0,'Right title of 1837 birth extract; no birth entries.'))
         c.execute("UPDATE page SET notes=? WHERE id=?",('Left blank; right eleven January 1837 birth rows; collective parish heading Woloszcza, Mainicz and Lady.',uid('page:4511')))
+        c.execute("UPDATE source SET edition_kind='certified_copy',rights_note=? WHERE id=?",('Link only; 1837 word-for-word extract certified 15 February 1838 with signature and seal, image4513. Some names/house numbers and dates differ; exact source differences retained.',uid('source:954:1837')))
+        c.execute("UPDATE page SET notes=? WHERE id=?",('Ten valid birth rows on left, one on right followed by signed/sealed certification dated15 February 1838. Left physical row4 struck out as duplicate of Feodorus recorded February25; not counted as new birth.',uid('page:4513')))
         assert not c.execute('PRAGMA foreign_key_check').fetchall()
         assert c.execute('PRAGMA integrity_check').fetchone()[0]=='ok'
