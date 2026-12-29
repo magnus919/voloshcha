@@ -16,6 +16,7 @@ The site publishes an [agent guide](https://voloshcha.brandyapple.com/llms.txt),
 ## Build
 
 ```
+python3 restore.py
 python3 build.py
 node tests/test.mjs
 python3 -m http.server --directory dist 8000
@@ -25,7 +26,7 @@ For browser checks install Playwright; on Mac use `python3 tests/browser.py` (us
 
 ## Contributing a source batch
 
-Add data atomically to `data/voloshcha.sqlite` using an auditable ingestion script, logically one archival volume or decade at a time. Include a deterministic SQL dump (`python3 dump.py`) to make changes reviewable. Do not create names from guesses without labeling; distinguish historical readings, proposed normalization and established identities. Use page coverage to track complete vs partial transcription. Cite original record links instead of adding image files. Only carefully reviewed historical data are eligible for public export; avoid recent records or data about living persons. CI automatically validates the database and builds the static artifact on pull requests and commits to main.
+The canonical data is the ordered SQL stream in `data/sql/`, divided into parts of at most 8 MiB. The generated local `data/voloshcha.sqlite` is not tracked. On a fresh checkout, run `python3 restore.py` (also automatic on the first build). After switching branches, run `python3 restore.py --force` to regenerate from that branch **only after saving any intended database changes**; it replaces the local database. Add data atomically using an auditable ingestion script, logically one archival volume or decade at a time. Run `python3 dump.py` to write deterministic SQL parts; include those changes and the ingestion fixtures in the PR. CI materializes the database from the tracked parts, re-ingests all sources, and checks that no part changes or appears untracked. Do not create names from guesses without labeling; distinguish historical readings, proposed normalization and established identities. Use page coverage to track complete vs partial transcription. Cite original record links instead of adding image files. Only carefully reviewed historical data are eligible for public export; avoid recent records or data about living persons. CI automatically validates the database and builds the static artifact on pull requests and commits to main.
 
 Data and contributed transcriptions are licensed CC BY 4.0; original archive materials are not licensed by this project. Code MIT.
 

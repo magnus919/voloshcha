@@ -18,6 +18,7 @@ jobs:
           node-version: "22"
       - name: Check database dump
         run: |
+          python3 restore.py
           python3 data/ingest_deaths.py
           python3 data/ingest_births.py
           python3 data/ingest_marriages.py
@@ -27,7 +28,8 @@ jobs:
           python3 data/ingest_houses.py
           python3 data/reconcile.py
           python3 dump.py
-          git diff --exit-code -- data/voloshcha.sql
+          git diff --exit-code -- data/sql
+          test -z "$(git status --porcelain -- data/sql)"
       - name: Build static site
         run: python3 build.py
       - name: Test search, genealogy, language and stable URLs
@@ -35,6 +37,7 @@ jobs:
           node tests/test.mjs
           python3 tests/test_identity_chains.py
           python3 tests/test_review_context.py
+          python3 tests/test_storage.py
       - uses: actions/upload-artifact@v4
         with:
           name: voloshcha-static

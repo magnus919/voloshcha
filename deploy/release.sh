@@ -2,6 +2,8 @@
 # Run locally on the maintainer's machine; deploy a tested immutable release.
 set -euo pipefail
 cd "$(dirname "$0")/.."
+test -z "$(git status --porcelain -- data/sql)"
+python3 restore.py --force
 python3 build.py
 node tests/test.mjs
 rev="$(git rev-parse --short=12 HEAD)"
