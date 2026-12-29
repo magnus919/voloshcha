@@ -255,10 +255,10 @@ assert(priest1803.timeline.some(e=>e.event_type==='death'&&e.role==='father'&&e.
 console.log('1803–1804 visible births, cross-register life-event identity, priest-linked records and distinct namesakes passed.');
 
 const museumBirthRows=d.records.filter(r=>r.archive_ref==='Voloshcha school museum 2-22');
-assert.equal(museumBirthRows.length,437);
+assert.equal(museumBirthRows.length,475);
 const museumBirthEvents=d.events.filter(e=>museumBirthRows.some(r=>r.id===e.source_record_id));
-assert.equal(museumBirthEvents.filter(e=>e.event_type==='birth').length,437);
-assert.equal(museumBirthEvents.filter(e=>e.event_type==='baptism'&&e.date_normalized===null&&e.date_precision==='unknown').length,432);
+assert.equal(museumBirthEvents.filter(e=>e.event_type==='birth').length,475);
+assert.equal(museumBirthEvents.filter(e=>e.event_type==='baptism'&&e.date_normalized===null&&e.date_precision==='unknown').length,470);
 const onufrii1807=ix.profile('c0879be2-883f-57ce-989d-2652dfebbba9');
 assert(onufrii1807.timeline.some(e=>e.event_type==='birth'&&e.date_normalized==='1807-07-11'));
 assert(onufrii1807.timeline.some(e=>e.event_type==='baptism'&&e.date_normalized===null));
@@ -458,3 +458,16 @@ const maria1816=museumBirthEvents.find(e=>e.event_type==='birth'&&e.date_normali
 assert.equal(ix.roleRows.get(maria1816.id).find(o=>o.role==='mother').person_id,fewrona1796.id);
 assert(ix.profile(ix.roleRows.get(maria1816.id).find(o=>o.role==='child').person_id).timeline.some(e=>e.event_type==='death'&&e.date_normalized==='1816-10-27'));
 console.log('Three-generation Terszak–Necypor chain and October 1816 infant death verified; original age discrepancy preserved.');
+
+const oct18=museumBirthEvents.find(e=>e.event_type==='birth'&&e.date_normalized==='1817-10-18'&&e.house_number_original==='92');
+const oct28=museumBirthEvents.find(e=>e.event_type==='birth'&&e.date_normalized==='1817-10-28'&&e.house_number_original==='111');
+assert.notEqual(ix.roleRows.get(oct18.id).find(o=>o.role==='father').person_id,ix.roleRows.get(oct28.id).find(o=>o.role==='father').person_id);
+const simeon1817=museumBirthEvents.find(e=>e.event_type==='birth'&&e.date_normalized==='1817-05-22'&&e.house_number_original==='104');
+assert.notEqual(ix.roleRows.get(simeon1817.id).find(o=>o.role==='father').person_id,udiakElder.id);
+assert.equal(ix.roleRows.get(simeon1817.id).find(o=>o.role==='father').person_id,ix.roleRows.get(annaUdiak.id).find(o=>o.role==='father').person_id);
+assert(!ix.profile(ix.roleRows.get(simeon1817.id).find(o=>o.role==='child').person_id).timeline.some(e=>e.event_type==='death'&&e.date_normalized==='1818-11-19'));
+const femaleFirst=museumBirthEvents.find(e=>e.event_type==='birth'&&e.date_normalized==='1816-12-27'&&e.house_number_original==='62');
+const femaleFirstBaptism=museumBirthEvents.find(e=>e.event_type==='baptism'&&e.source_record_id===femaleFirst.source_record_id);
+assert(ix.roleRows.get(femaleFirstBaptism.id).some(o=>o.role==='godmother'&&o.name_as_written==='Maria uxor Joachimi Necypor'));
+assert(ix.roleRows.get(femaleFirstBaptism.id).some(o=>o.role==='godfather'&&o.name_as_written==='Joachimus Pinczak'));
+console.log('Distinct Andreas Necypor households, Udiak family evidence, and reversed sponsor order verified.');
