@@ -8,6 +8,8 @@ REF='TsDIAL 201/4a/953 — Voloshcha births 1808–1810 parallel register'
 TITLE='Woloszcza Greek Catholic parish parallel birth and baptism register'
 IMAGES={
 4512:("1011729","61ae10202e01db55e44a7cb7d6316d325ac6eb93b8cb142760336b7c78cfcb78",24),
+4526:("1011652","d3033d02d216a89b9786609b5071c7663e192c8f886be9ca18cadb525fa712d1",5),
+4527:("1011708","71b2205d1c87bf1560fc6eebeda94b4bf4274b43733cfa462cf7b252c555d785",12),
 4523:("1011683","6dbf28777635526f2c97e2cfeb2f2ccdc691f368832660f6fa25747fb0852b2e",12),
 4524:("1011646","5cdab65b0067611f4f7e2391099bb0c9699b5c067b66102ab9cff26a05d7270e",10),
 4521:("1011717","9807ae21b6d3a9a101a89b50eb955564ac20ada7fee3cc8270a8f980ac9aa27e",9),
@@ -119,6 +121,10 @@ def ingest(c,path,img):
         source_title='Voloshcha parish parallel birth register, 1838'
         ref='TsDIAL 201/4a/954 — Voloshcha births 1838 parallel register'
         sid=uid('source:954:1838')
+    if 4526<=img<=4529:
+        source_title='Copia Metrices Natorum pagi Woloszcza cum Maynicz ex Anno 1839'
+        ref='TsDIAL 201/4a/954 — Voloshcha births 1839 parallel register'
+        sid=uid('source:954:1839')
     if img==4474:pg='4f705037-0382-5993-9dab-49ca53f76a40' # Seeded archival page UUID preserved.
     rs=list(csv.DictReader(path.open(),delimiter='\t'))
     assert len(rs)==expected and len({r['row'] for r in rs})==expected
@@ -228,5 +234,7 @@ if __name__=='__main__':
         c.execute("UPDATE page SET notes=? WHERE id=?",('Ten valid birth rows on left, one on right followed by signed/sealed certification dated15 February 1838. Left physical row4 struck out as duplicate of Feodorus recorded February25; not counted as new birth.',uid('page:4513')))
         c.execute("UPDATE page SET notes=? WHERE id=?",('Left prior year death certification; right nine first 1838 birth rows. Faded handwriting; comparison to original retains discrepancies.',uid('page:4521')))
         c.execute("UPDATE page SET notes=? WHERE id=?",('Final ten 1838 birth rows; signed baptism/confirmation certification by Michael Janowski. Original register contains additional omitted births and differing fields.',uid('page:4524')))
+        c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(uid('page:4525'),uid('source:954:1839'),'Image 4525','https://archium.tsdial.archives.gov.ua/file-viewer/138213#file-1011761','6b484df1e5643471fbcede1f0b27d0485afbeaed8f24579020dadfb6cdffa14b','non_record',0,'Title slip of 1839 copy; left blank.'))
+        c.execute("UPDATE page SET notes=? WHERE id=?",('Left covered by reverse of title slip; right first surviving five birth rows Jan30–Mar3. Earlier January original births not in visible copy.',uid('page:4526')))
         assert not c.execute('PRAGMA foreign_key_check').fetchall()
         assert c.execute('PRAGMA integrity_check').fetchone()[0]=='ok'
