@@ -1138,3 +1138,18 @@ assert(pantelemon87.timeline.some(e=>e.event_type==='birth'&&e.date_normalized==
 assert(pantelemon87.timeline.some(e=>e.event_type==='birth'&&e.date_normalized==='1840-11-25'&&e.role==='father'));
 assert.equal(ix.profile('d971a740-bbff-5d25-a1b0-f0853350a3e0').id,pantelemon87.id);
 console.log('Two successive Maria wives distinguished with original marriage and death evidence; stable redirects, mother–son deaths and adult birth identities verified.');
+const lastOrigDeath=d.records.filter(r=>r.archive_ref==='Voloshcha school museum 2-18'&&['PDF page 52','PDF page 53','PDF page 54'].includes(r.page_locator));
+assert.equal(lastOrigDeath.length,36);
+const childMichael68=ix.profile('27e845a2-b49e-5abc-8510-d2a8bca8b4f9');
+assert(childMichael68.timeline.some(e=>e.event_type==='birth'&&e.date_normalized==='1823-11-16'));
+assert(childMichael68.timeline.some(e=>e.event_type==='death'&&e.date_normalized==='1826-11-16'));
+const regina72=ix.profile('7169b13a-cd6f-56d6-ade0-c54940e0c58a');
+assert(regina72.timeline.some(e=>e.event_type==='death'&&e.date_normalized==='1826-11-05'));
+assert.notEqual(regina72.id,ix.profile('f9e83aa9-2ba5-5892-9da1-cdde169f7bb0').id);
+const melania72=ix.profile('f777accf-310a-57fd-b362-3b448ae773da');
+assert(melania72.timeline.some(e=>e.event_type==='birth'&&e.date_normalized==='1826-02-08'));
+assert(melania72.timeline.some(e=>e.event_type==='death'&&e.date_normalized==='1826-10-27'));
+const josaphat33=ix.profile('05754b89-7b59-5542-ac9f-c129c968d4ff');
+assert(josaphat33.timeline.some(e=>e.event_type==='death'&&e.date_normalized==='1826-12-30'&&e.role==='deceased'));
+assert(josaphat33.timeline.some(e=>e.event_type==='death'&&e.date_normalized==='1827-02-15'&&e.role==='father'));
+console.log('Final original death entries, exact birth–death matches, sibling separation and source-discrepancy corroboration verified.');

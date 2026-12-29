@@ -1,0 +1,8 @@
+row	date	date_literal	house	name	sex	age	cause	related_role	related_name	cyrillic	latin	related_cyrillic	related_latin	confidence	notes	locality	name_phrase
+left row 1	1827-02-15	die 15a Februarij	33	Praxeda Stecyszyn	F	20	Ordinaria	father	Josaphati Stecyszyn	Пракседа Стечишин	Prakseda Stechyshyn	Йосафат Стечишин	Yosafat Stechyshyn	clear			Praxeda Stecyszyn filia Josaphati Stecyszyn
+left row 2	1827-03-07	die 7a Martij	45	Anna Lewowa	F	62	Ordinaria	spouse	Borys Lew [?]	Анна Левова	Anna Levova	Борис Лев	Borys Lev	qualified	Husband explicitly deceased; given name appears Borys. Married surname not necessarily birth surname.		Anna Lewowa uxor defuncti Borys Lew [?]
+left row 3	1827-04-28	die 28 Aprilis	62	Praxeda Fedeka	F	7 1/2	Curs. [?]	father	Basilii Fedeka	Пракседа Федько	Prakseda Fedko	Василь Федько	Vasyl Fedko	qualified	Name partly smudged; cause abbreviated.		Praxeda Fedeka filia Basilii Fedeka
+left row 4	1827-05-04	die 4ta May	62	Xenia Fedeka	F	2	Curs. [?]	father	Basilij Fedeka	Ксенія Федько	Kseniia Fedko	Василь Федько	Vasyl Fedko	qualified	Cause abbreviated.		Xenia Fedeka filia Basilij Fedeka
+left row 5	1827-05-04	die 4ta May	184	Catharina Kalamon	F	2	Curs. [?]	father	Andreij Kalamon	Катерина Каламон	Kateryna Kalamon	Андрій Каламон	Andrii Kalamon	qualified	Cause abbreviated.		Catharina Kalamon filia Andreij Kalamon
+left row 6	1827-05-07	die 7ma Maij	18	Parascevia Badecka	F	1/2	Ordinaria	father	Mathaei Badecki	Параскева Бадецька	Paraskeva Badetska	Матвій Бадецький	Matvii Badetskyi	clear			Parascevia Badecka filia Mathaei Badecki
+left row 7	1827-05-22	die 22da Maij	46	Petrus Stebelski	M	43	Ordinaria			Петро Стебельський	Petro Stebelskyi			clear	Final death row of surviving original volume.		Petrus Stebelski

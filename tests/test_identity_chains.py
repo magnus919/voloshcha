@@ -138,4 +138,14 @@ class Chains(unittest.TestCase):
             self.assertEqual(known_deaths[first],'1808-04-15')
             self.assertEqual(known_deaths[second],'1825-07-27')
 
+    def test_complete_original_death_volume(self):
+        with sqlite3.connect(ROOT/'data/voloshcha.sqlite') as c:
+            pages=c.execute("SELECT p.locator,p.status,p.expected_rows,count(r.id) FROM page p JOIN source s ON p.source_id=s.id LEFT JOIN record r ON r.page_id=p.id WHERE s.archive_ref='Voloshcha school museum 2-18' GROUP BY p.id").fetchall()
+            self.assertEqual(len(pages),55)
+            self.assertEqual({p[0] for p in pages},{f'PDF page {n}' for n in range(1,56)})
+            self.assertEqual(sum(p[3] for p in pages),952)
+            self.assertEqual(sum(p[1]=='non_record' for p in pages),6)
+            self.assertTrue(all(p[1] in ('non_record','transcribed') and p[2]==p[3] for p in pages))
+            self.assertEqual(c.execute("SELECT max(e.date_normalized) FROM event e JOIN record r ON r.id=e.source_record_id JOIN page p ON p.id=r.page_id JOIN source s ON s.id=p.source_id WHERE s.archive_ref='Voloshcha school museum 2-18' AND e.event_type='death'").fetchone()[0],'1827-05-22')
+
 if __name__=='__main__':unittest.main()
