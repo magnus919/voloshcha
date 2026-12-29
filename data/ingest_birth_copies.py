@@ -99,6 +99,7 @@ IMAGES={
 4371:('1012432','a20c6b41d0b6efe16a3d1d2c1030c3aa589cdc6eaf62a254d6fa045aac3ef950',8),
 4372:('1012485','d0087c393cf6a48d1475215ecd35a69ee25b9d78a1a72d5bea5eb60530a47562',14),
 }
+IMAGES.update({4454: ('1012572', 'c8a948c2f7c647e6e09f46c0a4187afe4f5072fc8f572966ab62cf086e07dccf', 11), 4455: ('1012531', '15b575049168ee299ccffb878740333dc24dfaba8c0442b7963edc6400f15915', 17), 4456: ('1012578', '9cf8a9e1c6a3b8fd5e25d377f89e765b20eea47990a360f138f2c40c89b33f93', 8)})
 def uid(key):return str(uuid.uuid5(uuid.NAMESPACE_URL,'voloshcha-tsdial-201-4a-953-birth-parallel:'+key))
 # These original vernacular name forms are explicitly rendered differently in
 # the matching parallel entry, with matching parents/date/house/sponsors.
@@ -126,6 +127,8 @@ def ingest(c,path,img):
     ref='TsDIAL 201/4a/953 — Voloshcha births 1821–1830 parallel register' if late else REF
     sid=uid('source:1821-1830' if late else 'source');pg=uid(f'page:{img}');url=URL+'#file-'+fid
     source_url=URL;source_title=TITLE
+    if 4454<=img<=4456:
+        ref='TsDIAL 201/4a/953 — Voloshcha births beginning 1803';source_title='Voloshcha Greek Catholic parish, natorum register beginning February 1803';sid=birth_uid('source:1803-register');pg=birth_uid(f'page:{img}')
     if img>=4460:
         source_url='https://archium.tsdial.archives.gov.ua/file-viewer/138213'
         source_title='Extractus ex libris metricalibus natorum parochiae rit. gr. Woloszczensis, 1831–1835'
@@ -160,6 +163,7 @@ def ingest(c,path,img):
     assert len(rs)==expected and len({r['row'] for r in rs})==expected
     c.execute('INSERT OR IGNORE INTO source VALUES(?,?,?,?,?,?,?,?)',(sid,ref,source_title,source_url,None,'original','Latn','Link only; parallel register; independence not established.'))
     c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(pg,sid,f'Image {img}',url,sha,'transcribed',expected,'Visually matched surviving parallel birth rows; no extra events or identities. Right page header reads 1822, conflicting with original and chronological sequence 1823; normalized dates use 1823.' if img==4404 else 'Visually matched surviving parallel birth rows; no extra events or identities.'))
+    if img==4454:c.execute("UPDATE page SET expected_rows=17,notes=? WHERE id=?",('Six newly recovered births and eleven matching parallel entries; all 17 visible rows preserved.',pg))
     if img==4404:c.execute('UPDATE page SET expected_rows=? WHERE id=?',(expected,pg))
     if img==4474:c.execute("UPDATE page SET source_id=?,status='transcribed',expected_rows=?,notes=? WHERE id=?",(sid,expected,'Full archival page indexed; previous selected Maria Pinczak transcription upgraded to original museum row and parallel citation.',pg))
     if img==4472:c.execute("UPDATE page SET expected_rows=15,notes=? WHERE id=?",('Mixed evidence: 14 sole surviving archive births in missing July–October 1834 leaves; 1 linked November original.',pg))
@@ -188,7 +192,7 @@ def ingest(c,path,img):
                     assert c.execute('SELECT id FROM record WHERE id=?',(candidate,)).fetchone()
                     c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(rid,'candidate_'+candidate_row.replace(' ','_'),f'Voloshcha school museum 2-22; PDF page 12; {candidate_row}','https://kamenyar.info/wp-content/uploads/2025/01/2-22-stysneno.pdf#page=12','uncertain','Possible twin attribution; no event or identity equivalence asserted.'))
             continue
-        volume='2-24' if img>4471 or (img==4471 and r['row'].startswith('right')) else '2-23' if img>=4394 else '2-22'
+        volume='2-22' if 4454<=img<=4456 else '2-24' if img>4471 or (img==4471 and r['row'].startswith('right')) else '2-23' if img>=4394 else '2-22'
         oid=museum_birth_record_id(volume,r["original_page"],r["original_row"])
         rec=c.execute("SELECT r.id FROM record r JOIN page p ON p.id=r.page_id JOIN source s ON s.id=p.source_id WHERE r.id=? AND s.archive_ref=?",(oid,f'Voloshcha school museum {volume}')).fetchone()
         assert rec,(r,oid)
@@ -239,7 +243,7 @@ def ingest(c,path,img):
             original_has_date=original and original[0] is not None
             c.execute("UPDATE event SET date_normalized=?,date_original=?,date_precision=?,calendar='Gregorian (assumed)' WHERE source_record_id=? AND event_type='baptism'",(date,r['baptism_literal'],p,oid))
             c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(oid,'baptism_date_parallel',r['baptism_literal'],date,'clear',f'Date is confirmed by parallel register {ref}, Image {img}, {r["row"]}; museum record also includes baptism date. {url}' if original_has_date else f'Date is from parallel register {ref}, Image {img}, {r["row"]}; museum record lacks an explicit baptism date. {url}'))
-    assert c.execute('SELECT count(*) FROM record WHERE page_id=?',(pg,)).fetchone()[0]==expected+{4472:14,4541:1,4542:5,4562:3}.get(img,0)
+    assert c.execute('SELECT count(*) FROM record WHERE page_id=?',(pg,)).fetchone()[0]==expected+{4454:6,4472:14,4541:1,4542:5,4562:3}.get(img,0)
     return expected
 if __name__=='__main__':
     with sqlite3.connect(BASE/'voloshcha.sqlite') as c:
