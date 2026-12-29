@@ -313,8 +313,8 @@ assert(twoBilinskiBirths.every(e=>ix.records.get(e.source_record_id).notes.inclu
 console.log('1810 marriage-to-birth family continuity and unresolved short birth interval verified.');
 
 const marriages1811=d.records.filter(r=>r.archive_ref==='TsDIAL 201/4a/953 — Voloshcha marriages 1811–1820');
-assert.equal(marriages1811.length,82);
-assert.equal(d.events.filter(e=>e.event_type==='marriage'&&marriages1811.some(r=>r.id===e.source_record_id)).length,82);
+assert.equal(marriages1811.length,105);
+assert.equal(d.events.filter(e=>e.event_type==='marriage'&&marriages1811.some(r=>r.id===e.source_record_id)).length,105);
 const widowEva=d.events.find(e=>e.event_type==='marriage'&&e.date_normalized==='1812-05-23'&&e.house_number_original==='76');
 assert(widowEva);
 const widowEvaRoles=ix.roleRows.get(widowEva.id);

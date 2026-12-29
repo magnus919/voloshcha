@@ -56,4 +56,9 @@ class Chains(unittest.TestCase):
         def person(id,target=None,status='redirected'):return dict(id=id,redirected_to=target,status=status)
         for bad in [[person('a','missing')],[person('a','b'),person('b','a')],[person('a')],[person('a','b','provisional'),person('b',None,'reconciled')]]:
             with self.assertRaises(ValueError):build.resolve_identity_targets(bad)
+    def test_maria_nechypor_birth_and_marriage(self):
+        with sqlite3.connect(ROOT/'data/voloshcha.sqlite') as c:
+            maria='f36f8ffc-6641-500d-8b7e-14bb78a3761c'
+            self.assertEqual(c.execute("select count(distinct e.event_type) from observation o join event_participation ep on o.id=ep.observation_id join event e on e.id=ep.event_id where o.person_id=? and e.event_type in ('birth','marriage')",(maria,)).fetchone()[0],2)
+            self.assertEqual(c.execute("select count(*) from page where locator in ('Image 4383','Image 4384') and status='non_record'").fetchone()[0],2)
 if __name__=='__main__':unittest.main()
