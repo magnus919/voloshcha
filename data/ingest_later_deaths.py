@@ -10,7 +10,7 @@ TITLE='Copia libri metrices mortuorum, Woloszcza Greek Catholic parish, 1811–1
 URL='https://archium.tsdial.archives.gov.ua/file-viewer/138212'
 def uid(key):return str(uuid.uuid5(uuid.NAMESPACE_URL,'voloshcha-tsdial-201-4a-953-deaths-1811-1820:'+key))
 SOURCE=uid('source')
-IMAGES={4387:('1012500','41fe22e238d43b94d3496e0c807f57d45c14fdf7760acb1866150ca1ea541ef8',49),4386:('1012507','28cd637a1fcf63ae9691417044e895a5a1176a1c8ae0ebe74972edb47a555c32',50),4385:('1012440','b3ceabf5c568ee8931600d2643ec6e884f686b58505445843c23793c62aff05d',25)}
+IMAGES={4388:('1012550','33bb2580f6c47b31fb5cca86668dc854d26ad6bd3f9deb633b05f183f079d2b1',48),4387:('1012500','41fe22e238d43b94d3496e0c807f57d45c14fdf7760acb1866150ca1ea541ef8',49),4386:('1012507','28cd637a1fcf63ae9691417044e895a5a1176a1c8ae0ebe74972edb47a555c32',50),4385:('1012440','b3ceabf5c568ee8931600d2643ec6e884f686b58505445843c23793c62aff05d',25)}
 def ingest(c,path,img):
  fid,sha,expected=IMAGES[img];pg=uid(f'page:{img}');url=URL+'#file-'+fid
  rows=list(csv.DictReader(path.open(),delimiter='\t'))
@@ -23,7 +23,7 @@ def ingest(c,path,img):
   tr=' | '.join(f'{k}: {r[k] or "[blank]"}' for k in keys)
   conf='qualified' if r['notes'] or '[' in tr.replace('[blank]','') else 'clear'
   c.execute('INSERT OR IGNORE INTO record VALUES(?,?,?,?,?,?,?,?)',(rid,pg,r['row'],'death',tr,'Latn',conf,r['notes'] or None))
-  c.execute('INSERT OR IGNORE INTO event VALUES(?,?,?,?,?,?,?,?,?,?)',(eid,'death',r['date_literal'],r['date_normalized'],precision(r['date_normalized']),'Gregorian (assumed)',r['locality_literal'] or None,'Voloshcha parish (individual village not established)',r['house'] or None,rid))
+  c.execute('INSERT OR IGNORE INTO event VALUES(?,?,?,?,?,?,?,?,?,?)',(eid,'death',r['date_literal'],r['date_normalized'],precision(r['date_normalized']),'Gregorian (assumed)',r['locality_literal'] or None,'Mainych' if 'Maynicz' in r['locality_literal'] else 'Voloshcha parish (individual village not established)',r['house'] or None,rid))
   for k in keys:
    v=r[k];norm=r['date_normalized'] if k=='date_literal' else {'M':'male','F':'female'}.get(v) if k=='sex' else None
    c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(rid,k,v or None,norm,'blank' if not v else 'qualified' if '[' in v else 'clear',None))
@@ -45,7 +45,7 @@ def ingest(c,path,img):
     aliases=[(given+' '+alternative,'Latn',None)]
     normalized=person_name(given,alternative)
     if normalized:aliases.extend([(normalized[0],'Cyrl','uk'),(normalized[1],'Latn','uk')])
-    for val,script,language in set(aliases):
+    for val,script,language in sorted(set(aliases),key=lambda x:(x[0],x[1],x[2] or "")):
      c.execute('INSERT OR IGNORE INTO name_form VALUES(?,?,?,?,?,?,?,?,?)',(uid(oid+'vel:'+script+':'+val),actual,oid,val,script,language,'other_alias','proposed','Explicit alternate surname after vel; full literal wording preserved.'))
    return actual
   role=r['related_role'];related=r['related_name']
