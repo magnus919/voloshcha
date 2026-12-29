@@ -270,8 +270,8 @@ assert(!onufriiBlock.includes('1 BAPM\n2 DATE'));
 assert(museumBirthEvents.filter(e=>e.event_type==='baptism').every(e=>!e.house_number_original));
 console.log('Museum births with undated baptisms: complete source roles and no fabricated date or house in GEDCOM.');
 
-assert.equal(birthParallelRows.length,163);
-assert.equal(new Set(d.record_equivalence.filter(x=>birthParallelRows.some(r=>r.id===x.comparison_record_id)).map(x=>x.original_record_id)).size,162);
+assert.equal(birthParallelRows.length,190);
+assert.equal(new Set(d.record_equivalence.filter(x=>birthParallelRows.some(r=>r.id===x.comparison_record_id)).map(x=>x.original_record_id)).size,189);
 const eufimia1808=ix.profile('71645e22-565c-5312-ab21-9d7fc72533cd');
 assert(eufimia1808.timeline.some(e=>e.event_type==='birth'&&e.date_normalized==='1808-08-07'&&e.record.comparison_record_ids.length===1));
 assert(eufimia1808.timeline.some(e=>e.event_type==='death'&&e.date_normalized==='1809-02-11'));
@@ -555,9 +555,9 @@ assert.notEqual(ix.roleRows.get(dudycz1814.id).find(o=>o.role==='mother').person
 console.log('Complete 52-page museum volume, 20 new cross-linked baptisms, Parij alias, 1821 twins, distinct mother surnames and elder Udiak verified.');
 
 const volume3rows=d.records.filter(r=>r.archive_ref==='Voloshcha school museum 2-23');
-assert.equal(volume3rows.length,84);
+assert.equal(volume3rows.length,108);
 const volume3events=d.events.filter(e=>volume3rows.some(r=>r.id===e.source_record_id));
-assert.equal(volume3events.length,168);
+assert.equal(volume3events.length,216);
 assert(volume3events.every(e=>e.date_normalized));
 const agripina=volume3events.find(e=>e.event_type==='birth'&&e.date_normalized==='1821-06-15'&&e.house_number_original==='104');
 assert.equal(ix.roleRows.get(agripina.id).find(o=>o.role==='father').person_id,'4540866d-44a4-530b-85b5-9c4e1a66caf5');
@@ -575,7 +575,7 @@ for(const [days,house] of [[['1821-06-07','1821-06-16'],'73'],[['1821-08-01','18
  for(const role of ['father','mother']) assert.equal(new Set(b.flatMap(e=>ix.roleRows.get(e.id).filter(o=>o.role===role).map(o=>o.person_id))).size,1);
  assert.equal(new Set(b.flatMap(e=>ix.roleRows.get(e.id).filter(o=>o.role==='child').map(o=>o.person_id))).size,2);
 }
-assert.equal(volume3rows.filter(r=>ix.records.get(r.id).comparison_record_ids.length===1).length,80);
+assert.equal(volume3rows.filter(r=>ix.records.get(r.id).comparison_record_ids.length===1).length,107);
 console.log('Volume III, distinct dates, twin identities, uncertain repeated entries and young Udiak groom verified.');
 
 const kozma=volume3events.find(e=>e.event_type==='birth'&&e.date_normalized==='1821-11-11'&&e.house_number_original==='65');
@@ -602,3 +602,17 @@ assert.notEqual(ix.roleRows.get(basilius1822[0].id).find(o=>o.role==='child').pe
 assert.equal(basilius1822.filter(e=>ix.roleRows.get(e.id).some(o=>o.role==='father')).length,1);
 assert(!birthParallelRows.some(r=>r.page_locator==='Image 4399'));
 console.log('Cross-month baptism, conflicting parallel date, same-day distinct namesakes, and refilmed duplicate exclusion verified.');
+
+const longin1823=volume3events.find(e=>e.event_type==='birth'&&e.date_normalized==='1823-02-14'&&e.house_number_original==='29');
+assert(!ix.roleRows.get(longin1823.id).some(o=>o.role==='father'));
+const presumed=ix.roleRows.get(longin1823.id).find(o=>o.role==='presumed_father_reference');assert(presumed);
+const longinId=ix.roleRows.get(longin1823.id).find(o=>o.role==='child').person_id;
+assert(d.relationships.some(r=>r.predicate==='presumed_father_of'&&r.subject_person_id===presumed.person_id&&r.object_person_id===longinId));
+assert(!d.relationships.some(r=>r.predicate==='father_of'&&r.object_person_id===longinId));
+const pinczakClose=volume3events.filter(e=>e.event_type==='birth'&&['1823-04-27','1823-04-29'].includes(e.date_normalized)&&e.house_number_original==='72');
+assert.equal(pinczakClose.length,2);
+for(const role of ['father','mother','child']) assert.equal(new Set(pinczakClose.map(e=>ix.roleRows.get(e.id).find(o=>o.role===role).person_id)).size,role==='child'?2:1);
+const three=volume3events.filter(e=>e.event_type==='birth'&&e.date_normalized==='1823-05-02');
+assert.equal(three.length,3);
+for(const role of ['father','mother','child']) assert.equal(new Set(three.map(e=>ix.roleRows.get(e.id).find(o=>o.role===role).person_id)).size,3);
+console.log('Qualified paternity acknowledgment, two-day siblings, three same-day namesakes, and parental UUID separation verified.');
