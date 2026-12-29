@@ -272,8 +272,8 @@ assert(!onufriiBlock.includes('1 BAPM\n2 DATE'));
 assert(museumBirthEvents.filter(e=>e.event_type==='baptism').every(e=>!e.house_number_original));
 console.log('Museum births with undated baptisms: complete source roles and no fabricated date or house in GEDCOM.');
 
-assert.equal(birthParallelRows.length,598);
-assert.equal(new Set(d.record_equivalence.filter(x=>birthParallelRows.some(r=>r.id===x.comparison_record_id)).map(x=>x.original_record_id)).size,597);
+assert.equal(birthParallelRows.length,627);
+assert.equal(new Set(d.record_equivalence.filter(x=>birthParallelRows.some(r=>r.id===x.comparison_record_id)).map(x=>x.original_record_id)).size,626);
 const eufimia1808=ix.profile('71645e22-565c-5312-ab21-9d7fc72533cd');
 assert(eufimia1808.timeline.some(e=>e.event_type==='birth'&&e.date_normalized==='1808-08-07'&&e.record.comparison_record_ids.length===1));
 assert(eufimia1808.timeline.some(e=>e.event_type==='death'&&e.date_normalized==='1809-02-11'));
@@ -557,9 +557,9 @@ assert.notEqual(ix.roleRows.get(dudycz1814.id).find(o=>o.role==='mother').person
 console.log('Complete 52-page museum volume, 20 new cross-linked baptisms, Parij alias, 1821 twins, distinct mother surnames and elder Udiak verified.');
 
 const volume3rows=d.records.filter(r=>r.archive_ref==='Voloshcha school museum 2-23');
-assert.equal(volume3rows.length,523);
+assert.equal(volume3rows.length,551);
 const volume3events=d.events.filter(e=>volume3rows.some(r=>r.id===e.source_record_id));
-assert.equal(volume3events.length,1046);
+assert.equal(volume3events.length,1102);
 assert(volume3events.every(e=>e.date_normalized));
 const agripina=volume3events.find(e=>e.event_type==='birth'&&e.date_normalized==='1821-06-15'&&e.house_number_original==='104');
 assert.equal(ix.roleRows.get(agripina.id).find(o=>o.role==='father').person_id,'4540866d-44a4-530b-85b5-9c4e1a66caf5');
@@ -577,7 +577,7 @@ for(const [days,house] of [[['1821-06-07','1821-06-16'],'73'],[['1821-08-01','18
  for(const role of ['father','mother']) assert.equal(new Set(b.flatMap(e=>ix.roleRows.get(e.id).filter(o=>o.role===role).map(o=>o.person_id))).size,1);
  assert.equal(new Set(b.flatMap(e=>ix.roleRows.get(e.id).filter(o=>o.role==='child').map(o=>o.person_id))).size,2);
 }
-assert.equal(volume3rows.filter(r=>ix.records.get(r.id).comparison_record_ids.length===1).length,514);
+assert.equal(volume3rows.filter(r=>ix.records.get(r.id).comparison_record_ids.length===1).length,543);
 console.log('Volume III, distinct dates, twin identities, uncertain repeated entries and young Udiak groom verified.');
 
 const kozma=volume3events.find(e=>e.event_type==='birth'&&e.date_normalized==='1821-11-11'&&e.house_number_original==='65');
@@ -691,9 +691,9 @@ const petrusBaptism=volume3events.find(e=>e.event_type==='baptism'&&e.source_rec
 assert.equal(ix.roleRows.get(petrusBaptism.id).find(o=>o.role==='godfather').person_id,ix.roleRows.get(kozmaBaptism.id).find(o=>o.role==='godfather').person_id);
 const explicitMidwives=d.relationships.filter(r=>r.predicate==='midwife_of');
 const contextualMidwives=d.relationships.filter(r=>r.predicate==='possible_midwife_of');
-assert.equal(explicitMidwives.length,128);assert(explicitMidwives.every(r=>r.status==='observed'));
-assert.equal(contextualMidwives.length,97);assert(contextualMidwives.every(r=>r.status==='hypothesis'));
-assert.equal(new Set([...explicitMidwives,...contextualMidwives].map(r=>r.subject_person_id)).size,10);
+assert.equal(explicitMidwives.length,150);assert(explicitMidwives.every(r=>r.status==='observed'));
+assert.equal(contextualMidwives.length,103);assert(contextualMidwives.every(r=>r.status==='hypothesis'));
+assert.equal(new Set([...explicitMidwives,...contextualMidwives].map(r=>r.subject_person_id)).size,11);
 for(const e of volume3events.filter(e=>e.event_type==='baptism'))assert(!ix.roleRows.get(e.id).some(o=>['midwife','possible_midwife'].includes(o.role)));
 const barbaraMidwifeBirth=volume3events.find(e=>e.event_type==='birth'&&e.date_normalized==='1827-12-17'&&e.house_number_original==='46');
 const barbaraBaptism=volume3events.find(e=>e.event_type==='baptism'&&e.source_record_id===barbaraMidwifeBirth.source_record_id);
@@ -763,7 +763,7 @@ const cc=ix.records.get(cyrillusSource.comparison_record_ids[0]);
 assert.equal(cc.page_locator,'Image 4461');
 assert.equal(cc.row_locator,'left row 5');
 assert(cc.exact_transcription.includes('Gregorius Baran'));
-assert.equal(birthParallelRows.filter(r=>Number(r.page_locator.split(' ').at(-1))>=4460).length,46);
+assert.equal(birthParallelRows.filter(r=>Number(r.page_locator.split(' ').at(-1))>=4460).length,75);
 const twoBenedictus=volume3events.filter(e=>e.event_type==='birth'&&e.date_normalized==='1832-03-26'&&['167','168'].includes(e.house_number_original));
 assert.equal(twoBenedictus.length,2);
 for(const role of ['child','father','mother'])assert.equal(new Set(twoBenedictus.flatMap(e=>ix.roleRows.get(e.id).filter(o=>o.role===role).map(o=>o.person_id))).size,2);
@@ -774,3 +774,13 @@ assert.equal(mainychChild.locality_normalized,'Mainych');
 const praMidwife=volume3events.find(e=>e.event_type==='birth'&&e.date_normalized==='1832-03-26'&&e.house_number_original==='6');
 assert(ix.roleRows.get(praMidwife.id).some(o=>o.role==='midwife'&&o.name_as_written==='Praxeda Bilinska'));
 console.log('New 954 parallel register, Baran baptism corroboration, Mainych locality, deceased-parent annotation, and new midwife verified.');
+
+const twoJoachim1832=volume3events.filter(e=>e.event_type==='birth'&&['1832-11-18','1832-11-26'].includes(e.date_normalized)&&['69','70'].includes(e.house_number_original));
+assert.equal(twoJoachim1832.length,2);
+assert.equal(new Set(twoJoachim1832.map(e=>ix.roleRows.get(e.id).find(o=>o.role==='father').person_id)).size,2);
+const sameNameMother=volume3events.find(e=>e.event_type==='birth'&&e.date_normalized==='1832-10-11'&&e.house_number_original==='87');
+assert.notEqual(ix.roleRows.get(sameNameMother.id).find(o=>o.role==='mother').person_id,ix.roleRows.get(sameNameMother.id).find(o=>o.role==='possible_midwife').person_id);
+const maria1832=volume3events.find(e=>e.event_type==='birth'&&e.date_normalized==='1832-12-08'&&e.house_number_original==='39');
+assert(ix.roleRows.get(maria1832.id).some(o=>o.role==='maternal_grandfather_reference'&&o.name_as_written.includes('Petri Tanczyn')));
+assert(volume3events.filter(e=>e.event_type==='birth'&&['1832-07-30','1832-07-31','1832-08-04'].includes(e.date_normalized)).length>=3);
+console.log('Complete 1832 births; distinct adjacent Necypor households, mother/midwife roles, explicit maternal grandfather, and three Elias namesakes verified.');
