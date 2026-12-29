@@ -16,6 +16,8 @@ PAGES={34:('6ad3e0c0fb17fe892c5ae68a836de8e636d92a4c10fdae12e6873ea896647338',26
 
 PAGES.update({35: ('9d87eea753fdc9c430d0607a8f5ea6df9b4afca967cb2ccad5cfca48097ae56b', 19), 36: ('e8d70270d7d0a692bdc9bbd855be236012d4506ac9c35dbff4d5d494694c8fca', 18), 37: ('51cb76b4a6b13033b4115b8ac6c0cd40ec7af33985e813808e48efbd4fc11580', 18), 38: ('2db25b1effe79f0b9597f54bc8a5db2c4fd6b5e49e66fc2b51c8ac37e473709d', 13), 39: ('6cdd34c4df2ba80edd0d2c1dc6f879940f045843f0558f08980212be4e35f8e7', 16), 40: ('8ad57ebaf489eac75c2846d4fe837b7e4db415b95441459718a5cc300d4a20a2', 18)})
 
+PAGES.update({41: ('52b9fc2214c53c4298e657196c5be81e6957eafa647cea7beb96a712e72f11de', 16), 42: ('c969adc1ab0ba539a7c94296e89946ccd1423f5652eead0bdc42500549ba6beb', 15), 43: ('aee6ec0f42b642af9224e461867b8e3fb55e455484ef456c3c1586d7a091d467', 16), 44: ('84453dcb972aeaa571828a322f350225d6b8ef4c651d7aa5deff78667eb96e32', 17), 45: ('70cbe600053f77fe7a5a2738b6310753af7574335210736bf86ce9c42fab437c', 5)})
+
 def ingest(c,page):
     sha,expected=PAGES[page]
     pg=uid(f'page:{page}')
@@ -56,7 +58,10 @@ def ingest(c,page):
             for value,script,kind in [(forms[0],'Cyrl','canonical_ukrainian'),(forms[1],'Latn','latin_alias')]:
                 c.execute("INSERT OR IGNORE INTO name_form VALUES(?,?,?,?,?,?,?,?,?)",(uid(oid+kind),spouse,oid,value,script,'uk',kind,'proposed','Normalized from original observed spouse name.'))
             c.execute("INSERT OR IGNORE INTO relationship_assertion VALUES(?,?,?,?,?,?,?,?)",(uid(rid+':spouse-of'),spouse,'spouse_of',deceased,eid,rid,'observed','Explicit uxor in original register.'))
-    assert c.execute('SELECT count(*) FROM record WHERE page_id=?',(pg,)).fetchone()[0]==expected
+    assert c.execute("SELECT count(*) FROM record WHERE page_id=? AND record_type='death_parallel'",(pg,)).fetchone()[0]==expected
+    if page==45:
+        assert c.execute('SELECT count(*) FROM record WHERE page_id=?',(pg,)).fetchone()[0]==14
+        c.execute("UPDATE page SET status='transcribed',expected_rows=14,notes=?,artifact_sha256=? WHERE id=?",('Five 1820 original entries compared to archival copies; nine 1821 original-only deaths independently indexed.',sha,pg))
     return expected
 
 if __name__=='__main__':

@@ -1,0 +1,17 @@
+row	copy_image	copy_row	date_literal	date_normalized	house	name_phrase	religion	sex	age	cause	locality_literal	notes
+left row 1	4389	right row 11	die 3tia Februarij	1819-02-03	61	Maria filia Cirili Pawluch	Catholica	F	6 hebdomadae	Ordinaria	Woloszcza parish register	
+left row 2	4389	right row 12	die 20 Februarij	1819-02-20	111	Gregorius filius Petri Halak	Catholica	M	12 1/2	Ordinaria	Woloszcza parish register	Original day20 vs copy26.
+left row 3	4389	right row 13	die 22da Martij	1819-03-22	2	Praxeda filia Pauli Stebelski ex Maynicz	Catholica	F	3 menses	Ordinaria	Woloszcza parish register	Original father appears Pauli Stebelski, copy Pauli Terlecki; locality same.
+left row 4	4389	right row 14	die 7ma Aprilis	1819-04-07	13	Anna filia Georgii Hruszczak	Catholica	F	19	Ordinaria	Woloszcza parish register	Original father Georgii vs copy Gregorii.
+left row 5	4389	right row 15	die 17ma Aprilis	1819-04-17	13	Pelagia filia Georgii Hruszczak	Catholica	F	17	Ordinaria	Woloszcza parish register	Original father Georgii vs copy Gregorii. Same father as preceding deceased.
+left row 6	4389	right row 16	die 12 Maij	1819-05-12	155	Eva filia Isidori Czayka	Catholica	F	1 1/2	Ordinaria	Woloszcza parish register	
+left row 7	4389	right row 17	die 24 Maij	1819-05-24	1	Joannes filius Nicolai Fedorowicz	Catholica	M	7 menses	Ordinaria	Woloszcza parish register	
+left row 8	4389	right row 18	die 26 Maij	1819-05-26	109	Theodorus filius Eustachii Dudycz	Catholica	M	5	Ordinaria	Woloszcza parish register	
+right row 1	4389	right row 19	die 31 Maij	1819-05-31	65	Ana Pinczakowa	Catholica	F	67	Ordinaria	Woloszcza parish register	
+right row 2	4389	right row 20	die 31 Maij	1819-05-31	85	Eva filia Catherinae Pinczak	Catholica	F	3 menses	Ordinaria	Woloszcza parish register	
+right row 3	4389	right row 21	die 10ma Julij	1819-07-10	121	Joannes Bagan	Catholica	M	19	ospa naturalis	Woloszcza parish register	Original Bagan vs copy Pagan; cause appears ospa naturalis (smallpox).
+right row 4	4389	right row 22	die 30 Julij	1819-07-30		Thymotheus Czerniega [?]	Catholica	M	10	ospa naturalis	Woloszcza parish register	Original surname qualified, copy Lu[?]nycza; cause appears ospa naturalis.
+right row 5	4389	right row 23	die 7ma August	1819-08-07	123	Petrus filius Joannis Stecyszyn	Catholica	M	1 mense	Ordinaria	Woloszcza parish register	Original Stecyszyn vs copy Necyszyn qualified.
+right row 6	4389	right row 24	die 29 7bris	1819-09-29	104	Hafia filia Simeonis Udiak	Catholica	F	38	Ordinaria	Woloszcza parish register	
+right row 7	4389	right row 25	die 15 8bris	1819-10-15	102	Joachimus filius Antonii Pinczak	Catholica	M	1 mense	Ordinaria	Woloszcza parish register	Original age one month.
+right row 8	4389	right row 26	die 16 9bris	1819-11-16		Theodosia uxor Eustachii Gwozdiak	Catholica	F	39	Ordinaria	Woloszcza parish register	House blank.

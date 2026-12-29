@@ -1,0 +1,17 @@
+row	copy_image	copy_row	date_literal	date_normalized	house	name_phrase	religion	sex	age	cause	locality_literal	notes
+left row 1	4389	left row 5	die 26 Xbris	1817-12-26	154	Justyn Zetyk	Catholica	M	50	Tussi laboravit	Woloszcza parish register	
+left row 2	4389	left row 6	die 20a Februarij	1818-02-20	153	Joannes Fedeka	Catholica	M	55	arbor occidit	Woloszcza parish register	
+left row 3	4389	left row 7	Detto	1818-02-20	154	Juliana Gwozdiak filia Herasimi Gwozdiak	Catholica	F	1	Ordinaria	Woloszcza parish register	
+left row 4	4389	left row 8	dena 1ma Martij	1818-03-01	56	Theodosia Necypor filia Jacobi Necypor	Catholica	F	1 1/2	Tussi laboravit vel Skorlat	Woloszcza parish register	Original adds possible scarlet fever.
+left row 5	4389	left row 9	die 3tia Martij	1818-03-03	56	Marta filia ejusdem ut supra	Catholica	F	6	Tussi laboravit	Woloszcza parish register	
+left row 6	4389	left row 10	die 27 Martij	1818-03-27	39	Catherina Stebelska	Catholica	F	90	Ordinaria	Woloszcza parish register	
+left row 7	4389	left row 11	die 30 Martij	1818-03-30	114	Eva filia Marci Hrynik	Catholica	F	5	Tussi laboravit	Woloszcza parish register	
+right row 1	4389	left row 12	die 1ma Aprilij	1818-04-01	28	Joannes Mikityn	Catholica	M	70	Ordinaria	Woloszcza parish register	Original surname reads Mikityn, copy Mikitiak.
+right row 2	4389	left row 13	die 2da Aprilis	1818-04-02	90	Nicolaus filius Onufrij Terszak	Catholica	M	6	Tussi laboravit	Woloszcza parish register	
+right row 3	4389	left row 14	die 28 Martij	1818-03-28	155	Maria filia Isidori Czayka	Catholica	F	6	Tussi laboravit	Woloszcza parish register	Month overwritten; agrees with copy March28 in out-of-order entry.
+right row 4	4389	left row 15	die 25 Aprilis	1818-04-25	3	Jacobus Gwozdiak	Catholica	M	60	Ordinaria	Woloszcza parish register	Original day25 vs copy23.
+right row 5	4389	left row 16	die 2 Maij	1818-05-02	2	Ana uxor Theodori Gwozdiak	Catholica	F	40	Ordinaria	Woloszcza parish register	
+right row 6	4389	left row 17	die 23 Maij	1818-05-23	36	Anna Woytowa	Catholica	F	55	Ordinaria	Woloszcza parish register	Original day23 vs copy20; surname Woytowa vs Waylowa.
+right row 7	4389	left row 18	die 25 Maij	1818-05-25	22	Constantius filius Theodori Zetyk	Catholica	M	2	Tussi laboravit	Woloszcza parish register	
+right row 8	4389	left row 19	die 30 Maij	1818-05-30	142	Eva filia Antonii Sydoryk	Catholica	F	1/4	Tussi laboravit	Woloszcza parish register	
+right row 9	4389	left row 20	die 31 Maij	1818-05-31	70	Maria filia Joachimi Necypor	Catholica	F	2	Skorlat	Woloszcza parish register	Male mark corrected to female.

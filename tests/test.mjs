@@ -219,8 +219,8 @@ assert(andriiGED.includes('https://archium.tsdial.archives.gov.ua/file-viewer/13
 assert.equal(d.events.filter(e=>e.event_type==='death'&&e.date_normalized.startsWith('1810')&&e.source_record_id&&ix.records.get(e.source_record_id).archive_ref==='Voloshcha school museum 2-18').length,17);
 console.log('1810 final original page and multiple GEDCOM citations for one death verified.');
 
-assert.equal(parallelRows.length,427);
-assert.equal(new Set(d.record_equivalence.filter(x=>x.relationship==='parallel_register_entry'&&parallelRows.some(r=>r.id===x.comparison_record_id)).map(x=>x.original_record_id)).size,427);
+assert.equal(parallelRows.length,496);
+assert.equal(new Set(d.record_equivalence.filter(x=>x.relationship==='parallel_register_entry'&&parallelRows.some(r=>r.id===x.comparison_record_id)).map(x=>x.original_record_id)).size,496);
 const death1810Decade=d.events.filter(e=>e.event_type==='death'&&e.date_normalized.slice(0,4)>='1801'&&e.date_normalized.slice(0,4)<='1810');
 assert.equal(death1810Decade.length,251);
 assert(death1810Decade.every(e=>d.record_equivalence.some(x=>x.original_record_id===e.source_record_id&&x.relationship==='parallel_register_entry')));
@@ -1043,9 +1043,9 @@ for(const role of ['paternal_grandfather_reference','paternal_grandmother_refere
 assert.notEqual(ix.roleRows.get(h68joannes.id).find(o=>o.role==='father').person_id,ix.roleRows.get(h75child.id).find(o=>o.role==='father').person_id);
 console.log('Complete volume IV, 37 later archival-only births through 1842, Pinczak direct family, and h68/h75 Necypor brothers verified.');
 
-const restoredOriginals=parallelRows.filter(r=>r.archive_ref==='Voloshcha school museum 2-18'&&Array.from({length:9},(_,i)=>'PDF page '+(32+i)).includes(r.page_locator));
-assert.equal(restoredOriginals.length,176);
-for(const e of d.events.filter(e=>e.event_type==='death'&&['1811','1812','1813','1814','1815','1816'].includes(e.date_normalized.slice(0,4))))assert(d.record_equivalence.some(x=>x.original_record_id===e.source_record_id&&restoredOriginals.some(r=>r.id===x.comparison_record_id)));
+const restoredOriginals=parallelRows.filter(r=>r.archive_ref==='Voloshcha school museum 2-18'&&Array.from({length:14},(_,i)=>'PDF page '+(32+i)).includes(r.page_locator));
+assert.equal(restoredOriginals.length,245);
+for(const e of d.events.filter(e=>e.event_type==='death'&&['1811','1812','1813','1814','1815','1816','1817','1818','1819','1820'].includes(e.date_normalized.slice(0,4))))assert(d.record_equivalence.some(x=>x.original_record_id===e.source_record_id&&restoredOriginals.some(r=>r.id===x.comparison_record_id)));
 assert(restoredOriginals.every(r=>d.record_equivalence.some(x=>x.comparison_record_id===r.id&&x.relationship==='parallel_register_entry')));
 const mariaAndrei=restoredOriginals.find(r=>r.page_locator==='PDF page 32'&&r.row_locator==='right row 1');
 assert(mariaAndrei.exact_transcription.includes('Maria Andrei Necypor uxor'));
@@ -1057,7 +1057,7 @@ assert.equal(namedHusband.person_id,ix.roleRows.get(mariaDeath.id).find(o=>o.sou
 const conflictingTatiana=restoredOriginals.find(r=>r.page_locator==='PDF page 32'&&r.row_locator==='left row 4');
 assert(conflictingTatiana.exact_transcription.includes('Tatianna Stecyszyn'));
 assert(ix.records.get(d.record_equivalence.find(x=>x.comparison_record_id===conflictingTatiana.id).original_record_id).exact_transcription.includes('Julianna Nyczypor'));
-console.log('Original death pages 32–40 preserved with 176 source citations, no duplicate events, original husband name recovered, and irreconcilable name conflict retained.');
+console.log('Original death pages 32–45 preserved with 245 source citations, no duplicate events, original husband name recovered, and irreconcilable name conflict retained.');
 
 const mariaTerszak1816=ix.profile('7eea86fc-7a99-5035-b8fd-2a30191164d1');
 assert(mariaTerszak1816.timeline.some(e=>e.event_type==='birth'&&e.date_normalized==='1816-07-25'));
@@ -1067,3 +1067,25 @@ const mariaTerszakOriginal=restoredOriginals.find(r=>r.page_locator==='PDF page 
 assert(mariaTerszakOriginal.exact_transcription.includes('house: 94'));
 assert(mariaTerszakOriginal.exact_transcription.includes('Maria filia Zacharij Terszak'));
 console.log('Original death page 39 correction links Maria Terszak birth and death with contextual citation.');
+const page45deaths=d.records.filter(r=>r.archive_ref==='Voloshcha school museum 2-18'&&r.page_locator==='PDF page 45');
+assert.equal(page45deaths.length,14);
+assert.equal(page45deaths.filter(r=>r.record_type==='death').length,9);
+assert.equal(page45deaths.filter(r=>r.record_type==='death_parallel').length,5);
+for (const [id,birth,death] of [
+ ['555f11e2-c9b8-5e20-a730-4cd6ab1f9400','1813-01-26','1818-12-06'],
+ ['16a3d9f9-f75e-5fb5-a331-842d44e2ea75','1821-05-05','1821-06-15'],
+ ['29101ebe-75a0-5461-b54d-badd8fa3cf50','1820-09-24','1821-03-30'],
+ ['54d27cee-b592-5122-bbbd-81b2b4f009b2','1821-01-29','1821-03-30'],
+ ['97ea4271-70e8-5073-b003-0094ac6072e0','1796-07-31','1821-06-03']
+]){
+ const profile=ix.profile(id);
+ assert(profile.timeline.some(e=>e.event_type==='birth'&&e.date_normalized===birth));
+ assert(profile.timeline.some(e=>e.event_type==='death'&&e.date_normalized===death));
+}
+const helenaKaspis=ix.profile('f988cb34-a27e-5a25-b999-35b626b4db95');
+assert(helenaKaspis.timeline.some(e=>e.event_type==='birth'&&e.date_normalized==='1821-05-05'));
+assert(helenaKaspis.timeline.some(e=>e.event_type==='death'&&e.date_normalized==='1821-05-05'));
+const romanKaspis=ix.profile('96048a5b-1868-57ab-901e-0f840912267c');
+assert(romanKaspis.timeline.some(e=>e.event_type==='death'&&e.date_normalized==='1821-05-05'&&e.role==='spouse'));
+assert(romanKaspis.timeline.some(e=>e.event_type==='death'&&e.date_normalized==='1821-06-15'&&e.role==='father'));
+console.log('Mixed original/comparison death page complete; five infant/adult birth–death reconciliations and same-day maternal death documented.');
