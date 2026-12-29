@@ -112,5 +112,5 @@ class Chains(unittest.TestCase):
             self.assertEqual(c.execute("select count(*) from page p join source s on s.id=p.source_id where s.archive_ref='Voloshcha school museum 2-22'").fetchone()[0],52)
             self.assertEqual(c.execute("select count(*) from record r join page p on p.id=r.page_id join source s on s.id=p.source_id where s.archive_ref='Voloshcha school museum 2-22'").fetchone()[0],659)
             self.assertEqual(c.execute("select count(*) from record r join page p on p.id=r.page_id join source s on s.id=p.source_id where s.archive_ref='TsDIAL 201/4a/953 — Voloshcha births 1821–1830 parallel register'").fetchone()[0],489)
-            self.assertEqual(c.execute("select count(*) from record r join page p on p.id=r.page_id join source s on s.id=p.source_id where s.archive_ref='TsDIAL 201/4a/954 — Voloshcha births 1831–1835 parallel register'").fetchone()[0],75)
+            self.assertEqual(c.execute("select count(*) from record r join page p on p.id=r.page_id join source s on s.id=p.source_id where s.archive_ref='TsDIAL 201/4a/954 — Voloshcha births 1831–1835 parallel register'").fetchone()[0],117)
 if __name__=='__main__':unittest.main()
