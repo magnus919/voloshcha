@@ -28,6 +28,9 @@ MUSEUM_URL='https://kamenyar.info/wp-content/uploads/2025/01/pdf24_2-19-stysneno
 MUSEUM_PAGES={
  34:("a901da50c256d5d0ee21b5d23bcf0f647af7e55d44351ae547f4f5c5d08d712a",6),
  35:("8378a7741b5fab7a2177c50d0fbc68c19639b4b31b2881935dd8039e8196b822",8),
+ 37:("cfc0e076d6b0261175e41ac77544f1f62329e8657da5c76444a8fc5c12c38e56",8),
+ 38:("5064215b3fc6ed8f025dbf90050cf53e833df647bbc3f2be4a987bd7038894d2",6),
+ 39:("f9d64766ba745539deda7e19a04573b3191560c8093ce2033d81de8d5f8fb95c",6),
  36:("b6eb0c109f7de97475e8d6f60dcfe4879e732b0f8f6a2e1347f55a9fee66bacf",10),
  31:("6f611d0f4793b848e579040aea81b296290d129a6c288108ee07822dd3af55b8",8),
  32:("0fbb46a23a6467f36c72e00c1275d024d6ce349f376eed2209d8842682cd985c",7),
@@ -100,7 +103,7 @@ def ingest(c,path,img,museum=False):
    c.execute('UPDATE event SET house_number_original=? WHERE id=?',(r['house'],eid))
    c.execute("UPDATE record_field SET value_as_written=? WHERE record_id=? AND field_key='house'",(r['house'],rid))
    c.execute("DELETE FROM house_number_observation WHERE event_id=? AND number_literal='81'",(eid,))
-  correction_roles=({(30,'right row 2'):('groom','groom_father'),(30,'right row 4'):('bride','bride_father','bride_mother'),(32,'left row 3'):('groom',)}.get((img,r['row']),()) if museum else ())
+  correction_roles=({(22,'right row 1'):('groom','groom_father'),(30,'right row 2'):('groom','groom_father'),(30,'right row 4'):('bride','bride_father','bride_mother'),(32,'left row 3'):('groom',)}.get((img,r['row']),()) if museum else ())
   if correction_roles:
    c.execute('UPDATE record SET exact_transcription=?,notes=?,confidence=? WHERE id=?',(transcript,r['notes'],conf,rid))
    for k in ('groom','bride'):
