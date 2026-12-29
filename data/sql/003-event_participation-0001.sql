@@ -23066,3 +23066,4 @@ INSERT INTO "event_participation" VALUES('e8dec7af-a449-5e16-9b8a-aac5a7de14f4',
 INSERT INTO "event_participation" VALUES('e8dec7af-a449-5e16-9b8a-aac5a7de14f4','50ff5c48-96ee-537d-a08e-97388eea6bbb','maternal_grandmother_reference');
 INSERT INTO "event_participation" VALUES('118df62a-2973-5596-8563-4c31912c31fb','db959d29-60ca-57c0-b9f6-89c04cc7ba38','sponsor');
 INSERT INTO "event_participation" VALUES('118df62a-2973-5596-8563-4c31912c31fb','cd833bdf-99bc-5692-a73c-93a066d8a426','godmother');
+INSERT INTO "event_participation" VALUES('eaacec8b-5bf6-52fa-91ae-565c51c3c6d9','1286bc38-68d4-5939-8d6d-2ff3229056cc','spouse');

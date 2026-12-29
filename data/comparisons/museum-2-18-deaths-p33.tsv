@@ -1,0 +1,26 @@
+row	copy_image	copy_row	date_literal	date_normalized	house	name_phrase	religion	sex	age	cause	locality_literal	notes
+left row 1	4385	right row 24	die 3tia Februarii	1812-02-03	13	Michael Hruszczak	Catholica	M	60	Ordinaria	Woloszcza parish register	
+left row 2	4385	right row 25	die Ditto	1812-02-03	114	Stanislaus	Catholica	M	1	Ordinaria	Woloszcza parish register	Surname absent.
+left row 3	4386	left row 1	die 6 Februarii	1812-02-06	18	Anasthasia uxor Romani Haurylow [?]	Catholica	F	25	Ordinaria	Woloszcza parish register	Husband surname reading qualified.
+left row 4	4386	left row 2	die 6ta Febr.	1812-02-06	80	Xenia filia Michaelij Wetrykuczow [?]	Catholica	F	1	Ordinaria	Woloszcza parish register	Original paternal surname closer to Wetrykuczow; copy qualified Wyhryszczow.
+left row 5	4386	left row 3	die 7ma Ditto	1812-02-07	20	Basilius Fedeka	Catholica	M	55	Ordinaria	Woloszcza parish register	
+left row 6	4386	left row 4	die 9 Febr.	1812-02-09	20	Juliana filia Mathiae Kobyk	Catholica	F	mensis	Ordinaria	Woloszcza parish register	Annum appears struck out; month written, number absent.
+left row 7	4386	left row 5	die 12 Februarii	1812-02-12	80	Michael Necypor	Catholica	M	52	Ordinaria	Woloszcza parish register	
+left row 8	4386	left row 6	die 19 Februarii	1812-02-19	55	Helena uxor Alexij Terlecki	Catholica	F	60	Ordinaria	Woloszcza parish register	
+left row 9	4386	left row 7	die 25 Februarii	1812-02-25	108	Alexius Hruszczak	Catholica	M	45	Ordinaria	Woloszcza parish register	
+left row 10	4386	left row 8	die 2 Martii	1812-03-02	106	Gregorius Lewiak	Catholica	M	70	Ordinaria	Woloszcza parish register	Original house 106, copy 100; surname clearer here.
+left row 11	4386	left row 9	die 2 Martii	1812-03-02	15	Catharina Haurylowa	Catholica	F	30	Ordinaria	Woloszcza parish register	
+left row 12	4386	left row 10	die 6ta Martii	1812-03-06	66	Eufemia Haurylowa	Catholica	F	45	Ordinaria	Woloszcza parish register	
+left row 13	4386	left row 11	die 16 Martii	1812-03-16	61	Anasthasia filia Cirili Pawluch	Catholica	F	2	Ordinaria	Woloszcza parish register	Original father Cirili, copy Basilii; preserve discrepancy.
+right row 1	4386	left row 12	die 20 Martii	1812-03-20	67	Krystyna uxor Antonii Sydoryk	Catholica	F	36	Ordinaria	Woloszcza parish register	
+right row 2	4386	left row 13	die 25 Martii	1812-03-25	102	Stefanus Fedeczak	Catholica	M	23	Ordinaria	Woloszcza parish register	Original age appears 23 rather than 25; surname variant.
+right row 3	4386	left row 14	die 25 Martii	1812-03-25		Daniel Hruszczak	Catholica	F	40	Ordinaria	Woloszcza parish register	Original female mark, copy male; preserve both.
+right row 4	4386	left row 15	die 29 Martii	1812-03-29	103	Catherina filia Theodori Kaspis	Catholica	F	2	Ordinaria	Woloszcza parish register	
+right row 5	4386	left row 16	30 Martii	1812-03-30	85	Eva filia Joannis Lazij	Catholica	F	1	Ordinaria	Woloszcza parish register	
+right row 6	4386	left row 17	10 Aprilis	1812-04-10	84	Cosfimus filius Eustachii Necypor	Catholica	M	1	Ordinaria	Woloszcza parish register	Given name qualified; copy Casimirus.
+right row 7	4386	left row 18	20 Aprilis	1812-04-20	114	Eustachius filius Marci Hrynyk	Catholica	M	1	Ordinaria	Woloszcza parish register	
+right row 8	4386	left row 19	26 Aprilij	1812-04-26		Eva filia Ana Hudyma	Catholica	F	4	Ordinaria	Woloszcza parish register	
+right row 9	4386	left row 20	Ditto	1812-04-26	20	Regina filia Mathaei Kobyka	Catholica	F	3	Ordinaria	Woloszcza parish register	
+right row 10	4386	left row 21	30 Aprilis	1812-04-30	65	Anna filia Jacobi Necypor	Catholica	F	2	Ordinaria	Woloszcza parish register	
+right row 11	4386	left row 22	die 10ma May	1812-05-10	17	Alexij Hruszczak	Catholica	M	4	Ordinaria	Woloszcza parish register	Original date 10 May; copy 12 May.
+right row 12	4386	left row 23	die 15 Junij	1812-06-15	26	Joannes filius Stephani Tanczyn	Catholica	M	1	Ordinaria	Woloszcza parish register	
