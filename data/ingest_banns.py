@@ -6,7 +6,7 @@ BASE=Path(__file__).parent
 REF='Voloshcha museum 2-20'
 URL='https://kamenyar.info/wp-content/uploads/2025/01/2-20-stysneno.pdf'
 SHA='4a0b7a5c900ec98ea749566fd7f3e33a21d9b3f00e6dc0968663b25e6ed04036'
-PAGES={8:("e66ca2e5237cef475dcb4da724587828398b6909fa81670f26d6137146873ee7",7),9:("973a033ecf5d06398572fb8472f7ee997fb291c6ec3ec904bde06e045b334722",8),10:("c77b5d80169892cbfeadf33706e53f39891f4eea08b7eba427a83dbeb418e3d2",8),5:("b6e60fbc54cdc4a024bf12c1323052949424da0698b7f01358c6928af7d24b57",6),6:("76d0629253e95595012217b841099d28a755774db3c149b84093312a5badc5ce",8),7:("521b8b549a7c8ff32a2fb01444f1869b138ee7a33a80b96ccc775bbf540a5c79",7),3:('375bd804ee5af94965c25186c29851b4a007ee41271d620c14c8a9c8e75a01c6',8),4:('0f531804f4195eaa19fb4cb4b933ebf43f5258c62c6d618c6d5752f0929f22ea',8)}
+PAGES={11:("845cfb7e51fa41a99ce42798a175f4e26a71d0395657e84df5579b55da9a1004",8),12:("b914b82e86d69ffbcd56ba121af92fe32cbac28eb33c080541030e13d2c6ebb8",8),13:("238a4b83e0fe78efb207193571fe19534392a4bfa685b9f09dd492d72a4bf330",10),8:("e66ca2e5237cef475dcb4da724587828398b6909fa81670f26d6137146873ee7",7),9:("973a033ecf5d06398572fb8472f7ee997fb291c6ec3ec904bde06e045b334722",8),10:("c77b5d80169892cbfeadf33706e53f39891f4eea08b7eba427a83dbeb418e3d2",8),5:("b6e60fbc54cdc4a024bf12c1323052949424da0698b7f01358c6928af7d24b57",6),6:("76d0629253e95595012217b841099d28a755774db3c149b84093312a5badc5ce",8),7:("521b8b549a7c8ff32a2fb01444f1869b138ee7a33a80b96ccc775bbf540a5c79",7),3:('375bd804ee5af94965c25186c29851b4a007ee41271d620c14c8a9c8e75a01c6',8),4:('0f531804f4195eaa19fb4cb4b933ebf43f5258c62c6d618c6d5752f0929f22ea',8)}
 def uid(key):return str(uuid.uuid5(uuid.NAMESPACE_URL,'voloshcha-museum-2-20:'+key))
 
 def source(c):
@@ -81,6 +81,12 @@ DATE_RECOVERY={
 # entries explicitly say a wedding was blessed on the stated day, with readable
 # names. Blank, cancelled, ambiguous, and severely damaged entries are excluded.
 REPORTED_WEDDINGS={
+ (11,'left row 4'):'1822-06-09',
+ (11,'right row 2'):'1822-06-09',
+ (11,'right row 3'):'1822-11-10',
+ (11,'right row 4'):'1822-11-25',
+ (12,'left row 2'):'1823-02-16',
+ (12,'left row 3'):'1823-02-23',
  (9,'right row 2'):'1821-03-04',
  (9,'right row 3'):'1821-02-25',
  (9,'right row 4'):'1821-02-25',
