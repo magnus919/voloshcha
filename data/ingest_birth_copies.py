@@ -7,6 +7,9 @@ URL='https://archium.tsdial.archives.gov.ua/file-viewer/138212'
 REF='TsDIAL 201/4a/953 — Voloshcha births 1808–1810 parallel register'
 TITLE='Woloszcza Greek Catholic parish parallel birth and baptism register'
 IMAGES={
+4536:("1011666","6b4ddc8741bd86665564deb8a39a65654b42cb8d0351d6955220df140d903b34",2),
+4537:("1011755","5ee707909d52501e2b04bc8dd46c443b67438f2a0fd0f641dca837460f6ebf7f",9),
+4538:("1011732","d0d7a4888cbe45947e3558a9c6af78f4ca0d2b1d3bb97ed2a4bc1f18fe6ca6e5",8),
 4512:("1011729","61ae10202e01db55e44a7cb7d6316d325ac6eb93b8cb142760336b7c78cfcb78",24),
 4529:("1011750","85d6d679ae12458a939c7ec62ea1f430cbd8c99eebd1a76d2cde96daadb8036c",13),
 4530:("1011739","1862413d2ca7719d58a46b0f2df0b35488674a5b3b6dc83f89d9e9f1a3e113f6",6),
@@ -128,6 +131,10 @@ def ingest(c,path,img):
         source_title='Copia Metrices Natorum pagi Woloszcza cum Maynicz ex Anno 1839'
         ref='TsDIAL 201/4a/954 — Voloshcha births 1839 parallel register'
         sid=uid('source:954:1839')
+    if 4536<=img<=4544:
+        source_title='Copia Libri Metrices Natorum Parochiae gr. cath. Woloszczynensis Ecclesiae ad S. Joannem Baptistam, 1840'
+        ref='TsDIAL 201/4a/954 — Voloshcha births 1840 parallel register'
+        sid=uid('source:954:1840')
     if img==4474:pg='4f705037-0382-5993-9dab-49ca53f76a40' # Seeded archival page UUID preserved.
     rs=list(csv.DictReader(path.open(),delimiter='\t'))
     assert len(rs)==expected and len({r['row'] for r in rs})==expected
@@ -241,6 +248,8 @@ if __name__=='__main__':
         c.execute("UPDATE page SET notes=? WHERE id=?",('Left covered by reverse of title slip; right first surviving five birth rows Jan30–Mar3. Earlier January original births not in visible copy.',uid('page:4526')))
         c.execute("UPDATE page SET notes=? WHERE id=?",('Eight left entries and five valid right entries (physical rows4–8); three crossed wrong-year rows at right top excluded, no extra events.',uid('page:4529')))
         c.execute("UPDATE page SET notes=? WHERE id=?",('Six final 1839 births, closing comparison signature dated May1840, right title of 1839 marriage extract.',uid('page:4530')))
+        c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(uid('page:4535'),uid('source:954:1840'),'Image 4535','https://archium.tsdial.archives.gov.ua/file-viewer/138213#file-1011735','9dcddfc8473c5f8ffd7ed241e487b53d2d5ef8c0642bba877276edfe693d39ce','non_record',0,'Title of 1840 parallel birth register; left blank.'))
+        c.execute("UPDATE page SET notes=? WHERE id=?",('Title repeated on left; two birth entries on right.',uid('page:4536')))
         c.execute("UPDATE source SET edition_kind='certified_copy',rights_note=? WHERE id=?",('Link only; closing comparison signature May1840 image4530. Omissions and comparative discrepancies preserved; original controls where available.',uid('source:954:1839')))
         assert not c.execute('PRAGMA foreign_key_check').fetchall()
         assert c.execute('PRAGMA integrity_check').fetchone()[0]=='ok'
