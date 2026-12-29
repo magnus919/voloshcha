@@ -255,10 +255,10 @@ assert(priest1803.timeline.some(e=>e.event_type==='death'&&e.role==='father'&&e.
 console.log('1803–1804 visible births, cross-register life-event identity, priest-linked records and distinct namesakes passed.');
 
 const museumBirthRows=d.records.filter(r=>r.archive_ref==='Voloshcha school museum 2-22');
-assert.equal(museumBirthRows.length,566);
+assert.equal(museumBirthRows.length,591);
 const museumBirthEvents=d.events.filter(e=>museumBirthRows.some(r=>r.id===e.source_record_id));
-assert.equal(museumBirthEvents.filter(e=>e.event_type==='birth').length,566);
-assert.equal(museumBirthEvents.filter(e=>e.event_type==='baptism'&&e.date_normalized===null&&e.date_precision==='unknown').length,561);
+assert.equal(museumBirthEvents.filter(e=>e.event_type==='birth').length,591);
+assert.equal(museumBirthEvents.filter(e=>e.event_type==='baptism'&&e.date_normalized===null&&e.date_precision==='unknown').length,586);
 const onufrii1807=ix.profile('c0879be2-883f-57ce-989d-2652dfebbba9');
 assert(onufrii1807.timeline.some(e=>e.event_type==='birth'&&e.date_normalized==='1807-07-11'));
 assert(onufrii1807.timeline.some(e=>e.event_type==='baptism'&&e.date_normalized===null));
@@ -502,3 +502,19 @@ assert.equal(cirilConflict.length,2);
 for(const role of ['father','mother']) assert.equal(new Set(cirilConflict.flatMap(e=>ix.roleRows.get(e.id).filter(o=>o.role===role).map(o=>o.person_id))).size,1);
 assert.equal(new Set(cirilConflict.flatMap(e=>ix.roleRows.get(e.id).filter(o=>o.role==='child').map(o=>o.person_id))).size,2);
 console.log('Explicit Fedenko/Pinczak alias corroborates earlier household; conflicting April 1819 entries preserve both observations.');
+
+const greg1819=museumBirthEvents.find(e=>e.event_type==='birth'&&e.date_normalized==='1819-10-10'&&e.house_number_original==='104');
+const gregFather=ix.roleRows.get(greg1819.id).find(o=>o.role==='father').person_id;
+assert.equal(gregFather,ix.roleRows.get(simeon1817.id).find(o=>o.role==='father').person_id);
+assert.notEqual(gregFather,udiakElder.id);
+assert(ix.profile(ix.roleRows.get(greg1819.id).find(o=>o.role==='child').person_id).timeline.some(e=>e.event_type==='death'&&e.date_normalized==='1820-01-17'));
+assert(ix.profile(gregFather).timeline.some(e=>e.event_type==='death'&&e.date_normalized==='1820-01-17'&&e.role==='father'));
+const maria1819=museumBirthEvents.find(e=>e.event_type==='birth'&&e.date_normalized==='1819-10-26'&&e.house_number_original==='33');
+for(const role of ['father','mother']) assert.equal(ix.roleRows.get(maria1819.id).find(o=>o.role===role).person_id,ix.roleRows.get(eva1818.id).find(o=>o.role===role).person_id);
+const christmas1819=museumBirthEvents.filter(e=>e.event_type==='birth'&&e.date_normalized==='1819-12-25'&&e.house_number_original==='62');
+assert.equal(christmas1819.length,2);
+for(const role of ['child','father','mother']) assert.equal(new Set(christmas1819.flatMap(e=>ix.roleRows.get(e.id).filter(o=>o.role===role).map(o=>o.person_id))).size,role==='child'?2:1);
+const bokata1820=museumBirthEvents.filter(e=>e.event_type==='birth'&&['1820-01-07','1820-01-21'].includes(e.date_normalized)&&['24','21'].includes(e.house_number_original));
+assert.equal(bokata1820.length,2);
+assert.notEqual(ix.roleRows.get(bokata1820[0].id).find(o=>o.role==='father').person_id,ix.roleRows.get(bokata1820[1].id).find(o=>o.role==='father').person_id);
+console.log('Gregorius birth/death resolves previously ambiguous father, Christmas siblings and distinct Bokata households verified.');
