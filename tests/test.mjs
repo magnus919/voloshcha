@@ -716,8 +716,8 @@ const petrusFedorBrother=volume3events.find(e=>e.event_type==='birth'&&e.date_no
 for(const role of ['father','mother'])assert.equal(ix.roleRows.get(petrusFedorBrother.id).find(o=>o.role===role).person_id,ix.roleRows.get(fedor.id).find(o=>o.role===role).person_id);
 const petrusBaptism=volume3events.find(e=>e.event_type==='baptism'&&e.source_record_id===petrusFedorBrother.source_record_id);
 assert.equal(ix.roleRows.get(petrusBaptism.id).find(o=>o.role==='godfather').person_id,ix.roleRows.get(kozmaBaptism.id).find(o=>o.role==='godfather').person_id);
-const explicitMidwives=d.relationships.filter(r=>r.predicate==='midwife_of');
-const contextualMidwives=d.relationships.filter(r=>r.predicate==='possible_midwife_of');
+const explicitMidwives=d.relationships.filter(r=>r.predicate==='midwife_of'&&!ix.records.get(r.record_id).archive_ref.startsWith('TsDIAL 201/4a/955'));
+const contextualMidwives=d.relationships.filter(r=>r.predicate==='possible_midwife_of'&&!ix.records.get(r.record_id).archive_ref.startsWith('TsDIAL 201/4a/955'));
 assert.equal(explicitMidwives.length,667);assert(explicitMidwives.every(r=>r.status==='observed'));
 assert.equal(contextualMidwives.length,110);assert(contextualMidwives.every(r=>r.status==='hypothesis'));
 assert.equal(new Set([...explicitMidwives,...contextualMidwives].map(r=>r.subject_person_id)).size,30);
@@ -2412,3 +2412,18 @@ const matsei134=row134('PDF page 74','left row 1');
 assert(role96(matsei134,'groom_mother').person_id.startsWith('0e17128a'));
 assert(!matsei134.participants?.some(p=>p.role==='groom_father'));
 console.log('1860–1861 banns: Fedor and Maria repeated announcements, soldier brothers and shared father, Kopach household and mother-only parent verified.');
+
+// First full 1843 copy page: six distinct births, separate baptism events, exact provenance.
+const copy955Rows=d.records.filter(r=>r.archive_ref==='TsDIAL 201/4a/955 — Voloshcha births 1843–1851'&&r.page_locator==='Image 4587');
+assert.equal(copy955Rows.length,6);
+const copy955Births=d.events.filter(e=>e.event_type==='birth'&&copy955Rows.some(r=>r.id===e.source_record_id));
+assert.equal(copy955Births.length,6);
+assert.equal(d.events.filter(e=>e.event_type==='baptism'&&copy955Rows.some(r=>r.id===e.source_record_id)).length,6);
+assert(copy955Rows.every(r=>r.citation==='https://archium.tsdial.archives.gov.ua/file-viewer/138214#file-1007318'));
+const borys955=copy955Births.find(e=>e.house_number_original==='31');
+assert(!ix.roleRows.get(borys955.id).some(o=>o.role==='father'));
+const oldMariaLew=d.events.find(e=>e.event_type==='birth'&&e.date_normalized==='1839-03-24'&&e.house_number_original==='31');
+assert.equal(ix.roleRows.get(borys955.id).find(o=>o.role==='mother').person_id,ix.roleRows.get(oldMariaLew.id).find(o=>o.role==='mother').person_id);
+const basilii955=copy955Births.filter(e=>['60','164'].includes(e.house_number_original));
+assert.equal(new Set(basilii955.map(e=>ix.roleRows.get(e.id).find(o=>o.role==='child').person_id)).size,2);
+console.log('1843 archival copy: all six rows, separate dates, parent-only identity joins, illegitimate child has no fabricated father.');
