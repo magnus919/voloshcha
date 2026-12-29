@@ -272,8 +272,8 @@ assert(!onufriiBlock.includes('1 BAPM\n2 DATE'));
 assert(museumBirthEvents.filter(e=>e.event_type==='baptism').every(e=>!e.house_number_original));
 console.log('Museum births with undated baptisms: complete source roles and no fabricated date or house in GEDCOM.');
 
-assert.equal(birthParallelRows.length,305);
-assert.equal(new Set(d.record_equivalence.filter(x=>birthParallelRows.some(r=>r.id===x.comparison_record_id)).map(x=>x.original_record_id)).size,304);
+assert.equal(birthParallelRows.length,336);
+assert.equal(new Set(d.record_equivalence.filter(x=>birthParallelRows.some(r=>r.id===x.comparison_record_id)).map(x=>x.original_record_id)).size,335);
 const eufimia1808=ix.profile('71645e22-565c-5312-ab21-9d7fc72533cd');
 assert(eufimia1808.timeline.some(e=>e.event_type==='birth'&&e.date_normalized==='1808-08-07'&&e.record.comparison_record_ids.length===1));
 assert(eufimia1808.timeline.some(e=>e.event_type==='death'&&e.date_normalized==='1809-02-11'));
@@ -557,10 +557,10 @@ assert.notEqual(ix.roleRows.get(dudycz1814.id).find(o=>o.role==='mother').person
 console.log('Complete 52-page museum volume, 20 new cross-linked baptisms, Parij alias, 1821 twins, distinct mother surnames and elder Udiak verified.');
 
 const volume3rows=d.records.filter(r=>r.archive_ref==='Voloshcha school museum 2-23');
-assert.equal(volume3rows.length,227);
+assert.equal(volume3rows.length,265);
 const volume3events=d.events.filter(e=>volume3rows.some(r=>r.id===e.source_record_id));
-assert.equal(volume3events.length,454);
-assert.equal(volume3events.filter(e=>!e.date_normalized).length,1);
+assert.equal(volume3events.length,530);
+assert(volume3events.every(e=>e.date_normalized));
 const agripina=volume3events.find(e=>e.event_type==='birth'&&e.date_normalized==='1821-06-15'&&e.house_number_original==='104');
 assert.equal(ix.roleRows.get(agripina.id).find(o=>o.role==='father').person_id,'4540866d-44a4-530b-85b5-9c4e1a66caf5');
 assert.notEqual(ix.roleRows.get(agripina.id).find(o=>o.role==='father').person_id,udiakElder.id);
@@ -577,7 +577,7 @@ for(const [days,house] of [[['1821-06-07','1821-06-16'],'73'],[['1821-08-01','18
  for(const role of ['father','mother']) assert.equal(new Set(b.flatMap(e=>ix.roleRows.get(e.id).filter(o=>o.role===role).map(o=>o.person_id))).size,1);
  assert.equal(new Set(b.flatMap(e=>ix.roleRows.get(e.id).filter(o=>o.role==='child').map(o=>o.person_id))).size,2);
 }
-assert.equal(volume3rows.filter(r=>ix.records.get(r.id).comparison_record_ids.length===1).length,221);
+assert.equal(volume3rows.filter(r=>ix.records.get(r.id).comparison_record_ids.length===1).length,252);
 console.log('Volume III, distinct dates, twin identities, uncertain repeated entries and young Udiak groom verified.');
 
 const kozma=volume3events.find(e=>e.event_type==='birth'&&e.date_normalized==='1821-11-11'&&e.house_number_original==='65');
@@ -662,5 +662,15 @@ assert.equal(ix.roleRows.get(youngCyrillus.id).find(o=>o.role==='father').person
 assert.equal(ix.roleRows.get(youngCyrillus.id).find(o=>o.role==='mother').person_id,ix.roleRows.get(agripina.id).find(o=>o.role==='mother').person_id);
 const aliasCopy=birthParallelRows.find(r=>r.page_locator==='Image 4409'&&r.row_locator==='left row 1');
 assert(aliasCopy.exact_transcription.includes('vel Kowalik'));
-assert.equal(ix.records.get(youngCyrillus.source_record_id).comparison_record_ids.length,0);
-console.log('Czayka siblings, younger Udiak family, explicit Kowalik alias in parallel record, and uncorroborated baptism date preserved.');
+assert.equal(ix.records.get(youngCyrillus.source_record_id).comparison_record_ids.length,1);
+assert.equal(volume3events.find(e=>e.event_type==='baptism'&&e.source_record_id===youngCyrillus.source_record_id).date_normalized,'1825-06-13');
+console.log('Czayka siblings, younger Udiak family, explicit Kowalik alias in parallel record, and baptism recovered from parallel register.');
+
+const sameDaySeb=volume3events.filter(e=>e.event_type==='birth'&&e.date_normalized==='1825-12-30');
+assert.equal(sameDaySeb.length,2);
+for(const role of ['child','father','mother'])assert.equal(new Set(sameDaySeb.flatMap(e=>ix.roleRows.get(e.id).filter(o=>o.role===role).map(o=>o.person_id))).size,2);
+const julianna=volume3events.find(e=>e.event_type==='birth'&&e.date_normalized==='1826-01-01'&&e.house_number_original==='73');
+assert.equal(volume3events.find(e=>e.event_type==='baptism'&&e.source_record_id===julianna.source_record_id).date_normalized,'1826-01-03');
+const julCopy=birthParallelRows.find(r=>r.page_locator==='Image 4412'&&r.row_locator==='right row 5');
+assert(julCopy.exact_transcription.includes('baptism_literal: 1'));
+console.log('Same-day Sebastianus namesakes remain distinct; January baptism conflict preserved; copy recovers missing June baptism.');
