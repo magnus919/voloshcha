@@ -7,6 +7,7 @@ from collections import defaultdict
 from data.ingest_births import S as SURNAME_VARIANTS
 BASE=Path(__file__).parent
 DB=BASE/'data/voloshcha.sqlite'
+from restore import restore
 OUT=BASE/'dist'
 def resolve_identity_targets(people):
  """Map every UUID to its terminal active identity, failing closed on invalid graphs."""
@@ -30,6 +31,7 @@ def resolve_identity_targets(people):
  for pid in byid: resolve(pid)
  return resolved
 def main():
+ restore(DB)
  c=sqlite3.connect(f"file:{DB}?mode=ro",uri=True); c.row_factory=sqlite3.Row
  assert c.execute("PRAGMA integrity_check").fetchone()[0]=='ok'
  assert not c.execute("PRAGMA foreign_key_check").fetchall()

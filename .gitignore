@@ -3,3 +3,8 @@ __pycache__/
 *.sqlite-wal
 *.sqlite-shm
 .DS_Store
+
+# Generated from tracked SQL parts
+/data/voloshcha.sqlite
+/data/.restore-*.sqlite
+/data/.sql-*/

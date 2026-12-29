@@ -1,0 +1,2 @@
+CREATE TABLE schema_version(version INTEGER PRIMARY KEY, applied_at TEXT NOT NULL);
+INSERT INTO "schema_version" VALUES(1,'2026-12-28T17:47:30.877193+00:00');
