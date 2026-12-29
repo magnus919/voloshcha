@@ -26,6 +26,10 @@ IMAGES={
 MUSEUM_REF='Voloshcha museum 2-19'
 MUSEUM_URL='https://kamenyar.info/wp-content/uploads/2025/01/pdf24_2-19-stysneno.pdf'
 MUSEUM_PAGES={
+ 25:('4fa4cddcee00acd26e357dac420a616ff36278c0d04d1f8e2566d8dd140d35f9',8),
+ 26:('bdd4f262c82ade078f87ff4c45f2e3f4a51ef440cf1d742159b3452fdf233e02',7),
+ 27:('561d9b72ac43017065fa084e6979f0e95f50d6973c759b7efb3fb199a7c71ce6',8),
+
  21:('04ac1570da4f59b7048eb26c68e111c5755678c7c858907b310df4cc6630e486',6),
  22:('1ef08593a39e7df436075e47d6f6b8f6237609c328bcb81d46fb29dd3a410e00',5),
  23:('57191a91538ef96e96a02b7c167f70f868e3744826db8f62615d408ff6a8729c',4),
@@ -147,6 +151,10 @@ def ingest(c,path,img,museum=False):
     raw=prior_raw;previous=add(role+'_prior_spouse',role+'-prior-spouse',raw,None,surname_token(raw),'Explicitly named former spouse in widow/widower phrase; presence not asserted.')
     rel(previous,'former_spouse_of',spouses[role],'Named prior spouse of widow/widower; not a parent or participant in this wedding.')
   rel(spouses['groom'],'spouse_of',spouses['bride'])
+  if footer:=r.get('marriage_officiant_footer'):
+   # Footer pertains to the side of the register; not an individual signature or witness.
+   add('marriage_officiant_reference','marriage-officiant-footer',footer.replace('Copulavit ','',1),'','Podluski','Named in the register-side marriage officiant footer; no individual signature, residence or parental role asserted.')
+
   for i in (1,2):
    raw=r[f'witness_{i}'];w=add('witness',f'witness-{i}',raw,None,surname_token(raw))
    # Witness is linked to event by role, not presumed kinship.
