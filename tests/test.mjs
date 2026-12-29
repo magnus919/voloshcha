@@ -255,10 +255,10 @@ assert(priest1803.timeline.some(e=>e.event_type==='death'&&e.role==='father'&&e.
 console.log('1803–1804 visible births, cross-register life-event identity, priest-linked records and distinct namesakes passed.');
 
 const museumBirthRows=d.records.filter(r=>r.archive_ref==='Voloshcha school museum 2-22');
-assert.equal(museumBirthRows.length,538);
+assert.equal(museumBirthRows.length,566);
 const museumBirthEvents=d.events.filter(e=>museumBirthRows.some(r=>r.id===e.source_record_id));
-assert.equal(museumBirthEvents.filter(e=>e.event_type==='birth').length,538);
-assert.equal(museumBirthEvents.filter(e=>e.event_type==='baptism'&&e.date_normalized===null&&e.date_precision==='unknown').length,533);
+assert.equal(museumBirthEvents.filter(e=>e.event_type==='birth').length,566);
+assert.equal(museumBirthEvents.filter(e=>e.event_type==='baptism'&&e.date_normalized===null&&e.date_precision==='unknown').length,561);
 const onufrii1807=ix.profile('c0879be2-883f-57ce-989d-2652dfebbba9');
 assert(onufrii1807.timeline.some(e=>e.event_type==='birth'&&e.date_normalized==='1807-07-11'));
 assert(onufrii1807.timeline.some(e=>e.event_type==='baptism'&&e.date_normalized===null));
@@ -489,3 +489,16 @@ for(const role of ['child','father','mother']) assert.equal(new Set(terszakTwins
 const terszakTwinsBaptism=museumBirthEvents.filter(e=>e.event_type==='baptism'&&terszakTwins.some(b=>b.source_record_id===e.source_record_id));
 for(const role of ['godfather','godmother']) assert.equal(new Set(terszakTwinsBaptism.flatMap(e=>ix.roleRows.get(e.id).filter(o=>o.role===role).map(o=>o.person_id))).size,2);
 console.log('Pinczak sibling identity and same-name children, Terszak twins with distinct godparents verified.');
+
+const fedenkoAlias=d.observations.find(o=>o.role==='father'&&o.name_as_written==='Antonius Fedenko vel Pinczak');
+assert(fedenkoAlias);
+assert(ix.profile(fedenkoAlias.person_id).names.some(n=>n.name==='Antonius Pinczak'&&n.kind==='other_alias'));
+for(const day of ['1813-05-01','1816-10-01','1819-09-20']) {
+ const b=museumBirthEvents.find(e=>e.event_type==='birth'&&e.date_normalized===day&&e.house_number_original==='102');
+ assert.equal(ix.roleRows.get(b.id).find(o=>o.role==='father').person_id,fedenkoAlias.person_id);
+}
+const cirilConflict=museumBirthEvents.filter(e=>e.event_type==='birth'&&['1819-04-10','1819-04-20'].includes(e.date_normalized)&&e.house_number_original==='146');
+assert.equal(cirilConflict.length,2);
+for(const role of ['father','mother']) assert.equal(new Set(cirilConflict.flatMap(e=>ix.roleRows.get(e.id).filter(o=>o.role===role).map(o=>o.person_id))).size,1);
+assert.equal(new Set(cirilConflict.flatMap(e=>ix.roleRows.get(e.id).filter(o=>o.role==='child').map(o=>o.person_id))).size,2);
+console.log('Explicit Fedenko/Pinczak alias corroborates earlier household; conflicting April 1819 entries preserve both observations.');
