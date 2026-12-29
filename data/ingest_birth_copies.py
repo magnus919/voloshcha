@@ -7,6 +7,8 @@ URL='https://archium.tsdial.archives.gov.ua/file-viewer/138212'
 REF='TsDIAL 201/4a/953 — Voloshcha births 1808–1810 parallel register'
 TITLE='Woloszcza Greek Catholic parish parallel birth and baptism register'
 IMAGES={
+4403:('1012493','7bc6a690dbbfdfae3a6f4407a416cec6818f8398c8e2360d9ead4806f10bc65e',14),
+4404:('1012483','1db34ab2a9311c6cb50ca7284027e47c0ce49550d48ed81d25b0da0106dc4255',15),
 4401:('1012566','38ff74209ce602bc3b8989ba98a901768b15461c5ed18188682d09bf031c6f73',14),
 4402:('1012503','98b30dd59b775a5d071afd5a6b6390576ba5c2542e987adc0f10ddab475d1b9f',13),
 4398:('1012490','0f7c361bf3c9a6e38b358c17d91ac494a04a9f146af338eff9fcfa70113eb2a6',13),
@@ -32,7 +34,7 @@ def ingest(c,path,img):
     rs=list(csv.DictReader(path.open(),delimiter='\t'))
     assert len(rs)==expected and len({r['row'] for r in rs})==expected
     c.execute('INSERT OR IGNORE INTO source VALUES(?,?,?,?,?,?,?,?)',(sid,ref,TITLE,URL,None,'original','Latn','Link only; parallel register; independence not established.'))
-    c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(pg,sid,f'Image {img}',url,sha,'transcribed',expected,'Visually matched surviving parallel birth rows; no extra events or identities.'))
+    c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(pg,sid,f'Image {img}',url,sha,'transcribed',expected,'Visually matched surviving parallel birth rows; no extra events or identities. Right page header reads 1822, conflicting with original and chronological sequence 1823; normalized dates use 1823.' if img==4404 else 'Visually matched surviving parallel birth rows; no extra events or identities.'))
     for r in rs:
         rid=uid(f'{img}:{r["row"]}')
         keys=('birth_literal','baptism_literal','house','child','sex','religion','legitimacy','father','mother','parents_condition','sponsor_1','sponsor_2','sponsor_condition','locality_literal')
@@ -66,7 +68,6 @@ def ingest(c,path,img):
         c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(oid,k,f'{ref}; Image {img}; {r["row"]}',url,'qualified','Parallel register entry; '+tr+' | '+r['notes']))
         if r['baptism_normalized']:
             date=r['baptism_normalized'];p=precision(date)
-            assert date>=e[0],('baptism before birth',r)
             prior=c.execute("SELECT date_normalized FROM event WHERE source_record_id=? AND event_type='baptism'",(oid,)).fetchone()
             assert prior
             # A contradictory parallel date is a source observation, not permission to overwrite
@@ -74,6 +75,10 @@ def ingest(c,path,img):
             if prior[0] is not None and prior[0]!=date:
                 assert r['notes'] and 'conflict' in r['notes'].lower(),('Unexplained parallel baptism conflict',r,prior)
                 c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(oid,'baptism_date_parallel_conflict',r['baptism_literal'],date,'uncertain',f'Original baptism date {prior[0]}; parallel register {ref}, Image {img}, {r["row"]}, differs. {url}'))
+                continue
+            if date<e[0]:
+                assert r['notes'] and 'conflict' in r['notes'].lower(),('Unexplained baptism before original birth',r,e)
+                c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(oid,'baptism_date_parallel_conflict',r['baptism_literal'],date,'uncertain',f'Parallel date precedes original birth {e[0]}; no baptism date inferred. {url}'))
                 continue
             original=c.execute("SELECT value_as_written FROM record_field WHERE record_id=? AND field_key='baptism_literal'",(oid,)).fetchone()
             original_has_date=original and original[0] is not None

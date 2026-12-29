@@ -173,6 +173,7 @@ sur('Кульчицький','Kulchytskyi','Kulczycki','Kulczycka')
 given('Франциск','Frantsysk','M','Franciscus')
 given('Франциска','Frantsyska','F','Francisca')
 given('Лонгин','Lonhyn','M','Longin','Lagin')
+given('Адам','Adam','M','Adamus','Adam')
 def norm_g(token):return G.get(token.casefold().rstrip(':,.;'))
 def norm_s(token):
  token=token.strip('.,:;')
@@ -284,6 +285,8 @@ MUSEUM23_URL='https://kamenyar.info/wp-content/uploads/2025/01/2-23-stysneno.pdf
 MUSEUM23_REF='Voloshcha school museum 2-23'
 MUSEUM23_TITLE='Liber natorum, Tom III, Voloshcha Greek Catholic parish, 1821–1834'
 MUSEUM23_PAGES={
+12:('12','dc744e346c2f6167d39edf00ab599bfa4a7cf488e09633751370da5987957470',14),
+13:('13','8a498cafd6c5a7ab0633107c1f60777aee6eb8346aec2e942c55577c21659a42',14),
 10:('10','2be0df4dda95d84d6eda91a23aefdeeca6b873c3d6a66bcb2ff604e725a1aaa6',11),
 11:('11','32f09049cbd945155b4e07867e07466ff338c896d36ed218a75538e5e744c345',13),
 8:('8','1b339efa16465cd28dd1a37d2fd2a2c3a85b88ff00bca642b5d3abdbf33f0d58',12),
