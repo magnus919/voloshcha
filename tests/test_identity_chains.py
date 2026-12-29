@@ -72,4 +72,12 @@ class Chains(unittest.TestCase):
             for pid in ('34693053-e6c4-5e04-86b8-d84065135761','c7d148d1-57cf-559b-9f10-9f6e69df11dc','6ad6a3a4-d7ea-5f84-b7eb-5e55dbb65615','c2cb7a28-b765-56fa-917a-076fa9801e8a'):
                 self.assertEqual(c.execute("select count(distinct e.event_type) from observation o join event_participation ep on o.id=ep.observation_id join event e on e.id=ep.event_id where o.person_id=? and e.event_type in ('birth','death')",(pid,)).fetchone()[0],2)
             self.assertEqual(c.execute("select count(distinct e.id) from observation o join event_participation ep on o.id=ep.observation_id join event e on e.id=ep.event_id where o.person_id='3f081ead-7777-5972-9f65-9891e797f9dc' and o.role='father' and e.event_type='death'").fetchone()[0],5)
+    def test_1813_1815_deaths_and_aliases(self):
+        with sqlite3.connect(ROOT/'data/voloshcha.sqlite') as c:
+            self.assertEqual(c.execute("select count(*) from record r join page p on p.id=r.page_id join source s on s.id=p.source_id where s.archive_ref='TsDIAL 201/4a/953 — Voloshcha deaths 1811–1820' and p.locator='Image 4387'").fetchone()[0],49)
+            for pid,types in [('502ba003-146c-5601-acda-be882bb13742',('birth','death')),('cd44ac73-5da6-5305-a425-0742b095a4a4',('birth','death')),('4540866d-44a4-530b-85b5-9c4e1a66caf5',('birth','marriage'))]:
+                self.assertEqual(c.execute("select count(distinct e.event_type) from observation o join event_participation ep on o.id=ep.observation_id join event e on e.id=ep.event_id where o.person_id=? and e.event_type in (?,?)",(pid,*types)).fetchone()[0],2)
+            self.assertEqual(c.execute("select count(distinct e.id) from observation o join event_participation ep on o.id=ep.observation_id join event e on e.id=ep.event_id where o.person_id='35f273a0-1c5b-5794-9be2-149539eeb112' and o.role='groom' and e.event_type='marriage'").fetchone()[0],2)
+            self.assertEqual(c.execute("select count(*) from name_form where kind='other_alias' and name in ('Petro Dydycz','Anna Paryjka')").fetchone()[0],2)
+            self.assertEqual(c.execute("select date_precision from event e join record r on r.id=e.source_record_id join page p on p.id=r.page_id where p.locator='Image 4387' and r.row_locator='left row 1'").fetchone()[0],'month')
 if __name__=='__main__':unittest.main()

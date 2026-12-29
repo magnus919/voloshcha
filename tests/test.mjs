@@ -347,7 +347,9 @@ const kuzmaG=ix.profile('35f273a0-1c5b-5794-9be2-149539eeb112');
 assert(kuzmaG.timeline.some(e=>e.event_type==='marriage'&&e.date_normalized==='1797-11-11'));
 assert(kuzmaG.timeline.some(e=>e.event_type==='birth'&&e.date_normalized==='1810-01-31'));
 assert(kuzmaG.timeline.some(e=>e.event_type==='death'&&e.date_normalized==='1804-02-21'&&e.role==='father'));
-assert.notEqual(kuzmaG.id,ix.profile('83bdc3dc-f16d-5ceb-8c51-f8a7b4f9e30c').id);
+assert.equal(kuzmaG.id,ix.profile('83bdc3dc-f16d-5ceb-8c51-f8a7b4f9e30c').id);
+assert(kuzmaG.timeline.some(e=>e.event_type==='death'&&e.date_normalized==='1815-02-04'&&e.role==='spouse'));
+assert(kuzmaG.timeline.some(e=>e.event_type==='marriage'&&e.date_normalized==='1815-06-04'));
 console.log('Three-register father/daughter life history, distinct same-name deaths, and 1797 marriage/1810 births verified.');
 
 const wedding1818=d.events.find(e=>e.event_type==='marriage'&&e.date_normalized==='1818-01-25'&&e.house_number_original==='24');

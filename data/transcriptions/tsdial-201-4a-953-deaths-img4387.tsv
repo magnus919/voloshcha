@@ -1,0 +1,50 @@
+image	row	date_literal	date_normalized	house	name_phrase	deceased	deceased_surname	related_role	related_name	religion	sex	age	cause	locality_literal	notes
+4387	left row 1	29 Febr.	1813-02	85	Joannes Pinczak	Joannes Pinczak				Catholica	M	29	Ordinaria	Woloszcza parish (continued series)	Written February 29 in a non-leap year; exact day invalid and normalized only to month.
+4387	left row 2	4 Maj	1813-05-04	120	Maria Bilinska	Maria Bilinska				Catholica	F	55	dito	Woloszcza parish (continued series)	
+4387	left row 3	30 Maj	1813-05-30	17	Pelagia filia Joannis Stebelski	Pelagia		father	Joannis Stebelski	Catholica	F	13	dito	Woloszcza parish (continued series)	
+4387	left row 4	13 Juny	1813-06-13	12	Joannes Stebelski	Joannes Stebelski				Catholica	M	60	dito	Woloszcza parish (continued series)	
+4387	left row 5	1 August.	1813-08-01	98	Maximilian Krowicki [?]	Maximilian Krowicki [?]				Catholica	M	1	dito	Woloszcza parish (continued series)	Surname qualified.
+4387	left row 6	15 9bris	1813-11-15	66	Elias filius Simeonis Waykow	Elias		father	Simeonis Waykow	Catholica	M	1	in igne combustus	Woloszcza parish (continued series)	
+4387	left row 7	29 dito	1813-11-29	62	Eva filia Basilii Fedak	Eva		father	Basilii Fedak	Catholica	F	10	Ordinaria	Woloszcza parish (continued series)	
+4387	left row 8	3 Decembr.	1813-12-03	19	Nicolaus Udiak	Nicolaus Udiak				Catholica	M	50	dito	Woloszcza parish (continued series)	
+4387	left row 9	18 Xbris	1813-12-18		Maria filia Stephani Udiak	Maria		father	Stephani Udiak	Catholica	F	3	dito	Woloszcza parish (continued series)	House blank.
+4387	left row 10	22 Xbris	1813-12-22	86	Anna filia Gregorii Sydorowicz [?]	Anna		father	Gregorii Sydorowicz [?]	Catholica	F	5	dito	Woloszcza parish (continued series)	Surname qualified.
+4387	left row 11	24 dito	1813-12-24	29	Stephanus Mikitiak miles	Stephanus Mikitiak				Catholica	M	50	dito	Woloszcza parish (continued series)	Occupation/status miles (soldier).
+4387	left row 12	23 Januar 814	1814-01-23	111	Anna Halak	Anna Halak				Catholica	F	60	dito	Woloszcza parish (continued series)	
+4387	left row 13	22 Febr.	1814-02-22	15	Gregorius Hudyma	Gregorius Hudyma				Catholica	M	50	dito	Woloszcza parish (continued series)	
+4387	left row 14	1 Martii	1814-03-01	85	Nicolaus filius Nicolai Pinczak	Nicolaus		father	Nicolai Pinczak	Catholica	M	2	dito	Woloszcza parish (continued series)	
+4387	left row 15	2 Mart.	1814-03-02	144	Praxeda uxor Simeonis Udiak	Praxeda		spouse	Simeonis Udiak	Catholica	F	50	dito	Woloszcza parish (continued series)	
+4387	left row 16	6 Mart.	1814-03-06	6	Theodozya Lewowa [Maria Pinczak written beneath]	Theodozya Lewowa				Catholica	F	55	dito	Woloszcza parish (continued series)	Additional Maria Pinczak written below, possibly correction; no identity asserted for that name.
+4387	left row 17	18 April	1814-04-18	20	Alexander Kramucki [?]	Alexander Kramucki [?]				Catholica	M	75	dito	Woloszcza parish (continued series)	Surname qualified.
+4387	left row 18	24 May	1814-05-24	2	Joannes Terlecki	Joannes Terlecki				Catholica	M	60	dito	Woloszcza parish (continued series)	
+4387	left row 19	1 Juny	1814-06-01	151	Martha Gwozdziak	Martha Gwozdziak				Catholica	F	15	dito	Woloszcza parish (continued series)	
+4387	left row 20	10 Juny	1814-06-10	87	Marko Badniak	Marko Badniak				Catholica	M	5	dito	Woloszcza parish (continued series)	
+4387	left row 21	2 July	1814-07-02	112	Nacha Dudycz	Nacha Dudycz				Catholica	F	33	dito	Woloszcza parish (continued series)	
+4387	left row 22	18 July	1814-07-18	20	Matrona Kobyk	Matrona Kobyk				Catholica	F	1 1/2	Suffocata	Woloszcza parish (continued series)	
+4387	left row 23	13 Septembr.	1814-09-13	165	Leontius Pawluch	Leontius Pawluch				Catholica	M	9	dito	Woloszcza parish (continued series)	
+4387	left row 24	15 7bris	1814-09-15	142	Parascha Sydoryk	Parascha Sydoryk				Catholica	F	1	dito	Woloszcza parish (continued series)	Male mark struck, female marked. Marginal note under right page: die 15 Septembris No 142. Parascha Sydoryk unum annum, ordinaria, [remainder qualified] ... omisso hic correcta. Same entry, not another death; cause noted Ordinaria.
+4387	right row 1	13 Septembr	1814-09-13	72	Andreas Pawluch	Andreas Pawluch				Catholica	M	1	Ordinaria	Woloszcza parish (continued series)	Recorded in this order after local date sequence on previous page.
+4387	right row 2	20 8bris	1814-10-20	92	Anna Wrublewska	Anna Wrublewska				Catholica	F	33	Ordinaria	Woloszcza parish (continued series)	
+4387	right row 3	20 9bris	1814-11-20	71	Nacha Necypor	Nacha Necypor				Catholica	F	60	Ordinaria	Woloszcza parish (continued series)	
+4387	right row 4	24 9bris	1814-11-24	55	Tania Terlecka	Tania Terlecka				Catholica	F	3	dito	Woloszcza parish (continued series)	
+4387	right row 5	25 9bris	1814-11-25	33	Nacha Mecyszyn [?]	Nacha Mecyszyn [?]				Catholica	F	66	dito	Woloszcza parish (continued series)	Surname qualified.
+4387	right row 6	die 2 Decembr.	1814-12-02	72	Athanazy Necypor	Athanazy Necypor				Catholica	M	1/2	dito	Woloszcza parish (continued series)	
+4387	right row 7	11 Decembr.	1814-12-11	143	Ahafia Czayka	Ahafia Czayka				Catholica	F	15	dito	Woloszcza parish (continued series)	
+4387	right row 8	3 Januar 815	1815-01-03	115	Marya Macirpowa [?]	Marya Macirpowa [?]				Catholica	F	70	dito	Woloszcza parish (continued series)	Surname qualified.
+4387	right row 9	9 Januar.	1815-01-09	8	Xenia Matyk	Xenia Matyk				Catholica	F	27	dito	Woloszcza parish (continued series)	
+4387	right row 10	30 dito	1815-01-30	37	Zofia Paszczukowa	Zofia Paszczukowa				Catholica	F	40	dito	Woloszcza parish (continued series)	
+4387	right row 11	die 4 Febr.	1815-02-04	23	Maria uxor Cosmiani Gwozdziak	Maria		spouse	Cosmiani Gwozdziak	Catholica	F	36	dito	Woloszcza parish (continued series)	
+4387	right row 12	die 5 Febr.	1815-02-05	120	Joannes Bilinski	Joannes Bilinski				Catholica	M	60	dito	Woloszcza parish (continued series)	
+4387	right row 13	die 14 Febr.	1815-02-14	27	Theodorus Mekityak	Theodorus Mekityak				Catholica	M	55	dito	Woloszcza parish (continued series)	
+4387	right row 14	die 16 Febr.	1815-02-16	95	Maria uxor Joannis Wrubel	Maria		spouse	Joannis Wrubel	Catholica	F	50	dito	Woloszcza parish (continued series)	
+4387	right row 15	die 25 Febr.	1815-02-25	76	Maria Lanowa	Maria Lanowa				Catholica	F	70	dito	Woloszcza parish (continued series)	
+4387	right row 16	die 1 Mart.	1815-03-01	9	Joannes Kalamon juvenis	Joannes Kalamon				Catholica	M	16	dito	Woloszcza parish (continued series)	Status juvenis.
+4387	right row 17	die 16 April	1815-04-16	20	Borys filius spurius Hruski [?]	Borys		related	Hruski [?]	Catholica	M	2	dito	Woloszcza parish (continued series)	Illegitimacy term explicit, relationship/name qualified; no father inferred.
+4387	right row 18	die 17 April	1815-04-17	20	Joannes Fedenka	Joannes Fedenka				Catholica	M	1	dito	Woloszcza parish (continued series)	
+4387	right row 19	die 22 April	1815-04-22	144	Nicitaus Necyszyn [?]	Nicitaus Necyszyn [?]				Catholica	M	45	dito	Woloszcza parish (continued series)	Given name and surname qualified.
+4387	right row 20	die 30 dito	1815-04-30	26	Pelagia Czayka	Pelagia Czayka				Catholica	F	1	Tussi laboravit	Woloszcza parish (continued series)	
+4387	right row 21	die 6 May	1815-05-06	154	Catharina Gwozdziak	Catharina Gwozdziak				Catholica	F	1	dito	Woloszcza parish (continued series)	
+4387	right row 22	die 19 May	1815-05-19	9	Catharina filia Leontii Kalamon	Catharina		father	Leontii Kalamon	Catholica	F	5	Tussi laboravit	Woloszcza parish (continued series)	
+4387	right row 23	die 6 Juny	1815-06-06	109	Michael Halak	Michael Halak				Catholica	M	25	Ordinaria	Woloszcza parish (continued series)	
+4387	right row 24	15 Juny	1815-06-15	71	Zofia filia Petri Necypor vel Dydycz	Zofia		father	Petri Necypor vel Dydycz	Catholica	F	4	Tussi laboravit	Woloszcza parish (continued series)	Father alternate surname explicitly vel Dydycz, retain as literal.
+4387	right row 25	19 Julii	1815-07-19	25	Anna Pinczak vel Paryjka	Anna Pinczak vel Paryjka				Catholica	F	60	Ordinaria	Woloszcza parish (continued series)	Alternate surname explicitly written vel Paryjka; retained in source phrase.
