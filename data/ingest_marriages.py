@@ -41,6 +41,10 @@ MUSEUM_PAGES={
  14:('5f38f44b39dedd2dfd53a4ef1eb07566c15bfa46019dd03b4f4f7f23b70e4663',6),
  15:('1f0c0aa7fb829cdc1b340b381c4a97b3a6b3e7fa512034517d68bd2c01274b45',6),
  16:('4ac21ecd623f59411f5b059f1321a23baf56685ee7602cce6102bac4b3b6f00f',6),
+ 17:('0e0b767feff31fc177f1918b0537d6999c1a88fb3ae289b4abe254a3f2f14322',6),
+ 18:('421c8c0218398a7396d6f46ed8415a12efe9685477ffc6e631dabebf6a5645ac',4),
+ 19:('a0d362b17856df7641871706f9812f07dc8c4e8401e792c79f56753ef7c15060',5),
+ 20:('6d12c3eb2aaff4aab43a8048b6b3835bbe32163eaa69458d237064d6803d441d',4),
 }
 def ingest(c,path,img,museum=False):
  if museum:
@@ -112,7 +116,17 @@ def ingest(c,path,img,museum=False):
    mother_surname=surname_token(mother)
    if not mother_surname and len(mother.split())==3 and mother.split()[1].casefold() in ('de','z','a'):
     mother_surname=mother.split()[2]
-   m=add(role+'_mother',role+'-mother',mother,None,mother_surname,'Explicitly named mother in spouse phrase; presence or residence not asserted.')
+   maternal_grandfather=r.get(role+'_maternal_grandfather','')
+   maternal_grandmother=r.get(role+'_maternal_grandmother','')
+   if not mother_surname and maternal_grandfather:
+    mother_surname=surname_token(maternal_grandfather)
+   m=add(role+'_mother',role+'-mother',mother,None,mother_surname,'Explicitly named mother in spouse phrase; presence or residence not asserted.'+(' Normalized surname may derive from explicitly named father.' if maternal_grandfather else ''))
+   # Registers beginning in November 1843 explicitly identify maternal grandparents.
+   # They are parents of the stated mother, not the spouses' parents or witnesses.
+   for kind,raw,predicate in [('grandfather',maternal_grandfather,'father_of'),('grandmother',maternal_grandmother,'mother_of')]:
+    if not raw:continue
+    gp=add(role+'_maternal_'+kind+'_reference',role+'-maternal-'+kind,raw,None,surname_token(raw),'Explicitly named parent of spouse’s mother; presence or residence not asserted.')
+    rel(gp,predicate,m,'Explicit maternal lineage in spouse phrase.')
    rel(m,'mother_of',spouses[role],'Explicit maternal name in spouse phrase.')
    if prior_raw:
     raw=prior_raw;previous=add(role+'_prior_spouse',role+'-prior-spouse',raw,None,surname_token(raw),'Explicitly named former spouse in widow/widower phrase; presence not asserted.')
