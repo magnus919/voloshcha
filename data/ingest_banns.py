@@ -6,10 +6,27 @@ BASE=Path(__file__).parent
 REF='Voloshcha museum 2-20'
 URL='https://kamenyar.info/wp-content/uploads/2025/01/2-20-stysneno.pdf'
 SHA='4a0b7a5c900ec98ea749566fd7f3e33a21d9b3f00e6dc0968663b25e6ed04036'
-PAGES={57: ("5c023f5e55ae6c710ae97a49e452cd257bde59f768e7528e613934d6160a4fa0",12),58: ("83dc7839888d55168e65a8200ceb32195c3cd8b66cdd2e9d936337773d036368",12),55: ("5711a4f09da448a5906b9664d0c294690a8a6389c6e534466a760358f9849142",14),56: ("9f3516323b047bd9eaa391cfa34f8ef9fb58ae93f3a8278aaf018a3acbbe55a9",13),53: ("f8ccd8eb7bb5fa1ec704b1c297efcc2088fa86a4b7bf89150d036774f5305dbb",5),54: ("a2108526e2da0d876f412907e1374d9a56170212bb22b6ab5b8b199706da8eae",14),50: ("4d8309ed19729a2f8f87b6196379dbb8ce3b43cc2baefba3b26d60a407c960d2",9),51: ("2aa79091aea1d9684b491c2ba42c3a661e300ac46557058447f143a0e65bb0f9",7),52: ("25508e5be597259fe6048c2d78b4dfb69c66da432d324a802193758f2bbeec93",8),47: ("f44fa3e808a50371dc16836d7f0637765289323c676f6e54e826def1bdb7d529",8),48: ("916f0549e184070e2d809a11f24824f2c7df453713241c7cb47d4315897b565f",6),49: ("ef395f1ff1ced2f8f6647b382a5488ca87f2b611015d2448f5c15b8602b3e72b",8),44: ("f3ef150a99b148a6d39e96105a9209514de8713987e84a9e42ca9782c5c56c15",8),45: ("5dc5cbe61d558e88ee851a93d62543a4aaa0b84c68a16a5fd67fddd1fb45670a",7),46: ("a98006eeedaa2e29ab8f0f3903547e96209a27165054dabe0f68a2f06f1ca5f8",7),41: ("4839ad6f62d32dc078632d70dad3485cd85397d28ae45af31924ea4af8c96df1",6),42: ("8b09d64e2594b4b5941050b4df0cc62a09d1217b0fdb9bca936b8550cc300f36",6),43: ("778f56ac99e9b57f1cf29d75b28d1403567b8797b5ca516def31a5deaa211efd",7),38: ("143ececf514c1a4ff10a94e3b3f21a21d19f165a8f25649438fb1bc868719bb6",8),39: ("a083cdae7786c3beee54f64f19ffee8d4041953366ccf609641b149050ad6ea1",6),40: ("29a5c5ac55980c455fb633073f6b31fa0104fc4623ffdee2d53d805ff07a8920",6),35: ("2a643c07132fad3ed8717175440d9babc67d296afd3969dfd909c9ef33af0ede",8),36: ("4f6d4c367d7ff41d240c3e4ac3941ec555a45936021d63d0405cc6489bb49c6e",8),37: ("5ce278d53b3b8b5c1e2736f3c1e7711b3729013a3de1096fe45659eec59aa3ec",7),32: ("af95588953675865d8896c4dd976cf8c2180fe87a03a3fd2d2909267bf7d5e02",3),33: ("acaa947ed2b1a624f3f79c4945a31400048cea2ff79e31acb2323fa0edf1e3e9",7),34: ("c255f2e0d5c4f3f31050a505b14f8416ab0ea56645ecf9b10956725ee9ce9a2b",9),29: ("644f6bd4196de7683eaf1ae2afe75ff680730bbd7312ca887e6684cf192a9571",9),30: ("bb4e98f90e896b90829c530186f72414e13e0641655eff731860bc208fbf3056",8),31: ("96702ffe769223f539cb4b87b2c57cc242458354003cd307ff05ced18c434e71",4),26: ('54831f517bda01587a410e8e37fcfa573ffc80d723d08a4f72775ab4952999ad', 8), 27: ('73135e6808077825d5c389b3b68e95531b558ce3239a5c65ea426b528a0a8528', 8), 28: ('c7b253a1c525240dc8f67cca5e8ea0bc2d972d60c670901ddca7d25de9617b1c', 9),23: ('e57df9e3bc3ba5f7c63333186397dce370d3976427e533c88841797583d6419f', 11), 24: ('51a3e44c32989ecab9e13e5b8b0d0e24cd5bd2565517e53dfa3bc2c4c0592cc6', 9), 25: ('3b50c0f6252513ef400eede92c3864d9de2506b44417e0f83a6c26cb50f43d08', 11),20: ('c6f76a2859eaed81293043dca8f7c21ad8ccf8cc491043e6b1dfc0bf6fa85eed', 9), 21: ('44a9cea51ee386cc2a785fa66d392cc5df3268a644769fc460a83c516619d7f7', 8), 22: ('fb1ecfd068ee1b2831ef15052288c0b8bae073bbdfe7a5649a5bbeac08301718', 9),17: ('a847d3185c97c91f4f03bb35a854d8a8597fab4070a9ab4add56ea2a567e3fbc', 7), 18: ('1b1ed2fa677ed1e1f6fda043d1c978134e96ff6946b03e6bc1cb82cb77ed9ab1', 7), 19: ('d81f7a3677dfaf2f3d7f67d87025b2775dd48a17f01116b26892e2912fe685b6', 9),14: ('b0b1b0224591d3c88dff227fe85bb1296ee3b255b2f683d8a09748ada0c4b635', 10), 15: ('83de85c20e89abad58d75bbdfd6cf2121a3b67701e16419e4312df1f1dce9ff3', 9), 16: ('067ca9e0fba4745f6304b86d7ed8a008037ad6550f5e53c17a4b4a8fb2fd64d3', 8),11:("845cfb7e51fa41a99ce42798a175f4e26a71d0395657e84df5579b55da9a1004",8),12:("b914b82e86d69ffbcd56ba121af92fe32cbac28eb33c080541030e13d2c6ebb8",8),13:("238a4b83e0fe78efb207193571fe19534392a4bfa685b9f09dd492d72a4bf330",10),8:("e66ca2e5237cef475dcb4da724587828398b6909fa81670f26d6137146873ee7",7),9:("973a033ecf5d06398572fb8472f7ee997fb291c6ec3ec904bde06e045b334722",8),10:("c77b5d80169892cbfeadf33706e53f39891f4eea08b7eba427a83dbeb418e3d2",8),5:("b6e60fbc54cdc4a024bf12c1323052949424da0698b7f01358c6928af7d24b57",6),6:("76d0629253e95595012217b841099d28a755774db3c149b84093312a5badc5ce",8),7:("521b8b549a7c8ff32a2fb01444f1869b138ee7a33a80b96ccc775bbf540a5c79",7),3:('375bd804ee5af94965c25186c29851b4a007ee41271d620c14c8a9c8e75a01c6',8),4:('0f531804f4195eaa19fb4cb4b933ebf43f5258c62c6d618c6d5752f0929f22ea',8)}
+PAGES={59: ("ee615ef61571fdb9b4f64dddd27c6f9fdbeb6e1d849510e864b45583c9102bad",13),60: ("237c91777efeabcce34730f68a3df9c72d91dbe5c734dfb590ccd3019a0769ee",11),57: ("5c023f5e55ae6c710ae97a49e452cd257bde59f768e7528e613934d6160a4fa0",12),58: ("83dc7839888d55168e65a8200ceb32195c3cd8b66cdd2e9d936337773d036368",12),55: ("5711a4f09da448a5906b9664d0c294690a8a6389c6e534466a760358f9849142",14),56: ("9f3516323b047bd9eaa391cfa34f8ef9fb58ae93f3a8278aaf018a3acbbe55a9",13),53: ("f8ccd8eb7bb5fa1ec704b1c297efcc2088fa86a4b7bf89150d036774f5305dbb",5),54: ("a2108526e2da0d876f412907e1374d9a56170212bb22b6ab5b8b199706da8eae",14),50: ("4d8309ed19729a2f8f87b6196379dbb8ce3b43cc2baefba3b26d60a407c960d2",9),51: ("2aa79091aea1d9684b491c2ba42c3a661e300ac46557058447f143a0e65bb0f9",7),52: ("25508e5be597259fe6048c2d78b4dfb69c66da432d324a802193758f2bbeec93",8),47: ("f44fa3e808a50371dc16836d7f0637765289323c676f6e54e826def1bdb7d529",8),48: ("916f0549e184070e2d809a11f24824f2c7df453713241c7cb47d4315897b565f",6),49: ("ef395f1ff1ced2f8f6647b382a5488ca87f2b611015d2448f5c15b8602b3e72b",8),44: ("f3ef150a99b148a6d39e96105a9209514de8713987e84a9e42ca9782c5c56c15",8),45: ("5dc5cbe61d558e88ee851a93d62543a4aaa0b84c68a16a5fd67fddd1fb45670a",7),46: ("a98006eeedaa2e29ab8f0f3903547e96209a27165054dabe0f68a2f06f1ca5f8",7),41: ("4839ad6f62d32dc078632d70dad3485cd85397d28ae45af31924ea4af8c96df1",6),42: ("8b09d64e2594b4b5941050b4df0cc62a09d1217b0fdb9bca936b8550cc300f36",6),43: ("778f56ac99e9b57f1cf29d75b28d1403567b8797b5ca516def31a5deaa211efd",7),38: ("143ececf514c1a4ff10a94e3b3f21a21d19f165a8f25649438fb1bc868719bb6",8),39: ("a083cdae7786c3beee54f64f19ffee8d4041953366ccf609641b149050ad6ea1",6),40: ("29a5c5ac55980c455fb633073f6b31fa0104fc4623ffdee2d53d805ff07a8920",6),35: ("2a643c07132fad3ed8717175440d9babc67d296afd3969dfd909c9ef33af0ede",8),36: ("4f6d4c367d7ff41d240c3e4ac3941ec555a45936021d63d0405cc6489bb49c6e",8),37: ("5ce278d53b3b8b5c1e2736f3c1e7711b3729013a3de1096fe45659eec59aa3ec",7),32: ("af95588953675865d8896c4dd976cf8c2180fe87a03a3fd2d2909267bf7d5e02",3),33: ("acaa947ed2b1a624f3f79c4945a31400048cea2ff79e31acb2323fa0edf1e3e9",7),34: ("c255f2e0d5c4f3f31050a505b14f8416ab0ea56645ecf9b10956725ee9ce9a2b",9),29: ("644f6bd4196de7683eaf1ae2afe75ff680730bbd7312ca887e6684cf192a9571",9),30: ("bb4e98f90e896b90829c530186f72414e13e0641655eff731860bc208fbf3056",8),31: ("96702ffe769223f539cb4b87b2c57cc242458354003cd307ff05ced18c434e71",4),26: ('54831f517bda01587a410e8e37fcfa573ffc80d723d08a4f72775ab4952999ad', 8), 27: ('73135e6808077825d5c389b3b68e95531b558ce3239a5c65ea426b528a0a8528', 8), 28: ('c7b253a1c525240dc8f67cca5e8ea0bc2d972d60c670901ddca7d25de9617b1c', 9),23: ('e57df9e3bc3ba5f7c63333186397dce370d3976427e533c88841797583d6419f', 11), 24: ('51a3e44c32989ecab9e13e5b8b0d0e24cd5bd2565517e53dfa3bc2c4c0592cc6', 9), 25: ('3b50c0f6252513ef400eede92c3864d9de2506b44417e0f83a6c26cb50f43d08', 11),20: ('c6f76a2859eaed81293043dca8f7c21ad8ccf8cc491043e6b1dfc0bf6fa85eed', 9), 21: ('44a9cea51ee386cc2a785fa66d392cc5df3268a644769fc460a83c516619d7f7', 8), 22: ('fb1ecfd068ee1b2831ef15052288c0b8bae073bbdfe7a5649a5bbeac08301718', 9),17: ('a847d3185c97c91f4f03bb35a854d8a8597fab4070a9ab4add56ea2a567e3fbc', 7), 18: ('1b1ed2fa677ed1e1f6fda043d1c978134e96ff6946b03e6bc1cb82cb77ed9ab1', 7), 19: ('d81f7a3677dfaf2f3d7f67d87025b2775dd48a17f01116b26892e2912fe685b6', 9),14: ('b0b1b0224591d3c88dff227fe85bb1296ee3b255b2f683d8a09748ada0c4b635', 10), 15: ('83de85c20e89abad58d75bbdfd6cf2121a3b67701e16419e4312df1f1dce9ff3', 9), 16: ('067ca9e0fba4745f6304b86d7ed8a008037ad6550f5e53c17a4b4a8fb2fd64d3', 8),11:("845cfb7e51fa41a99ce42798a175f4e26a71d0395657e84df5579b55da9a1004",8),12:("b914b82e86d69ffbcd56ba121af92fe32cbac28eb33c080541030e13d2c6ebb8",8),13:("238a4b83e0fe78efb207193571fe19534392a4bfa685b9f09dd492d72a4bf330",10),8:("e66ca2e5237cef475dcb4da724587828398b6909fa81670f26d6137146873ee7",7),9:("973a033ecf5d06398572fb8472f7ee997fb291c6ec3ec904bde06e045b334722",8),10:("c77b5d80169892cbfeadf33706e53f39891f4eea08b7eba427a83dbeb418e3d2",8),5:("b6e60fbc54cdc4a024bf12c1323052949424da0698b7f01358c6928af7d24b57",6),6:("76d0629253e95595012217b841099d28a755774db3c149b84093312a5badc5ce",8),7:("521b8b549a7c8ff32a2fb01444f1869b138ee7a33a80b96ccc775bbf540a5c79",7),3:('375bd804ee5af94965c25186c29851b4a007ee41271d620c14c8a9c8e75a01c6',8),4:('0f531804f4195eaa19fb4cb4b933ebf43f5258c62c6d618c6d5752f0929f22ea',8)}
 # Later banns sometimes name maternal parents without repeating the role label.
 # Manually verified source phrases only, keyed to the exact row. Keep full literal.
 EXPLICIT_MATERNAL_PARENTS={
+ (59,'left row 3','groom'):('Iwana','Paraski Maslyów [?]'),
+ (59,'left row 4','bride'):('Jaska Dudycza','Jewki z Krupaczowych'),
+ (59,'left row 6','groom'):('Ostaśka Dudycza','Jewy z Terszakowickich [?]'),
+ (59,'right row 4','groom'):('Iwasia Sedejki',None),
+ (59,'right row 6','groom'):('Mykoły','Marusi Zwaryczowych'),
+ (59,'right row 6','bride'):('Stefana','Pazi Stebelskich'),
+ (60,'left row 1','bride'):('Wasyla Bokaty',None),
+ (60,'left row 2','groom'):('Pawła Badeckiego','Marty z Steciszkowych [?]'),
+ (60,'left row 2','bride'):('Petra Halaka','Kaski z Melkowych [?] z Maynicza'),
+ (60,'left row 3','groom'):('Iwanka Hruszczaka',None),
+ (60,'left row 3','bride'):('Iwaka Kalamona','Mary z Jachnowych z Hruszowy'),
+ (60,'left row 4','groom'):('Ławryka Badeckiego','Kaski z Humnickich [?]'),
+ (60,'left row 5','groom'):('Fedka Terszaka','Anny z Woytowiczów'),
+ (60,'left row 5','bride'):('Pawła Stebelskiego','Maryśki z Gwozdiaków'),
+ (60,'left row 6','bride'):('Mychajła','Halki Gwozdiaków'),
+ (60,'right row 3','bride'):('Якима Нечипора','Марiи зъ [неясно]'),
+
  (57,'left row 1','bride'):('Hrynia Terszaka','Kaski z Iwanczowych z Hruszowy'),
  (57,'left row 5','bride'):('Iwasia Stebelskiego','Kaski z Tymkonowych [?] z Tatar'),
  (57,'right row 3','groom'):('Fedka Terszaka','Anny z Woytowiczów z Mostów'),
@@ -27,6 +44,7 @@ def source(c):
  c.execute('INSERT OR IGNORE INTO source VALUES(?,?,?,?,?,?,?,?)',(sid,REF,'Protokol Zapowiedzi Tomus I — Greek Catholic marriage banns, Voloshcha, 1816–1866',URL,SHA,'original','Latn','Historical transcription and source links only; original scans remain at holding institution.'))
  for i,sha,note in [(1,'cbcbec88a07a7299933d1d227999553e5301f07c061cd2ddf2e6dcee2a6b05ef','Cover labelled Protokol Zapowiedzi Tomus I.'),(2,'df63fd86d2ecbcce74031b000d7a4426f7183ba2b68600fd9bb69b3cce867cc1','Inside title page: Protocol of banns of the Greek Catholic parish of Woloszcza, begun 1816.')]:
   c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(uid(f'page:{i}'),sid,f'PDF page {i}',URL+f'#page={i}',sha,'non_record',0,note))
+ c.execute("UPDATE source SET source_script='Latn; Cyrl' WHERE id=?",(sid,))
  return sid
 
 def ingest(c,path,img):
@@ -36,10 +54,13 @@ def ingest(c,path,img):
  c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(pg,sid,f'PDF page {img}',URL+f'#page={img}',sha,'transcribed',expected,'Visible rows on current leaf indexed; background fragments belong to subsequent leaves. Qualified readings retained.'))
  for r in rows:
   rid=uid(f'{img}:{r["row"]}');eid=uid(rid+':banns')
-  fields=[k for k in r if k not in ('page','row','groom_name','bride_name','first_normalized','notes','wedding_date','wedding_place')]
+  script=r.get('source_script') or 'Latn'
+  assert script in ('Latn','Cyrl')
+  language='pl' if script=='Latn' else None
+  fields=[k for k in r if k not in ('source_script','groom_latin_alias','bride_latin_alias','page','row','groom_name','bride_name','first_normalized','notes','wedding_date','wedding_place')]
   transcript=' | '.join(f'{k}: {r[k] or "[blank]"}' for k in fields)
   conf='qualified' if r['notes'] or '[' in transcript.replace('[blank]','') else 'clear'
-  c.execute('INSERT OR IGNORE INTO record VALUES(?,?,?,?,?,?,?,?)',(rid,pg,r['row'],'marriage_banns',transcript,'Latn',conf,r['notes'] or None))
+  c.execute('INSERT OR IGNORE INTO record VALUES(?,?,?,?,?,?,?,?)',(rid,pg,r['row'],'marriage_banns',transcript,script,conf,r['notes'] or None))
   date=r['first_normalized']
   house_numbers=list(dict.fromkeys(r.get(role+'_house','').strip() for role in ('groom','bride') if r.get(role+'_house','').strip().isdigit()))
   house_literal='; '.join(house_numbers) or None
@@ -47,7 +68,7 @@ def ingest(c,path,img):
   for k in fields:
    v=r[k];normalized=date if k=='banns_1' else None
    c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(rid,k,v or None,normalized,'blank' if not v else 'qualified' if '[' in v or (k=='banns_1' and r['year_literal']=='[damaged]') else 'clear',None))
-  if r['annotation'].split(';',1)[0].strip().casefold() in ('copulati','copulavit','w kościele był ślub benedykowany','ślub był benedykowany w kościele','ślub był benedykowany w manastyr[cu]','w kościele był ślub benedyko[w]any','ślub był w kościele benedyko[w]any','ślub w kościele był błogosławiony','ślub błogosławiony w łacińskim kościele w wołoszczy','ślub błogosławiony na terszakowie','ślub błogosławiony w dorozowie','ślub błogosławiony w łacińskim kościele','ślub błogosławiony na tynowie 850','ślub błogosławiony w łące w r.1850','ślub błogosławiony w hruszowie w r.850'):
+  if r['annotation'].split(';',1)[0].strip().casefold() in ('copulati','copulavit','w kościele był ślub benedykowany','ślub był benedykowany w kościele','ślub był benedykowany w manastyr[cu]','w kościele był ślub benedyko[w]any','ślub był w kościele benedyko[w]any','ślub w kościele był błogosławiony','ślub błogosławiony w łacińskim kościele w wołoszczy','ślub błogosławiony na terszakowie','ślub błogosławiony w dorozowie','ślub błogosławiony w łacińskim kościele','ślub błogosławiony na tynowie 850','ślub błogosławiony w łące w r.1850','ślub błogosławiony w hruszowie w r.850','ślub błogosławiony na tynowie 1851','ślub błogosławiony w łacińskim kościele 851'):
    c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(rid,'reported_wedding_outcome',r['annotation'],'married_date_not_stated','clear','Marriage marked completed; date not stated. Do not equate banns date with wedding.'))
   if r['wedding_date']:
    c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(rid,'reported_wedding_date',r['annotation'],r['wedding_date'],'qualified' if '[' in r['annotation'] or r['year_literal']=='[damaged]' else 'clear','Recorded wedding outcome, not a duplicate wedding event.'))
@@ -58,19 +79,24 @@ def ingest(c,path,img):
    if not raw:return None
    pid=uid(rid+':person:'+key);oid=uid(rid+':observation:'+key)
    c.execute('INSERT OR IGNORE INTO person VALUES(?,?,?,NULL)',(pid,'2026-12-29T00:00:00Z','provisional'))
-   c.execute('INSERT OR IGNORE INTO observation VALUES(?,?,?,?,?,?,?,?)',(oid,rid,pid,role,raw,'Latn',r.get(key+'_age') or None,notes))
+   c.execute('INSERT OR IGNORE INTO observation VALUES(?,?,?,?,?,?,?,?)',(oid,rid,pid,role,raw,script,r.get(key+'_age') or None,notes))
    actual=c.execute('SELECT person_id FROM observation WHERE id=?',(oid,)).fetchone()[0]
    original[actual]=pid
    c.execute('INSERT OR IGNORE INTO event_participation VALUES(?,?,?)',(eid,oid,role))
-   c.execute('INSERT OR IGNORE INTO name_form VALUES(?,?,?,?,?,?,?,?,?)',(uid(oid+'as_written'),actual,oid,raw,'Latn','pl','as_written','observed',None))
+   c.execute('INSERT OR IGNORE INTO name_form VALUES(?,?,?,?,?,?,?,?,?)',(uid(oid+'as_written'),actual,oid,raw,script,language,'as_written','observed',None))
    # Direct-name extraction distinguishes own name from parent/spouse references.
    # An uncertain reading is retained as literally transcribed, not normalized blindly.
    if name and '[' not in name:
-    if name!=raw:c.execute('INSERT OR IGNORE INTO name_form VALUES(?,?,?,?,?,?,?,?,?)',(uid(oid+'other_alias'),actual,oid,name,'Latn','pl','other_alias','observed','Own-name portion of recorded phrase; maiden status not inferred.'))
-    normal=person_name(name,surname_token(name))
+    if name!=raw:c.execute('INSERT OR IGNORE INTO name_form VALUES(?,?,?,?,?,?,?,?,?)',(uid(oid+'other_alias'),actual,oid,name,script,language,'other_alias','observed','Own-name portion of recorded phrase; maiden status not inferred.'))
+    normal=person_name(name,surname_token(name)) if script=='Latn' else None
     if normal:
-     for val,script,kind in [(normal[0],'Cyrl','canonical_ukrainian'),(normal[1],'Latn','latin_alias')]:
-      c.execute('INSERT OR IGNORE INTO name_form VALUES(?,?,?,?,?,?,?,?,?)',(uid(oid+kind),actual,oid,val,script,'uk',kind,'proposed','Proposed name normalization, original wording retained.'))
+     for val,alias_script,kind in [(normal[0],'Cyrl','canonical_ukrainian'),(normal[1],'Latn','latin_alias')]:
+      c.execute('INSERT OR IGNORE INTO name_form VALUES(?,?,?,?,?,?,?,?,?)',(uid(oid+kind),actual,oid,val,alias_script,'uk',kind,'proposed','Proposed name normalization, original wording retained.'))
+   if script=='Cyrl' and key in ('groom','bride'):
+    alias=r.get(key+'_latin_alias','')
+    if alias:
+     assert '[' not in name and '[' not in alias
+     c.execute('INSERT OR IGNORE INTO name_form VALUES(?,?,?,?,?,?,?,?,?)',(uid(oid+'transliteration'),actual,oid,alias,'Latn','uk','latin_alias','proposed','Proposed transliteration of confidently read Cyrillic name; historical original retained.'))
    return actual
   def rel(a,pred,b,note):
    if a and b and a!=b:
@@ -87,6 +113,10 @@ def ingest(c,path,img):
     if kind=='mother' and img>=53:
      own=re.split(r'\s+(?:urodz(?:onej|\.)?|zrodzonej)?\s*z\s+ojca\b',raw,maxsplit=1,flags=re.I)[0].strip()
      if img>=57:own=re.split(r'\s+(?:urodzonej|zrodzonej|urodz\.)\s+z\s+',own,maxsplit=1,flags=re.I)[0].strip()
+     if img>=59:
+      own=re.split(r'\s+(?:z\s+(?:rodziców|\[ojca\?\])|уродженной|уродженой|уродженої)\s+',own,maxsplit=1,flags=re.I)[0].strip()
+      if EXPLICIT_MATERNAL_PARENTS.get((img,r['row'],role),(None,None))[0]:
+       own=re.split(r'\s+z\s+',own,maxsplit=1,flags=re.I)[0].strip()
     ref=add(role+'_'+kind,role+'-'+kind.replace('_','-'),raw,own,'Named '+kind.replace('_',' ')+' in banns; presence or residence not asserted.')
     rel(ref,pred,spouse,'Explicitly stated relationship in banns.')
     if kind=='mother' and img>=53:
