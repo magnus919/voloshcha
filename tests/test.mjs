@@ -2042,3 +2042,26 @@ const correction120=row120('PDF page 43','right row 1');
 assert(d.house_observations.some(h=>h.event_id===correction120.id&&h.number_literal==='106'&&h.role==='prospective_groom'));
 assert(!d.house_observations.some(h=>h.event_id===correction120.id&&h.role==='prospective_bride'));
 console.log('1840–1841 banns: explicit prior spouse, two sisters with same father, distinct 1820 Necypor at h65, same-surname proposal without inferred kinship, and uncertain corrected house verified.');
+const bn121=d.records.filter(r=>r.archive_ref==='Voloshcha museum 2-20'&&['PDF page 44','PDF page 45','PDF page 46'].includes(r.page_locator));
+assert.equal(bn121.length,22);
+const bne121=d.events.filter(e=>e.event_type==='marriage_banns'&&bn121.some(r=>r.id===e.source_record_id));
+assert.equal(bne121.length,22);
+assert(!d.events.some(e=>e.event_type==='marriage'&&bn121.some(r=>r.id===e.source_record_id)));
+const row121=(page,row)=>bne121.find(e=>bn121.some(r=>r.id===e.source_record_id&&r.page_locator===page&&r.row_locator===row));
+for(const b of [row121('PDF page 46','left row 1'),row121('PDF page 46','right row 2')]){
+ assert(ix.records.get(b.source_record_id).fields.some(f=>f.field_key==='reported_wedding_outcome'&&f.value_normalized==='married_date_not_stated'));
+ assert(!ix.records.get(b.source_record_id).fields.some(f=>f.field_key==='reported_wedding_date'));
+}
+const cancelled121=row121('PDF page 44','right row 1'),later121=row121('PDF page 46','right row 3');
+assert.equal(role96(cancelled121,'prospective_groom').person_id,role96(later121,'prospective_groom').person_id);
+assert.notEqual(role96(cancelled121,'prospective_bride').person_id,role96(later121,'prospective_bride').person_id);
+assert.notEqual(role96(cancelled121,'bride_father').person_id,role96(later121,'bride_father').person_id);
+assert(!ix.records.get(cancelled121.source_record_id).fields.some(f=>f.field_key==='reported_wedding_outcome'));
+assert(ix.profile(role96(later121,'prospective_groom').person_id).timeline.some(e=>e.event_type==='marriage'&&e.date_normalized==='1842-11-17'));
+const widow121=row121('PDF page 46','left row 2');
+assert(role96(widow121,'bride_prior_spouse').person_id.startsWith('b6f37e27'));
+assert(role96(widow121,'prospective_bride').person_id.startsWith('8e79e886'));
+assert(ix.profile(role96(widow121,'prospective_bride').person_id).timeline.some(e=>e.event_type==='marriage'&&e.date_normalized==='1842-06-19'));
+const n121=row121('PDF page 44','right row 3');
+assert.notEqual(role96(n121,'groom_father').person_id,role96(n121,'bride_father').person_id);
+console.log('1841–1842 banns, alternate undated marriage annotations, crossed-out proposal and later marriage, distinct conflicting fathers, named deceased spouses, and same-surname separate households verified.');
