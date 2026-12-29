@@ -1,0 +1,16 @@
+image	row	date_literal	date_normalized	house	name_phrase	deceased	deceased_surname	related_role	related_name	religion	sex	age	cause	locality_literal	notes
+4447	left row 1	Die 11a Februar	1830-02-11	29	Basilius Terlecki filius Eliae Terlecki	Basilius Terlecki	Terlecki	father	Eliae Terlecki	Catholica	M	6	Tussi laboravit	Woloszcza parish register	
+4447	left row 2	Die 24. Februar	1830-02-24		Nicolaus Grabowienski filius Nicolai Grabowienski	Nicolaus Grabowienski	Grabowienski	father	Nicolai Grabowienski	Catholica	M	10 hebdomades	Tussi laboravit	Woloszcza parish register	House blank.
+4447	left row 3	Die 7a Martij	1830-03-07	112	Barbara Dadycz filia defuncti Alexii Necypor	Barbara Dadycz	Dadycz	father	defuncti Alexii Necypor	Catholica	F	11	Desinteria	Woloszcza parish register	Child surname differs from explicitly deceased father; preserve both forms.
+4447	left row 4	Die 13. Martij	1830-03-13	65	Petrus Necypor filius Alexii Necypor	Petrus Necypor	Necypor	father	Alexii Necypor	Catholica	M	3 3/4	Ordinario	Woloszcza parish register	Age 3 3/4 as written; birth candidate July1827 would be 2 years 8 months.
+4447	left row 5	Die 21. Martij	1830-03-21	119	Theodosia Dadyczowa	Theodosia Dadyczowa	Dadyczowa			Catholica	F	55	Ordinario	Woloszcza parish register	
+4447	left row 6	Die 5ta Aprilis	1830-04-05	123	Joannes Stecyszyn	Joannes Stecyszyn	Stecyszyn			Catholica	M	48	Epidemia	Woloszcza parish register	
+4447	left row 7	Die 18a Aprilis	1830-04-18	59	Helena Hruszczakowa	Helena Hruszczakowa	Hruszczakowa			Catholica	F	65	Ordinario	Woloszcza parish register	
+4447	right row 1	Die 6ta Maij	1830-05-06	84	Andreas Necypor filius Eustachii Necypor	Andreas Necypor	Necypor	father	Eustachii Necypor	Catholica	M	10	Ordinario	Woloszcza parish register	
+4447	right row 2	Die 12a Maij	1830-05-12	77	Hafia Necypor filia Michaelis Necypor	Hafia Necypor	Necypor	father	Michaelis Necypor	Catholica	F	10	Ordinario	Woloszcza parish register	
+4447	right row 3	Die 20a Maij	1830-05-20	178	Basilius Spodar filius Basilij Spodar	Basilius Spodar	Spodar	father	Basilij Spodar	Catholica	M	4 menses	Ordinario	Woloszcza parish register	
+4447	right row 4	Die 24. Maij	1830-05-24	54	Theodorus Matyk	Theodorus Matyk	Matyk			Catholica	M	55	Ordinario	Woloszcza parish register	
+4447	right row 5	Die 12. Junij	1830-06-12	17	Catharina Hruszczakowa	Catharina Hruszczakowa	Hruszczakowa			Catholica	F	65	Ordinario	Woloszcza parish register	
+4447	right row 6	Die 15ta Junij	1830-06-15	7	Nicolaus Mekitiak filius Eliae Mekitiak	Nicolaus Mekitiak	Mekitiak	father	Eliae Mekitiak	Catholica	M	20	Ordinario	Woloszcza parish register	
+4447	right row 7	Die 25. Junij	1830-06-25	66	Mathias Pawluch	Mathias Pawluch	Pawluch			Catholica	M	50	Ordinario	Woloszcza parish register	
+4447	right row 8	Die 2a Julij	1830-07-02	165	Gregorius Pawluch	Gregorius Pawluch	Pawluch			Catholica	M	58	Ordinario	Woloszcza parish register	
