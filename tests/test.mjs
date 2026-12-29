@@ -2125,3 +2125,29 @@ assert(!ix.records.get(paw123.source_record_id).fields.some(f=>f.field_key==='re
 const church123=row123('PDF page 51','right row 2');
 assert(ix.records.get(church123.source_record_id).fields.some(f=>f.field_key==='reported_wedding_outcome'&&f.value_normalized==='married_date_not_stated'));
 console.log('1843–1846 banns: Feuronia Baran confirmed, Terszak widow remarriage and former spouse, four named parents, conflicting event dates, mother-only record and undated church outcome verified.');
+const bn124=d.records.filter(r=>r.archive_ref==='Voloshcha museum 2-20'&&['PDF page 53','PDF page 54'].includes(r.page_locator));
+assert.equal(bn124.length,19);
+const bne124=d.events.filter(e=>e.event_type==='marriage_banns'&&bn124.some(r=>r.id===e.source_record_id));
+assert.equal(bne124.length,19);
+assert(!d.events.some(e=>e.event_type==='marriage'&&bn124.some(r=>r.id===e.source_record_id)));
+const row124=(page,row)=>bne124.find(e=>bn124.some(r=>r.id===e.source_record_id&&r.page_locator===page&&r.row_locator===row));
+const anna1846=row124('PDF page 53','right row 1'),anna1848=row124('PDF page 54','right row 4');
+assert.equal(role96(anna1846,'prospective_bride').person_id,role96(anna1848,'prospective_bride').person_id);
+assert.notEqual(role96(anna1846,'prospective_groom').person_id,role96(anna1848,'prospective_groom').person_id);
+assert.equal(role96(anna1846,'bride_maternal_grandfather_reference').person_id,role96(anna1848,'bride_maternal_grandfather_reference').person_id);
+assert(ix.profile(role96(anna1848,'prospective_bride').person_id).timeline.some(e=>e.event_type==='marriage'&&e.date_normalized==='1848-02-14'));
+const w124=row124('PDF page 54','left row 4');
+assert(role96(w124,'bride_prior_spouse').person_id.startsWith('82c143be'));
+assert(role96(w124,'groom_maternal_grandfather_reference').person_id.startsWith('fdccd6d6'));
+assert(ix.records.get(w124.source_record_id).fields.some(f=>f.field_key==='reported_wedding_date'&&f.value_normalized==='1847-04-25'));
+for(const row of ['left row 1','left row 6','right row 5']){
+ const e=row124('PDF page 54',row);assert(ix.records.get(e.source_record_id).fields.some(f=>f.field_key==='reported_wedding_outcome'&&f.value_normalized==='married_date_not_stated'));
+}
+console.log('1846–1848 banns: repeated bride, distinct proposal, explicit maternal grandparents, widow continuity and undated wedding outcomes verified.');
+const few124=row124('PDF page 54','left row 3');
+assert(role96(few124,'prospective_bride').person_id.startsWith('fbea3263'));
+assert(role96(few124,'bride_prior_spouse').person_id.startsWith('42bd23fb'));
+const fewprofile124=ix.profile(role96(few124,'prospective_bride').person_id);
+assert(fewprofile124.timeline.some(e=>e.event_type==='birth'&&e.date_normalized==='1822-07-10'));
+assert(fewprofile124.timeline.some(e=>e.event_type==='marriage'&&e.date_normalized==='1841-11-28'));
+assert(fewprofile124.timeline.some(e=>e.event_type==='marriage'&&e.date_normalized==='1847-02-11'));
