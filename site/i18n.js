@@ -31,3 +31,10 @@ for(const [l,labels] of Object.entries({en:{presumed_father_reference:'Presumed 
 for(const [l,label] of Object.entries({en:"Parallel register entry (same historical event)",uk:"Запис паралельної метричної книги (та сама історична подія)",pl:"Wpis w równoległej księdze (to samo wydarzenie)",ru:"Запись параллельной метрической книги (то же историческое событие)"}))translations[l].parallelRegister=label;
 for(const [l,label] of Object.entries({en:'Earlier transcription of the same entry',uk:'Попередня транскрипція того самого запису',pl:'Wcześniejsza transkrypcja tego samego wpisu',ru:'Предыдущая транскрипция той же записи'})) translations[l].earlierTranscription=label;
 for(const [l,labels] of Object.entries({en:{baptizing_priest:'Baptizing priest',baptized_child:'Baptized'},uk:{baptizing_priest:'Священник, що хрестив',baptized_child:'Хрестив'},pl:{baptizing_priest:'Kapłan udzielający chrztu',baptized_child:'Ochrzcił'},ru:{baptizing_priest:'Крестивший священник',baptized_child:'Крестил'}})) Object.assign(translations[l],labels);
+
+for(const [l,labels] of Object.entries({
+ en:{midwife:'Midwife',midwife_of:'Midwife for birth of',possible_midwife:'Possible midwife',possible_midwife_of:'Possible midwife for birth of'},
+ uk:{midwife:'Повитуха',midwife_of:'Повитуха при народженні',possible_midwife:'Ймовірна повитуха',possible_midwife_of:'Ймовірна повитуха при народженні'},
+ pl:{midwife:'Akuszerka',midwife_of:'Akuszerka przy narodzinach',possible_midwife:'Prawdopodobna akuszerka',possible_midwife_of:'Prawdopodobna akuszerka przy narodzinach'},
+ ru:{midwife:'Повитуха',midwife_of:'Повитуха при рождении',possible_midwife:'Предполагаемая повитуха',possible_midwife_of:'Предполагаемая повитуха при рождении'}
+})) Object.assign(translations[l],labels);
