@@ -26,6 +26,9 @@ IMAGES={
 MUSEUM_REF='Voloshcha museum 2-19'
 MUSEUM_URL='https://kamenyar.info/wp-content/uploads/2025/01/pdf24_2-19-stysneno.pdf'
 MUSEUM_PAGES={
+ 31:("6f611d0f4793b848e579040aea81b296290d129a6c288108ee07822dd3af55b8",8),
+ 32:("0fbb46a23a6467f36c72e00c1275d024d6ce349f376eed2209d8842682cd985c",7),
+ 33:("8272d7183325774f9a9c333ef1f82047d20fa616cd462379cac12942fd82b05a",7),
  28:("eefca84d7139b22ff44034fc4d945802eb740e12e921c4e90eea7f3832bc2e26",8),
  29:("f2c9a996aef4d73867e721f315eecabe791f95f0a6adb4e47b64a7a966acd5b5",7),
  30:("62590e29f7e1c19fa4ce99ac8ffc18c4c0e8f96be21b6b0d87bde928c03d4725",7),
@@ -156,7 +159,7 @@ def ingest(c,path,img,museum=False):
   rel(spouses['groom'],'spouse_of',spouses['bride'])
   if footer:=r.get('marriage_officiant_footer'):
    # Footer pertains to the side of the register; not an individual signature or witness.
-   add('marriage_officiant_reference','marriage-officiant-footer',footer.replace('Copulavit ','',1),'','Podluski','Named in the register-side marriage officiant footer; no individual signature, residence or parental role asserted.')
+   add('marriage_officiant_reference','marriage-officiant-footer',footer.replace('Copulavit ','',1),'',footer.replace('Copulavit ','',1).split()[1],'Named in the register-side marriage officiant footer; no individual signature, residence or parental role asserted.')
 
   for i in (1,2):
    raw=r[f'witness_{i}'];w=add('witness',f'witness-{i}',raw,None,surname_token(raw))
