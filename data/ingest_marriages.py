@@ -1,7 +1,7 @@
 """Visually transcribed certified Voloshcha marriages, source observation identities kept distinct until review."""
 import csv, sqlite3, uuid, re
 from pathlib import Path
-from ingest_births import person_name,surname_token,precision
+from ingest_births import person_name,surname_token,surname_guess,precision
 BASE=Path(__file__).parent
 URL='https://archium.tsdial.archives.gov.ua/file-viewer/138212'
 REF='TsDIAL 201/4a/953 — Voloshcha marriages 1791–1800'
@@ -26,6 +26,11 @@ IMAGES={
 MUSEUM_REF='Voloshcha museum 2-19'
 MUSEUM_URL='https://kamenyar.info/wp-content/uploads/2025/01/pdf24_2-19-stysneno.pdf'
 MUSEUM_PAGES={
+ 21:('04ac1570da4f59b7048eb26c68e111c5755678c7c858907b310df4cc6630e486',6),
+ 22:('1ef08593a39e7df436075e47d6f6b8f6237609c328bcb81d46fb29dd3a410e00',5),
+ 23:('57191a91538ef96e96a02b7c167f70f868e3744826db8f62615d408ff6a8729c',4),
+ 24:('3e980ee05045d8f91099c2d907e9a77a17ffecf05b8fbcd79e602f1907daf981',5),
+
  2:('6a8143a3ecd6161e1ca2840842fb3014dd322ecf87ede7635b424d2f5bc15dfa',2),
  3:('2cab62d30548c94df2e74a19649bd125457a5c77272d24449bb22da706a78d79',3),
  4:('6c61bcc74e45dc238b843b8643236382dd1f6a9289998618058ff7feab19d48f',5),
@@ -93,7 +98,14 @@ def ingest(c,path,img,museum=False):
    original_pids[actual]=pid
    c.execute('INSERT OR IGNORE INTO event_participation VALUES(?,?,?)',(eid,oid,role))
    c.execute('INSERT OR IGNORE INTO name_form VALUES(?,?,?,?,?,?,?,?,?)',(uid(oid+'as_written'),actual,oid,raw,'Latn',None,'as_written','observed',None))
-   normalized=person_name(re.sub(r'^Nobilis\s+','',raw,flags=re.I) if museum else raw,surname)
+   normalized=person_name(re.sub(r'^(?:Nobilis|R\.D\.|Dna|A\.R\.D\.)\s+','',raw,flags=re.I) if museum else raw,surname)
+   if not normalized and museum and img>=21:
+    # The register has additional given-name spellings; normalize only these new observations.
+    variants={'agripina':('Агрипина','Ahrypyna'),'melania':('Меланія','Melaniia'),'marycia':('Марія','Mariia')}
+    given=variants.get(raw.split()[0].lower())
+    if given:
+     family=surname_guess(surname)
+     normalized=tuple(g+(' '+f if f else '') for g,f in zip(given,family or ('','')))
    if normalized:
     for value,script,kind in [(normalized[0],'Cyrl','canonical_ukrainian'),(normalized[1],'Latn','latin_alias')]:
      c.execute('INSERT INTO name_form VALUES(?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET name=excluded.name,notes=excluded.notes',(uid(oid+kind),actual,oid,value,script,'uk',kind,'proposed','Proposed normalization; original marriage phrase retained, surname form does not establish maiden status unless explicitly expressed.'))
@@ -109,6 +121,8 @@ def ingest(c,path,img,museum=False):
     prior=re.search(r'\buxor\s+(.+)',r[role],re.I)
    prior_raw=r.get(role+'_prior_spouse','') if museum else r.get(role+'_prior_spouse') or (prior.group(1) if prior else '')
    surname=surname_token(father or (re.sub(r'^Nobilis\s+','',r[role],flags=re.I) if museum else r[role])) if not prior_raw else None
+   if museum and img>=21 and prior_raw and father:surname=surname_token(father)
+   if museum and img>=21 and not surname and r[role].startswith(('R.D. ','Dna ')):surname=surname_token(re.sub(r'^(?:R\.D\.|Dna)\s+','',r[role]))
    spouses[role]=add(role,role,r[role],r[role+'_age'],surname)
    f=add(role+'_father',role+'-father',father,None,surname_token(father),'Explicitly named father in spouse phrase; presence or residence not asserted.')
    rel(f,'father_of',spouses[role],'Explicit paternal name in spouse phrase.')
@@ -120,6 +134,7 @@ def ingest(c,path,img,museum=False):
    maternal_grandmother=r.get(role+'_maternal_grandmother','')
    if not mother_surname and maternal_grandfather:
     mother_surname=surname_token(maternal_grandfather)
+    if not mother_surname and '[given name ' in maternal_grandfather:mother_surname=maternal_grandfather.split()[0]
    m=add(role+'_mother',role+'-mother',mother,None,mother_surname,'Explicitly named mother in spouse phrase; presence or residence not asserted.'+(' Normalized surname may derive from explicitly named father.' if maternal_grandfather else ''))
    # Registers beginning in November 1843 explicitly identify maternal grandparents.
    # They are parents of the stated mother, not the spouses' parents or witnesses.
