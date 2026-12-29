@@ -7,6 +7,8 @@ URL='https://archium.tsdial.archives.gov.ua/file-viewer/138212'
 REF='TsDIAL 201/4a/953 — Voloshcha births 1808–1810 parallel register'
 TITLE='Woloszcza Greek Catholic parish parallel birth and baptism register'
 IMAGES={
+4392:('1012570','22962ed3664680863793774d08c2fb2443e2e03cbd7f9225df515deb6f56e3bf',5),
+4393:('1012450','16cb1e413f76640c59df2e755b6f377009db0fe307da6f156e04e7b2241f52cc',15),
 4374:('1012532','c4c207e1e7f6c5fcef6c8e9eb88a841ea9f7f0bdb642ab7d8f01b9ce1433d47b',16),
 4375:('1012557','d4e359c80a2bc4bd16c70d26301b596943c60e29192955e8aca78271a816eda6',8),
 4373:('1012508','98bd914cb189a4ad41d9b604b10b3c075d7986ddbb4ceac26a6e265deb87a6e3',17),
@@ -16,10 +18,12 @@ IMAGES={
 def uid(key):return str(uuid.uuid5(uuid.NAMESPACE_URL,'voloshcha-tsdial-201-4a-953-birth-parallel:'+key))
 def ingest(c,path,img):
     fid,sha,expected=IMAGES[img]
-    sid=uid('source');pg=uid(f'page:{img}');url=URL+'#file-'+fid
+    late=img>=4392
+    ref='TsDIAL 201/4a/953 — Voloshcha births 1821–1830 parallel register' if late else REF
+    sid=uid('source:1821-1830' if late else 'source');pg=uid(f'page:{img}');url=URL+'#file-'+fid
     rs=list(csv.DictReader(path.open(),delimiter='\t'))
     assert len(rs)==expected and len({r['row'] for r in rs})==expected
-    c.execute('INSERT OR IGNORE INTO source VALUES(?,?,?,?,?,?,?,?)',(sid,REF,TITLE,URL,None,'original','Latn','Link only; parallel register; independence not established.'))
+    c.execute('INSERT OR IGNORE INTO source VALUES(?,?,?,?,?,?,?,?)',(sid,ref,TITLE,URL,None,'original','Latn','Link only; parallel register; independence not established.'))
     c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(pg,sid,f'Image {img}',url,sha,'transcribed',expected,'Visually matched surviving parallel birth rows; no extra events or identities.'))
     for r in rs:
         rid=uid(f'{img}:{r["row"]}')
@@ -50,14 +54,14 @@ def ingest(c,path,img):
         if (r['birth_normalized'] and r['birth_normalized']!=e[0]) or r['house']!=(e[1] or ''):assert r['notes'],('Conflicting date/house must be noted',r,e)
         c.execute('INSERT OR IGNORE INTO record_equivalence VALUES(?,?,?,?)',(rid,oid,'parallel_register_entry',r['notes']))
         k='comparison_copy_'+str(img)+'_'+r['row'].replace(' ','_')
-        c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(oid,k,f'{REF}; Image {img}; {r["row"]}',url,'qualified','Parallel register entry; '+tr+' | '+r['notes']))
+        c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(oid,k,f'{ref}; Image {img}; {r["row"]}',url,'qualified','Parallel register entry; '+tr+' | '+r['notes']))
         if r['baptism_normalized']:
             date=r['baptism_normalized'];p=precision(date)
             assert date>=e[0],('baptism before birth',r)
             prior=c.execute("SELECT date_normalized FROM event WHERE source_record_id=? AND event_type='baptism'",(oid,)).fetchone()
             assert prior and (prior[0] is None or prior[0]==date)
             c.execute("UPDATE event SET date_normalized=?,date_original=?,date_precision=?,calendar='Gregorian (assumed)' WHERE source_record_id=? AND event_type='baptism'",(date,r['baptism_literal'],p,oid))
-            c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(oid,'baptism_date_parallel',r['baptism_literal'],date,'clear',f'Date is from parallel register {REF}, Image {img}, {r["row"]}; museum record has birth date only. {url}'))
+            c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(oid,'baptism_date_parallel',r['baptism_literal'],date,'clear',f'Date is from parallel register {ref}, Image {img}, {r["row"]}; museum record has birth date only. {url}'))
     assert c.execute('SELECT count(*) FROM record WHERE page_id=?',(pg,)).fetchone()[0]==expected
     return expected
 if __name__=='__main__':
@@ -65,5 +69,6 @@ if __name__=='__main__':
         c.execute('PRAGMA foreign_keys=ON')
         for img in sorted(IMAGES):print(img,ingest(c,BASE/'comparisons'/f'tsdial-201-4a-953-births-img{img}.tsv',img))
         c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(uid('page:4376'),uid('source'),'Image 4376',URL+'#file-1012486','b5f91d196d173b224535f6c84bcffcedad03893ccd00bb45cd7b72cde5943680','non_record',0,'Refilmed duplicate of image 4375, same birth rows and facing marriage title; not indexed again.'))
+        c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(uid('page:4391'),uid('source:1821-1830'),'Image 4391',URL+'#file-1012442','ed982bd65bdc68b53457ec24de51fb1814070003bebff1a81c05b9559424cf24','non_record',0,'Intentionally refilmed duplicate of final 1820 death page and facing title for 1821–1830 birth copies; no duplicate rows.'))
         assert not c.execute('PRAGMA foreign_key_check').fetchall()
         assert c.execute('PRAGMA integrity_check').fetchone()[0]=='ok'

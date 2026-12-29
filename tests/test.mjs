@@ -255,10 +255,10 @@ assert(priest1803.timeline.some(e=>e.event_type==='death'&&e.role==='father'&&e.
 console.log('1803–1804 visible births, cross-register life-event identity, priest-linked records and distinct namesakes passed.');
 
 const museumBirthRows=d.records.filter(r=>r.archive_ref==='Voloshcha school museum 2-22');
-assert.equal(museumBirthRows.length,618);
+assert.equal(museumBirthRows.length,659);
 const museumBirthEvents=d.events.filter(e=>museumBirthRows.some(r=>r.id===e.source_record_id));
-assert.equal(museumBirthEvents.filter(e=>e.event_type==='birth').length,618);
-assert.equal(museumBirthEvents.filter(e=>e.event_type==='baptism'&&e.date_normalized===null&&e.date_precision==='unknown').length,613);
+assert.equal(museumBirthEvents.filter(e=>e.event_type==='birth').length,659);
+assert.equal(museumBirthEvents.filter(e=>e.event_type==='baptism'&&e.date_normalized===null&&e.date_precision==='unknown').length,634);
 const onufrii1807=ix.profile('c0879be2-883f-57ce-989d-2652dfebbba9');
 assert(onufrii1807.timeline.some(e=>e.event_type==='birth'&&e.date_normalized==='1807-07-11'));
 assert(onufrii1807.timeline.some(e=>e.event_type==='baptism'&&e.date_normalized===null));
@@ -270,8 +270,8 @@ assert(!onufriiBlock.includes('1 BAPM\n2 DATE'));
 assert(museumBirthEvents.filter(e=>e.event_type==='baptism').every(e=>!e.house_number_original));
 console.log('Museum births with undated baptisms: complete source roles and no fabricated date or house in GEDCOM.');
 
-assert.equal(birthParallelRows.length,63);
-assert.equal(new Set(d.record_equivalence.filter(x=>birthParallelRows.some(r=>r.id===x.comparison_record_id)).map(x=>x.original_record_id)).size,62);
+assert.equal(birthParallelRows.length,83);
+assert.equal(new Set(d.record_equivalence.filter(x=>birthParallelRows.some(r=>r.id===x.comparison_record_id)).map(x=>x.original_record_id)).size,82);
 const eufimia1808=ix.profile('71645e22-565c-5312-ab21-9d7fc72533cd');
 assert(eufimia1808.timeline.some(e=>e.event_type==='birth'&&e.date_normalized==='1808-08-07'&&e.record.comparison_record_ids.length===1));
 assert(eufimia1808.timeline.some(e=>e.event_type==='death'&&e.date_normalized==='1809-02-11'));
@@ -532,3 +532,24 @@ const pantelemon1820=museumBirthEvents.find(e=>e.event_type==='birth'&&e.date_no
 assert(ix.profile(ix.roleRows.get(pantelemon1820.id).find(o=>o.role==='father').person_id).timeline.some(e=>e.event_type==='death'&&e.date_normalized==='1820-05-03'&&e.role==='father'));
 assert(!ix.profile(ix.roleRows.get(pantelemon1820.id).find(o=>o.role==='child').person_id).timeline.some(e=>e.event_type==='death'&&e.date_normalized==='1820-05-03'));
 console.log('Birth/death certainties reconciled, Hafia appears as mother and godmother, conflicting child given names retained.');
+
+const parij=d.observations.find(o=>o.role==='father'&&o.name_as_written==='Nicitius Pinczak vel Parij');
+assert(parij);
+assert(ix.profile(parij.person_id).names.some(n=>n.name==='Nicitius Parij'&&n.kind==='other_alias'));
+assert(ix.profile(parij.person_id).timeline.some(e=>e.event_type==='birth'&&e.date_normalized==='1814-03-17'));
+assert.equal(new Set(museumBirthRows.map(r=>r.page_id)).size,47);
+const springTwins=museumBirthEvents.filter(e=>e.event_type==='birth'&&e.date_normalized==='1821-03-18'&&e.house_number_original==='87');
+assert.equal(springTwins.length,2);
+for(const role of ['child','father','mother']) assert.equal(new Set(springTwins.flatMap(e=>ix.roleRows.get(e.id).filter(o=>o.role===role).map(o=>o.person_id))).size,role==='child'?2:1);
+for(const b of springTwins){
+ const baptism=museumBirthEvents.find(e=>e.event_type==='baptism'&&e.source_record_id===b.source_record_id);
+ assert.equal(baptism.date_normalized,'1821-03-18');
+ assert.equal(ix.records.get(b.source_record_id).comparison_record_ids.length,1);
+}
+const g1821=museumBirthEvents.find(e=>e.event_type==='birth'&&e.date_normalized==='1821-01-12'&&e.house_number_original==='104');
+assert.equal(ix.roleRows.get(g1821.id).find(o=>o.role==='father').person_id,udiakElder.id);
+const dudycz1814=museumBirthEvents.find(e=>e.event_type==='birth'&&e.date_normalized==='1814-11-29'&&e.house_number_original==='116');
+const znak1821=museumBirthEvents.find(e=>e.event_type==='birth'&&e.date_normalized==='1821-01-09'&&e.house_number_original==='116');
+assert.equal(ix.roleRows.get(dudycz1814.id).find(o=>o.role==='father').person_id,ix.roleRows.get(znak1821.id).find(o=>o.role==='father').person_id);
+assert.notEqual(ix.roleRows.get(dudycz1814.id).find(o=>o.role==='mother').person_id,ix.roleRows.get(znak1821.id).find(o=>o.role==='mother').person_id);
+console.log('Complete 52-page museum volume, 20 new cross-linked baptisms, Parij alias, 1821 twins, distinct mother surnames and elder Udiak verified.');
