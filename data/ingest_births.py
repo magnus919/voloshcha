@@ -50,7 +50,7 @@ given('Василь','Vasyl','M','Bazylius','Basilius','Bazylii','Basilii','Bazy
 given('Григорій','Hryhorii','M','Gregorius','Gregorii','Gregorio','Grzegorz','Gregori','Hryc','Hryn','Hrycko','Hrechory','Hryhor')
 given('Петро','Petro','M','Petrus','Petri','Petro','Petra')
 given('Микола','Mykola','M','Nicolaus','Nicolai','Nicolaï','Nicola','Mikolay','Mykolay','Mikolaja','Nikolaj','Mikola','Mikolaj')
-given('Микита','Mykyta','M','Nicetius','Nicetus','Mikila','Mikili','Nicetae','Nicetas','Myketa','Mykity','Niketa','Mikita','Miketa','Mykita','Mikota')
+given('Микита','Mykyta','M','Nicetius','Nicitius','Nicetus','Mikila','Mikili','Nicetae','Nicetas','Myketa','Mykity','Niketa','Mikita','Miketa','Mykita','Mikota')
 given('Яків','Yakiv','M','Jacobus','Jacobi','Jacobo','Jacob','Jacko','Jacoba','Jakob','Jakow','Iakow','Jaków','Jakub')
 given('Михайло','Mykhailo','M','Michael','Michaelis','Mich','Michail','Michaeli','Michaelii','Michailo','Michalko')
 given('Гавриїл','Havryil','M','Gabriel','Gabrielis')
@@ -82,11 +82,11 @@ given('Никодим','Nykodym','M','Nicodemus')
 given('Варфоломій','Varfolomii','M','Bartholomeus')
 given('Каспер','Kasper','M','Gasparus')
 given('Феліціан','Felitsian','M','Felicianus')
-given('Захар','Zakhar','M','Zacharia','Zacharias')
+given('Захар','Zakhar','M','Zacharia','Zacharias','Zacharius')
 given('Войцех','Voitsekh','M','Woiciech','Woyciech')
 given('Альберт','Albert','M','Alberto','Alberti')
 given('Борис','Borys','M','Borys')
-given('Пантелеймон','Panteleimon','M','Pantelemon','Panteleimon','Pantaleon','Pantaleonis','Pantilemon','Panthelemon','Pantilimon')
+given('Пантелеймон','Panteleimon','M','Pantelemon','Panteleimon','Pantaleon','Pantaleonis','Pantilemon','Panthelemon','Pantilimon','Pantelemonus')
 given('Анна','Anna','F','Anna','Annka','Anka','Ana')
 given('Марія','Mariia','F','Maria','Mari','Mar','Maryja','Maryszka','Maryya')
 given('Маріанна','Marianna','F','Marianna','Marian­na')
@@ -170,6 +170,8 @@ sur('Дудич','Dudych','Dudycz','Dudyc','Dudyz','Dudyzowna','Dudycza','Dudycz
 sur('Стецюк','Stetsiuk','Steciuk','Steciukowa')
 sur('Бадецький','Badetskyi','Badecki','Badeckich','Badecka','Bedecki','Bedecka')
 sur('Кульчицький','Kulchytskyi','Kulczycki','Kulczycka')
+given('Франциск','Frantsysk','M','Franciscus')
+given('Франциска','Frantsyska','F','Francisca')
 def norm_g(token):return G.get(token.casefold().rstrip(':,.;'))
 def norm_s(token):
  token=token.strip('.,:;')
@@ -281,6 +283,8 @@ MUSEUM23_URL='https://kamenyar.info/wp-content/uploads/2025/01/2-23-stysneno.pdf
 MUSEUM23_REF='Voloshcha school museum 2-23'
 MUSEUM23_TITLE='Liber natorum, Tom III, Voloshcha Greek Catholic parish, 1821–1834'
 MUSEUM23_PAGES={
+6:('6','cf5f0f337ee2293ce3efcc1ead70595a3697279e3e6ad47bead0990369272f5e',13),
+7:('7','2dea00276698d577f90028599b42aca4d05161f46962bef23e4ce76db9a1d529',12),
 5:('5','2c4f1856c7030ecbb1a0cd795a7768460502e0f4e49ac22115e2e98d4d8d6e91',14),
 3:('3','11739e5c5829e97c88a40b7751dd4b02c4b535f2c8749efdd42708a39fd80995',6),
 4:('4','7fcd36c9e6934265c144b0179889e394ef75a1074e385202e5853e4b25470a7a',14),
