@@ -7,6 +7,8 @@ URL='https://archium.tsdial.archives.gov.ua/file-viewer/138212'
 REF='TsDIAL 201/4a/953 — Voloshcha births 1808–1810 parallel register'
 TITLE='Woloszcza Greek Catholic parish parallel birth and baptism register'
 IMAGES={
+4413:('1012527','4fcf3bfe2d3eb1d4f2c5ddfba889f007139626c39e875595f87ff97c62fb8956',16),
+4414:('1012501','cb2353740f1c4a043ae0f1f95994ef514f54a5ca248f1cd5949aab3c0f01eadf',17),
 4411:('1012482','6c8ba8a8de839dee29518754a8591163dc5a1460015a756bdb149d85905ae60a',15),
 4412:('1012447','d9341096d3a5b4f71033e57c20d6e50a1541557417a17df1e351577cfe668a7d',16),
 4409:('1012552','966e7dc9b72f5881cda74f8c525522d1e718b1d01a9e974be671a714e9b1ec48',15),
