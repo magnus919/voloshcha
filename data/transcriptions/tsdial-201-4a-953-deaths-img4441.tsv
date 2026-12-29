@@ -1,0 +1,16 @@
+image	row	date_literal	date_normalized	house	name_phrase	deceased	deceased_surname	related_role	related_name	religion	sex	age	cause	locality_literal	notes
+4441	left row 1	Die 12a Februar	1828-02-12	154	Eustachius Gwozdiak filius Herasimi Gwozdiak	Eustachius Gwozdiak	Gwozdiak	father	Herasimi Gwozdiak	Catholica	M	14	Ordinario	Woloszcza parish register	
+4441	left row 2	Die 21a Februar	1828-02-21	87	Basilius Necypor filius Pauli Necypor	Basilius Necypor	Necypor	father	Pauli Necypor	Catholica	M	4	Ordinario	Woloszcza parish register	
+4441	left row 3	Die 21a Februar	1828-02-21	2	Anastasia Stebelska filia Pauli Stebelski	Anastasia Stebelska	Stebelska	father	Pauli Stebelski	Catholica	F	1	Ordinario	Woloszcza parish register	
+4441	left row 4	Die 23. Februar	1828-02-23	25	Zacharias Terlecki	Zacharias Terlecki	Terlecki			Catholica	M	63	Ordinario	Woloszcza parish register	
+4441	left row 5	Die 26. Februar	1828-02-26	111	Hafia Halak uxor Petri Halak	Hafia Halak	Halak	spouse	Petri Halak	Catholica	F	54	Ordinario	Woloszcza parish register	Married surname.
+4441	left row 6	Die 3a Martij	1828-03-03	121	Tatianna Necypor uxor Procopii Necypor	Tatianna Necypor	Necypor	spouse	Procopii Necypor	Catholica	F	50	Ordinario	Woloszcza parish register	Married surname.
+4441	left row 7	Die 15a Martij	1828-03-15	34	Elias Masiak	Elias Masiak	Masiak			Catholica	M	63	Ordinario	Woloszcza parish register	
+4441	left row 8	Die 21a Martij	1828-03-21	143	Pelagia Krupaczowa uxor Basilij Krupacz	Pelagia Krupaczowa	Krupaczowa	spouse	Basilij Krupacz	Catholica	F	53	Ordinario	Woloszcza parish register	Married surname.
+4441	right row 1	Die 22. Martij	1828-03-22	176	Eva Wytrykusz filia Michaelis Wytrykusz	Eva Wytrykusz	Wytrykusz	father	Michaelis Wytrykusz	Catholica	F	2	In angrossa foetatum [?]	Woloszcza parish register	Cause reading qualified.
+4441	right row 2	Die 24ta Martij	1828-03-24	84	Anna Jwachowa uxor Petri defuncti Jwachow	Anna Jwachowa	Jwachowa	spouse	Petri defuncti Jwachow	Catholica	F	72	Ordinario	Woloszcza parish register	Husband explicitly deceased.
+4441	right row 3	Die 27. Marti	1828-03-27	143	Basilius Krupacz	Basilius Krupacz	Krupacz			Catholica	M	72	Ordinario	Woloszcza parish register	
+4441	right row 4	Die 3a Aprilis	1828-04-03	92	Paulus Necypor filius Theodori Necypor	Paulus Necypor	Necypor	father	Theodori Necypor	Catholica	M	30	Ordinario	Woloszcza parish register	
+4441	right row 5	Die 23. Aprilis	1828-04-23	69	Josephus Necypor filius Joachimi Necypor	Josephus Necypor	Necypor	father	Joachimi Necypor	Catholica	M	8 dies	Ordinario	Woloszcza parish register	
+4441	right row 6	Die 9. Maij	1828-05-09	27	Casianus Mekityn filius Evae Mekityn	Casianus Mekityn	Mekityn	mother	Evae Mekityn	Catholica	M	unum mense	Ordinario	Woloszcza parish register	
+4441	right row 7	Die 24. Julij	1828-07-24	16	Alexius Hudyma filius Joanes Hudyma	Alexius Hudyma	Hudyma	father	Joanes Hudyma	Catholica	M	21	Nervenfieber	Woloszcza parish register	

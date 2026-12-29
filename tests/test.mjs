@@ -1160,8 +1160,8 @@ assert.equal(newCertified.length,139);
 assert.equal(new Set(d.record_equivalence.filter(x=>newCertified.some(r=>r.id===x.comparison_record_id)&&x.relationship==='certified_copy_of').map(x=>x.original_record_id)).size,139);
 assert.equal(newDeathCopy.filter(r=>r.page_locator==='Image 4437').length,16);
 const newPrimaryDeaths=newDeathCopy.filter(r=>r.record_type==='death');
-assert.equal(newPrimaryDeaths.length,12);
-assert.equal(d.events.filter(e=>newPrimaryDeaths.some(r=>r.id===e.source_record_id)&&e.event_type==='death').length,12);
+assert.equal(newPrimaryDeaths.length,74);
+assert.equal(d.events.filter(e=>newPrimaryDeaths.some(r=>r.id===e.source_record_id)&&e.event_type==='death').length,74);
 for (const [id,birth,death] of [
  ['61a7b7a1-857e-510d-ac7c-e7347def2016','1824-03-11','1824-10-05'],
  ['2da8fd80-1a60-5cd9-9006-d0d51e8c0e98','1826-02-21','1827-06-08'],
@@ -1180,3 +1180,19 @@ const eva184=ix.profile('da77d5d4-4ea5-597d-b91e-5adda05cbf88');
 assert(eva184.timeline.some(e=>e.event_type==='birth'&&e.date_normalized==='1825-04-02'&&e.role==='mother'));
 assert(eva184.timeline.some(e=>e.event_type==='death'&&e.date_normalized==='1826-09-02'&&e.role==='deceased'));
 console.log('Certified 1821–1827 copies separated from primary surviving evidence; mixed page and eight child life histories verified.');
+const h68Anna=ix.profile('ccd97e43-0ead-592b-863b-da24c7f6154d'),h68Alexius=ix.profile('c76b42ab-e3d1-5e53-adb5-5d3e5a0778e9');
+assert(h68Anna.timeline.some(e=>e.event_type==='death'&&e.date_normalized==='1827-12-06'&&e.role==='deceased'));
+assert(h68Alexius.timeline.some(e=>e.event_type==='death'&&e.date_normalized==='1828-01-31'&&e.role==='deceased'));
+assert.equal(ix.profile('956afd67-8224-5146-97b2-36dc11c4742e').id,h68Anna.id);
+const h77Hryc=ix.profile('d381db6c-2f77-5b4f-b089-527c91f8d537');
+assert(h77Hryc.timeline.some(e=>e.event_type==='death'&&e.date_normalized==='1828-02-09'&&e.role==='deceased'));
+assert(h77Hryc.timeline.some(e=>e.event_type==='birth'&&e.date_normalized==='1798-11-13'&&e.role==='father'));
+const h77Michael=ix.profile('955d3e1d-4576-5343-8dc4-bf23f5d83cee');
+assert(h77Michael.timeline.some(e=>e.event_type==='birth'&&e.date_normalized==='1798-11-13'&&e.role==='child'));
+assert(h77Michael.timeline.some(e=>e.event_type==='birth'&&e.date_normalized==='1840-05-28'&&e.role==='father'));
+const h68Eva=ix.profile('dedd1c92-2c15-54b0-a1e1-765fa426b4d1');
+assert(h68Eva.timeline.some(e=>e.event_type==='death'&&e.date_normalized==='1827-11-11'));
+const h45Joannes=ix.profile('49e6b280-f501-5b89-bb4e-1a1289992a0e');
+assert(h45Joannes.timeline.some(e=>e.event_type==='death'&&e.date_normalized==='1827-09-08'));
+assert.notEqual(h45Joannes.id,ix.profile('dc985eaa-5aba-521c-9f76-d6e4e778a096').id);
+console.log('Households 68 and 77 across generations, scarlet fever deaths and separate same-name children verified.');

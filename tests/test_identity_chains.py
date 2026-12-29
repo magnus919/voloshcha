@@ -92,7 +92,7 @@ class Chains(unittest.TestCase):
             self.assertEqual(c.execute("select count(*) from record r join page p on p.id=r.page_id join source s on s.id=p.source_id where s.archive_ref='TsDIAL 201/4a/953 — Voloshcha deaths 1811–1820'").fetchone()[0],245)
             self.assertEqual(c.execute("select count(*) from record_field where field_key='cross_row_relation_reference'").fetchone()[0],2)
             self.assertEqual(c.execute("select count(distinct e.id) from observation o join event_participation ep on o.id=ep.observation_id join event e on e.id=ep.event_id where o.person_id='3f081ead-7777-5972-9f65-9891e797f9dc' and e.event_type='death' and o.role='father'").fetchone()[0],6)
-            self.assertEqual(c.execute("select count(distinct e.id) from observation o join event_participation ep on o.id=ep.observation_id join event e on e.id=ep.event_id where o.person_id='4540866d-44a4-530b-85b5-9c4e1a66caf5' and e.event_type='death' and o.role='father'").fetchone()[0],0)
+            self.assertEqual(c.execute("select count(distinct e.id) from observation o join event_participation ep on o.id=ep.observation_id join event e on e.id=ep.event_id where o.person_id='4540866d-44a4-530b-85b5-9c4e1a66caf5' and e.event_type='death' and o.role='father' and e.date_normalized<'1821'").fetchone()[0],0)
             self.assertEqual(c.execute("select count(distinct e.id) from observation o join event_participation ep on o.id=ep.observation_id join event e on e.id=ep.event_id where o.person_id='d3938828-5e3b-5106-bfa4-921815000431' and e.event_type='marriage' and o.role='groom'").fetchone()[0],2)
     def test_udiak_withdrawal_preserves_old_decisions(self):
         with sqlite3.connect(ROOT/'data/voloshcha.sqlite') as c:
