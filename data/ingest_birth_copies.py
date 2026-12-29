@@ -7,6 +7,8 @@ URL='https://archium.tsdial.archives.gov.ua/file-viewer/138212'
 REF='TsDIAL 201/4a/953 — Voloshcha births 1808–1810 parallel register'
 TITLE='Woloszcza Greek Catholic parish parallel birth and baptism register'
 IMAGES={
+4502:('1011650','07f05c1d107d295ccfb0b374ee3552df720c80002728ebb0be0db91fb75f087b',34),
+4503:('1011664','82bc64637cfdfac9de6135968007e6c6a98a84aa8bce9c43f4112a779262707b',10),
 4501:('1011698','0cd502e84f60561b33cd239d210bd2673a32a90e00b778bcadb0e7361694e887',13),
 4460:('1011648','c1b6bda33718a346a6341bad45ebe479179222892c12541a631db6a59f53f0a2',6),
 4461:('1011756','8afc0d5f1c1f17462f13c30f75cbcca9950beadbcc3c7855a8417a64bb38e98c',14),
@@ -149,6 +151,15 @@ def ingest(c,path,img):
             assert day and day.startswith('1829-06-') and e[0] in ('1829-06',day)
             c.execute("UPDATE event SET date_normalized=?,date_original=?,date_precision='day',calendar='Gregorian (assumed)' WHERE source_record_id=? AND event_type='birth'",(day,r['birth_literal'],oid))
             c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(oid,'birth_date_parallel',r['birth_literal'],day,'clear',f'Original birth day not legible; exact date from parallel register {ref}, Image {img}, {r["row"]}. {url}'))
+        if img==4502 and r['row']=='right row 15':
+            day=r['birth_normalized']
+            assert day=='1836-09-17' and e[0] in ('1836-09',day)
+            for kind in ('birth','baptism'):
+                existing=c.execute("SELECT date_normalized FROM event WHERE source_record_id=? AND event_type=?",(oid,kind)).fetchone()
+                assert existing and existing[0] in (None,'1836-09',day)
+                c.execute("UPDATE event SET date_normalized=?,date_original=?,date_precision='day',calendar='Gregorian (assumed)' WHERE source_record_id=? AND event_type=?",(day,r[kind+'_literal'],oid,kind))
+                c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(oid,kind+'_date_parallel',r[kind+'_literal'],day,'clear',f'Original exact day illegible; recovered from matching parallel register {ref}, Image {img}, {r["row"]}. {url}'))
+            continue
         for role in REVIEWED_VARIANTS.get((img,r['row']), ()):
             obs=c.execute("SELECT id,person_id,name_as_written FROM observation WHERE source_record_id=? AND role=?",(oid,role)).fetchall()
             if len(obs)!=1 or not r.get(role):continue
@@ -193,5 +204,8 @@ if __name__=='__main__':
         c.execute("UPDATE page SET notes=? WHERE id=?",('Left March1835; right heading April but six entries are August in original; original April–July folio entirely absent from this extract. Exact matching entries compared; original-only births retained.',uid('page:4475')))
         c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(uid('page:4500'),uid('source:954:1836'),'Image 4500','https://archium.tsdial.archives.gov.ua/file-viewer/138213#file-1011772','b0c0be7af56feb904b459ab327e5948477c8a019735d3271f87596bd9f88f2f1','non_record',0,'Right title of distinct 1836 birth extract; left blank.'))
         c.execute("UPDATE page SET notes=? WHERE id=?",('Left blank; right 13 births January–February 1836; collective parish heading names Voloshcha, Lady and Mainych, not individual locality.',uid('page:4501')))
+        c.execute("UPDATE source SET edition_kind='certified_copy',rights_note=? WHERE id=?",('Link only; 1836 extract certified word for word by Michael Janowski, 5 January 1837, with signature and parish seal, image4503. Source discrepancies retained.',uid('source:954:1836')))
+        c.execute("UPDATE page SET notes=? WHERE id=?",('Final ten 1836 birth rows, signed and sealed certification January 5 1837; facing title of 1836 marriage extract.',uid('page:4503')))
+        c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(uid('page:4504'),uid('source:954:1836'),'Image 4504','https://archium.tsdial.archives.gov.ua/file-viewer/138213#file-1011719','05ede67250217460b3f569b847448f6a921b696cba3b70b9c0f2cbf109d81e48','non_record',0,'Intentionally refilmed duplicate of image4503, including facing marriage title. No duplicate rows.'))
         assert not c.execute('PRAGMA foreign_key_check').fetchall()
         assert c.execute('PRAGMA integrity_check').fetchone()[0]=='ok'
