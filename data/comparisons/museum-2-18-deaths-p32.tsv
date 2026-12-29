@@ -1,0 +1,24 @@
+row	copy_image	copy_row	date_literal	date_normalized	house	name_phrase	religion	sex	age	cause	locality_literal	notes
+left row 1	4385	right row 1	die 15 Januar	1811-01-15	83	Joannes Lanowy	Catholica	M	2	Ordinaria	Woloszcza parish register	
+left row 2	4385	right row 2	die 25 Ditto	1811-01-25	144	Stanislaus filius Nikitii Necypor	Catholica	M	3	Ordinaria	Woloszcza parish register	Original father appears Nikitii (Nikitii), copy Nicolai.
+left row 3	4385	right row 3	die 16 Februarii	1811-02-16	61	Gregorius Pawluch	Catholica	M	50	Ordinaria	Woloszcza parish register	
+left row 4	4385	right row 4	die 19 Ditto	1811-02-19	123	Tatianna Stecyszyn	Catholica	F	16	Ordinaria	Woloszcza parish register	Name conflict: original Tatianna Stecyszyn; copy Julianna Nyczypor. Date, house, sex, age and sequence match. Do not infer alternate given name or surname identity.
+left row 5	4385	right row 5	die 20 Martii	1811-03-20	17	Joannes Hruszczak	Catholica	M	40	Ordinaria	Woloszcza parish register	
+left row 6	4385	right row 6	die 23 Martii	1811-03-23	78	Pasie Pawluch	Catholica	F	50	Ordinaria	Woloszcza parish register	Original appears 23 March and 78; copy 22 March and overwritten 75. Name reading qualified; retain both date and house.
+left row 7	4385	right row 7	die 28 Martii	1811-03-28	57	Anasthasia Pinczak	Catholica	F	50	Ordinaria	Woloszcza parish register	
+left row 8	4385	right row 8	die 12 Aprilis	1811-04-12	54	Maria Matyk	Catholica	F	45	Ordinaria	Woloszcza parish register	
+left row 9	4385	right row 9	die 15 Aprilis	1811-04-15	75	Petro filius Mathei Necypor			10	Ordinaria	Woloszcza parish register	Religion and sex marks blank in original; copy has Catholic/M.
+left row 10	4385	right row 10	die 30 Aprilis	1811-04-30	95	Ana Joannis Wrubel	Catholica	F	26	Ordinaria	Woloszcza parish register	Named man, relationship unspecified.
+left row 11	4385	right row 11	die 16 7bris	1811-09-16	116	Basilius Necypor	Catholica	M	70	Ordinaria	Woloszcza parish register	
+right row 1	4385	right row 12	die 25 8bris	1811-10-25		Maria Andrei Necypor uxor	Catholica	F	20	Ordinaria	Woloszcza parish register	Original clearly reads Andrei, copy has overwritten Antonii; explicit wife of Andreas Necypor, house blank. Strong candidate for wife of h92 Andreas who remarried 1812; not yet merged.
+right row 2	4385	right row 13	die 29 Ditto	1811-10-29	24	Elias filius Andrei Bokato	Catholica	M	10 1/2	Ordinaria	Woloszcza parish register	Original date 29 October vs copy 27, same age, house and parent.
+right row 3	4385	right row 14	die 9 9bris	1811-11-09	26	Gregorius Kostyrka	Catholica	M	1	Ordinaria	Woloszcza parish register	
+right row 4	4385	right row 15	die 15 Xbris	1811-12-15	63	Maria Pinczak	Catholica	F	3	Ordinaria	Woloszcza parish register	
+right row 5	4385	right row 16	die 20 Xbris	1811-12-20	8	Jacobus Gwozdiak	Catholica	M	50	Ordinaria	Woloszcza parish register	
+right row 6	4385	right row 17	die 30 Xbris	1811-12-30	160	Feuronia uxor Nicolai Jwachow	Catholica	F	30	Ordinaria	Woloszcza parish register	Original house 160, copy 100; reading qualified.
+right row 7	4385	right row 18	die 2 Januar 812	1812-01-02	120	Andreas filius Eliae Bilinski	Catholica	M	1 1/2	Ordinaria	Woloszcza parish register	
+right row 8	4385	right row 19	die 3ta Januar	1812-01-03	108	Femia Pinczak	Catholica	F	1	Ordinaria	Woloszcza parish register	
+right row 9	4385	right row 20	die 20 Januar	1812-01-20	45	Borys Lew	Catholica	M	45	Ordinaria	Woloszcza parish register	
+right row 10	4385	right row 21	die 23 Januar	1812-01-23	9	Maria Kalamon filia Alexii	Catholica	F	5	Ordinaria	Woloszcza parish register	Original day 23 vs copy 24.
+right row 11	4385	right row 22	die 28 Januarij	1812-01-28	80	Kalamon Basilius Wetrykucz [?]	Catholica	M	2	Ordinaria	Woloszcza parish register	Name phrase unclear, no relationship inferred.
+right row 12	4385	right row 23	die 28 Ditto	1812-01-28	83	Maria Lanowa	Catholica	F	60	Ordinaria	Woloszcza parish register	

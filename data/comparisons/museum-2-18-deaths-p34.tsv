@@ -1,0 +1,27 @@
+row	copy_image	copy_row	date_literal	date_normalized	house	name_phrase	religion	sex	age	cause	locality_literal	notes
+left row 1	4386	left row 24	die 18va July	1812-07-18	21	Catherina filia Jacobi Dudycz	Catholica	F	4	Ordinaria	Woloszcza parish register	
+left row 2	4386	left row 25	Ditto 24	1812-07-24	146	Semion Ochrymowicz	Catholica	M	45	Ordinaria	Woloszcza parish register	Original h74 struck through, 146 written underneath.
+left row 3	4386	right row 1	die 6ta Aug	1812-08-06	30	Georgius Gwozdiak	Catholica	M	16	Ordinaria	Woloszcza parish register	
+left row 4	4386	right row 2	die 19 Aug	1812-08-19	146	Juliana filia Ochrymowicz	Catholica		3	Ordinaria	Woloszcza parish register	Original h74 struck through, 146 below; sex mark blank; father given name not supplied.
+left row 5	4386	right row 3	Ditto 24 Aug	1812-08-24	151	Malania filia Andreij Kalamon [?]	Catholica	F	6	Ordinaria	Woloszcza parish register	Father surname reading qualified; copy Kasp[?].
+left row 6	4386	right row 4	die 25ta	1812-08-25	11	Juliana filia Eliae Wasiak			3	Ordinaria	Woloszcza parish register	Original sex blank (copy F).
+left row 7	4386	right row 5	die 26	1812-08-26	8	Krystyna filia Petri Delawski	Catholica	F	2	Ordinaria	Woloszcza parish register	House 8 with small overwritten mark above.
+left row 8	4386	right row 6	30 Aug	1812-08-30	3	Antonius Basiliij Gwozdiak	Catholica		2	Ordinaria	Woloszcza parish register	No explicit relationship term; original sex blank.
+left row 9	4386	right row 7	die 4ta 8bris	1812-10-04	106	Dionisius Theodori Terszak	Catholica	M	1	Ordinaria	Woloszcza parish register	Original Theodori Terszak; copy Theodori Borykow, no explicit relationship term.
+left row 10	4386	right row 8	die 11 8bris	1812-10-11	107	Eva Andreij Woytow	Catholica	F	3	Ordinaria	Woloszcza parish register	No explicit relationship term.
+left row 11	4386	right row 9	die 11 8bris	1812-10-11	145	Eva filia Basilii Balczak [?]	Catholica	F	4	Ordinaria	Woloszcza parish register	Surname qualified.
+left row 12	4386	right row 10	die 15ta 8bris	1812-10-15	65	Magdalena filia Joannis Necypor	Catholica	F	15	Ordinaria	Woloszcza parish register	
+left row 13	4386	right row 11	die 20a 8bris	1812-10-20	165	Maria filia Gregorii Pawluch	Catholica	F	6	Ordinaria	Woloszcza parish register	
+right row 1	4386	right row 12	die 20a Ditto	1812-10-20	72	Lucas Pawluch	Catholica	M	36	Ordinaria	Woloszcza parish register	
+right row 2	4386	right row 13	22 Ditto	1812-10-22	87	Joanes Bodnik	Catholica	M	70	Ordinaria	Woloszcza parish register	
+right row 3	4386	right row 14	die 27a Ditto	1812-10-27	73	Constantius Pawluch	Catholica	M	16	Ordinaria	Woloszcza parish register	
+right row 4	4386	right row 15	die 10ma 9bris	1812-11-10	89	Paulus Necypor	Catholica	M	14	Ordinaria	Woloszcza parish register	Original house 89 vs copy84; numeral reading qualified.
+right row 5	4386	right row 16	Ditto	1812-11-10	94	Joanes filius Zacharij Terszak	Catholica	M	4	Ordinaria	Woloszcza parish register	Age digit qualified, copy4.
+right row 6	4386	right row 17	die 24 9bris	1812-11-24	13	Nicetius filius ex Maynicz Jurka Rudyka	Catholica	M	4	Ordinaria	Woloszcza parish register	Original given name appears Nicetius (Mykyta) rather than Nicolaus; locality explicitly father from Mainych.
+right row 7	4386	right row 18	die 27 9bris	1812-11-27	6	Joanes filius Thimothei Rudyka	Catholica	M	2	Ordinaria	Woloszcza parish register	
+right row 8	4386	right row 19	die 28va 9bris	1812-11-28	108	Ostap filius Alex Hruszczak	Catholica	M	1	Ordinaria	Woloszcza parish register	
+right row 9	4386	right row 20	die 5ta Xbris	1812-12-05	6	Fevronia filia Thimothei Hruszczak	Catholica	F	7	Ordinaria	Woloszcza parish register	
+right row 10	4386	right row 21	die 11 Xbris	1812-12-11	31	Andreas Lew	Catholica	M	70	Ordinaria	Woloszcza parish register	
+right row 11	4386	right row 22	die 19 Xbris	1812-12-19	29	Eva uxor Eliae Terlecki	Catholica	F	19	Ordinaria	Woloszcza parish register	Original age19, copy17.
+right row 12	4386	right row 23	die 20 Xbris	1812-12-20	28	Joanes Gregorij Mekitiak filius			7	Ordinaria	Woloszcza parish register	Original sex and religion marks blank.
+right row 13	4386	right row 24	die 23 Xbris	1812-12-23	41	Joanes Czayka	Catholica	F	55	Ordinaria	Woloszcza parish register	Original female mark vs copy male; name unchanged.

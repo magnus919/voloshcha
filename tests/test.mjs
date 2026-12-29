@@ -219,8 +219,8 @@ assert(andriiGED.includes('https://archium.tsdial.archives.gov.ua/file-viewer/13
 assert.equal(d.events.filter(e=>e.event_type==='death'&&e.date_normalized.startsWith('1810')&&e.source_record_id&&ix.records.get(e.source_record_id).archive_ref==='Voloshcha school museum 2-18').length,17);
 console.log('1810 final original page and multiple GEDCOM citations for one death verified.');
 
-assert.equal(parallelRows.length,251);
-assert.equal(new Set(d.record_equivalence.filter(x=>x.relationship==='parallel_register_entry'&&parallelRows.some(r=>r.id===x.comparison_record_id)).map(x=>x.original_record_id)).size,251);
+assert.equal(parallelRows.length,325);
+assert.equal(new Set(d.record_equivalence.filter(x=>x.relationship==='parallel_register_entry'&&parallelRows.some(r=>r.id===x.comparison_record_id)).map(x=>x.original_record_id)).size,325);
 const death1810Decade=d.events.filter(e=>e.event_type==='death'&&e.date_normalized.slice(0,4)>='1801'&&e.date_normalized.slice(0,4)<='1810');
 assert.equal(death1810Decade.length,251);
 assert(death1810Decade.every(e=>d.record_equivalence.some(x=>x.original_record_id===e.source_record_id&&x.relationship==='parallel_register_entry')));
@@ -1042,3 +1042,19 @@ const h75child=vol4events.find(e=>e.event_type==='birth'&&e.date_normalized==='1
 for(const role of ['paternal_grandfather_reference','paternal_grandmother_reference'])assert.equal(ix.roleRows.get(h68joannes.id).find(o=>o.role===role).person_id,ix.roleRows.get(h75child.id).find(o=>o.role===role).person_id);
 assert.notEqual(ix.roleRows.get(h68joannes.id).find(o=>o.role==='father').person_id,ix.roleRows.get(h75child.id).find(o=>o.role==='father').person_id);
 console.log('Complete volume IV, 37 later archival-only births through 1842, Pinczak direct family, and h68/h75 Necypor brothers verified.');
+
+const restoredOriginals=parallelRows.filter(r=>r.archive_ref==='Voloshcha school museum 2-18'&&['PDF page 32','PDF page 33','PDF page 34'].includes(r.page_locator));
+assert.equal(restoredOriginals.length,74);
+for(const e of d.events.filter(e=>e.event_type==='death'&&['1811','1812'].includes(e.date_normalized.slice(0,4))))assert(d.record_equivalence.some(x=>x.original_record_id===e.source_record_id&&restoredOriginals.some(r=>r.id===x.comparison_record_id)));
+assert(restoredOriginals.every(r=>d.record_equivalence.some(x=>x.comparison_record_id===r.id&&x.relationship==='parallel_register_entry')));
+const mariaAndrei=restoredOriginals.find(r=>r.page_locator==='PDF page 32'&&r.row_locator==='right row 1');
+assert(mariaAndrei.exact_transcription.includes('Maria Andrei Necypor uxor'));
+const mariaCopy=d.record_equivalence.find(x=>x.comparison_record_id===mariaAndrei.id).original_record_id;
+const mariaDeath=d.events.find(e=>e.source_record_id===mariaCopy&&e.event_type==='death');
+const namedHusband=ix.roleRows.get(mariaDeath.id).find(o=>o.source_record_id===mariaAndrei.id&&o.role==='spouse');
+assert(namedHusband&&namedHusband.name_as_written==='Andrei Necypor');
+assert.equal(namedHusband.person_id,ix.roleRows.get(mariaDeath.id).find(o=>o.source_record_id===mariaCopy&&o.role==='spouse').person_id);
+const conflictingTatiana=restoredOriginals.find(r=>r.page_locator==='PDF page 32'&&r.row_locator==='left row 4');
+assert(conflictingTatiana.exact_transcription.includes('Tatianna Stecyszyn'));
+assert(ix.records.get(d.record_equivalence.find(x=>x.comparison_record_id===conflictingTatiana.id).original_record_id).exact_transcription.includes('Julianna Nyczypor'));
+console.log('Original death pages 32–34 preserved with 74 source citations, no duplicate events, original husband name recovered, and irreconcilable name conflict retained.');
