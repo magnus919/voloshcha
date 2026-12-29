@@ -7,6 +7,8 @@ URL='https://archium.tsdial.archives.gov.ua/file-viewer/138212'
 REF='TsDIAL 201/4a/953 — Voloshcha births 1808–1810 parallel register'
 TITLE='Woloszcza Greek Catholic parish parallel birth and baptism register'
 IMAGES={
+4561:("1011665","40655c9f50445cb9ec1983f13d3465e18940904252677d608ab28151ee4c23ea",8),
+4562:("1011702","9f8d07379bbcded3db4f7b030f69d94962f5d979a55c167351f9c1fdbd5cc069",3),
 4558:("1011658","722d0f69dbb8ee6818a4f153ad3c0efeff5dca0f5fec0af31711e8a86f4becc9",8),
 4559:("1011760","c0fec6f0fb7f87256f312d6cff67aef461ba5c03885fb0218489e7fdf942dccb",6),
 4560:("1011653","12c1e85f9f5ba9371b8e5a73ece0e168a738caa7793e69092170e79e26d2ed1a",4),
@@ -163,6 +165,7 @@ def ingest(c,path,img):
     if img==4472:c.execute("UPDATE page SET expected_rows=15,notes=? WHERE id=?",('Mixed evidence: 14 sole surviving archive births in missing July–October 1834 leaves; 1 linked November original.',pg))
     if img in (4541,4542):
         c.execute("UPDATE page SET expected_rows=?,notes=? WHERE id=?",(9 if img==4541 else 8,'Mixed evidence: one of six missing original November 1840 births indexed directly from this page; eight matched comparisons.' if img==4541 else 'Mixed evidence: five missing original November 1840 births indexed directly from this page; three matched December comparisons.',pg))
+    if img==4562:c.execute("UPDATE page SET expected_rows=6,notes=? WHERE id=?",('Mixed evidence: three March births matched to final original volume IV entries; three later births indexed directly.',pg))
     for r in rs:
         rid=uid(f'{img}:{r["row"]}')
         keys=('birth_literal','baptism_literal','house','child','sex','religion','legitimacy','father','mother','parents_condition','sponsor_1','sponsor_2','sponsor_condition','locality_literal')
@@ -236,7 +239,7 @@ def ingest(c,path,img):
             original_has_date=original and original[0] is not None
             c.execute("UPDATE event SET date_normalized=?,date_original=?,date_precision=?,calendar='Gregorian (assumed)' WHERE source_record_id=? AND event_type='baptism'",(date,r['baptism_literal'],p,oid))
             c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(oid,'baptism_date_parallel',r['baptism_literal'],date,'clear',f'Date is confirmed by parallel register {ref}, Image {img}, {r["row"]}; museum record also includes baptism date. {url}' if original_has_date else f'Date is from parallel register {ref}, Image {img}, {r["row"]}; museum record lacks an explicit baptism date. {url}'))
-    assert c.execute('SELECT count(*) FROM record WHERE page_id=?',(pg,)).fetchone()[0]==expected+{4472:14,4541:1,4542:5}.get(img,0)
+    assert c.execute('SELECT count(*) FROM record WHERE page_id=?',(pg,)).fetchone()[0]==expected+{4472:14,4541:1,4542:5,4562:3}.get(img,0)
     return expected
 if __name__=='__main__':
     with sqlite3.connect(BASE/'voloshcha.sqlite') as c:
