@@ -92,6 +92,18 @@ class Chains(unittest.TestCase):
             self.assertEqual(c.execute("select count(*) from record r join page p on p.id=r.page_id join source s on s.id=p.source_id where s.archive_ref='TsDIAL 201/4a/953 — Voloshcha deaths 1811–1820'").fetchone()[0],245)
             self.assertEqual(c.execute("select count(*) from record_field where field_key='cross_row_relation_reference'").fetchone()[0],2)
             self.assertEqual(c.execute("select count(distinct e.id) from observation o join event_participation ep on o.id=ep.observation_id join event e on e.id=ep.event_id where o.person_id='3f081ead-7777-5972-9f65-9891e797f9dc' and e.event_type='death' and o.role='father'").fetchone()[0],6)
-            self.assertEqual(c.execute("select count(distinct e.id) from observation o join event_participation ep on o.id=ep.observation_id join event e on e.id=ep.event_id where o.person_id='4540866d-44a4-530b-85b5-9c4e1a66caf5' and e.event_type='death' and o.role='father'").fetchone()[0],4)
+            self.assertEqual(c.execute("select count(distinct e.id) from observation o join event_participation ep on o.id=ep.observation_id join event e on e.id=ep.event_id where o.person_id='4540866d-44a4-530b-85b5-9c4e1a66caf5' and e.event_type='death' and o.role='father'").fetchone()[0],0)
             self.assertEqual(c.execute("select count(distinct e.id) from observation o join event_participation ep on o.id=ep.observation_id join event e on e.id=ep.event_id where o.person_id='d3938828-5e3b-5106-bfa4-921815000431' and e.event_type='marriage' and o.role='groom'").fetchone()[0],2)
+    def test_udiak_withdrawal_preserves_old_decisions(self):
+        with sqlite3.connect(ROOT/'data/voloshcha.sqlite') as c:
+            young='4540866d-44a4-530b-85b5-9c4e1a66caf5'
+            elder='59113ff9-0ec9-595f-9381-11e00fbf8c19'
+            for person in (young,elder):
+                self.assertEqual(c.execute("select redirected_to from person where id=?",(person,)).fetchone()[0],None)
+            self.assertEqual(c.execute("select count(*) from identity_decision where candidate_person_id=? and disposition='superseded'",(young,)).fetchone()[0],8)
+            self.assertEqual(c.execute("select count(*) from identity_decision where candidate_person_id=? and disposition='rejected' and supersedes_id is not null",(young,)).fetchone()[0],8)
+            self.assertEqual(c.execute("select count(*) from decision_evidence e join identity_decision d on d.id=e.decision_id where d.candidate_person_id=? and d.disposition='rejected' and e.stance='contradicts'",(young,)).fetchone()[0],16)
+            for pid in ('dc818d86-1152-55d0-bc76-c8cc4622291d','310f40e0-991f-515b-a866-cd1f9770d5cc'):
+                self.assertEqual(c.execute("select status,redirected_to from person where id=?",(pid,)).fetchone(),('provisional',None))
+            self.assertEqual(c.execute("select count(*) from observation where person_id=? and name_as_written='Stephanus Udiak major'",(elder,)).fetchone()[0],1)
 if __name__=='__main__':unittest.main()

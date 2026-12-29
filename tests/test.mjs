@@ -255,10 +255,10 @@ assert(priest1803.timeline.some(e=>e.event_type==='death'&&e.role==='father'&&e.
 console.log('1803–1804 visible births, cross-register life-event identity, priest-linked records and distinct namesakes passed.');
 
 const museumBirthRows=d.records.filter(r=>r.archive_ref==='Voloshcha school museum 2-22');
-assert.equal(museumBirthRows.length,338);
+assert.equal(museumBirthRows.length,351);
 const museumBirthEvents=d.events.filter(e=>museumBirthRows.some(r=>r.id===e.source_record_id));
-assert.equal(museumBirthEvents.filter(e=>e.event_type==='birth').length,338);
-assert.equal(museumBirthEvents.filter(e=>e.event_type==='baptism'&&e.date_normalized===null&&e.date_precision==='unknown').length,333);
+assert.equal(museumBirthEvents.filter(e=>e.event_type==='birth').length,351);
+assert.equal(museumBirthEvents.filter(e=>e.event_type==='baptism'&&e.date_normalized===null&&e.date_precision==='unknown').length,346);
 const onufrii1807=ix.profile('c0879be2-883f-57ce-989d-2652dfebbba9');
 assert(onufrii1807.timeline.some(e=>e.event_type==='birth'&&e.date_normalized==='1807-07-11'));
 assert(onufrii1807.timeline.some(e=>e.event_type==='baptism'&&e.date_normalized===null));
@@ -407,3 +407,17 @@ for(const [o, name] of [[swobod,'Onufrius Woytowicz'],[babyn,'Joanes Babyn']]) {
 const priestChild=d.observations.find(o=>o.name_as_written==='Jewellotta vel Eva'&&o.role==='child');
 assert(ix.profile(priestChild.person_id).names.some(n=>n.name==='Eva'&&n.kind==='other_alias'));
 console.log('Pinczak sibling parents, recorded alternate surnames and child alternate given name verified.');
+
+const udiak1785=ix.profile('4540866d-44a4-530b-85b5-9c4e1a66caf5'), udiakElder=ix.profile('59113ff9-0ec9-595f-9381-11e00fbf8c19');
+assert(udiak1785.id!==udiakElder.id);
+assert(udiak1785.timeline.some(e=>e.event_type==='birth'&&e.date_normalized==='1785-07-28'&&e.role==='child'));
+assert(udiak1785.timeline.some(e=>e.event_type==='marriage'&&e.date_normalized==='1820-07-30'&&e.role==='groom'));
+assert(!udiak1785.timeline.some(e=>e.role==='father'));
+assert(udiakElder.timeline.some(e=>e.event_type==='birth'&&e.date_normalized==='1814-08-28'&&e.role==='father'));
+const annaUdiak=museumBirthEvents.find(e=>e.event_type==='birth'&&e.date_normalized==='1814-02-17'&&e.house_number_original==='104');
+assert(annaUdiak);
+assert.notEqual(ix.roleRows.get(annaUdiak.id).find(o=>o.role==='father').person_id,udiakElder.id);
+const bilinskiTwins=museumBirthEvents.filter(e=>e.event_type==='birth'&&e.date_normalized==='1814-08-08'&&e.house_number_original==='120');
+assert.equal(bilinskiTwins.length,2);
+for(const role of ['child','father','mother']) assert.equal(new Set(bilinskiTwins.flatMap(e=>ix.roleRows.get(e.id).filter(o=>o.role===role).map(o=>o.person_id))).size,role==='child'?2:1);
+console.log('Udiak elder separated from 1785-born groom, both prior UUIDs restored; explicitly recorded twins kept distinct.');
