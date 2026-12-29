@@ -235,6 +235,9 @@ MUSEUM_PAGES={
 45:('45','9925248e6534568066c112c5e69be72860136a832e21c202d0118e0b20d6c0f1',13),
 46:('46','74836aa0c5ea3d4aecde50d22f6fa521d2a53f6fa21a56d2dba9a6e188fdabe9',14),
 47:('47','530c2f199822f1d21939a3509cb92911f73714adaa22bd50d94acd47fb4dbe2b',13),
+48:('48','bed2fb11b322750d2e3d50fe865cb8a4ef6c7d6d283f6ce3a68ad82a6f0c854f',16),
+49:('49','f390bfac6b644575d12c9da21e6f4f5a47b02e8153d7f74f08463957c46dc9c8',18),
+50:('50','52aa0eb5b8fb8a6fd9d2c1024e0e0ba1f2cbef3566a285d404ae384a73071c3c',7),
 39:('39','553d993ce7374d89757efe9e8e463745f2da77c3a6b997b09921f5cbe0cef498',12),
 40:('40','468a4fae288ebff402109011eeacfe2fe60991385b2ab7b5855a03c81df1d65e',13),
 41:('41','e604443721617e3823e84945b989533bcbf2e3aa6b5188ee33e2782c2a52163b',14),
@@ -400,5 +403,7 @@ if __name__=='__main__':
   for img in sorted(IMAGES):print(img,ingest(c,BASE/'transcriptions'/f'tsdial-201-4a-953-births-img{img}.tsv',img))
   for page in sorted(MUSEUM_PAGES):print('museum',page,ingest(c,BASE/'transcriptions'/f'museum-2-22-births-p{page:02}.tsv',page,True))
   c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(uid('page:4370'),uid('source:1803-register'),'Image 4370',URL+'#file-1012535','96993d0b510d32b839e15de223da9b5d0ceaf255751da2ed04e54c3d5a850e41','non_record',0,'Intentionally refilmed duplicate of image4369, same rows; not indexed again.'))
+  for page,sha,note in [(1,'1c5abf51c9e80bea8add78ba8caa07a61700f0f862a813bb9ccb3dfad4c07a93','Front cover, title Narodzonych Tom II 1807–21.'),(2,'d5f2d8e9cd81346405022bd8c7ecb22aecfd9ac904e92fe92839918e1924c85d','Printed Latin and Polish instructions; birth date, house number assigned by military conscription official.'),(3,'d1d95834ce0fc5bc8312c586f2638a075b45b05132cd614775770bfa1b11b378','Printed instructions continue, including maternal maiden surname and sponsors.'),(51,'9d197158d65c23c61740d1d8da113b390bec6d9e965e8659bc7086f970c15fb5','Endpapers, modern note, no parish birth records.'),(52,'8fe0aabd1b52cde4a5f82eff351d335a91bd007a04742ad085ac6a47bed8be2c','Back cover; end of surviving volume.')]:
+   c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(uid('museum-2-22:page:'+str(page)),uid('museum-2-22:source'),f'PDF page {page}',MUSEUM_URL+'#page='+str(page),sha,'non_record',0,note))
   assert c.execute('PRAGMA integrity_check').fetchone()[0]=='ok'
   assert not c.execute('PRAGMA foreign_key_check').fetchall()

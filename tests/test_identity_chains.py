@@ -107,4 +107,9 @@ class Chains(unittest.TestCase):
                 self.assertEqual(c.execute("select status,redirected_to from person where id=?",(pid,)).fetchone(),('provisional',None))
             self.assertEqual(c.execute("select status,redirected_to from person where id='310f40e0-991f-515b-a866-cd1f9770d5cc'").fetchone(),('redirected','5a83a878-96f4-5eb6-b8f3-2d006411b4d1'))
             self.assertEqual(c.execute("select count(*) from observation where person_id=? and name_as_written='Stephanus Udiak major'",(elder,)).fetchone()[0],1)
+    def test_museum_volume_2_22_complete(self):
+        with sqlite3.connect(ROOT/'data/voloshcha.sqlite') as c:
+            self.assertEqual(c.execute("select count(*) from page p join source s on s.id=p.source_id where s.archive_ref='Voloshcha school museum 2-22'").fetchone()[0],52)
+            self.assertEqual(c.execute("select count(*) from record r join page p on p.id=r.page_id join source s on s.id=p.source_id where s.archive_ref='Voloshcha school museum 2-22'").fetchone()[0],659)
+            self.assertEqual(c.execute("select count(*) from record r join page p on p.id=r.page_id join source s on s.id=p.source_id where s.archive_ref='TsDIAL 201/4a/953 — Voloshcha births 1821–1830 parallel register'").fetchone()[0],20)
 if __name__=='__main__':unittest.main()
