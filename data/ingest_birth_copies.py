@@ -1,14 +1,16 @@
 """Visually matched archival births; parallel rows cite the same events, not new people."""
 import csv, sqlite3, uuid
 from pathlib import Path
-from ingest_births import uid as birth_uid, precision
+from ingest_births import uid as birth_uid, precision, museum_birth_record_id
 BASE=Path(__file__).parent
 URL='https://archium.tsdial.archives.gov.ua/file-viewer/138212'
 REF='TsDIAL 201/4a/953 — Voloshcha births 1808–1810 parallel register'
 TITLE='Woloszcza Greek Catholic parish parallel birth and baptism register'
 IMAGES={
+4405:('1012574','5c90272848379ff530e6440b540c0932e63fe4f6d6355aac39c606bacffc68c4',12),
+4406:('1012461','235c649c2975cd91b5b0051d88236c553afa4f2dd29a9299babcb8eac10ec4d6',14),
 4403:('1012493','7bc6a690dbbfdfae3a6f4407a416cec6818f8398c8e2360d9ead4806f10bc65e',14),
-4404:('1012483','1db34ab2a9311c6cb50ca7284027e47c0ce49550d48ed81d25b0da0106dc4255',15),
+4404:('1012483','1db34ab2a9311c6cb50ca7284027e47c0ce49550d48ed81d25b0da0106dc4255',16),
 4401:('1012566','38ff74209ce602bc3b8989ba98a901768b15461c5ed18188682d09bf031c6f73',14),
 4402:('1012503','98b30dd59b775a5d071afd5a6b6390576ba5c2542e987adc0f10ddab475d1b9f',13),
 4398:('1012490','0f7c361bf3c9a6e38b358c17d91ac494a04a9f146af338eff9fcfa70113eb2a6',13),
@@ -35,6 +37,7 @@ def ingest(c,path,img):
     assert len(rs)==expected and len({r['row'] for r in rs})==expected
     c.execute('INSERT OR IGNORE INTO source VALUES(?,?,?,?,?,?,?,?)',(sid,ref,TITLE,URL,None,'original','Latn','Link only; parallel register; independence not established.'))
     c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(pg,sid,f'Image {img}',url,sha,'transcribed',expected,'Visually matched surviving parallel birth rows; no extra events or identities. Right page header reads 1822, conflicting with original and chronological sequence 1823; normalized dates use 1823.' if img==4404 else 'Visually matched surviving parallel birth rows; no extra events or identities.'))
+    if img==4404:c.execute('UPDATE page SET expected_rows=? WHERE id=?',(expected,pg))
     for r in rs:
         rid=uid(f'{img}:{r["row"]}')
         keys=('birth_literal','baptism_literal','house','child','sex','religion','legitimacy','father','mother','parents_condition','sponsor_1','sponsor_2','sponsor_condition','locality_literal')
@@ -57,7 +60,7 @@ def ingest(c,path,img):
                     c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(rid,'candidate_'+candidate_row.replace(' ','_'),f'Voloshcha school museum 2-22; PDF page 12; {candidate_row}','https://kamenyar.info/wp-content/uploads/2025/01/2-22-stysneno.pdf#page=12','uncertain','Possible twin attribution; no event or identity equivalence asserted.'))
             continue
         volume='2-23' if img>=4394 else '2-22'
-        oid=birth_uid(f'museum-{volume}:{r["original_page"]}:{r["original_row"]}')
+        oid=museum_birth_record_id(volume,r["original_page"],r["original_row"])
         rec=c.execute("SELECT r.id FROM record r JOIN page p ON p.id=r.page_id JOIN source s ON s.id=p.source_id WHERE r.id=? AND s.archive_ref=?",(oid,f'Voloshcha school museum {volume}')).fetchone()
         assert rec,(r,oid)
         e=c.execute("SELECT date_normalized,house_number_original FROM event WHERE source_record_id=? AND event_type='birth'",(oid,)).fetchone()
