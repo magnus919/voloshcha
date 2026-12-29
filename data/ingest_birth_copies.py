@@ -16,6 +16,9 @@ IMAGES={
 4466:('1011716','0749738764e2e00b30e70eff5480926a783c24fa081097c725cfc5a224c350fc',14),
 4467:('1011680','c49991f6b1ccbc23ed71f4e61443d7ab7b2cc6ce206b25f1c099a4b4f0308583',14),
 4468:('1011763','c613eccbb263d43edcee3bae80db1f7617972cdf48a4eb8e0dc2419aacccd3bb',14),
+4469:('1011715','fba3c328496bf580f238bba4cfd0d34be1186d42fa5a3dc28c2f82612e9f8967',14),
+4470:('1011762','ddabe180903f8927a4219746b1ce7d7286fa97ecd6c41743adb5cbbc7c3fbc6b',15),
+4471:('1011689','e228da2bbc2959faab5037a9afdcc4b22628e15320cd1644a6d02eea11559423',12),
 4424:('1012556','2ac4318fc32702c348d8b36940aea635804c43254c5a4c2a985869b766d19378',19),
 4425:('1012536','5f46af120e044823ba38218143fab351fd5cc6d21ce54237ac6441da785d43c9',17),
 4426:('1012444','81b8adfce29a7aebd7dfeadee0ee64dcd6b78430d29566b2c8c2e72b6ddc10c7',3),
@@ -115,7 +118,7 @@ def ingest(c,path,img):
                     assert c.execute('SELECT id FROM record WHERE id=?',(candidate,)).fetchone()
                     c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(rid,'candidate_'+candidate_row.replace(' ','_'),f'Voloshcha school museum 2-22; PDF page 12; {candidate_row}','https://kamenyar.info/wp-content/uploads/2025/01/2-22-stysneno.pdf#page=12','uncertain','Possible twin attribution; no event or identity equivalence asserted.'))
             continue
-        volume='2-23' if img>=4394 else '2-22'
+        volume='2-24' if img>4471 or (img==4471 and r['row'].startswith('right')) else '2-23' if img>=4394 else '2-22'
         oid=museum_birth_record_id(volume,r["original_page"],r["original_row"])
         rec=c.execute("SELECT r.id FROM record r JOIN page p ON p.id=r.page_id JOIN source s ON s.id=p.source_id WHERE r.id=? AND s.archive_ref=?",(oid,f'Voloshcha school museum {volume}')).fetchone()
         assert rec,(r,oid)
