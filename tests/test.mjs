@@ -1339,3 +1339,25 @@ assert.equal(ix.roleRows.get(simeonWedding.id).find(o=>o.role==='groom').person_
 assert.equal(ix.roleRows.get(simeonWedding.id).find(o=>o.role==='bride').person_id,'93bf70f1-aff1-5eca-a2c9-54846872d93e');
 assert(!ix.roleRows.get(simeonWedding.id).some(o=>o.role==='groom_father'));
 console.log('1841–1842 wedding volume coverage, two Maria Lew namesakes, distinct h65 households, explicit widow spouse, and surname variants verified.');
+const w42to43=d.records.filter(r=>r.archive_ref==='Voloshcha museum 2-19'&&['PDF page 17','PDF page 18','PDF page 19','PDF page 20'].includes(r.page_locator));
+assert.equal(w42to43.length,19);
+assert.equal(d.events.filter(e=>e.event_type==='marriage'&&w42to43.some(r=>r.id===e.source_record_id)).length,19);
+const w96=(page,row)=>d.events.find(e=>e.event_type==='marriage'&&w42to43.some(r=>r.id===e.source_record_id&&r.row_locator===row&&r.page_locator===page));
+const peterLewWedding=w96('PDF page 19','right row 1');
+const role96=(e,role)=>ix.roleRows.get(e.id).find(o=>o.role===role);
+assert(role96(peterLewWedding,'groom').person_id.startsWith('a602b2e0'));
+assert(role96(peterLewWedding,'bride').person_id.startsWith('9d10831b'));
+for(const spouse of ['groom','bride']){
+ const mother=role96(peterLewWedding,spouse+'_mother').person_id;
+ for(const [kind,predicate] of [['grandfather','father_of'],['grandmother','mother_of']]){
+  const gp=role96(peterLewWedding,spouse+'_maternal_'+kind+'_reference');
+  assert(gp);
+  assert(ix.profile(mother).relationships.some(r=>r.predicate===predicate&&r.subject_person_id===gp.person_id&&r.object_person_id===mother));
+  assert(!ix.profile(role96(peterLewWedding,spouse).person_id).relationships.some(r=>r.predicate===predicate&&r.subject_person_id===gp.person_id&&r.object_person_id===role96(peterLewWedding,spouse).person_id));
+ }
+}
+assert(!role96(w96('PDF page 19','right row 2'),'groom_father'));
+assert(role96(w96('PDF page 19','right row 2'),'groom_maternal_grandfather_reference').name_as_written.includes('Szych'));
+assert(role96(w96('PDF page 20','left row 2'),'groom_mother').name_as_written.includes('Eva'));
+assert(role96(w96('PDF page 18','left row 1'),'bride').person_id.startsWith('55bafc4e'));
+console.log('1842–1843 marriage rows, maternal-grandparent relationships, unknown father and birth-to-marriage identities verified.');
