@@ -7,6 +7,7 @@ URL='https://archium.tsdial.archives.gov.ua/file-viewer/138212'
 REF='TsDIAL 201/4a/953 — Voloshcha births 1808–1810 parallel register'
 TITLE='Woloszcza Greek Catholic parish parallel birth and baptism register'
 IMAGES={
+4501:('1011698','0cd502e84f60561b33cd239d210bd2673a32a90e00b778bcadb0e7361694e887',13),
 4460:('1011648','c1b6bda33718a346a6341bad45ebe479179222892c12541a631db6a59f53f0a2',6),
 4461:('1011756','8afc0d5f1c1f17462f13c30f75cbcca9950beadbcc3c7855a8417a64bb38e98c',14),
 4462:('1011668','91727afbf7d9fed94cf02ea6478dd7dc1005f45b4dbdd0e95abb6b01d4a3e138',13),
@@ -97,6 +98,10 @@ def ingest(c,path,img):
         source_title='Extractus ex libris metricalibus natorum parochiae rit. gr. Woloszczensis, 1831–1835'
         ref='TsDIAL 201/4a/954 — Voloshcha births 1831–1835 parallel register'
         sid=uid('source:954:1831-1835');url=source_url+'#file-'+fid
+    if 4500<=img<=4504:
+        source_title='Extractus ex libris metricalibus natorum pro parochia rit. gr. cath. Woloszczensi destinatorum, 1836'
+        ref='TsDIAL 201/4a/954 — Voloshcha births 1836 parallel register'
+        sid=uid('source:954:1836')
     if img==4474:pg='4f705037-0382-5993-9dab-49ca53f76a40' # Seeded archival page UUID preserved.
     rs=list(csv.DictReader(path.open(),delimiter='\t'))
     assert len(rs)==expected and len({r['row'] for r in rs})==expected
@@ -186,5 +191,7 @@ if __name__=='__main__':
         c.execute("UPDATE source SET edition_kind='certified_copy',rights_note=? WHERE id=?",('Link only; archival extract certified de verbo ad verbum by parish priest Michael Janowski 31 December 1835 (image4477), with seal. Observed omissions and disagreements mean original records control where available.',uid('source:954:1831-1835')))
         c.execute("UPDATE page SET notes=? WHERE id=?",('Final six birth rows and signed/sealed certification, 31 December 1835, that extract agrees word for word with original; observed omissions/discrepancies documented separately.',uid('page:4477')))
         c.execute("UPDATE page SET notes=? WHERE id=?",('Left March1835; right heading April but six entries are August in original; original April–July folio entirely absent from this extract. Exact matching entries compared; original-only births retained.',uid('page:4475')))
+        c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(uid('page:4500'),uid('source:954:1836'),'Image 4500','https://archium.tsdial.archives.gov.ua/file-viewer/138213#file-1011772','b0c0be7af56feb904b459ab327e5948477c8a019735d3271f87596bd9f88f2f1','non_record',0,'Right title of distinct 1836 birth extract; left blank.'))
+        c.execute("UPDATE page SET notes=? WHERE id=?",('Left blank; right 13 births January–February 1836; collective parish heading names Voloshcha, Lady and Mainych, not individual locality.',uid('page:4501')))
         assert not c.execute('PRAGMA foreign_key_check').fetchall()
         assert c.execute('PRAGMA integrity_check').fetchone()[0]=='ok'
