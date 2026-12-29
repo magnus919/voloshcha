@@ -19,6 +19,9 @@ IMAGES={
 4469:('1011715','fba3c328496bf580f238bba4cfd0d34be1186d42fa5a3dc28c2f82612e9f8967',14),
 4470:('1011762','ddabe180903f8927a4219746b1ce7d7286fa97ecd6c41743adb5cbbc7c3fbc6b',15),
 4471:('1011689','e228da2bbc2959faab5037a9afdcc4b22628e15320cd1644a6d02eea11559423',12),
+4472:('1011754','9c95a36da8644910da00d0c5059047094cb07926f795389b2867846fff959353',1),
+4473:('1011656','6843097815bf4aafc466ec8f5ac9d2aa7775688c567eb688f377b534f08d39b7',16),
+4474:('1011722','6f6a0a3ed4099b9914c387558fc5a549baf584db4ff6ecc7c1df565daa981ae7',13),
 4424:('1012556','2ac4318fc32702c348d8b36940aea635804c43254c5a4c2a985869b766d19378',19),
 4425:('1012536','5f46af120e044823ba38218143fab351fd5cc6d21ce54237ac6441da785d43c9',17),
 4426:('1012444','81b8adfce29a7aebd7dfeadee0ee64dcd6b78430d29566b2c8c2e72b6ddc10c7',3),
@@ -91,11 +94,14 @@ def ingest(c,path,img):
         source_title='Extractus ex libris metricalibus natorum parochiae rit. gr. Woloszczensis, 1831–1835'
         ref='TsDIAL 201/4a/954 — Voloshcha births 1831–1835 parallel register'
         sid=uid('source:954:1831-1835');url=source_url+'#file-'+fid
+    if img==4474:pg='4f705037-0382-5993-9dab-49ca53f76a40' # Seeded archival page UUID preserved.
     rs=list(csv.DictReader(path.open(),delimiter='\t'))
     assert len(rs)==expected and len({r['row'] for r in rs})==expected
     c.execute('INSERT OR IGNORE INTO source VALUES(?,?,?,?,?,?,?,?)',(sid,ref,source_title,source_url,None,'original','Latn','Link only; parallel register; independence not established.'))
     c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(pg,sid,f'Image {img}',url,sha,'transcribed',expected,'Visually matched surviving parallel birth rows; no extra events or identities. Right page header reads 1822, conflicting with original and chronological sequence 1823; normalized dates use 1823.' if img==4404 else 'Visually matched surviving parallel birth rows; no extra events or identities.'))
     if img==4404:c.execute('UPDATE page SET expected_rows=? WHERE id=?',(expected,pg))
+    if img==4474:c.execute("UPDATE page SET source_id=?,status='transcribed',expected_rows=?,notes=? WHERE id=?",(sid,expected,'Full archival page indexed; previous selected Maria Pinczak transcription upgraded to original museum row and parallel citation.',pg))
+    if img==4472:c.execute("UPDATE page SET expected_rows=15,notes=? WHERE id=?",('Mixed evidence: 14 sole surviving archive births in missing July–October 1834 leaves; 1 linked November original.',pg))
     for r in rs:
         rid=uid(f'{img}:{r["row"]}')
         keys=('birth_literal','baptism_literal','house','child','sex','religion','legitimacy','father','mother','parents_condition','sponsor_1','sponsor_2','sponsor_condition','locality_literal')
@@ -160,7 +166,7 @@ def ingest(c,path,img):
             original_has_date=original and original[0] is not None
             c.execute("UPDATE event SET date_normalized=?,date_original=?,date_precision=?,calendar='Gregorian (assumed)' WHERE source_record_id=? AND event_type='baptism'",(date,r['baptism_literal'],p,oid))
             c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(oid,'baptism_date_parallel',r['baptism_literal'],date,'clear',f'Date is confirmed by parallel register {ref}, Image {img}, {r["row"]}; museum record also includes baptism date. {url}' if original_has_date else f'Date is from parallel register {ref}, Image {img}, {r["row"]}; museum record lacks an explicit baptism date. {url}'))
-    assert c.execute('SELECT count(*) FROM record WHERE page_id=?',(pg,)).fetchone()[0]==expected
+    assert c.execute('SELECT count(*) FROM record WHERE page_id=?',(pg,)).fetchone()[0]==expected+(14 if img==4472 else 0)
     return expected
 if __name__=='__main__':
     with sqlite3.connect(BASE/'voloshcha.sqlite') as c:
