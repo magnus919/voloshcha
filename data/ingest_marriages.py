@@ -30,6 +30,9 @@ MUSEUM_PAGES={
  3:('2cab62d30548c94df2e74a19649bd125457a5c77272d24449bb22da706a78d79',3),
  4:('6c61bcc74e45dc238b843b8643236382dd1f6a9289998618058ff7feab19d48f',5),
  5:('3077cde79d731b0009394d546187cf30ecf644af9faf8d4e3024ec5efc69c50a',6),
+ 6:('91faa6f52fc5cbfc2610ef1ef07b36c02e4364e3d256eb8e7125b3170a6abca6',6),
+ 7:('107b79bfeb1ebf18a367abf1036fc76a1e1ebf46d07d4824fef2a64ab53ca44e',6),
+ 8:('29fd4a1b56f38a2753dcc82b3d9f268526c5f77367770104b7031db02b700c5e',10),
 }
 def ingest(c,path,img,museum=False):
  if museum:
@@ -54,11 +57,13 @@ def ingest(c,path,img,museum=False):
   literal_keys=[k for k in r if k not in ('image','row','date_normalized','notes','groom_father','bride_father','groom_mother','bride_mother','groom_prior_spouse','bride_prior_spouse')]
   transcript=' | '.join(f'{k}: {r[k] or "[blank]"}' for k in literal_keys)
   conf='qualified' if r['notes'] or '[' in transcript.replace('[blank]','') else 'clear'
-  c.execute('INSERT OR IGNORE INTO record VALUES(?,?,?,?,?,?,?,?)',(rid,pg,r['row'],'marriage',transcript,'Latn',conf,r['notes'] or None))
-  c.execute('INSERT OR IGNORE INTO event VALUES(?,?,?,?,?,?,?,?,?,?)',(eid,'marriage',r['date_literal'],r['date_normalized'],precision(r['date_normalized']),'Gregorian (assumed)',r['locality_literal'],'Voloshcha parish (individual village not established)',r['house'] or None,rid))
+  cancelled=museum and r.get('entry_status')=='crossed_out'
+  c.execute('INSERT OR IGNORE INTO record VALUES(?,?,?,?,?,?,?,?)',(rid,pg,r['row'],'marriage_cancelled' if cancelled else 'marriage',transcript,'Latn',conf,r['notes'] or None))
+  if not cancelled:c.execute('INSERT OR IGNORE INTO event VALUES(?,?,?,?,?,?,?,?,?,?)',(eid,'marriage',r['date_literal'],r['date_normalized'],precision(r['date_normalized']),'Gregorian (assumed)',r['locality_literal'],'Voloshcha parish (individual village not established)',r['house'] or None,rid))
   for k in literal_keys:
    v=r[k];normalized=r['date_normalized'] if k=='date_literal' else None
    c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(rid,k,v or None,normalized,'blank' if not v else 'qualified' if '[' in v else 'clear',None))
+  if cancelled:continue
   if not museum and img==4354 and r['row']=='right row 7':
    # Correct a visually re-reviewed published house transcription in place.
    c.execute('UPDATE record SET exact_transcription=?,notes=?,confidence=? WHERE id=?',(transcript,r['notes'],conf,rid))
