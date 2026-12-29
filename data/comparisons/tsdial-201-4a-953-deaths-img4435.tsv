@@ -1,0 +1,18 @@
+row	original_page	original_row	date_literal	date_normalized	house	name_phrase	religion	sex	age	cause	locality_literal	notes
+left row 1	52	left row 1	die 17 Januarij 826	1826-01-17	150	Joannes Lew filius Nicitae Lew	Catholica	M	5 menses	Ordinario	Woloszcza parish register	Copy house150 vs original160; father Nicitae rather than Nicolai.
+left row 2	52	left row 2	die 29 Januarij	1826-01-29	170	Helena Necypor uxor Theodori Necypor	Catholica	F	71	Ordinario	Woloszcza parish register	
+left row 3	52	left row 3	die 30a Januar	1826-01-30		Maria Kozarowna a Liszko nata	Catholica	F	24	Ordinario	Woloszcza parish register	Copy surname Kozarowna clarifies qualified original reading; preserve original.
+left row 4	52	left row 4	die 3ta Martij	1826-03-03	25	Marcus Terlecki filius Theodori Terlecki	Catholica	M	3	Phthisi laboravit	Woloszcza parish register	Confirms rechecked Marcus reading and birth-death match.
+left row 5	52	left row 5	die 12a Martij	1826-03-12	2	Theodorus Gwozdiak	Catholica	M	61	Ordinario	Woloszcza parish register	
+left row 6	52	left row 6	die 3a Aprilis	1826-04-03	115	Anna Fedekowa uxor Eustachii Fedekow	Catholica	F	71	Ordinario	Woloszcza parish register	
+left row 7	52	left row 7	die 21a Aprilis	1826-04-21	91	Maria Terszak uxor Basilii Terszak	Catholica	F	60	Ordinario	Woloszcza parish register	
+left row 8	52	left row 8	die 29a Aprilis	1826-04-29	23	Cosmian Gwozdiak	Catholica	M	46	Ordinario	Woloszcza parish register	
+left row 9	52	right row 1	die 18a Maij	1826-05-18	149	Anna Necypor filia Adami Necypor	Catholica	F	2	Ordinario	Woloszcza parish register	
+right row 1	52	right row 2	die 21 Maij	1826-05-21	30	Maria Mekitiak filia Joannis Mekitiak	Catholica	F	1	Ospa	Woloszcza parish register	
+right row 2	52	right row 3	die 25 Maij	1826-05-25	9	Anasthasia Kalamon filia Basilii Kalamon	Catholica	F	7	Ordinario	Woloszcza parish register	Copy day25 vs original26.
+right row 3	52	right row 4	die 9a Junij	1826-06-09	19	Nicolaus Udiak filius Simeonis Udiak	Catholica	M	1 mensis	Ordinario	Woloszcza parish register	
+right row 4	52	right row 5	die 29a Junij	1826-06-29	148	Hafia Czerewko	Catholica	F	71	Ordinario	Woloszcza parish register	
+right row 5	52	right row 6	die 30 Junij	1826-06-30	5	Theodosia Melko filia Stephani Melko	Catholica	F	duae hebdomadae	Ordinario	Woloszcza parish register	
+right row 6	52	right row 7	die 30a Julij	1826-07-30	181	Fevronia Gabriszowa uxor Bartolomei Gabrysz	Catholica	F	54	Ordinario	Woloszcza parish register	
+right row 7	53	left row 1	die 3 August	1826-08-03	128	Hafia Kiwacka uxor Thomae Kiwacki	Catholica	F	30	Ordinario	Woloszcza parish register	
+right row 8	53	left row 2	die 2da 7bris	1826-09-02	184	Eva Kalamon uxor Andreae Kalamon	Catholica	F	38	Ordinario	Woloszcza parish register	Copy age38 vs original appears58 overwritten; compatible with 1825 daughter.

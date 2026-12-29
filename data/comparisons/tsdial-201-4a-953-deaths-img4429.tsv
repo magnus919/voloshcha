@@ -1,0 +1,17 @@
+row	original_page	original_row	date_literal	date_normalized	house	name_phrase	religion	sex	age	cause	locality_literal	notes
+left row 1	45	right row 4	die 30a Aprilis	1821-04-30	78	Catharina Stupnicka uxor Josephi Stupnicki	Catholica	F	60	Ordinario	Woloszcza parish register	
+left row 2	45	right row 5	die 5ta Maij	1821-05-05	49	Helena uxor Romani Kaspis	Catholica	F	40	Ordinario	Woloszcza parish register	
+left row 3	45	right row 6	die 3ta Junij	1821-06-03	11	Maria filia Eliae Masiak	Catholica	F	24	Phthisi laboravit	Woloszcza parish register	
+left row 4	45	right row 7	die 15a Junij	1821-06-15	49	Maria filia Romani Kaspis	Catholica	F	5 hebdomadae	Phthisi laboravit	Woloszcza parish register	
+left row 5	46	left row 1	die 8a Julij	1821-07-08	134	Joachimus filius Theodori Bilinski	Catholica	M	2	Ordinario	Woloszcza parish register	
+left row 6	46	left row 2	die 17 Julij	1821-07-17	134	Theodorus Gwozdiak filius Herasimi Gwozdiak	Catholica	M	6 hebdomadae	Ordinario	Woloszcza parish register	Copy house134 vs original154; 1821 birth h154 corroborates original.
+left row 7	46	left row 3	die 18a August	1821-08-18	62	Maria Fedeka filia Basilii Fedeka	Catholica	F	1 3/4	Ordinario	Woloszcza parish register	Copy day18 vs original15.
+left row 8	46	left row 4	die 11a 7bris	1821-09-11	72	Alexius Pawluch	Catholica	M	45	Ordinario	Woloszcza parish register	
+right row 1	46	left row 5	die 22a 7bris	1821-09-22	29	Makryna Terlecka filia Eliae Terlecki	Catholica	F	6 hebdomadae	Ordinario	Woloszcza parish register	
+right row 2	46	left row 6	die 23 8bris	1821-10-23	5	Andreas Stebelski	Catholica	M	76	Ordinario	Woloszcza parish register	
+right row 3	46	left row 7	die 9 9bris	1821-11-09	21	Jewfrosinia Bokalicha uxor Joanis Bokato	Catholica	F	36	Ordinario	Woloszcza parish register	Copy spouse Bokato, original Bikalo reading qualified.
+right row 4	46	left row 8	die 15ta 9bris	1821-11-15	47	Catharina Lew uxor Michaelis Lew	Catholica	F	40	Ordinario	Woloszcza parish register	
+right row 5	46	right row 1	die 15ta Januarij 822	1822-01-15	116	Joannes Necypor filius Theodori Necypor	Catholica	M	3 1/2	Ordinario	Woloszcza parish register	
+right row 6	46	right row 2	die 21a Januarij	1822-01-21	5	Petrus Stebelski filius Andreae Stebelski	Catholica	M	19	Dysenteria	Woloszcza parish register	
+right row 7	46	right row 3	die 27 Januar	1822-01-27	134	Pelagia uxor Justini Zetyk	Catholica	F	36	Ordinario	Woloszcza parish register	
+right row 8	46	right row 4	die 30 Januarij	1822-01-30	46	Anna filia Petri Stebelski	Catholica	F	14 dies	Ordinario	Woloszcza parish register	
