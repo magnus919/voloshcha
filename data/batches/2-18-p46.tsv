@@ -1,0 +1,16 @@
+row	date	date_literal	house	name	sex	age	cause	related_role	related_name	cyrillic	latin	related_cyrillic	related_latin	confidence	notes	locality	name_phrase
+left row 1	1821-07-08	die 8a Julij	134	Joachimus	M	2	Ordinaria	father	Theodori Bilinski	Яким	Yakym	Федір Білінський	Fedir Bilinskyi	clear			Joachimus filius Theodori Bilinski
+left row 2	1821-07-17	die 17 Julij	154	Theodorus Gwozdiak	M	6 hebdomadae	Ordinaria	father	Herasimi Gwozdiak	Федір Ґвоздяк	Fedir Gvozdiak	Герасим Ґвоздяк	Herasym Gvozdiak	clear			Theodorus Gwozdiak filius Herasimi Gwozdiak
+left row 3	1821-08-15	die 15 Aug	62	Maria Fedeka	F	1 3/4	Ordinaria	father	Basilij Fedeka	Марія Федько	Mariia Fedko	Василь Федько	Vasyl Fedko	clear			Maria Fedeka filia Basilij Fedeka
+left row 4	1821-09-11	die 11a 7bris	72	Alexius Pawluch	M	45	Ordinaria			Олексій Павлух	Oleksii Pavlukh			clear			Alexius Pawluch
+left row 5	1821-09-22	die 22 7bris	29	Makryna Terlecka	F	6 hebdomadae	Ordinaria	father	Eliae Terlecki	Макрина Терлецька	Makryna Terletska	Ілля Терлецький	Illia Terletskyi	clear	Second review confirms Makryna.		Makryna Terlecka filia Eliae Terlecki
+left row 6	1821-10-23	die 23 8bris	5	Andreas Stebelski	M	76	Ordinaria			Андрій Стебельський	Andrii Stebelskyi			clear			Andreas Stebelski
+left row 7	1821-11-09	die 9a 9bris	21	Ewfrosinia Bokolicha	F	36	Ordinaria	spouse	Joannis Bikalo	Єфросинія Боколіха	Yevfrosyniia Bokolikha	Іван Бікало	Ivan Bikalo	qualified	Surname spelling uncertain; source gives differing married name forms.		Ewfrosinia Bokolicha uxor Joannis Bikalo
+left row 8	1821-11-15	die 15ta 9bris	47	Catherina Lew	F	40	Ordinaria	spouse	Michaelis Lew	Катерина Лев	Kateryna Lev	Михайло Лев	Mykhailo Lev	clear	Married surname not necessarily birth surname.		Catherina Lew uxor Michaelis Lew
+right row 1	1822-01-15	die 15ta Januarij	116	Joannes Necypor	M	3 1/2	Ordinaria	father	Theodori Necypor	Іван Нечипор	Ivan Nechypor	Федір Нечипор	Fedir Nechypor	clear			Joannes Necypor filius Theodori Necypor
+right row 2	1822-01-21	die 21 Januaris	5	Petrus Stebelski	M	19	Dysenteria	father	Andreae Stebelski	Петро Стебельський	Petro Stebelskyi	Андрій Стебельський	Andrii Stebelskyi	clear			Petrus Stebelski filius Andreae Stebelski
+right row 3	1822-01-27	die 27 Januaris	134	Pelagia	F	36	Ordinaria	spouse	Justyni Zetyk	Пелагія	Pelahiia	Юстин Зетик	Yustyn Zetyk	clear			Pelagia uxor Justyni Zetyk
+right row 4	1822-01-30	die 30 Januarij	46	Ana	F	14 dies	Ordinaria	father	Petri Stebelski	Анна	Anna	Петро Стебельський	Petro Stebelskyi	clear			Ana filia Petri Stebelski
+right row 5	1822-02-22	die 22 Februaris	15	Anna Hudyma [?]	F	67	Ordinaria			Анна Гудима	Anna Hudyma			qualified	Surname partly covered by ink blot.		Anna Hudyma [?]
+right row 6	1822-03-06	die 6ta Martij	112	Alexius Dudycz	M	49	Ordinaria			Олексій Дудич	Oleksii Dudych			qualified	House inked, appears 112.		Alexius Dudycz
+right row 7	1822-03-08	die 8a Martij	26	Maria	F	7 dies	Ordinaria	father	Stephani Tanczyn	Марія	Mariia	Степан Танчин	Stepan Tanchyn	clear			Maria filia Stephani Tanczyn

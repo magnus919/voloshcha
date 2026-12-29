@@ -4,6 +4,7 @@ from pathlib import Path
 from datetime import date
 BASE=Path(__file__).parent
 SOURCE='9312e4d5-848e-5c07-a3e2-9f2ef06cad57'
+PAGE_HASHES={46: '4acf227cf157108b941ab7f8c708e8ee4f797217f6eddeba1e834f10e675f721', 47: 'cfd7dc4803681e6a3ad83d3b2494700993292685fbb50d64313efa2a9b20710b', 48: '203524a3da78cc19bc6cc7508b5fc81f6cf2f46de733ff1212a6b214a50dc609'}
 def uid(key): return str(uuid.uuid5(uuid.NAMESPACE_URL,'voloshcha-museum-2-18:'+key))
 def ingest(c,filename,pageno):
     page=uid('page:'+str(pageno))
@@ -15,7 +16,7 @@ def ingest(c,filename,pageno):
     expected={20:26,31:22,45:14}.get(pageno,len(rows))
     status='partial' if len(rows)<expected else 'transcribed'
     if status=='partial': note={20:'Partial page: first 9 rows dated 1799 captured; remaining 1800 rows deferred to next decade.',31:'Partial page: first five rows dated 1809 captured; remaining 1810 rows deferred to next decade.',45:'Nine original-only deaths in 1821; five earlier 1820 deaths indexed as original comparisons by the companion ingester.'}[pageno]
-    c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(page,SOURCE,f'PDF page {pageno}',src[0]+f'#page={pageno}',src[1],status,expected,note))
+    c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(page,SOURCE,f'PDF page {pageno}',src[0]+f'#page={pageno}',PAGE_HASHES.get(pageno,src[1]),status,expected,note))
     if pageno in (20,31,45): c.execute('UPDATE page SET status=?,expected_rows=?,notes=? WHERE id=?',(status,expected,note,page))
 
     for r in rows:

@@ -504,3 +504,11 @@ INSERT INTO "house_designation" VALUES('2dd916c9-7c7e-5134-ba82-d51d43cd49f7','3
 INSERT INTO "house_designation" VALUES('f01a98ac-2665-58d4-8ab5-32bbc534c800','188','Voloshcha parish (individual village not established)','Numbering era unresolved','provisional');
 INSERT INTO "house_designation" VALUES('b9d86689-1f25-5e59-98cc-2760c03458bb','148','Voloshcha','Numbering era unresolved','provisional');
 INSERT INTO "house_designation" VALUES('026f573c-a657-510f-bcc7-4f235fcc7237','2','Mainych','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('13f12289-df37-5d73-81ca-5dfc2962d559','149','Parish; locality not stated','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('e47d68f0-9ca7-5975-a30d-8bfb44a0ff5f','154','Parish; locality not stated','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('a4f54a8f-19ec-50c3-bc54-944bbf4ff7ff','118','Parish; locality not stated','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('7e94bc46-d35f-5214-a9a7-146a5aa89903','190','Parish; locality not stated','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('38cb4b7d-35f2-5ebb-84ae-9a14a913af0a','116','Parish; locality not stated','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('7d0f2a66-cebc-55f0-8286-2bbe5166c4c4','182','Parish; locality not stated','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('3ffc4099-1c47-50d7-9a24-8e59a09bdb9d','161','Parish; locality not stated','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('3af59dc1-0b50-5faa-b245-ad51b2ded667','55','Parish; locality not stated','Numbering era unresolved','provisional');
