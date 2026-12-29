@@ -1,0 +1,362 @@
+[
+  {
+    "reason": "Withdraw earlier same-house identity link pending additional evidence. The 1814 February birth at h104 names Stephanus Udiak and Teresa; the August birth at the same house names Stephanus Udiak major and Praxeda, establishing a serious namesake conflict. Do not conflate the man born in 1785 with the elder/Praxeda family or ambiguous death-register fathers without independent corroboration. The birth-to-1820-marriage link remains accepted.",
+    "decided_at": "2026-12-29T01:16:00Z",
+    "new_evidence": [
+      {
+        "archive_ref": "Voloshcha school museum 2-22",
+        "page": "PDF page 24",
+        "row": "right row 4",
+        "stance": "contradicts"
+      },
+      {
+        "archive_ref": "Voloshcha school museum 2-22",
+        "page": "PDF page 26",
+        "row": "left row 4",
+        "stance": "contradicts"
+      }
+    ],
+    "decisions": [
+      {
+        "prior": {
+          "id": "4cd06119-b2f0-5dd9-b4cb-7e58c2e62a47",
+          "source_observation_id": "ac73bf51-6f73-5a3f-94ec-ea25781112c5",
+          "candidate_person_id": "4540866d-44a4-530b-85b5-9c4e1a66caf5",
+          "disposition": "accepted",
+          "reason": "Stephanus Udiak b28Jul1785 to Simeon h89, married as widower 30Jul1820 aged35 h104 to Maria Necypor. At h104 already father of children Joannes1807 and Anastasia1810 by Praxeda; two more deaths 1818 Simeon and 1820 Gregorius explicitly father Stephani Udiak h104. Same name, family chronology, repeated residence and explicit parentage. First wife distinct from mother Praxeda and second wife Maria.",
+          "decided_at": "2026-12-28T19:08:00Z",
+          "supersedes_id": null
+        },
+        "evidence": [
+          {
+            "record_id": "226d28df-0957-5185-8b60-04311a49496f",
+            "stance": "supports"
+          },
+          {
+            "record_id": "79a256d9-cf73-56e9-963a-6346540284ea",
+            "stance": "supports"
+          },
+          {
+            "record_id": "804cf4c6-d413-5a99-8758-c9cd4c4837fb",
+            "stance": "supports"
+          },
+          {
+            "record_id": "e2abdfe8-65c1-5c75-bfe3-0e90da11a7b4",
+            "stance": "supports"
+          },
+          {
+            "record_id": "ea02b02f-59c4-5070-9685-4dcdef03ed33",
+            "stance": "supports"
+          },
+          {
+            "record_id": "f0549910-10c7-5d53-94ba-eb2e00d10ad2",
+            "stance": "supports"
+          }
+        ]
+      },
+      {
+        "prior": {
+          "id": "1321a2a8-9b8a-5e87-a718-315dcca7b255",
+          "source_observation_id": "b64e8277-3c8f-5b85-95f8-e14546556481",
+          "candidate_person_id": "4540866d-44a4-530b-85b5-9c4e1a66caf5",
+          "disposition": "accepted",
+          "reason": "Stephanus Udiak b28Jul1785 to Simeon h89, married as widower 30Jul1820 aged35 h104 to Maria Necypor. At h104 already father of children Joannes1807 and Anastasia1810 by Praxeda; two more deaths 1818 Simeon and 1820 Gregorius explicitly father Stephani Udiak h104. Same name, family chronology, repeated residence and explicit parentage. First wife distinct from mother Praxeda and second wife Maria.",
+          "decided_at": "2026-12-28T19:08:00Z",
+          "supersedes_id": null
+        },
+        "evidence": [
+          {
+            "record_id": "226d28df-0957-5185-8b60-04311a49496f",
+            "stance": "supports"
+          },
+          {
+            "record_id": "79a256d9-cf73-56e9-963a-6346540284ea",
+            "stance": "supports"
+          },
+          {
+            "record_id": "804cf4c6-d413-5a99-8758-c9cd4c4837fb",
+            "stance": "supports"
+          },
+          {
+            "record_id": "e2abdfe8-65c1-5c75-bfe3-0e90da11a7b4",
+            "stance": "supports"
+          },
+          {
+            "record_id": "ea02b02f-59c4-5070-9685-4dcdef03ed33",
+            "stance": "supports"
+          },
+          {
+            "record_id": "f0549910-10c7-5d53-94ba-eb2e00d10ad2",
+            "stance": "supports"
+          }
+        ]
+      },
+      {
+        "prior": {
+          "id": "28adc011-a294-567d-9e69-20efeb8965e1",
+          "source_observation_id": "d59c272a-3eb6-55da-b85a-9854a5ccb34f",
+          "candidate_person_id": "4540866d-44a4-530b-85b5-9c4e1a66caf5",
+          "disposition": "accepted",
+          "reason": "Stephanus Udiak b28Jul1785 to Simeon h89, married as widower 30Jul1820 aged35 h104 to Maria Necypor. At h104 already father of children Joannes1807 and Anastasia1810 by Praxeda; two more deaths 1818 Simeon and 1820 Gregorius explicitly father Stephani Udiak h104. Same name, family chronology, repeated residence and explicit parentage. First wife distinct from mother Praxeda and second wife Maria.",
+          "decided_at": "2026-12-28T19:08:00Z",
+          "supersedes_id": null
+        },
+        "evidence": [
+          {
+            "record_id": "226d28df-0957-5185-8b60-04311a49496f",
+            "stance": "supports"
+          },
+          {
+            "record_id": "79a256d9-cf73-56e9-963a-6346540284ea",
+            "stance": "supports"
+          },
+          {
+            "record_id": "804cf4c6-d413-5a99-8758-c9cd4c4837fb",
+            "stance": "supports"
+          },
+          {
+            "record_id": "e2abdfe8-65c1-5c75-bfe3-0e90da11a7b4",
+            "stance": "supports"
+          },
+          {
+            "record_id": "ea02b02f-59c4-5070-9685-4dcdef03ed33",
+            "stance": "supports"
+          },
+          {
+            "record_id": "f0549910-10c7-5d53-94ba-eb2e00d10ad2",
+            "stance": "supports"
+          }
+        ]
+      },
+      {
+        "prior": {
+          "id": "37999f53-045f-584a-9f8d-e0fd7627eab3",
+          "source_observation_id": "d54c5e84-1524-5c37-8834-c17a9f9a7509",
+          "candidate_person_id": "4540866d-44a4-530b-85b5-9c4e1a66caf5",
+          "disposition": "accepted",
+          "reason": "Stephanus Udiak b28Jul1785 to Simeon h89, married as widower 30Jul1820 aged35 h104 to Maria Necypor. At h104 already father of children Joannes1807 and Anastasia1810 by Praxeda; two more deaths 1818 Simeon and 1820 Gregorius explicitly father Stephani Udiak h104. Same name, family chronology, repeated residence and explicit parentage. First wife distinct from mother Praxeda and second wife Maria.",
+          "decided_at": "2026-12-28T19:08:00Z",
+          "supersedes_id": null
+        },
+        "evidence": [
+          {
+            "record_id": "226d28df-0957-5185-8b60-04311a49496f",
+            "stance": "supports"
+          },
+          {
+            "record_id": "79a256d9-cf73-56e9-963a-6346540284ea",
+            "stance": "supports"
+          },
+          {
+            "record_id": "804cf4c6-d413-5a99-8758-c9cd4c4837fb",
+            "stance": "supports"
+          },
+          {
+            "record_id": "e2abdfe8-65c1-5c75-bfe3-0e90da11a7b4",
+            "stance": "supports"
+          },
+          {
+            "record_id": "ea02b02f-59c4-5070-9685-4dcdef03ed33",
+            "stance": "supports"
+          },
+          {
+            "record_id": "f0549910-10c7-5d53-94ba-eb2e00d10ad2",
+            "stance": "supports"
+          }
+        ]
+      },
+      {
+        "prior": {
+          "id": "3dbde634-ada9-549c-90d3-ee89d73931a6",
+          "source_observation_id": "14cd79c4-0d07-5bd8-8620-d7a1593d83da",
+          "candidate_person_id": "4540866d-44a4-530b-85b5-9c4e1a66caf5",
+          "disposition": "accepted",
+          "reason": "Anastasia born6Mar1810 h104 to Stephanus Udiak and Praxeda, 12Oct1810 death aged3/4 names Stephani Udiak as father, house blank but exact name and compatible infant age, unique named family; later repeated h104 children confirm father identity.",
+          "decided_at": "2026-12-28T19:08:00Z",
+          "supersedes_id": null
+        },
+        "evidence": [
+          {
+            "record_id": "226d28df-0957-5185-8b60-04311a49496f",
+            "stance": "supports"
+          },
+          {
+            "record_id": "79a256d9-cf73-56e9-963a-6346540284ea",
+            "stance": "supports"
+          },
+          {
+            "record_id": "804cf4c6-d413-5a99-8758-c9cd4c4837fb",
+            "stance": "supports"
+          },
+          {
+            "record_id": "8c25eaf1-2e8c-5b65-a1bf-50871c727b43",
+            "stance": "supports"
+          },
+          {
+            "record_id": "e2abdfe8-65c1-5c75-bfe3-0e90da11a7b4",
+            "stance": "supports"
+          },
+          {
+            "record_id": "ea02b02f-59c4-5070-9685-4dcdef03ed33",
+            "stance": "supports"
+          },
+          {
+            "record_id": "f0549910-10c7-5d53-94ba-eb2e00d10ad2",
+            "stance": "supports"
+          }
+        ]
+      },
+      {
+        "prior": {
+          "id": "b92a583c-7dd1-55ca-8705-774d5adb6e2c",
+          "source_observation_id": "b750bc63-3a5f-5298-b2e6-46448a6cf6b3",
+          "candidate_person_id": "4540866d-44a4-530b-85b5-9c4e1a66caf5",
+          "disposition": "accepted",
+          "reason": "Stephanus Udiak and Praxeda named parents of Joanes 1807 and Anastasia 1810 at h104 and Maria 1811 with house blank; later death of Maria names same father; uncommon paternal name and continuous chronology.",
+          "decided_at": "2026-12-28T19:08:00Z",
+          "supersedes_id": null
+        },
+        "evidence": [
+          {
+            "record_id": "226d28df-0957-5185-8b60-04311a49496f",
+            "stance": "supports"
+          },
+          {
+            "record_id": "63059332-4aad-5d2b-bde0-1f6d6fc5ba6c",
+            "stance": "supports"
+          },
+          {
+            "record_id": "79a256d9-cf73-56e9-963a-6346540284ea",
+            "stance": "supports"
+          },
+          {
+            "record_id": "804cf4c6-d413-5a99-8758-c9cd4c4837fb",
+            "stance": "supports"
+          },
+          {
+            "record_id": "816d048c-48f6-54e4-b962-9d8575c962a1",
+            "stance": "supports"
+          },
+          {
+            "record_id": "8c25eaf1-2e8c-5b65-a1bf-50871c727b43",
+            "stance": "supports"
+          },
+          {
+            "record_id": "e2abdfe8-65c1-5c75-bfe3-0e90da11a7b4",
+            "stance": "supports"
+          },
+          {
+            "record_id": "ea02b02f-59c4-5070-9685-4dcdef03ed33",
+            "stance": "supports"
+          },
+          {
+            "record_id": "f0549910-10c7-5d53-94ba-eb2e00d10ad2",
+            "stance": "supports"
+          }
+        ]
+      },
+      {
+        "prior": {
+          "id": "58deb458-05a2-556e-bb6f-b59676a5ac80",
+          "source_observation_id": "0cabd80d-6efd-5974-9a92-c762a4023e09",
+          "candidate_person_id": "4540866d-44a4-530b-85b5-9c4e1a66caf5",
+          "disposition": "accepted",
+          "reason": "Stephanus Udiak and Praxeda named parents of Joanes 1807 and Anastasia 1810 at h104 and Maria 1811 with house blank; later death of Maria names same father; uncommon paternal name and continuous chronology.",
+          "decided_at": "2026-12-28T19:08:00Z",
+          "supersedes_id": null
+        },
+        "evidence": [
+          {
+            "record_id": "226d28df-0957-5185-8b60-04311a49496f",
+            "stance": "supports"
+          },
+          {
+            "record_id": "63059332-4aad-5d2b-bde0-1f6d6fc5ba6c",
+            "stance": "supports"
+          },
+          {
+            "record_id": "79a256d9-cf73-56e9-963a-6346540284ea",
+            "stance": "supports"
+          },
+          {
+            "record_id": "804cf4c6-d413-5a99-8758-c9cd4c4837fb",
+            "stance": "supports"
+          },
+          {
+            "record_id": "816d048c-48f6-54e4-b962-9d8575c962a1",
+            "stance": "supports"
+          },
+          {
+            "record_id": "8c25eaf1-2e8c-5b65-a1bf-50871c727b43",
+            "stance": "supports"
+          },
+          {
+            "record_id": "e2abdfe8-65c1-5c75-bfe3-0e90da11a7b4",
+            "stance": "supports"
+          },
+          {
+            "record_id": "ea02b02f-59c4-5070-9685-4dcdef03ed33",
+            "stance": "supports"
+          },
+          {
+            "record_id": "f0549910-10c7-5d53-94ba-eb2e00d10ad2",
+            "stance": "supports"
+          }
+        ]
+      },
+      {
+        "prior": {
+          "id": "a17739d8-8f62-5d6b-b7b6-7ff5f4fece29",
+          "source_observation_id": "51416d3c-2fef-5aa1-92b0-684a388d0d6f",
+          "candidate_person_id": "4540866d-44a4-530b-85b5-9c4e1a66caf5",
+          "disposition": "accepted",
+          "reason": "Stephanus Udiak and Praxeda h104 Anastasia 1810 and Praxeda 1812, earlier Joanes and Maria siblings, known father UUID.",
+          "decided_at": "2026-12-28T19:08:00Z",
+          "supersedes_id": null
+        },
+        "evidence": [
+          {
+            "record_id": "10bf7cde-b98a-5254-b130-8074618e466b",
+            "stance": "supports"
+          },
+          {
+            "record_id": "226d28df-0957-5185-8b60-04311a49496f",
+            "stance": "supports"
+          },
+          {
+            "record_id": "63059332-4aad-5d2b-bde0-1f6d6fc5ba6c",
+            "stance": "supports"
+          },
+          {
+            "record_id": "79a256d9-cf73-56e9-963a-6346540284ea",
+            "stance": "supports"
+          },
+          {
+            "record_id": "804cf4c6-d413-5a99-8758-c9cd4c4837fb",
+            "stance": "supports"
+          },
+          {
+            "record_id": "816d048c-48f6-54e4-b962-9d8575c962a1",
+            "stance": "supports"
+          },
+          {
+            "record_id": "8c25eaf1-2e8c-5b65-a1bf-50871c727b43",
+            "stance": "supports"
+          },
+          {
+            "record_id": "e2abdfe8-65c1-5c75-bfe3-0e90da11a7b4",
+            "stance": "supports"
+          },
+          {
+            "record_id": "ea02b02f-59c4-5070-9685-4dcdef03ed33",
+            "stance": "supports"
+          },
+          {
+            "record_id": "f0549910-10c7-5d53-94ba-eb2e00d10ad2",
+            "stance": "supports"
+          }
+        ]
+      }
+    ]
+  }
+]
