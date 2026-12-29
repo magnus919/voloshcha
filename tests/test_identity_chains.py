@@ -103,7 +103,8 @@ class Chains(unittest.TestCase):
             self.assertEqual(c.execute("select count(*) from identity_decision where candidate_person_id=? and disposition='superseded'",(young,)).fetchone()[0],8)
             self.assertEqual(c.execute("select count(*) from identity_decision where candidate_person_id=? and disposition='rejected' and supersedes_id is not null",(young,)).fetchone()[0],8)
             self.assertEqual(c.execute("select count(*) from decision_evidence e join identity_decision d on d.id=e.decision_id where d.candidate_person_id=? and d.disposition='rejected' and e.stance='contradicts'",(young,)).fetchone()[0],16)
-            for pid in ('dc818d86-1152-55d0-bc76-c8cc4622291d','310f40e0-991f-515b-a866-cd1f9770d5cc'):
+            for pid in ('dc818d86-1152-55d0-bc76-c8cc4622291d',):
                 self.assertEqual(c.execute("select status,redirected_to from person where id=?",(pid,)).fetchone(),('provisional',None))
+            self.assertEqual(c.execute("select status,redirected_to from person where id='310f40e0-991f-515b-a866-cd1f9770d5cc'").fetchone(),('redirected','5a83a878-96f4-5eb6-b8f3-2d006411b4d1'))
             self.assertEqual(c.execute("select count(*) from observation where person_id=? and name_as_written='Stephanus Udiak major'",(elder,)).fetchone()[0],1)
 if __name__=='__main__':unittest.main()
