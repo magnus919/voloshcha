@@ -66,4 +66,10 @@ class Chains(unittest.TestCase):
             self.assertEqual(c.execute("select count(*) from record r join page p on p.id=r.page_id join source s on s.id=p.source_id where s.archive_ref='TsDIAL 201/4a/953 — Voloshcha deaths 1811–1820' and p.locator='Image 4385' and r.record_type='death'").fetchone()[0],25)
             self.assertEqual(c.execute("select count(distinct e.event_type) from observation o join event_participation ep on o.id=ep.observation_id join event e on e.id=ep.event_id where o.person_id='d3ff8364-1ee8-56dd-b996-12236cb53320' and e.event_type in ('birth','death','marriage')").fetchone()[0],3)
             self.assertEqual(c.execute("select count(distinct e.event_type) from observation o join event_participation ep on o.id=ep.observation_id join event e on e.id=ep.event_id where o.person_id='6f0a7ac3-7276-5801-8a1f-91ca642127a0' and e.event_type in ('birth','death')").fetchone()[0],2)
+    def test_1812_death_reconciliations(self):
+        with sqlite3.connect(ROOT/'data/voloshcha.sqlite') as c:
+            self.assertEqual(c.execute("select count(*) from record r join page p on p.id=r.page_id join source s on s.id=p.source_id where s.archive_ref='TsDIAL 201/4a/953 — Voloshcha deaths 1811–1820' and p.locator='Image 4386'").fetchone()[0],50)
+            for pid in ('34693053-e6c4-5e04-86b8-d84065135761','c7d148d1-57cf-559b-9f10-9f6e69df11dc','6ad6a3a4-d7ea-5f84-b7eb-5e55dbb65615','c2cb7a28-b765-56fa-917a-076fa9801e8a'):
+                self.assertEqual(c.execute("select count(distinct e.event_type) from observation o join event_participation ep on o.id=ep.observation_id join event e on e.id=ep.event_id where o.person_id=? and e.event_type in ('birth','death')",(pid,)).fetchone()[0],2)
+            self.assertEqual(c.execute("select count(distinct e.id) from observation o join event_participation ep on o.id=ep.observation_id join event e on e.id=ep.event_id where o.person_id='3f081ead-7777-5972-9f65-9891e797f9dc' and o.role='father' and e.event_type='death'").fetchone()[0],5)
 if __name__=='__main__':unittest.main()

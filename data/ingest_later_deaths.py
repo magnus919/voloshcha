@@ -10,7 +10,7 @@ TITLE='Copia libri metrices mortuorum, Woloszcza Greek Catholic parish, 1811–1
 URL='https://archium.tsdial.archives.gov.ua/file-viewer/138212'
 def uid(key):return str(uuid.uuid5(uuid.NAMESPACE_URL,'voloshcha-tsdial-201-4a-953-deaths-1811-1820:'+key))
 SOURCE=uid('source')
-IMAGES={4385:('1012440','b3ceabf5c568ee8931600d2643ec6e884f686b58505445843c23793c62aff05d',25)}
+IMAGES={4386:('1012507','28cd637a1fcf63ae9691417044e895a5a1176a1c8ae0ebe74972edb47a555c32',50),4385:('1012440','b3ceabf5c568ee8931600d2643ec6e884f686b58505445843c23793c62aff05d',25)}
 def ingest(c,path,img):
  fid,sha,expected=IMAGES[img];pg=uid(f'page:{img}');url=URL+'#file-'+fid
  rows=list(csv.DictReader(path.open(),delimiter='\t'))
