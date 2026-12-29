@@ -358,5 +358,155 @@
         ]
       }
     ]
+  },
+  {
+    "reason": "Withdraw conflation of two successive wives named Maria at h70. First wife died15 Apr1808; widower married Maria Gwozdziakowna 12 Jun1808 age16; 1811–1819 children belong to second wife who died27 Jul1825 age32. Original death and marriage citations corroborate.",
+    "decided_at": "2026-12-29T09:16:00Z",
+    "new_evidence": [
+      {
+        "archive_ref": "Voloshcha school museum 2-18",
+        "page": "PDF page 29",
+        "row": "left row 6",
+        "stance": "contradicts"
+      },
+      {
+        "archive_ref": "TsDIAL 201/4a/953 — Voloshcha marriages 1801–1810",
+        "page": "Image 4354",
+        "row": "right row 8",
+        "stance": "contradicts"
+      },
+      {
+        "archive_ref": "Voloshcha school museum 2-18",
+        "page": "PDF page 51",
+        "row": "right row 5",
+        "stance": "contradicts"
+      }
+    ],
+    "decisions": [
+      {
+        "prior": {
+          "id": "aea30edb-0bfb-590e-b716-f85457421d9e",
+          "source_observation_id": "e58ae373-c774-5fb1-8236-208fe428b9c3",
+          "candidate_person_id": "eb449ae1-c9dd-51e4-9be2-d4b47af32934",
+          "disposition": "accepted",
+          "reason": "Joachimus Necypor and Maria Gwozdiackowa at h70, Justina 1807 and Tatiana 1811; father, mother given name and house correspond.",
+          "decided_at": "2026-12-28T19:08:00Z",
+          "supersedes_id": null
+        },
+        "evidence": [
+          {
+            "record_id": "264ad298-2148-590d-b82b-55ff40ee4992",
+            "stance": "supports"
+          },
+          {
+            "record_id": "408363db-2b43-5e57-af63-3c3b6549cf02",
+            "stance": "supports"
+          },
+          {
+            "record_id": "be250123-a4b4-512e-ba80-61c9a2ecba31",
+            "stance": "supports"
+          }
+        ]
+      },
+      {
+        "prior": {
+          "id": "1ae615c3-c101-51b9-81a1-1a96c4f50d77",
+          "source_observation_id": "7bdca98b-73e8-5136-88bd-3a894753622e",
+          "candidate_person_id": "eb449ae1-c9dd-51e4-9be2-d4b47af32934",
+          "disposition": "accepted",
+          "reason": "Joachimus Necypor and Maria Gwozdiakowa h70 Tatiana1811 and Athanasius1814, latter explicitly names maternal Gregorii Gwozdiak, earlier Justina1807.",
+          "decided_at": "2026-12-28T19:08:00Z",
+          "supersedes_id": null
+        },
+        "evidence": [
+          {
+            "record_id": "264ad298-2148-590d-b82b-55ff40ee4992",
+            "stance": "supports"
+          },
+          {
+            "record_id": "3c49c6b8-5e76-527a-a459-b1e8c5a835ce",
+            "stance": "supports"
+          },
+          {
+            "record_id": "408363db-2b43-5e57-af63-3c3b6549cf02",
+            "stance": "supports"
+          },
+          {
+            "record_id": "be250123-a4b4-512e-ba80-61c9a2ecba31",
+            "stance": "supports"
+          }
+        ]
+      },
+      {
+        "prior": {
+          "id": "be2bd0c3-3907-599b-9c85-9d548597a3f9",
+          "source_observation_id": "2cacac42-5de3-5950-a4df-7b04accc619d",
+          "candidate_person_id": "eb449ae1-c9dd-51e4-9be2-d4b47af32934",
+          "disposition": "accepted",
+          "reason": "Joachimus Necypor and Maria Gwozdiak h70 Athanasius1814 and Maria1816; repeated sponsor Maria wife Nicolaus Pinczak, prior Tatiana1811.",
+          "decided_at": "2026-12-28T19:08:00Z",
+          "supersedes_id": null
+        },
+        "evidence": [
+          {
+            "record_id": "264ad298-2148-590d-b82b-55ff40ee4992",
+            "stance": "supports"
+          },
+          {
+            "record_id": "3c49c6b8-5e76-527a-a459-b1e8c5a835ce",
+            "stance": "supports"
+          },
+          {
+            "record_id": "408363db-2b43-5e57-af63-3c3b6549cf02",
+            "stance": "supports"
+          },
+          {
+            "record_id": "448f8a3e-3190-5ede-8992-10e56e7a4e0f",
+            "stance": "supports"
+          },
+          {
+            "record_id": "be250123-a4b4-512e-ba80-61c9a2ecba31",
+            "stance": "supports"
+          }
+        ]
+      },
+      {
+        "prior": {
+          "id": "978bd737-b8bc-5443-ad52-b171fd87e7ab",
+          "source_observation_id": "5897ddbc-cb48-5337-94de-593c5c4ec5c2",
+          "candidate_person_id": "eb449ae1-c9dd-51e4-9be2-d4b47af32934",
+          "disposition": "accepted",
+          "reason": "Joachimus Necypor and Maria Gwozdiak h70 Maria1816 and Anna1819, same couple and house.",
+          "decided_at": "2026-12-28T19:08:00Z",
+          "supersedes_id": null
+        },
+        "evidence": [
+          {
+            "record_id": "0146663e-8f0f-59c8-915d-a8a2d9c61f47",
+            "stance": "supports"
+          },
+          {
+            "record_id": "264ad298-2148-590d-b82b-55ff40ee4992",
+            "stance": "supports"
+          },
+          {
+            "record_id": "3c49c6b8-5e76-527a-a459-b1e8c5a835ce",
+            "stance": "supports"
+          },
+          {
+            "record_id": "408363db-2b43-5e57-af63-3c3b6549cf02",
+            "stance": "supports"
+          },
+          {
+            "record_id": "448f8a3e-3190-5ede-8992-10e56e7a4e0f",
+            "stance": "supports"
+          },
+          {
+            "record_id": "be250123-a4b4-512e-ba80-61c9a2ecba31",
+            "stance": "supports"
+          }
+        ]
+      }
+    ]
   }
 ]

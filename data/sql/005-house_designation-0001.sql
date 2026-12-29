@@ -512,3 +512,10 @@ INSERT INTO "house_designation" VALUES('38cb4b7d-35f2-5ebb-84ae-9a14a913af0a','1
 INSERT INTO "house_designation" VALUES('7d0f2a66-cebc-55f0-8286-2bbe5166c4c4','182','Parish; locality not stated','Numbering era unresolved','provisional');
 INSERT INTO "house_designation" VALUES('3ffc4099-1c47-50d7-9a24-8e59a09bdb9d','161','Parish; locality not stated','Numbering era unresolved','provisional');
 INSERT INTO "house_designation" VALUES('3af59dc1-0b50-5faa-b245-ad51b2ded667','55','Parish; locality not stated','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('fed19b4e-c268-54e8-b166-93795feb90e4','23','ex Bobr [?]','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('b50dad9e-eb8a-59e1-be04-f90a3d189c53','347','ex Dorosow','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('e3daf057-554b-576e-a1ef-91199141b900','163','Parish; locality not stated','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('19cca7c2-921d-5d48-83c5-af1433703524','172','Parish; locality not stated','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('5563a89f-d87e-5af1-9211-99d453b59cf0','111','Parish; locality not stated','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('b2f50323-8453-5907-bbbf-28d4b3f36288','167','Parish; locality not stated','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('71519643-968c-56cf-be36-ffef1112aaba','171','Parish; locality not stated','Numbering era unresolved','provisional');
