@@ -26,6 +26,9 @@ IMAGES={
 MUSEUM_REF='Voloshcha museum 2-19'
 MUSEUM_URL='https://kamenyar.info/wp-content/uploads/2025/01/pdf24_2-19-stysneno.pdf'
 MUSEUM_PAGES={
+ 28:("eefca84d7139b22ff44034fc4d945802eb740e12e921c4e90eea7f3832bc2e26",8),
+ 29:("f2c9a996aef4d73867e721f315eecabe791f95f0a6adb4e47b64a7a966acd5b5",7),
+ 30:("62590e29f7e1c19fa4ce99ac8ffc18c4c0e8f96be21b6b0d87bde928c03d4725",7),
  25:('4fa4cddcee00acd26e357dac420a616ff36278c0d04d1f8e2566d8dd140d35f9',8),
  26:('bdd4f262c82ade078f87ff4c45f2e3f4a51ef440cf1d742159b3452fdf233e02',7),
  27:('561d9b72ac43017065fa084e6979f0e95f50d6973c759b7efb3fb199a7c71ce6',8),
