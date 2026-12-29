@@ -18,13 +18,18 @@ def ingest(c):
         era='Numbering era unresolved'
         for number in (v.strip() for v in re.split(';',raw) if v.strip()):
             if not number: continue
+            fields=dict(c.execute("SELECT field_key,value_as_written FROM record_field WHERE record_id=? AND field_key IN ('groom_house','bride_house')",(rid,)))
+            roles=[role for role in ('groom','bride') if fields.get(role+'_house')==number]
+            role='_and_'.join(roles) if roles else 'unspecified'
             existing=c.execute('SELECT designation_id FROM house_number_observation WHERE event_id=? AND number_literal=?',(eid,number)).fetchone()
-            if existing: continue
+            if existing:
+                if role!='unspecified':c.execute('UPDATE house_number_observation SET role=? WHERE event_id=? AND number_literal=?',(role,eid,number))
+                continue
             did=uid('designation:'+scope+'|'+era+'|'+number)
             c.execute('INSERT OR IGNORE INTO house_designation VALUES(?,?,?,?,?)',(did,number,scope,era,'provisional'))
             did=c.execute('SELECT id FROM house_designation WHERE number_literal=? AND locality_scope=? AND numbering_era=?',(number,scope,era)).fetchone()[0]
             oid=uid('observation:'+eid+'|'+number)
-            c.execute('INSERT INTO house_number_observation VALUES(?,?,?,?,?,?,?)',(oid,did,eid,rid,number,original,'unspecified'))
+            c.execute('INSERT INTO house_number_observation VALUES(?,?,?,?,?,?,?)',(oid,did,eid,rid,number,original,role))
     assert not c.execute('PRAGMA foreign_key_check').fetchall()
 if __name__=='__main__':
     with sqlite3.connect(BASE/'voloshcha.sqlite') as c:
