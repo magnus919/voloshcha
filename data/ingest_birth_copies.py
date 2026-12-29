@@ -7,6 +7,9 @@ URL='https://archium.tsdial.archives.gov.ua/file-viewer/138212'
 REF='TsDIAL 201/4a/953 — Voloshcha births 1808–1810 parallel register'
 TITLE='Woloszcza Greek Catholic parish parallel birth and baptism register'
 IMAGES={
+4424:('1012556','2ac4318fc32702c348d8b36940aea635804c43254c5a4c2a985869b766d19378',19),
+4425:('1012536','5f46af120e044823ba38218143fab351fd5cc6d21ce54237ac6441da785d43c9',17),
+4426:('1012444','81b8adfce29a7aebd7dfeadee0ee64dcd6b78430d29566b2c8c2e72b6ddc10c7',3),
 4421:('1012582','f082c9cd9e3ce1e7e8f72015017f9484949a2eee205e86d61fcc9fe0eb78a81f',16),
 4422:('1012471','f3e763d15eed86e9c2c8b36da9d593c2dda8c240486d222f669d8637d6343f0b',17),
 4423:('1012522','09658e392d851f807236ac5076853b996a704f7f5f1a827efc6b272c5e501409',16),
@@ -148,5 +151,6 @@ if __name__=='__main__':
         c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(uid('page:4376'),uid('source'),'Image 4376',URL+'#file-1012486','b5f91d196d173b224535f6c84bcffcedad03893ccd00bb45cd7b72cde5943680','non_record',0,'Refilmed duplicate of image 4375, same birth rows and facing marriage title; not indexed again.'))
         c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(uid('page:4391'),uid('source:1821-1830'),'Image 4391',URL+'#file-1012442','ed982bd65bdc68b53457ec24de51fb1814070003bebff1a81c05b9559424cf24','non_record',0,'Intentionally refilmed duplicate of final 1820 death page and facing title for 1821–1830 birth copies; no duplicate rows.'))
         c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(uid('page:4399'),uid('source:1821-1830'),'Image 4399',URL+'#file-1012448','8ab2549e0cb161fdbc43856878a09dacbdb6574b162a7156f5190d1b5dd56e7f','non_record',0,'Refilmed duplicate of image4398 physical pages12–13; no duplicate entries.'))
+        c.execute("UPDATE page SET notes=? WHERE id=?",('Final 1830 entries, closing baptism/confirmation certification by Michael Janowski and comparison signature Simeon Frankowicz, Bykower Capellan; facing page blank. Full two-page image retained as citation.',uid('page:4426')))
         assert not c.execute('PRAGMA foreign_key_check').fetchall()
         assert c.execute('PRAGMA integrity_check').fetchone()[0]=='ok'

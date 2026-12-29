@@ -272,8 +272,8 @@ assert(!onufriiBlock.includes('1 BAPM\n2 DATE'));
 assert(museumBirthEvents.filter(e=>e.event_type==='baptism').every(e=>!e.house_number_original));
 console.log('Museum births with undated baptisms: complete source roles and no fabricated date or house in GEDCOM.');
 
-assert.equal(birthParallelRows.length,513);
-assert.equal(new Set(d.record_equivalence.filter(x=>birthParallelRows.some(r=>r.id===x.comparison_record_id)).map(x=>x.original_record_id)).size,512);
+assert.equal(birthParallelRows.length,552);
+assert.equal(new Set(d.record_equivalence.filter(x=>birthParallelRows.some(r=>r.id===x.comparison_record_id)).map(x=>x.original_record_id)).size,551);
 const eufimia1808=ix.profile('71645e22-565c-5312-ab21-9d7fc72533cd');
 assert(eufimia1808.timeline.some(e=>e.event_type==='birth'&&e.date_normalized==='1808-08-07'&&e.record.comparison_record_ids.length===1));
 assert(eufimia1808.timeline.some(e=>e.event_type==='death'&&e.date_normalized==='1809-02-11'));
@@ -557,9 +557,9 @@ assert.notEqual(ix.roleRows.get(dudycz1814.id).find(o=>o.role==='mother').person
 console.log('Complete 52-page museum volume, 20 new cross-linked baptisms, Parij alias, 1821 twins, distinct mother surnames and elder Udiak verified.');
 
 const volume3rows=d.records.filter(r=>r.archive_ref==='Voloshcha school museum 2-23');
-assert.equal(volume3rows.length,440);
+assert.equal(volume3rows.length,481);
 const volume3events=d.events.filter(e=>volume3rows.some(r=>r.id===e.source_record_id));
-assert.equal(volume3events.length,880);
+assert.equal(volume3events.length,962);
 assert(volume3events.every(e=>e.date_normalized));
 const agripina=volume3events.find(e=>e.event_type==='birth'&&e.date_normalized==='1821-06-15'&&e.house_number_original==='104');
 assert.equal(ix.roleRows.get(agripina.id).find(o=>o.role==='father').person_id,'4540866d-44a4-530b-85b5-9c4e1a66caf5');
@@ -577,7 +577,7 @@ for(const [days,house] of [[['1821-06-07','1821-06-16'],'73'],[['1821-08-01','18
  for(const role of ['father','mother']) assert.equal(new Set(b.flatMap(e=>ix.roleRows.get(e.id).filter(o=>o.role===role).map(o=>o.person_id))).size,1);
  assert.equal(new Set(b.flatMap(e=>ix.roleRows.get(e.id).filter(o=>o.role==='child').map(o=>o.person_id))).size,2);
 }
-assert.equal(volume3rows.filter(r=>ix.records.get(r.id).comparison_record_ids.length===1).length,429);
+assert.equal(volume3rows.filter(r=>ix.records.get(r.id).comparison_record_ids.length===1).length,468);
 console.log('Volume III, distinct dates, twin identities, uncertain repeated entries and young Udiak groom verified.');
 
 const kozma=volume3events.find(e=>e.event_type==='birth'&&e.date_normalized==='1821-11-11'&&e.house_number_original==='65');
@@ -691,9 +691,9 @@ const petrusBaptism=volume3events.find(e=>e.event_type==='baptism'&&e.source_rec
 assert.equal(ix.roleRows.get(petrusBaptism.id).find(o=>o.role==='godfather').person_id,ix.roleRows.get(kozmaBaptism.id).find(o=>o.role==='godfather').person_id);
 const explicitMidwives=d.relationships.filter(r=>r.predicate==='midwife_of');
 const contextualMidwives=d.relationships.filter(r=>r.predicate==='possible_midwife_of');
-assert.equal(explicitMidwives.length,50);assert(explicitMidwives.every(r=>r.status==='observed'));
+assert.equal(explicitMidwives.length,91);assert(explicitMidwives.every(r=>r.status==='observed'));
 assert.equal(contextualMidwives.length,93);assert(contextualMidwives.every(r=>r.status==='hypothesis'));
-assert.equal(new Set([...explicitMidwives,...contextualMidwives].map(r=>r.subject_person_id)).size,8);
+assert.equal(new Set([...explicitMidwives,...contextualMidwives].map(r=>r.subject_person_id)).size,9);
 for(const e of volume3events.filter(e=>e.event_type==='baptism'))assert(!ix.roleRows.get(e.id).some(o=>['midwife','possible_midwife'].includes(o.role)));
 const barbaraMidwifeBirth=volume3events.find(e=>e.event_type==='birth'&&e.date_normalized==='1827-12-17'&&e.house_number_original==='46');
 const barbaraBaptism=volume3events.find(e=>e.event_type==='baptism'&&e.source_record_id===barbaraMidwifeBirth.source_record_id);
@@ -741,3 +741,18 @@ const mayNovNicholaus=volume3events.filter(e=>e.event_type==='birth'&&e.house_nu
 assert.equal(mayNovNicholaus.length,2);
 for(const role of ['child','father','mother'])assert.equal(new Set(mayNovNicholaus.flatMap(e=>ix.roleRows.get(e.id).filter(o=>o.role===role).map(o=>o.person_id))).size,role==='child'?2:1);
 console.log('Fourth sibling in house 65, source-attested vernacular/Latin variants, recovered birth day, and unresolved repeated birth preserved.');
+
+const sixFebruary=volume3events.filter(e=>e.event_type==='birth'&&e.date_normalized==='1830-02-28');
+assert.equal(sixFebruary.length,6);
+assert.equal(new Set(sixFebruary.map(e=>ix.roleRows.get(e.id).find(o=>o.role==='child').person_id)).size,6);
+const cyrillus1831=volume3events.find(e=>e.event_type==='birth'&&e.date_normalized==='1831-06-20'&&e.house_number_original==='11');
+assert(cyrillus1831);
+assert(ix.roleRows.get(cyrillus1831.id).some(o=>o.role==='father'&&o.name_as_written==='Gregorius Baran'));
+assert(ix.roleRows.get(cyrillus1831.id).some(o=>o.role==='mother'&&o.name_as_written==='Pellagia Hruszczakowa'));
+const cyrillusBaptism=volume3events.find(e=>e.event_type==='baptism'&&e.source_record_id===cyrillus1831.source_record_id);
+assert(ix.roleRows.get(cyrillusBaptism.id).some(o=>o.role==='godfather'&&o.name_as_written==='Demetrius Hruszczak'));
+assert(ix.roleRows.get(cyrillusBaptism.id).some(o=>o.role==='godmother'&&o.name_as_written==='Maria Terszakowa'));
+const evaGrandfather=volume3events.find(e=>e.event_type==='birth'&&e.date_normalized==='1830-02-28'&&e.house_number_original==='121');
+const laterTerszak=volume3events.find(e=>e.event_type==='birth'&&e.date_normalized==='1831-05-05'&&e.house_number_original==='121');
+for(const role of ['father','mother'])assert.equal(ix.roleRows.get(evaGrandfather.id).find(o=>o.role===role).person_id,ix.roleRows.get(laterTerszak.id).find(o=>o.role===role).person_id);
+console.log('Six distinct births on one day, Baran paternal ancestor, and three-generation Terszak–Necypor family record verified.');
