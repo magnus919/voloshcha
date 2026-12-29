@@ -71,7 +71,7 @@ given('Костянтин','Kostiantyn','M','Constantinus')
 given('Онуфрій','Onufrii','M','Onofrius','Onuphrius','Onuphrius','Onufry','Onufryus','Onufrius')
 given('Йоаким','Yoakym','M','Joachimus','Joachim','Jakim')
 given('Максиміліан','Maksymilian','M','Maximilianus')
-given('Матвій','Matvii','M','Matthias','Mathiae','Mathii','Mathias','Matthei','Matwij','Matvij','Matfiej')
+given('Матвій','Matvii','M','Matthias','Mathiae','Mathii','Mathias','Matthei','Matwij','Matwiy','Matvij','Matfiej')
 given('Марк','Mark','M','Markus','Marcus','Marko')
 given('Гнат','Hnat','M','Ignatius','Ignatii')
 given('Леонтій','Leontii','M','Leontius','Leontii')
@@ -97,7 +97,7 @@ given('Параскевія','Paraskeviia','F','Parascevia','Parasceva','Parasce
 given('Пелагія','Pelahiia','F','Pelagia','Pellagia','Pelahia','Plagia','Pelazia','Palag')
 given('Єва','Yeva','F','Eva','Ewa','Jewka')
 given('Тетяна','Tetiana','F','Thatianna','Tathia','Tatianna','Tatiana')
-given('Ксенія','Kseniia','F','Xenia','Xenka','Xeska')
+given('Ксенія','Kseniia','F','Xenia','Xenka','Xeska','Xiczka')
 given('Магдалина','Mahdalyna','F','Magdalena','Magdalenna')
 given('Агнеса','Ahnesa','F','Agnes','Agna','Agniga')
 given('Агафія','Ahafiia','F','Agatha','Agafia','Ahasia','Haska','Ahafia','Ahaphia','Hafia')
@@ -228,6 +228,9 @@ MUSEUM_URL='https://kamenyar.info/wp-content/uploads/2025/01/2-22-stysneno.pdf'
 MUSEUM_REF='Voloshcha school museum 2-22'
 MUSEUM_TITLE='Liber natorum, Tom II, Voloshcha Greek Catholic parish, 1807–1821'
 MUSEUM_PAGES={
+27:('27','8485db98a29d81591ff0c09970b07b44776dbc3d9eed1870bc7ba788181be445',12),
+28:('28','91cbdca3af33b6c6c65e7f3523f2c325b1e9a2c869dc72d49acb98d8353a3287',14),
+29:('29','f181b30c327dadac1c34cc6a678a1fbef5f122013ac04490b5e96b4e4452cb08',12),
 26:('26','040c95d14a01786cb517fad257ce8fa78722fe20842734bbd53c87d91455753c',13),
 22:('22','6e12e5b6a56e16263c271f3203318584bac1448feac1855fdee868fa5474120a',16),
 23:('23','9035f8500e30079de0ade3031bf5a781f42b786817302cea68b955b6f960a562',15),

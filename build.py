@@ -80,8 +80,13 @@ def main():
  for p in people:
   ns=bynames[p['id']]
   p['names']=ns
-  p['display_name']=next((n['name'] for n in ns if n['kind']=='canonical_ukrainian'),next((n['name'] for n in ns if n['kind']=='as_written'),'Unknown'))
-  p['latin_name']=next((n['name'] for n in ns if n['kind']=='latin_alias'),next((n['name'] for n in ns if n['kind']=='as_written'),''))
+  def preferred(kind,fallback):
+   candidates=[n['name'] for n in ns if n['kind']==kind]
+   # A surname recovered in a later record should replace a given-name-only
+   # display label; preserve existing ordering when already fully named.
+   return next((name for name in candidates if len(name.split())>1),candidates[0] if candidates else fallback)
+  p['display_name']=preferred('canonical_ukrainian',next((n['name'] for n in ns if n['kind']=='as_written'),'Unknown'))
+  p['latin_name']=preferred('latin_alias',next((n['name'] for n in ns if n['kind']=='as_written'),''))
  people.sort(key=lambda p:(p['latin_name'].casefold(),p['id']))
  evmap={e['id']:e for e in events}; recmap={r['id']:r for r in records}; pmap={p['id']:p for p in people}
  byperson=defaultdict(list); byevent=defaultdict(list); byhouse=defaultdict(list); byrecord=defaultdict(list)
