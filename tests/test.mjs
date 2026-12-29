@@ -272,8 +272,8 @@ assert(!onufriiBlock.includes('1 BAPM\n2 DATE'));
 assert(museumBirthEvents.filter(e=>e.event_type==='baptism').every(e=>!e.house_number_original));
 console.log('Museum births with undated baptisms: complete source roles and no fabricated date or house in GEDCOM.');
 
-assert.equal(birthParallelRows.length,954);
-assert.equal(new Set(d.record_equivalence.filter(x=>birthParallelRows.some(r=>r.id===x.comparison_record_id)).map(x=>x.original_record_id)).size,953);
+assert.equal(birthParallelRows.length,973);
+assert.equal(new Set(d.record_equivalence.filter(x=>birthParallelRows.some(r=>r.id===x.comparison_record_id)).map(x=>x.original_record_id)).size,972);
 const eufimia1808=ix.profile('71645e22-565c-5312-ab21-9d7fc72533cd');
 assert(eufimia1808.timeline.some(e=>e.event_type==='birth'&&e.date_normalized==='1808-08-07'&&e.record.comparison_record_ids.length===1));
 assert(eufimia1808.timeline.some(e=>e.event_type==='death'&&e.date_normalized==='1809-02-11'));
@@ -691,9 +691,9 @@ const petrusBaptism=volume3events.find(e=>e.event_type==='baptism'&&e.source_rec
 assert.equal(ix.roleRows.get(petrusBaptism.id).find(o=>o.role==='godfather').person_id,ix.roleRows.get(kozmaBaptism.id).find(o=>o.role==='godfather').person_id);
 const explicitMidwives=d.relationships.filter(r=>r.predicate==='midwife_of');
 const contextualMidwives=d.relationships.filter(r=>r.predicate==='possible_midwife_of');
-assert.equal(explicitMidwives.length,497);assert(explicitMidwives.every(r=>r.status==='observed'));
+assert.equal(explicitMidwives.length,513);assert(explicitMidwives.every(r=>r.status==='observed'));
 assert.equal(contextualMidwives.length,110);assert(contextualMidwives.every(r=>r.status==='hypothesis'));
-assert.equal(new Set([...explicitMidwives,...contextualMidwives].map(r=>r.subject_person_id)).size,24);
+assert.equal(new Set([...explicitMidwives,...contextualMidwives].map(r=>r.subject_person_id)).size,26);
 for(const e of volume3events.filter(e=>e.event_type==='baptism'))assert(!ix.roleRows.get(e.id).some(o=>['midwife','possible_midwife'].includes(o.role)));
 const barbaraMidwifeBirth=volume3events.find(e=>e.event_type==='birth'&&e.date_normalized==='1827-12-17'&&e.house_number_original==='46');
 const barbaraBaptism=volume3events.find(e=>e.event_type==='baptism'&&e.source_record_id===barbaraMidwifeBirth.source_record_id);
@@ -799,10 +799,10 @@ assert(ix.records.get(cfRec.comparison_record_ids[0]).fields.some(f=>f.field_key
 console.log('Terszak sibling, repeated priest daughter sponsors and conflicting grandfather identifications verified.');
 
 const vol4rows=d.records.filter(r=>r.archive_ref==='Voloshcha school museum 2-24');
-assert.equal(vol4rows.length,281);
+assert.equal(vol4rows.length,298);
 const vol4events=d.events.filter(e=>vol4rows.some(r=>r.id===e.source_record_id));
-assert.equal(vol4events.length,562);
-assert.equal(vol4rows.filter(r=>r.comparison_record_ids.length===1).length,250);
+assert.equal(vol4events.length,596);
+assert.equal(vol4rows.filter(r=>r.comparison_record_ids.length===1).length,269);
 assert.equal(volume3events.filter(e=>e.event_type==='birth').map(e=>e.date_normalized).sort().at(-1),'1834-05-09');
 assert.equal(vol4events.filter(e=>e.event_type==='birth').map(e=>e.date_normalized).sort()[0],'1834-06-12');
 const juliannaFedeka=vol4events.find(e=>e.event_type==='birth'&&e.date_normalized==='1834-06-22');
@@ -914,7 +914,7 @@ assert(ix.roleRows.get(january1839.id).some(o=>o.role==='maternal_grandfather_re
 console.log('1838 complete: explicitly named grandfathers at h59, original-only December birth, and 1839 rollover verified.');
 
 const extract1839=d.records.filter(r=>r.archive_ref==='TsDIAL 201/4a/954 — Voloshcha births 1839 parallel register');
-assert.equal(extract1839.length,32);
+assert.equal(extract1839.length,51);
 const maria1839h65=vol4events.find(e=>e.event_type==='birth'&&e.date_normalized==='1839-02-11'&&e.house_number_original==='65');
 const stefan1837h65=vol4events.find(e=>e.event_type==='birth'&&e.date_normalized==='1837-01-08'&&e.house_number_original==='65');
 for(const role of ['father','mother'])assert.equal(ix.roleRows.get(maria1839h65.id).find(o=>o.role===role).person_id,ix.roleRows.get(stefan1837h65.id).find(o=>o.role===role).person_id);
@@ -940,3 +940,18 @@ assert.notEqual(ix.roleRows.get(joanes1839h81.id).find(o=>o.role==='father').per
 const basilius1803=d.events.find(e=>e.event_type==='baptism'&&e.date_normalized==='1803-03-19'&&ix.roleRows.get(e.id)?.some(o=>o.role==='child'&&o.name_as_written==='Basilius'));
 assert.equal(ix.roleRows.get(basilius1803.id).find(o=>o.role==='child').person_id,ix.roleRows.get(nicolaus1839h81.id).find(o=>o.role==='father').person_id);
 console.log('Reconciled direct ancestor baptism in 1813 and 1839, and Pinczak/Czayka/Necypor family links; two h81 brothers distinct.');
+
+const paraxeda1839=vol4events.find(e=>e.event_type==='birth'&&e.date_normalized==='1839-11-06'&&e.house_number_original==='99');
+for(const role of ['father','mother'])assert.equal(ix.roleRows.get(paraxeda1839.id).find(o=>o.role===role).person_id,ix.roleRows.get(cirilusTerszak.id).find(o=>o.role===role).person_id);
+assert(ix.roleRows.get(paraxeda1839.id).some(o=>o.role==='child'&&o.name_as_written==='Paraxeda'));
+assert(ix.records.get(ix.records.get(paraxeda1839.source_record_id).comparison_record_ids[0]).fields.some(f=>f.field_key==='child'&&f.value_as_written==='Praxeda'));
+const maria1839h11=vol4events.find(e=>e.event_type==='birth'&&e.date_normalized==='1839-01-30'&&e.house_number_original==='11');
+const maria1839h17=vol4events.find(e=>e.event_type==='birth'&&e.date_normalized==='1839-01-27'&&e.house_number_original==='17');
+for(const [a,b] of [['paternal_grandfather_reference','maternal_grandfather_reference'],['paternal_grandmother_reference','maternal_grandmother_reference']]){
+ assert.equal(ix.roleRows.get(paraxeda1839.id).find(o=>o.role===a).person_id,ix.roleRows.get(maria1839h11.id).find(o=>o.role===b).person_id);
+ assert.equal(ix.roleRows.get(maria1839h17.id).find(o=>o.role===b).person_id,ix.roleRows.get(maria1839h11.id).find(o=>o.role===b).person_id);
+}
+const joanes1839h68=vol4events.find(e=>e.event_type==='birth'&&e.date_normalized==='1839-09-29'&&e.house_number_original==='68');
+assert.notEqual(ix.roleRows.get(joanes1839h68.id).find(o=>o.role==='father').person_id,ix.roleRows.get(nicolaus1839h81.id).find(o=>o.role==='father').person_id);
+assert(extract1839.filter(r=>r.page_locator==='Image 4529'&&['right row 1','right row 2','right row 3'].includes(r.row_locator)).length===0);
+console.log('1839 complete; exact Paraxeda/Praxeda discrepancy, three Terszak siblings, distinct h68 and h81, and excluded crossed rows verified.');

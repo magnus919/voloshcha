@@ -8,6 +8,8 @@ REF='TsDIAL 201/4a/953 — Voloshcha births 1808–1810 parallel register'
 TITLE='Woloszcza Greek Catholic parish parallel birth and baptism register'
 IMAGES={
 4512:("1011729","61ae10202e01db55e44a7cb7d6316d325ac6eb93b8cb142760336b7c78cfcb78",24),
+4529:("1011750","85d6d679ae12458a939c7ec62ea1f430cbd8c99eebd1a76d2cde96daadb8036c",13),
+4530:("1011739","1862413d2ca7719d58a46b0f2df0b35488674a5b3b6dc83f89d9e9f1a3e113f6",6),
 4528:("1011670","7477b3bf6c01a58001c2a0e5524da337d4a7a64f94a60f7344e894e51c15da90",15),
 4526:("1011652","d3033d02d216a89b9786609b5071c7663e192c8f886be9ca18cadb525fa712d1",5),
 4527:("1011708","71b2205d1c87bf1560fc6eebeda94b4bf4274b43733cfa462cf7b252c555d785",12),
@@ -122,7 +124,7 @@ def ingest(c,path,img):
         source_title='Voloshcha parish parallel birth register, 1838'
         ref='TsDIAL 201/4a/954 — Voloshcha births 1838 parallel register'
         sid=uid('source:954:1838')
-    if 4526<=img<=4529:
+    if 4526<=img<=4530:
         source_title='Copia Metrices Natorum pagi Woloszcza cum Maynicz ex Anno 1839'
         ref='TsDIAL 201/4a/954 — Voloshcha births 1839 parallel register'
         sid=uid('source:954:1839')
@@ -237,5 +239,8 @@ if __name__=='__main__':
         c.execute("UPDATE page SET notes=? WHERE id=?",('Final ten 1838 birth rows; signed baptism/confirmation certification by Michael Janowski. Original register contains additional omitted births and differing fields.',uid('page:4524')))
         c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(uid('page:4525'),uid('source:954:1839'),'Image 4525','https://archium.tsdial.archives.gov.ua/file-viewer/138213#file-1011761','6b484df1e5643471fbcede1f0b27d0485afbeaed8f24579020dadfb6cdffa14b','non_record',0,'Title slip of 1839 copy; left blank.'))
         c.execute("UPDATE page SET notes=? WHERE id=?",('Left covered by reverse of title slip; right first surviving five birth rows Jan30–Mar3. Earlier January original births not in visible copy.',uid('page:4526')))
+        c.execute("UPDATE page SET notes=? WHERE id=?",('Eight left entries and five valid right entries (physical rows4–8); three crossed wrong-year rows at right top excluded, no extra events.',uid('page:4529')))
+        c.execute("UPDATE page SET notes=? WHERE id=?",('Six final 1839 births, closing comparison signature dated May1840, right title of 1839 marriage extract.',uid('page:4530')))
+        c.execute("UPDATE source SET edition_kind='certified_copy',rights_note=? WHERE id=?",('Link only; closing comparison signature May1840 image4530. Omissions and comparative discrepancies preserved; original controls where available.',uid('source:954:1839')))
         assert not c.execute('PRAGMA foreign_key_check').fetchall()
         assert c.execute('PRAGMA integrity_check').fetchone()[0]=='ok'
