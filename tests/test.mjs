@@ -255,10 +255,10 @@ assert(priest1803.timeline.some(e=>e.event_type==='death'&&e.role==='father'&&e.
 console.log('1803–1804 visible births, cross-register life-event identity, priest-linked records and distinct namesakes passed.');
 
 const museumBirthRows=d.records.filter(r=>r.archive_ref==='Voloshcha school museum 2-22');
-assert.equal(museumBirthRows.length,351);
+assert.equal(museumBirthRows.length,389);
 const museumBirthEvents=d.events.filter(e=>museumBirthRows.some(r=>r.id===e.source_record_id));
-assert.equal(museumBirthEvents.filter(e=>e.event_type==='birth').length,351);
-assert.equal(museumBirthEvents.filter(e=>e.event_type==='baptism'&&e.date_normalized===null&&e.date_precision==='unknown').length,346);
+assert.equal(museumBirthEvents.filter(e=>e.event_type==='birth').length,389);
+assert.equal(museumBirthEvents.filter(e=>e.event_type==='baptism'&&e.date_normalized===null&&e.date_precision==='unknown').length,384);
 const onufrii1807=ix.profile('c0879be2-883f-57ce-989d-2652dfebbba9');
 assert(onufrii1807.timeline.some(e=>e.event_type==='birth'&&e.date_normalized==='1807-07-11'));
 assert(onufrii1807.timeline.some(e=>e.event_type==='baptism'&&e.date_normalized===null));
@@ -421,3 +421,19 @@ const bilinskiTwins=museumBirthEvents.filter(e=>e.event_type==='birth'&&e.date_n
 assert.equal(bilinskiTwins.length,2);
 for(const role of ['child','father','mother']) assert.equal(new Set(bilinskiTwins.flatMap(e=>ix.roleRows.get(e.id).filter(o=>o.role===role).map(o=>o.person_id))).size,role==='child'?2:1);
 console.log('Udiak elder separated from 1785-born groom, both prior UUIDs restored; explicitly recorded twins kept distinct.');
+
+const kobykTwins=museumBirthEvents.filter(e=>e.event_type==='birth'&&e.date_normalized==='1815-04-21'&&e.house_number_original==='20');
+assert.equal(kobykTwins.length,2);
+for(const role of ['child','father','mother']) assert.equal(new Set(kobykTwins.flatMap(e=>ix.roleRows.get(e.id).filter(o=>o.role===role).map(o=>o.person_id))).size,role==='child'?2:1);
+const twinBaptisms=museumBirthEvents.filter(e=>e.event_type==='baptism'&&kobykTwins.some(b=>b.source_record_id===e.source_record_id));
+for(const role of ['godfather','godmother']) assert.equal(new Set(twinBaptisms.flatMap(e=>ix.roleRows.get(e.id).filter(o=>o.role===role).map(o=>o.person_id))).size,1);
+for(const birth of kobykTwins){
+ const roles=ix.roleRows.get(birth.id);
+ assert.equal(roles.find(o=>o.role==='father').person_id,'3f081ead-7777-5972-9f65-9891e797f9dc');
+ assert.equal(roles.find(o=>o.role==='mother').name_as_written,'Xiczka a Halak');
+ const child=roles.find(o=>o.role==='child');
+ const death=ix.profile(child.person_id).timeline.find(e=>e.event_type==='death');
+ assert.equal(death.date_normalized,child.name_as_written==='Maria'?'1817-10-16':'1817-10-02');
+}
+assert.equal(ix.profile('0099c74a-e177-57ca-8a22-74474b2321c8').latin_name,'Kseniia Halak');
+console.log('Kobyk twins born 21 April 1815 retain distinct life histories, shared parents and explicit mother surname.');
