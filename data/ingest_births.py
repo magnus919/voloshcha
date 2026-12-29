@@ -370,12 +370,16 @@ def migrate_partial_kozma(c):
   c.execute('DELETE FROM event_participation WHERE event_id=?',(eid,))
   c.execute('DELETE FROM relationship_assertion WHERE event_id=?',(eid,))
   c.execute('DELETE FROM event WHERE id=?',(eid,))
-def ingest(c,path,img,museum=False,gap954=False):
+# Unique births in the historical 1843–1851 copy; stable page/row IDs.
+GAP955_IMAGES={4587:('1007318','bfcb502e8df21f9b46ea8c4f9fbe1f2b6158a3b9565687a9f57d8fbfc27099b1',6,6)}
+GAP955_URL='https://archium.tsdial.archives.gov.ua/file-viewer/138214'
+def ingest(c,path,img,museum=False,gap954=False,gap955=False):
  volume3=museum=='2-23'
  volume4=museum=='2-24'
  museum_prefix='museum-2-24' if volume4 else 'museum-2-23' if volume3 else 'museum-2-22'
  museum_url=MUSEUM24_URL if volume4 else MUSEUM23_URL if volume3 else MUSEUM_URL
- if gap954:fileid,sha,expected,total=GAP954_IMAGES[img]
+ if gap955:fileid,sha,expected,total=GAP955_IMAGES[img]
+ elif gap954:fileid,sha,expected,total=GAP954_IMAGES[img]
  else:fileid,sha,expected=(MUSEUM24_PAGES if volume4 else MUSEUM23_PAGES if volume3 else MUSEUM_PAGES if museum else IMAGES)[img];total=17 if img==4454 and not museum else expected
  pg=uid('page:'+str(img));sid=uid('source' if img<=4323 else 'source:1791-1800' if img<4365 else 'source:1803-register');link=URL+'#file-'+fileid
  ref,title=(REF,TITLE) if img<=4323 else ('TsDIAL 201/4a/953 — Voloshcha births 1791–1800','Extractus ex libris metricalibus natorum ab anno 1791 ad 1800 inclusive, Woloszcza Greek Catholic parish')
@@ -392,21 +396,25 @@ def ingest(c,path,img,museum=False,gap954=False):
   if img>=4562:
    sid=parallel_uid('source:954:1841-1842')
    ref='TsDIAL 201/4a/954 — Voloshcha births 1841–1842 parallel register';title='Copia Libri Metrices Natorum Parochiae Woloszcza ex anno 1841 et 1842'
+ if gap955:
+  pg=uid('955:page:'+str(img));sid=uid('955:source:births');link=GAP955_URL+'#file-'+fileid
+  ref='TsDIAL 201/4a/955 — Voloshcha births 1843–1851';title='Copia Metrices Natorum, Voloshcha Greek Catholic parish'
  rows=list(csv.DictReader(path.open(),delimiter='\t'))
  assert len(rows)==expected and len({r['row'] for r in rows})==expected
- c.execute('INSERT OR IGNORE INTO source VALUES(?,?,?,?,?,?,?,?)',(sid,ref,title,museum_url if museum else 'https://archium.tsdial.archives.gov.ua/file-viewer/138213' if gap954 else URL,None,'original' if museum or img>=4365 else 'certified_copy','Latn','Link only; archival parish register; no certification asserted.' if museum or img>=4365 else 'Link only; historical copy, not independent evidence of original event.'))
+ c.execute('INSERT OR IGNORE INTO source VALUES(?,?,?,?,?,?,?,?)',(sid,ref,title,museum_url if museum else 'https://archium.tsdial.archives.gov.ua/file-viewer/138213' if gap954 else GAP955_URL if gap955 else URL,None,'certified_copy' if gap955 else 'original' if museum or img>=4365 else 'certified_copy','Latn','Historical parish copy; primary source of these uniquely surviving entries. No source scans hosted.' if gap955 else 'Link only; archival parish register; no certification asserted.' if museum or img>=4365 else 'Link only; historical copy, not independent evidence of original event.'))
  note='All visible birth entries indexed; original Latin/Polish spelling retained; 1837 certification concludes image 4323.' if img<=4323 else 'All visible birth entries indexed; 1791–1800 birth series title image 4327; explicit village heading preserved; original certification concludes image 4338 (10 December 1837).'
  if img>=4365:note='Visible birth entries transcribed; dates and unclear marks retained. Register begins February 1803, not a complete series for 1801–1802.'
  if img==4454 and not museum:note='Six newly recovered births and eleven matching parallel entries; all 17 rows preserved.'
  if gap954:note='Mixed evidence: 14 births in surviving archival extract fill missing original July–October 1834 leaves, plus one November entry matched to surviving original. No duplicate events.'
  if gap954 and img>=4541:note='Mixed evidence: six November 1840 births absent from surviving original leaves are indexed from the parallel copy; remaining rows match original births. No duplicate events.'
  if gap954 and img>=4562:note='Surviving archival parallel register after original volume IV ends 29 March 1842; later entries indexed directly. No duplicate events.'
+ if gap955:note='Historical copy of the Greek Catholic birth register. All visible birth entries transcribed, each distinct dated birth and baptism; exact names, condition and pedigrees retained. Printed page 1 starts January 1843.'
  if museum:note='Original birth register, distinct birth and baptism date columns; exact dates and parents’ condition retained.' if volume3 or volume4 else 'Original birth register; printed instructions specify birth date only. Baptism date not separately documented; retained as undated event with named godparents.'
  c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(pg,sid,f'PDF page {img}' if museum else f'Image {img}',link,sha,'transcribed',total,note))
  if img>=4328:c.execute('UPDATE page SET notes=? WHERE id=?',(note,pg))
  if volume4 and img==16:c.execute('UPDATE page SET notes=? WHERE id=?',('Explicit multi-generation parentage; left physical row5 is struck out as duplicate of Feodorus h46 February25, no extra birth. Right first row amended date/house; original literal and comparison retained.',pg))
  for r in rows:
-  rid=museum_birth_record_id('2-24' if volume4 else '2-23' if volume3 else '2-22',img,r['row']) if museum else parallel_uid(f'{img}:{r["row"]}') if gap954 else uid(f'{img}:{r["row"]}')
+  rid=museum_birth_record_id('2-24' if volume4 else '2-23' if volume3 else '2-22',img,r['row']) if museum else parallel_uid(f'{img}:{r["row"]}') if gap954 else uid(f'955:{img}:{r["row"]}') if gap955 else uid(f'{img}:{r["row"]}')
   fedor=rid==FEDOR_RECORD; maria=rid==MARIA_RECORD
   events=FEDOR_EVENTS if fedor else {'birth':MARIA_BIRTH,'baptism':uid(rid+':baptism')} if maria else {k:uid(rid+':'+k) for k in ('birth','baptism')}
   notes=r['notes'] or None
@@ -432,7 +440,7 @@ def ingest(c,path,img,museum=False,gap954=False):
   for k,eid in events.items():
    d=r[k+'_normalized'] or None;lit=r[k+'_literal'] or None
    # Parish heading, not necessarily exact village; names may say ex Mainicz.
-   c.execute('INSERT OR IGNORE INTO event VALUES(?,?,?,?,?,?,?,?,?,?)',(eid,k,lit,d,precision(d) if d else 'unknown','Gregorian (assumed)' if d else None,r['locality_literal'],('Mainych' if r['locality_literal']=='de Maynicz (explicit child locality)' else 'Voloshcha' if r['locality_literal'].startswith('Ex Villa Woloszcza') else 'Voloshcha parish (individual village not established)'),house if (not museum and not gap954) or k=='birth' else None,rid))
+   c.execute('INSERT OR IGNORE INTO event VALUES(?,?,?,?,?,?,?,?,?,?)',(eid,k,lit,d,precision(d) if d else 'unknown','Gregorian (assumed)' if d else None,r['locality_literal'],('Mainych' if r['locality_literal']=='de Maynicz (explicit child locality)' else 'Voloshcha' if r['locality_literal'].startswith('Ex Villa Woloszcza') else 'Voloshcha parish (individual village not established)'),house if (not museum and not gap954 and not gap955) or k=='birth' else None,rid))
    if fedor or maria:c.execute('UPDATE event SET date_original=?,date_normalized=?,date_precision=? WHERE id=?',(lit,d,precision(d),eid))
   if img>=4365:
    c.execute("UPDATE event SET locality_normalized=? WHERE source_record_id=?",('Voloshcha parish (individual village not established)',rid))
@@ -569,7 +577,7 @@ def ingest(c,path,img,museum=False,gap954=False):
    elif (parent:=referenced_name(raw,'father')):
     ref=add('sponsor_parent_reference',f'sponsor-{i}-father',parent,['baptism'],surname_token(parent),'Named as father of sponsor; presence or residence not asserted.')
     rel(ref,'father_of',sponsor,'baptism','Explicit daughter phrase.')
- if gap954 or (img==4454 and not museum):
+ if gap955 or gap954 or (img==4454 and not museum):
   assert c.execute("SELECT count(*) FROM record WHERE page_id=? AND record_type='birth_and_baptism'",(pg,)).fetchone()[0]==expected
  else:assert c.execute('SELECT count(*) FROM record WHERE page_id=?',(pg,)).fetchone()[0]==expected
  return expected
@@ -581,6 +589,9 @@ if __name__=='__main__':
   for page in sorted(MUSEUM23_PAGES):print('museum-2-23',page,ingest(c,BASE/'transcriptions'/f'museum-2-23-births-p{page:02}.tsv',page,'2-23'))
   for page in sorted(MUSEUM24_PAGES):print('museum-2-24',page,ingest(c,BASE/'transcriptions'/f'museum-2-24-births-p{page:02}.tsv',page,'2-24'))
   for img in sorted(GAP954_IMAGES):print('gap954',img,ingest(c,BASE/'transcriptions'/f'tsdial-201-4a-954-births-gap-img{img}.tsv',img,gap954=True))
+  for img in sorted(GAP955_IMAGES):print('gap955',img,ingest(c,BASE/'transcriptions'/f'tsdial-201-4a-955-births-img{img}.tsv',img,gap955=True))
+  for img,anchor,sha,note in [(4585,'1007281','f2adfd13372abe5e162d86cd6b374f2f3118dcff05bcccd2a039a155636232b4','Archive label: metric book, Voloshcha, 1843–1851, 98 folios.'),(4586,'1007273','02000ef3dee926d96cee2da2f95fb4a83b3f5113b9b140acb86a6a5347ef54e0','Archival foliation note; no vital records.')]:
+   c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(uid('955:page:'+str(img)),uid('955:source:births'),f'Image {img}',GAP955_URL+'#file-'+anchor,sha,'non_record',0,note))
   migrate_partial_kozma(c)
   c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(uid('museum-2-23:page:51'),uid('museum-2-23:source'),'PDF page 51',MUSEUM23_URL+'#page=51','3084b71701b12e218d00f39e87845f22f39cd5b7eaf95566ed6ed34e83c3737b','non_record',0,'Back cover; volume III complete, last birth 9 May 1834.'))
   for page,sha,note in [(49,'7fb512ab159dad3fc1ad9edfc63f333dae46abc652c1d330c6db427653761241','Back cover; original volume IV ends 29 March 1842.'),(1,'83289ed881c76405c80381185f555cce05066e678d52da4bffd67cedf017aff0','Front cover: Liber natorum, Tom IV, 1834–42.'),(2,'5db59736a9b6e40f1d04f2b7a64e5b148f65f542801972976b1abbcdfac4f1b6','First birth page obscured by loose paper; same physical page is fully visible at PDF page 3. No duplicate entries.')]:
