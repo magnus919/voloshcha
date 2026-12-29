@@ -6,7 +6,7 @@ BASE=Path(__file__).parent
 REF='Voloshcha museum 2-20'
 URL='https://kamenyar.info/wp-content/uploads/2025/01/2-20-stysneno.pdf'
 SHA='4a0b7a5c900ec98ea749566fd7f3e33a21d9b3f00e6dc0968663b25e6ed04036'
-PAGES={5:("b6e60fbc54cdc4a024bf12c1323052949424da0698b7f01358c6928af7d24b57",6),6:("76d0629253e95595012217b841099d28a755774db3c149b84093312a5badc5ce",8),7:("521b8b549a7c8ff32a2fb01444f1869b138ee7a33a80b96ccc775bbf540a5c79",7),3:('375bd804ee5af94965c25186c29851b4a007ee41271d620c14c8a9c8e75a01c6',8),4:('0f531804f4195eaa19fb4cb4b933ebf43f5258c62c6d618c6d5752f0929f22ea',8)}
+PAGES={8:("e66ca2e5237cef475dcb4da724587828398b6909fa81670f26d6137146873ee7",7),9:("973a033ecf5d06398572fb8472f7ee997fb291c6ec3ec904bde06e045b334722",8),10:("c77b5d80169892cbfeadf33706e53f39891f4eea08b7eba427a83dbeb418e3d2",8),5:("b6e60fbc54cdc4a024bf12c1323052949424da0698b7f01358c6928af7d24b57",6),6:("76d0629253e95595012217b841099d28a755774db3c149b84093312a5badc5ce",8),7:("521b8b549a7c8ff32a2fb01444f1869b138ee7a33a80b96ccc775bbf540a5c79",7),3:('375bd804ee5af94965c25186c29851b4a007ee41271d620c14c8a9c8e75a01c6',8),4:('0f531804f4195eaa19fb4cb4b933ebf43f5258c62c6d618c6d5752f0929f22ea',8)}
 def uid(key):return str(uuid.uuid5(uuid.NAMESPACE_URL,'voloshcha-museum-2-20:'+key))
 
 def source(c):
@@ -69,9 +69,55 @@ def ingest(c,path,img):
   # No spouse_of assertion: banns are not evidence of completed marriage by themselves.
  assert c.execute('SELECT count(*) FROM record WHERE page_id=?',(pg,)).fetchone()[0]==expected
  return expected
+# Exact marriage date recovery from a distinct source. The original register remains primary;
+# the banns record is independently addressable and has its own announcement event.
+DATE_RECOVERY={
+ (8,'left row 1'):('8d93a93b-7bdf-5dca-b508-eac9b9cfedbf','1820-02-13'),
+ (8,'right row 3'):('e885d133-d5b2-533b-bd49-9c1af0dec292','1820-11-12'),
+ (9,'left row 1'):('5524aefa-1d69-5ca0-840a-a974e2a0d4a5','1820-11-12'),
+ (9,'left row 4'):('9c8657f2-6730-5bd1-9918-15529219986a','1820-11-12'),
+}
+# No matching surviving wedding entry is currently indexed after 1820. These
+# entries explicitly say a wedding was blessed on the stated day, with readable
+# names. Blank, cancelled, ambiguous, and severely damaged entries are excluded.
+REPORTED_WEDDINGS={
+ (9,'right row 2'):'1821-03-04',
+ (9,'right row 3'):'1821-02-25',
+ (9,'right row 4'):'1821-02-25',
+ (10,'left row 2'):'1821-02-25',
+ (10,'left row 3'):'1821-02-25',
+ (10,'left row 4'):'1821-06-03',
+ (10,'right row 2'):'1821-11-18',
+ (10,'right row 4'):'1822-02-10',
+}
+def apply_outcomes(c):
+ for (page,row),(target,day) in DATE_RECOVERY.items():
+  rid=uid(f'{page}:{row}')
+  v=c.execute("SELECT value_as_written,value_normalized FROM record_field WHERE record_id=? AND field_key='reported_wedding_date'",(rid,)).fetchone()
+  assert v and v[1]==day,(rid,v)
+  original=c.execute("SELECT id,date_original,date_normalized FROM event WHERE source_record_id=? AND event_type='marriage'",(target,)).fetchone()
+  assert original and original[2] in (day,day[:4]) and 'obscur' in original[1],original
+  c.execute("UPDATE event SET date_normalized=?,date_precision='day' WHERE id=?",(day,original[0]))
+  # Date derivation is explicit, not a rewrite of the literal register.
+  c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(target,'marriage_date_banns',v[0],day,'clear','Date recovered from separately recorded wedding outcome; original marriage register literal remains obscured.'))
+  c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(target,'marriage_date_banns_source',f'{REF}, PDF page {page}, {row}',URL+f'#page={page}','clear',rid))
+  c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(target,'marriage_date_banns_record',rid,rid,'clear','Source record UUID for the recorded wedding outcome.'))
+ for (page,row),day in REPORTED_WEDDINGS.items():
+  rid=uid(f'{page}:{row}');eid=uid(rid+':reported-marriage')
+  v=c.execute("SELECT value_as_written,value_normalized FROM record_field WHERE record_id=? AND field_key='reported_wedding_date'",(rid,)).fetchone()
+  assert v and v[1]==day,(rid,v)
+  c.execute('INSERT OR IGNORE INTO event VALUES(?,?,?,?,?,?,?,?,?,?)',(eid,'marriage',v[0],day,'day','Gregorian (assumed)','Woloszcza parish banns register, wedding outcome','Voloshcha parish (individual village not established)',None,rid))
+  roles={}
+  for oid,pid,role in c.execute("SELECT id,person_id,role FROM observation WHERE source_record_id=?",(rid,)):
+   if role not in ('prospective_bride','prospective_groom'):continue
+   actual=role.removeprefix('prospective_');roles[actual]=pid
+   c.execute('INSERT OR IGNORE INTO event_participation VALUES(?,?,?)',(eid,oid,actual))
+  assert len(roles)==2 and roles['groom']!=roles['bride']
+  c.execute('INSERT OR IGNORE INTO relationship_assertion VALUES(?,?,?,?,?,?,?,?)',(uid(rid+':reported-marriage:spouse'),roles['groom'],'spouse_of',roles['bride'],eid,rid,'observed','Explicit completed marriage in banns outcome column; independent wedding register not yet located.'))
 if __name__=='__main__':
  with sqlite3.connect(BASE/'voloshcha.sqlite') as c:
   c.execute('PRAGMA foreign_keys=ON')
   for p in PAGES:print(p,ingest(c,BASE/'transcriptions'/f'museum-2-20-banns-p{p:02}.tsv',p))
+  apply_outcomes(c)
   assert c.execute('PRAGMA integrity_check').fetchone()[0]=='ok'
   assert not c.execute('PRAGMA foreign_key_check').fetchall()

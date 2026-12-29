@@ -1689,3 +1689,20 @@ const heryk107=bn107row('PDF page 7','right row 3');
 assert(role96(heryk107,'prospective_groom').person_id.startsWith('8d39a061'));
 assert(!role96(heryk107,'prospective_groom').person_id.startsWith('cf24bea3'));
 console.log('1818–1820 banns: cancelled and subsequent proposals, named former spouses, original marriage corroboration, ages and conflicting namesakes verified.');
+const bn108=d.records.filter(r=>r.archive_ref==='Voloshcha museum 2-20'&&['PDF page 8','PDF page 9','PDF page 10'].includes(r.page_locator));
+assert.equal(bn108.length,23);
+const bne108=d.events.filter(e=>e.event_type==='marriage_banns'&&bn108.some(r=>r.id===e.source_record_id));
+const wed108=d.events.filter(e=>e.event_type==='marriage'&&bn108.some(r=>r.id===e.source_record_id));
+assert.equal(bne108.length,23);assert.equal(wed108.length,8);
+assert.equal(d.relationships.filter(r=>r.predicate==='spouse_of'&&bn108.some(b=>b.id===r.record_id)).length,8);
+for(const e of wed108){assert(role96(e,'groom'));assert(role96(e,'bride'));assert(!role96(e,'prospective_groom'));}
+for(const [rid,date] of [['8d93a93b-7bdf-5dca-b508-eac9b9cfedbf','1820-02-13'],['e885d133-d5b2-533b-bd49-9c1af0dec292','1820-11-12'],['5524aefa-1d69-5ca0-840a-a974e2a0d4a5','1820-11-12'],['9c8657f2-6730-5bd1-9918-15529219986a','1820-11-12']]){
+ const e=d.events.find(e=>e.source_record_id===rid&&e.event_type==='marriage');assert.equal(e.date_normalized,date);assert(e.date_original.includes('obscur'));
+ const r=ix.records.get(rid),second=r.fields.find(f=>f.field_key==='marriage_date_banns_record').value_normalized;
+ assert(bn108.some(b=>b.id===second));assert(r.fields.some(f=>f.field_key==='marriage_date_banns_source'&&f.value_normalized.includes('#page=')));
+ const g=gedcom(d,role96(e,'groom').person_id);assert(g.includes('Wedding date supplied by the explicitly recorded outcome in the banns register.'));
+}
+const ev108=wed108.find(e=>e.date_normalized==='1821-06-03');assert(role96(ev108,'bride').person_id.startsWith('59430b46'));assert(role96(ev108,'groom').person_id.startsWith('2420294e'));
+const eva108=ix.profile(role96(ev108,'bride').person_id);assert(eva108.timeline.some(e=>e.event_type==='marriage'&&e.date_normalized.startsWith('1815')));assert(eva108.timeline.some(e=>e.role==='mother'&&e.date_normalized?.startsWith('1836')));
+const afia108=bne108.find(e=>bn108.some(r=>r.id===e.source_record_id&&r.page_locator==='PDF page 10'&&r.row_locator==='right row 3'));assert(role96(afia108,'prospective_bride').name_as_written.includes('Afia'));assert(!wed108.some(e=>e.source_record_id===afia108.source_record_id));
+console.log('1820 recovered dates with dual citations, eight explicitly completed 1821–22 weddings, cancelled and unconfirmed proposals, and Eva Udiak’s two marriages verified.');

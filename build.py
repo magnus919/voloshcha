@@ -48,7 +48,7 @@ def main():
   rids.update(r['comparison_record_id'] for r in comparisons)
   rids.update(r['id'] for r in rows("SELECT r.id FROM record r JOIN page p ON p.id=r.page_id JOIN source s ON s.id=p.source_id WHERE (r.record_type='death_copy' AND s.archive_ref='TsDIAL 201/4a/953 — Voloshcha deaths 1791–1800') OR (r.record_type='marriage_cancelled' AND s.archive_ref='Voloshcha museum 2-19' AND EXISTS (SELECT 1 FROM record_field f WHERE f.record_id=r.id AND f.field_key='date_literal' AND substr(f.value_normalized,1,4) BETWEEN '1500' AND '1900')) OR (r.record_type='birth_parallel' AND EXISTS (SELECT 1 FROM record_field f WHERE f.record_id=r.id AND f.field_key='comparison_status' AND f.verification='uncertain'))"))
  
- obs=[o for o in rows("SELECT o.*,ep.event_id FROM observation o JOIN event_participation ep ON ep.observation_id=o.id") if o['event_id'] in eid]
+ obs=[o for o in rows("SELECT o.id,o.source_record_id,o.person_id,ep.role,o.name_as_written,o.source_script,o.age_literal,o.notes,ep.event_id FROM observation o JOIN event_participation ep ON ep.observation_id=o.id") if o['event_id'] in eid]
  pids={o['person_id'] for o in obs}
  all_people=rows("SELECT id,status,redirected_to FROM person")
  terminal=resolve_identity_targets(all_people)
