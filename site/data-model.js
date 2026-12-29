@@ -36,6 +36,7 @@ export function indexData(data){
  };
  const find=(query='',limit=50,filters={})=>{const m=searchMatches(query,filters);return [...m.direct,...m.mentions].slice(0,Math.max(1,Math.min(Number(limit)||50,200)))};
  const houseIndex=()=>[...houses.values()].map(h=>({...h,record_count:new Set((houseRows.get(h.id)||[]).map(o=>o.record_id)).size})).filter(h=>h.record_count>0).sort((a,b)=>a.number_literal.localeCompare(b.number_literal,undefined,{numeric:true})||a.locality_scope.localeCompare(b.locality_scope)||a.id.localeCompare(b.id));
+ const houseNumberGroups=()=>{const groups=new Map();for(const h of houseIndex()){if(!groups.has(h.number_literal))groups.set(h.number_literal,{number_literal:h.number_literal,houses:[],records:new Set()});const g=groups.get(h.number_literal);g.houses.push(h);for(const o of houseRows.get(h.id)||[])g.records.add(o.record_id)}return [...groups.values()].map(({records,...g})=>({...g,record_count:records.size}))};
  const findHouses=(query='',limit=50)=>{const q=normalize(query).trim();return houseIndex().filter(h=>!q||normalize(h.number_literal)===q||normalize(h.id)===q||(!/^#?\d/.test(q)&&normalize(h.locality_scope).includes(q))).slice(0,Math.max(1,Math.min(Number(limit)||50,200)))};
 
  const houseTimeline=id=>{const h=houses.get(id);if(!h)return null;const timeline=(houseRows.get(id)||[]).map(o=>({...o,event:events.get(o.event_id),participants:roleRows.get(o.event_id)||[],associated_participants:(roleRows.get(o.event_id)||[]).filter(p=>houseMatchesRole(o,p.role)),record:records.get(o.record_id)})).sort((a,b)=>(a.event.sort_date||a.event.date_normalized||'').localeCompare(b.event.sort_date||b.event.date_normalized||''));return {...h,timeline}};
@@ -50,7 +51,7 @@ export function indexData(data){
   const groups=new Map();for(const p of matches){const key=root(p.id);let g=groups.get(key);if(!g){g={key,name:p,anchored:[],unresolved:[]};groups.set(key,g)}(anchor(p)?g.anchored:g.unresolved).push(p)}
   for(const g of groups.values())if(g.anchored.length)g.name=g.anchored[0];
   return [...groups.values()]};
- return {people,records,events,find,matchPeople,searchMatches,sortName,profile,neighborhood,roleRows,houses,houseIndex,findHouses,houseTimeline,eventHouses,groupMatches};
+ return {people,records,events,find,matchPeople,searchMatches,sortName,profile,neighborhood,roleRows,houses,houseIndex,houseNumberGroups,findHouses,houseTimeline,eventHouses,groupMatches};
 }
 const months=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
 function dateGed(s){const [y,m,d]=s.split('-');return d?Number(d)+' '+months[Number(m)-1]+' '+y:m?months[Number(m)-1]+' '+y:y}

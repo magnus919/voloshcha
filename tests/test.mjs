@@ -23,6 +23,11 @@ assert(houses.every(h=>h.number_literal==='65'));
 for(const h of ix.houseIndex()){assert.equal(h.record_count,new Set(d.house_observations.filter(o=>o.designation_id===h.id).map(o=>o.record_id)).size);assert(h.record_count>0)}
 assert.equal(ix.houseIndex().length,new Set(d.house_observations.map(o=>o.designation_id)).size);
 assert.equal(ix.findHouses(houses[0].id)[0].id,houses[0].id);
+const numberGroups=ix.houseNumberGroups();
+assert.equal(numberGroups.length,new Set(ix.houseIndex().map(h=>h.number_literal)).size);
+const house65=numberGroups.find(g=>g.number_literal==='65');assert(house65.houses.length>1);
+assert.equal(house65.record_count,new Set(d.house_observations.filter(o=>house65.houses.some(h=>h.id===o.designation_id)).map(o=>o.record_id)).size);
+
 assert(ix.matchPeople('',{house:'65'}).length>0);
 assert(ix.matchPeople('',{year:1824}).some(p=>p.id===f.id));
 assert(!ix.matchPeople('',{year:1800}).some(p=>p.id===f.id));

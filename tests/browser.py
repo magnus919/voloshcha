@@ -23,13 +23,15 @@ with sync_playwright() as p:
  assert page.locator('#house-results a').count()==0
  assert page.locator('#house-browse').get_attribute('open') is None
  page.locator('#house-browse summary').click()
- house=page.locator('#house-results a[data-house-number="65"]').first
+ house=page.locator('#house-results > [data-house-number="65"]')
  house.wait_for()
- assert house.locator('strong').inner_text().startswith('House 65 (')
- assert page.locator('#house-results a').count()==int(page.locator('#house-count').inner_text())
- house.click();page.locator('#house-profile .profile').wait_for();assert page.locator('#house-profile h2').inner_text()=='House 65';assert page.locator('#house-profile .timeline li').count()>0
+ assert house.count()==1
+ assert house.locator('summary').inner_text().startswith('House 65 (')
+ assert page.locator('#house-results > [data-house-number]').count()==int(page.locator('#house-count').inner_text())
+ house.locator('summary').click()
+ house.locator('a').first.click();page.locator('#house-profile .profile').wait_for();assert page.locator('#house-profile h2').inner_text()=='House 65';assert page.locator('#house-profile .timeline li').count()>0
  page.locator('#house-profile a[href="/#houses"]').click()
- page.locator('#house-results a[data-house-number="65"]').first.wait_for()
+ page.locator('#house-results > [data-house-number="65"]').wait_for()
  assert page.locator('#house-browse').get_attribute('open') is not None
  page.goto(url);page.locator('#stats .stat').first.wait_for()
  page.fill('#search','Andrii Nechypor')
