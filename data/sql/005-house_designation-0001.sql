@@ -655,3 +655,14 @@ INSERT INTO "house_designation" VALUES('f9680387-c68f-5f38-85b5-20fe64592ea5','3
 INSERT INTO "house_designation" VALUES('e0e7ba88-9408-52b2-ac24-199cc0f58677','123','Zady','Numbering era unresolved','provisional');
 INSERT INTO "house_designation" VALUES('9313c1b0-02f9-591c-b2bf-d3a2f257c4f5','209','Voloshcha','Numbering era unresolved','provisional');
 INSERT INTO "house_designation" VALUES('dc774dd7-bee2-5e03-b089-77e6f471427f','150','Voloshcha','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('665545c0-48e1-50cc-bd91-2ba2e3679b7c','56','[locality unclear]','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('f3c8dd8f-7c19-56b1-9dc1-3c087c2dd8db','88','Tynow','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('8cff651a-0fba-59b1-b536-0065b9d7850e','177','[locality unclear]','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('d0fa9abb-0128-5bb6-8559-92f34dfad7ba','95','Voloshcha','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('b43a459f-7913-5e94-8fbd-d252b8cb5e42','30','Maynicza','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('0591de15-d3bf-5237-bf99-e49271fdb994','216','Voloshcha','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('0335faa4-4fe7-521d-a2eb-fc02e005d2e2','193','Voloshcha','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('cb63c415-570a-51ac-949e-585080fe8868','30','[locality unclear]','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('65316ded-16a3-56c2-a79c-2610ea629825','44','Maynicza','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('b5a29d3a-6593-5913-98cc-f9a116ab66a0','39','Torczyn [?]','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('a650ef04-0e6d-561c-815c-e939416af180','38','Maynicza','Numbering era unresolved','provisional');
