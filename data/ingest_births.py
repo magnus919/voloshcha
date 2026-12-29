@@ -8,6 +8,7 @@ BASE=Path(__file__).parent
 URL='https://archium.tsdial.archives.gov.ua/file-viewer/138212'
 REF='TsDIAL 201/4a/953 — Voloshcha births 1785–1790'
 TITLE='Extractus ex libris metricalibus natorum, Voloshcha Greek Catholic parish, certified 5 January 1837'
+
 def uid(key):return str(uuid.uuid5(uuid.NAMESPACE_URL,'voloshcha-tsdial-201-4a-953-births:'+key))
 IMAGES={
 4368:('1012472','8f9bc8701a4b12c772a6b75517b61e7a911deac6be75513fa6baaccc3550ab51',20),
@@ -34,6 +35,7 @@ IMAGES={
 4329:('1012518','e8de8b161375420db592a7bc863bf133a5c243dc8cc1b5fcc7cc1ea99f0994a2',32),
 4323:('1012577','4a029904b63d596d406678cd5e3bb3aa15ddf42ae5f94e496516f809e62bef06',21),
 }
+IMAGES.update({4449: ('1012457', 'a4b6068527b1268b465f1f4c43217aa690ce3af9285a5216f5ef396d7acec6b1', 10), 4451: ('1012575', 'ebd120c8b366991d617aff5afd4e15b5b326e77cea0c578b121753e10fe9d8e6', 18), 4452: ('1012544', '72040f47962bed8b38f17f7cf28020c054ea27d707cc92c4bf6c80247c69af18', 18), 4453: ('1012584', 'f3861a04c260e51531f5c034b55afc2a219d2c48c300cefbf33de28a9454bb31', 19), 4454: ('1012572', 'c8a948c2f7c647e6e09f46c0a4187afe4f5072fc8f572966ab62cf086e07dccf', 6)})
 # Explicitly re-reviewed source rows: update the transcription and literal name
 # forms on re-ingest, never the identity pointer or source locator.
 CORRECTED_ROWS={(4319,'left row 3'),(4320,'left row 7'),(4329,'right row 11')}
@@ -374,7 +376,7 @@ def ingest(c,path,img,museum=False,gap954=False):
  museum_prefix='museum-2-24' if volume4 else 'museum-2-23' if volume3 else 'museum-2-22'
  museum_url=MUSEUM24_URL if volume4 else MUSEUM23_URL if volume3 else MUSEUM_URL
  if gap954:fileid,sha,expected,total=GAP954_IMAGES[img]
- else:fileid,sha,expected=(MUSEUM24_PAGES if volume4 else MUSEUM23_PAGES if volume3 else MUSEUM_PAGES if museum else IMAGES)[img];total=expected
+ else:fileid,sha,expected=(MUSEUM24_PAGES if volume4 else MUSEUM23_PAGES if volume3 else MUSEUM_PAGES if museum else IMAGES)[img];total=17 if img==4454 and not museum else expected
  pg=uid('page:'+str(img));sid=uid('source' if img<=4323 else 'source:1791-1800' if img<4365 else 'source:1803-register');link=URL+'#file-'+fileid
  ref,title=(REF,TITLE) if img<=4323 else ('TsDIAL 201/4a/953 — Voloshcha births 1791–1800','Extractus ex libris metricalibus natorum ab anno 1791 ad 1800 inclusive, Woloszcza Greek Catholic parish')
  if img>=4365:ref,title=('TsDIAL 201/4a/953 — Voloshcha births beginning 1803','Voloshcha Greek Catholic parish, natorum register beginning February 1803')
@@ -395,6 +397,7 @@ def ingest(c,path,img,museum=False,gap954=False):
  c.execute('INSERT OR IGNORE INTO source VALUES(?,?,?,?,?,?,?,?)',(sid,ref,title,museum_url if museum else 'https://archium.tsdial.archives.gov.ua/file-viewer/138213' if gap954 else URL,None,'original' if museum or img>=4365 else 'certified_copy','Latn','Link only; archival parish register; no certification asserted.' if museum or img>=4365 else 'Link only; historical copy, not independent evidence of original event.'))
  note='All visible birth entries indexed; original Latin/Polish spelling retained; 1837 certification concludes image 4323.' if img<=4323 else 'All visible birth entries indexed; 1791–1800 birth series title image 4327; explicit village heading preserved; original certification concludes image 4338 (10 December 1837).'
  if img>=4365:note='Visible birth entries transcribed; dates and unclear marks retained. Register begins February 1803, not a complete series for 1801–1802.'
+ if img==4454 and not museum:note='Six newly recovered births and eleven matching parallel entries; all 17 rows preserved.'
  if gap954:note='Mixed evidence: 14 births in surviving archival extract fill missing original July–October 1834 leaves, plus one November entry matched to surviving original. No duplicate events.'
  if gap954 and img>=4541:note='Mixed evidence: six November 1840 births absent from surviving original leaves are indexed from the parallel copy; remaining rows match original births. No duplicate events.'
  if gap954 and img>=4562:note='Surviving archival parallel register after original volume IV ends 29 March 1842; later entries indexed directly. No duplicate events.'
@@ -566,7 +569,7 @@ def ingest(c,path,img,museum=False,gap954=False):
    elif (parent:=referenced_name(raw,'father')):
     ref=add('sponsor_parent_reference',f'sponsor-{i}-father',parent,['baptism'],surname_token(parent),'Named as father of sponsor; presence or residence not asserted.')
     rel(ref,'father_of',sponsor,'baptism','Explicit daughter phrase.')
- if gap954:
+ if gap954 or (img==4454 and not museum):
   assert c.execute("SELECT count(*) FROM record WHERE page_id=? AND record_type='birth_and_baptism'",(pg,)).fetchone()[0]==expected
  else:assert c.execute('SELECT count(*) FROM record WHERE page_id=?',(pg,)).fetchone()[0]==expected
  return expected
@@ -584,6 +587,7 @@ if __name__=='__main__':
    c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(uid('museum-2-24:page:'+str(page)),uid('museum-2-24:source'),f'PDF page {page}',MUSEUM24_URL+'#page='+str(page),sha,'non_record',0,note))
   for page,sha,note in [(1,'3b1e76270dc5df71dd4d5406b7737d8729d4a21d3df1a6e2462647cb595422bf','Front cover: Narodzonych Tom III, 1821–34.'),(2,'5ebcebfe5d06ec852d02e749550801892dccf43444e3c9f320726604e24aa069','Front endpapers, crossed-out year notation, no births.')]:
    c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(uid('museum-2-23:page:'+str(page)),uid('museum-2-23:source'),f'PDF page {page}',MUSEUM23_URL+'#page='+str(page),sha,'non_record',0,note))
+  c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(uid('page:4450'),uid('source:1803-register'),'Image 4450',URL+'#file-1012580','fea1dae2a552ea95cc999b252fb284a9eafaa50275e61de41f7ecf56413b7520','non_record',0,'Intentionally refilmed duplicate of image4449 right, earlier birth register.'))
   c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(uid('page:4370'),uid('source:1803-register'),'Image 4370',URL+'#file-1012535','96993d0b510d32b839e15de223da9b5d0ceaf255751da2ed04e54c3d5a850e41','non_record',0,'Intentionally refilmed duplicate of image4369, same rows; not indexed again.'))
   for page,sha,note in [(1,'1c5abf51c9e80bea8add78ba8caa07a61700f0f862a813bb9ccb3dfad4c07a93','Front cover, title Narodzonych Tom II 1807–21.'),(2,'d5f2d8e9cd81346405022bd8c7ecb22aecfd9ac904e92fe92839918e1924c85d','Printed Latin and Polish instructions; birth date, house number assigned by military conscription official.'),(3,'d1d95834ce0fc5bc8312c586f2638a075b45b05132cd614775770bfa1b11b378','Printed instructions continue, including maternal maiden surname and sponsors.'),(51,'9d197158d65c23c61740d1d8da113b390bec6d9e965e8659bc7086f970c15fb5','Endpapers, modern note, no parish birth records.'),(52,'8fe0aabd1b52cde4a5f82eff351d335a91bd007a04742ad085ac6a47bed8be2c','Back cover; end of surviving volume.')]:
    c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(uid('museum-2-22:page:'+str(page)),uid('museum-2-22:source'),f'PDF page {page}',MUSEUM_URL+'#page='+str(page),sha,'non_record',0,note))
