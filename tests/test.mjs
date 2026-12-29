@@ -255,10 +255,10 @@ assert(priest1803.timeline.some(e=>e.event_type==='death'&&e.role==='father'&&e.
 console.log('1803–1804 visible births, cross-register life-event identity, priest-linked records and distinct namesakes passed.');
 
 const museumBirthRows=d.records.filter(r=>r.archive_ref==='Voloshcha school museum 2-22');
-assert.equal(museumBirthRows.length,475);
+assert.equal(museumBirthRows.length,499);
 const museumBirthEvents=d.events.filter(e=>museumBirthRows.some(r=>r.id===e.source_record_id));
-assert.equal(museumBirthEvents.filter(e=>e.event_type==='birth').length,475);
-assert.equal(museumBirthEvents.filter(e=>e.event_type==='baptism'&&e.date_normalized===null&&e.date_precision==='unknown').length,470);
+assert.equal(museumBirthEvents.filter(e=>e.event_type==='birth').length,499);
+assert.equal(museumBirthEvents.filter(e=>e.event_type==='baptism'&&e.date_normalized===null&&e.date_precision==='unknown').length,494);
 const onufrii1807=ix.profile('c0879be2-883f-57ce-989d-2652dfebbba9');
 assert(onufrii1807.timeline.some(e=>e.event_type==='birth'&&e.date_normalized==='1807-07-11'));
 assert(onufrii1807.timeline.some(e=>e.event_type==='baptism'&&e.date_normalized===null));
@@ -471,3 +471,11 @@ const femaleFirstBaptism=museumBirthEvents.find(e=>e.event_type==='baptism'&&e.s
 assert(ix.roleRows.get(femaleFirstBaptism.id).some(o=>o.role==='godmother'&&o.name_as_written==='Maria uxor Joachimi Necypor'));
 assert(ix.roleRows.get(femaleFirstBaptism.id).some(o=>o.role==='godfather'&&o.name_as_written==='Joachimus Pinczak'));
 console.log('Distinct Andreas Necypor households, Udiak family evidence, and reversed sponsor order verified.');
+
+const max1818=museumBirthEvents.find(e=>e.event_type==='birth'&&e.date_normalized==='1818-02-02'&&e.house_number_original==='104');
+assert.equal(ix.roleRows.get(max1818.id).find(o=>o.role==='father').person_id,udiakElder.id);
+const eva1818=museumBirthEvents.find(e=>e.event_type==='birth'&&e.date_normalized==='1818-03-19'&&e.house_number_original==='33');
+const juliana1816=museumBirthEvents.find(e=>e.event_type==='birth'&&e.date_normalized==='1816-01-02'&&e.house_number_original==='33');
+for(const role of ['father','mother']) assert.equal(ix.roleRows.get(eva1818.id).find(o=>o.role===role).person_id,ix.roleRows.get(juliana1816.id).find(o=>o.role===role).person_id);
+for(const [birth,death] of [[eva1818,'1818-12-14'],[juliana1816,'1817-02-15']]) assert(ix.profile(ix.roleRows.get(birth.id).find(o=>o.role==='child').person_id).timeline.some(e=>e.event_type==='death'&&e.date_normalized===death));
+console.log('1818 elder Udiak corroboration and Josaphat sibling birth/death links verified.');
