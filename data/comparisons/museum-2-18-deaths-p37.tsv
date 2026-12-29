@@ -1,0 +1,19 @@
+row	copy_image	copy_row	date_literal	date_normalized	house	name_phrase	religion	sex	age	cause	locality_literal	notes
+left row 1	4387	right row 13	die 14 Februarii	1815-02-14	27	Theodorus Mekityn	Catholica	M	55	Ordinaria	Woloszcza parish register	
+left row 2	4387	right row 14	die 16 Februarii	1815-02-16	95	Maria uxor Joannis Wrubel	Catholica	F	50	Ordinaria	Woloszcza parish register	
+left row 3	4387	right row 15	die 27 Februarii	1815-02-27	76	Maria Lanowa	Catholica	F	70	Ordinaria	Woloszcza parish register	Original day27 rather than25.
+left row 4	4387	right row 16	die 1ma Martii	1815-03-01	9	Joanes Kalamon juvenis	Catholica	M	16	Phtisi laboravit	Woloszcza parish register	Original records phthisis (consumption); copy ordinary.
+left row 5	4387	right row 17	die 16 Aprilij	1815-04-16	20	Borys filius spurius Hruski [?]	Catholica	M	2	Tussi laboravit	Woloszcza parish register	Illegitimacy explicit; surname qualified and father not asserted. Original cough cause.
+left row 6	4387	right row 18	die 19 Aprilis	1815-04-19	20	Joanes Fedeka	Catholica	M	1	Ditto	Woloszcza parish register	Original day19 vs copy17, cause same as preceding cough.
+left row 7	4387	right row 19	die 22 Aprilis	1815-04-22	144	Nicitius Stecyszyn	Catholica	M	45	Ordinaria	Woloszcza parish register	Original surname appears Stecyszyn, copy qualified Necyszyn; no assumed identity.
+left row 8	4387	right row 20	die 30 Ditto	1815-04-30	26	Pelagia Czayka	Catholica	F	1	Tussi laboravit	Woloszcza parish register	Male mark struck, female marked.
+left row 9	4387	right row 21	die 6ta May	1815-05-06	154	Catherina Gwozdiak	Catholica		1	Ditto	Woloszcza parish register	Sex mark blank, copy F; cause same as preceding cough.
+right row 1	4387	right row 22	die 19 May	1815-05-19	9	Catherina filia Leontii Kalamon	Catholica	F	5	Tussi laboravit	Woloszcza parish register	
+right row 2	4387	right row 23	die 6ta Junij	1815-06-06	109	Michael Halak	Catholica	M	25	Ordinaria	Woloszcza parish register	
+right row 3	4387	right row 24	die 15 Junij	1815-06-15	71	Zofia filia Petri Necypor vel Dydycz	Catholica	F	4	Tussi laboravit	Woloszcza parish register	Explicit alternate surname vel Dydycz in both registers.
+right row 4	4387	right row 25	die 19 Julij	1815-07-19	85	Ana Pinczak z Paryjka	Catholica	F	60	Ordinaria	Woloszcza parish register	Original house appears85, copy25; z Paryjka vs copy vel Paryjka, retain wording.
+right row 5	4388	left row 1	die 29 Aug	1815-08-29	116	Krystyna Necypor	Catholica	F	80	Ordinaria	Woloszcza parish register	
+right row 6	4388	left row 2	die 23 8bris	1815-10-23	115	Eustachius Fedecko	Catholica	M	64	Ordinaria	Woloszcza parish register	Original day23 vs copy22.
+right row 7	4388	left row 3	die 20 9bris	1815-11-20	46	Pelagia Stebelska	Catholica	F	50	Ordinaria	Woloszcza parish register	Original 115 crossed out,46 below; day20 vs copy21.
+right row 8	4388	left row 4	die 3tia Xbris	1815-12-03	89	Parascevia Stephani Kaczmarz	Catholica	F	40	Ordinaria	Woloszcza parish register	Original house89 vs copy87, named relationship not explicit.
+right row 9	4388	left row 5	die 27 Xbris	1815-12-27	12	Anasthasia Kalamon	Catholica	F	30	Ordinaria	Woloszcza parish register	

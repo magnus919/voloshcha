@@ -1,0 +1,17 @@
+row	copy_image	copy_row	date_literal	date_normalized	house	name_phrase	religion	sex	age	cause	locality_literal	notes
+left row 1	4388	left row 19	die 16 Februarii	1817-02-16	151	Romanus Kalamon	Catholica	M	40	Ordinaria	Woloszcza parish register	
+left row 2	4388	left row 20	die 20 Februarii	1817-02-20	23	Maria Gwozdiak	Catholica	F	50	Ordinaria	Woloszcza parish register	
+left row 3	4388	left row 21	die 26 Februarii	1817-02-26	23	Joanes Gwozdiak	Catholica	M	60	Ordinaria	Woloszcza parish register	
+left row 4	4388	left row 22	die 14ta Martii	1817-03-14	50	Petrus Tanczyn	Catholica	M	55	Ordinaria	Woloszcza parish register	Female mark struck out, male marked.
+left row 5	4388	left row 23	die 16 Martii	1817-03-16	25	Maria Terlecka	Catholica	F	3	Tussi laboravit	Woloszcza parish register	
+left row 6	4388	left row 24	die 18a Martii	1817-03-18	98	Catherina Terszak	Catholica	F	1/4	Tussi laboravit	Woloszcza parish register	Original house98 vs copy93.
+left row 7	4388	right row 1	die 20a Martii	1817-03-20	7	Petrus filius Eliae Mekitiak	Catholica	M	1/2	Tussi laboravit	Woloszcza parish register	
+left row 8	4388	right row 2	die 12 Aprilis	1817-04-12	94	Maria filia Zacharij Terszak	Catholica	F	3/4	Tussi laboravit	Woloszcza parish register	Original house94 rather than copy34; exact father, same house and near age of Maria birth25Jul1816 h94; supports birth/death reconciliation.
+right row 1	4388	right row 3	die 24ta Aprilis	1817-04-24	160	Nicolaus Jwachow	Catholica	M	40	Ordinaria	Woloszcza parish register	
+right row 2	4388	right row 4	die 27 Aprilis	1817-04-27	107	Andreas Woytow	Catholica	M	55	Tussi laboravit	Woloszcza parish register	
+right row 3	4388	right row 5	die 4ta Maij 817	1817-05-04	72	Pantelemon Pawluch	Catholica	M	3/4	Tussi laboravit	Woloszcza parish register	
+right row 4	4388	right row 6	die 6ta Maij	1817-05-06	22	Plato Sakalec a Maynicz	Catholica	M	3	Tussi laboravit	a Maynicz	Explicit Mainych.
+right row 5	4388	right row 7	die 17 Maij	1817-05-17	80	Theodosia Wetrykucz	Catholica	F	1	Tussi laboravit	Woloszcza parish register	Original day17 vs copy11, surname clearer.
+right row 6	4388	right row 8	die 9 Junij	1817-06-09	110	Gregorius Necypor z Rudy	Catholica	M	90	Ordinaria	z Rudy [qualified]	Original includes z Rudy (from Ruda), copy omits locality; qualified reading.
+right row 7	4388	right row 9	die 13 Junij	1817-06-13	108	Alexius Pinczak vel Hruszczak	Catholica	M	1	Tussi laboravit	Woloszcza parish register	Explicit alternate surname in both registers.
+right row 8	4388	right row 10	die 16 Junij	1817-06-16	155	Joanes Czayka	Catholica	M	1 1/2	Tussi laboravit	Woloszcza parish register	Original house155 vs copy156.
