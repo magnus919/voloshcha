@@ -63,6 +63,7 @@ given('Лука','Luka','M','Lucas','Luca','Lukas','Luczi')
 given('Йосип','Yosyp','M','Josephus','Josephi','Joseph','Jozef')
 given('Антон','Anton','M','Antonius','Antoni','Antonii')
 given('Даміан','Damian','M','Damion','Damiani','Damianus','Demian','Demion','Domian','Damian')
+given('Прокіп','Prokip','M','Procopius','Procopii','Procopio','Procopij','Prokop','Prokip')
 given('Павло','Pavlo','M','Paulus','Pauli','Paulo','Pau','Pawlo')
 given('Гарасим','Harasym','M','Harasimus','Harasimi','Harafirimus','Harasymus')
 given('Кирило','Kyrylo','M','Cirilus','Cyrillus')
@@ -228,6 +229,9 @@ MUSEUM_URL='https://kamenyar.info/wp-content/uploads/2025/01/2-22-stysneno.pdf'
 MUSEUM_REF='Voloshcha school museum 2-22'
 MUSEUM_TITLE='Liber natorum, Tom II, Voloshcha Greek Catholic parish, 1807–1821'
 MUSEUM_PAGES={
+39:('39','553d993ce7374d89757efe9e8e463745f2da77c3a6b997b09921f5cbe0cef498',12),
+40:('40','468a4fae288ebff402109011eeacfe2fe60991385b2ab7b5855a03c81df1d65e',13),
+41:('41','e604443721617e3823e84945b989533bcbf2e3aa6b5188ee33e2782c2a52163b',14),
 37:('37','93fe8257fa21725e3b133621d076e3990dc4df025664ed98f8a247863ef3804e',11),
 38:('38','83be7bdb085b486d642e8cc526e6a8e42caf2aa4bcfeaf455fb13c0db2d0f4a8',13),
 34:('34','5d655ef97b147c8609f09e0c067c0b1e8f7c0e26733155e6cdd8b528d09c1373',12),

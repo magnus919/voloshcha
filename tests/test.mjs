@@ -255,10 +255,10 @@ assert(priest1803.timeline.some(e=>e.event_type==='death'&&e.role==='father'&&e.
 console.log('1803–1804 visible births, cross-register life-event identity, priest-linked records and distinct namesakes passed.');
 
 const museumBirthRows=d.records.filter(r=>r.archive_ref==='Voloshcha school museum 2-22');
-assert.equal(museumBirthRows.length,499);
+assert.equal(museumBirthRows.length,538);
 const museumBirthEvents=d.events.filter(e=>museumBirthRows.some(r=>r.id===e.source_record_id));
-assert.equal(museumBirthEvents.filter(e=>e.event_type==='birth').length,499);
-assert.equal(museumBirthEvents.filter(e=>e.event_type==='baptism'&&e.date_normalized===null&&e.date_precision==='unknown').length,494);
+assert.equal(museumBirthEvents.filter(e=>e.event_type==='birth').length,538);
+assert.equal(museumBirthEvents.filter(e=>e.event_type==='baptism'&&e.date_normalized===null&&e.date_precision==='unknown').length,533);
 const onufrii1807=ix.profile('c0879be2-883f-57ce-989d-2652dfebbba9');
 assert(onufrii1807.timeline.some(e=>e.event_type==='birth'&&e.date_normalized==='1807-07-11'));
 assert(onufrii1807.timeline.some(e=>e.event_type==='baptism'&&e.date_normalized===null));
@@ -479,3 +479,13 @@ const juliana1816=museumBirthEvents.find(e=>e.event_type==='birth'&&e.date_norma
 for(const role of ['father','mother']) assert.equal(ix.roleRows.get(eva1818.id).find(o=>o.role===role).person_id,ix.roleRows.get(juliana1816.id).find(o=>o.role===role).person_id);
 for(const [birth,death] of [[eva1818,'1818-12-14'],[juliana1816,'1817-02-15']]) assert(ix.profile(ix.roleRows.get(birth.id).find(o=>o.role==='child').person_id).timeline.some(e=>e.event_type==='death'&&e.date_normalized===death));
 console.log('1818 elder Udiak corroboration and Josaphat sibling birth/death links verified.');
+
+const joanes1818=museumBirthEvents.find(e=>e.event_type==='birth'&&e.date_normalized==='1818-10-20'&&e.house_number_original==='57');
+for(const role of ['father','mother']) assert.equal(ix.roleRows.get(joanes1818.id).find(o=>o.role===role).person_id,ix.roleRows.get(panteleimonBirth.id).find(o=>o.role===role).person_id);
+assert.notEqual(ix.roleRows.get(joanes1818.id).find(o=>o.role==='child').person_id,ix.roleRows.get(olderSibling.id).find(o=>o.role==='child').person_id);
+const terszakTwins=museumBirthEvents.filter(e=>e.event_type==='birth'&&e.date_normalized==='1818-10-31'&&e.house_number_original==='93');
+assert.equal(terszakTwins.length,2);
+for(const role of ['child','father','mother']) assert.equal(new Set(terszakTwins.flatMap(e=>ix.roleRows.get(e.id).filter(o=>o.role===role).map(o=>o.person_id))).size,role==='child'?2:1);
+const terszakTwinsBaptism=museumBirthEvents.filter(e=>e.event_type==='baptism'&&terszakTwins.some(b=>b.source_record_id===e.source_record_id));
+for(const role of ['godfather','godmother']) assert.equal(new Set(terszakTwinsBaptism.flatMap(e=>ix.roleRows.get(e.id).filter(o=>o.role===role).map(o=>o.person_id))).size,2);
+console.log('Pinczak sibling identity and same-name children, Terszak twins with distinct godparents verified.');
