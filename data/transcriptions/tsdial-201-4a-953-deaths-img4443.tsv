@@ -1,0 +1,16 @@
+image	row	date_literal	date_normalized	house	name_phrase	deceased	deceased_surname	related_role	related_name	religion	sex	age	cause	locality_literal	notes
+4443	left row 1	Die 21a Xbris	1828-12-21	6	Theodosia Hruszczak filia Thymothei Hruszczak	Theodosia Hruszczak	Hruszczak	father	Thymothei Hruszczak	Catholica	F	1/2	Ordinario	Woloszcza parish register	
+4443	left row 2	Die 22a Xbris	1828-12-22	6	Maria Hruszczak filia Thymothei Hruszczak	Maria Hruszczak	Hruszczak	father	Thymothei Hruszczak	Catholica	F	3	Ordinario	Woloszcza parish register	
+4443	left row 3	Die 23. Xbris	1828-12-23	189	Anna Necypor uxor Andrei Necypor	Anna Necypor	Necypor	spouse	Andrei Necypor	Catholica	F	43	Ordinario	Woloszcza parish register	Married surname.
+4443	left row 4	Die 24. Xbris	1828-12-24	34	Maria Masiakowa filia defuncti Masiak	Maria Masiakowa	Masiakowa	related	defuncti Masiak	Catholica	F	4	Ordinario	Woloszcza parish register	Father described as deceased, given name unspecified.
+4443	left row 5	Die 29. Xbris	1828-12-29	41	Kodratus Czayka filius Fevronij Czayka	Kodratus Czayka	Czayka	mother	Fevronij Czayka	Catholica	M	2 mensis	Ordinario	Woloszcza parish register	
+4443	left row 6	Die 2da Januar	1829-01-02	6	Barbara Pawluch uxor Mathij Pawluch	Barbara Pawluch	Pawluch	spouse	Mathij Pawluch	Catholica	F	48	Ordinario	Woloszcza parish register	Married surname.
+4443	left row 7	Die 5ta Januar	1829-01-05	61	Cirilus Pawluch	Cirilus Pawluch	Pawluch			Catholica	M	43	Ordinario	Woloszcza parish register	
+4443	left row 8	Die 14ta Januar	1829-01-14	87	Onofrius Necypor	Onofrius Necypor	Necypor			Catholica	M	63	Ordinario	Woloszcza parish register	
+4443	right row 1	Die 15ta Januar	1829-01-15	154	Xienka Gwozdiak filia Herasimi Gwozdiak	Xienka Gwozdiak	Gwozdiak	father	Herasimi Gwozdiak	Catholica	F	1	Ordinario	Woloszcza parish register	
+4443	right row 2	Die 17a Januar	1829-01-17	99	Catharina Terszak	Catharina Terszak	Terszak			Catholica	F	53	Ordinario	Woloszcza parish register	
+4443	right row 3	Die 18ta Januar	1829-01-18	96	Pelagia Terlecka v. Kaczeyka	Pelagia Terlecka v. Kaczeyka	Terlecka			Catholica	F	54	Ordinario	Woloszcza parish register	Explicit alternate surname after v.
+4443	right row 4	Die 21. Januar	1829-01-21	5	Eufrosynia Melko filia Stephani Melko	Eufrosynia Melko	Melko	father	Stephani Melko	Catholica	F	7	Ordinario	Woloszcza parish register	
+4443	right row 5	Die 6ta Februar	1829-02-06	178	Gregorius Spodar filius Basilij Spodar	Gregorius Spodar	Spodar	father	Basilij Spodar	Catholica	M	duas hebdomades	Ordinario	Woloszcza parish register	
+4443	right row 6	Die 7. Februar	1829-02-07	88	Helena Necypor uxor Joannis Necypor	Helena Necypor	Necypor	spouse	Joannis Necypor	Catholica	F	57	Ordinario	Woloszcza parish register	Married surname.
+4443	right row 7	Die 11. Februar	1829-02-11	79	Hafia Necypor uxor Procopii Necypor	Hafia Necypor	Necypor	spouse	Procopii Necypor	Catholica	F	55	Ordinario	Woloszcza parish register	Married surname; distinct household from h121.

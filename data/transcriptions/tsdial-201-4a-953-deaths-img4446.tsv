@@ -1,0 +1,17 @@
+image	row	date_literal	date_normalized	house	name_phrase	deceased	deceased_surname	related_role	related_name	religion	sex	age	cause	locality_literal	notes
+4446	left row 1	Die 29a Lipca	1829-07-29	64	Macryna filia Stephani Lew	Macryna	Lew	father	Stephani Lew	Catholica	F	2	Ordinario	Woloszcza parish register	Both sex marks appear faint; female name and filia.
+4446	left row 2	Die 30a Lipca	1829-07-30	56	Benedictus filius R. Michaelis Janowski Parochi	Benedictus	Janowski	father	R. Michaelis Janowski Parochi	Catholica	M	5	Ordinario	Woloszcza parish register	Father explicitly priest.
+4446	left row 3	Die 27a Augusti	1829-08-27	112	Joannes filius Petri Terlecki	Joannes	Terlecki	father	Petri Terlecki	Catholica	M	1	Ordinario	Woloszcza parish register	
+4446	left row 4	Die 27 7bris	1829-09-27	1	Maria filia Joannis Kaciubaylo	Maria	Kaciubaylo	father	Joannis Kaciubaylo	Catholica	F	8	Ordinario	Maynicz	Date reading qualified.
+4446	left row 5	Die 15a 9bris	1829-11-15	13	Eva Hruszczakowa	Eva Hruszczakowa	Hruszczakowa			Catholica	F	5	Ordinario	Maynicz	
+4446	left row 6	Die 16. 9bris	1829-11-16	32	Petrus filius Danielis Stebelski	Petrus	Stebelski	father	Danielis Stebelski	Catholica	M	1 1/2	Ordinario	Maynicz	
+4446	left row 7	Die 17. 9bris 829	1829-11-17	3	Maria filia Gregorii Gwozdiak	Maria	Gwozdiak	father	Gregorii Gwozdiak	Catholica	F	12	Ordinario	Maynicz	
+4446	left row 8	Die 19a 9bris 829	1829-11-19	89	Philipus Kaczmarz filius	Philipus Kaczmarz	Kaczmarz			Catholica	M	3	Ordinario	Woloszcza parish register	Name phrase Philipus Kaczmarz filius, parent given name not stated; relationship left unresolved.
+4446	left row 9	Die 14. 9bris 829	1829-11-14	89	Nicolaus filius idem	Nicolaus	Kaczmarz			Catholica	M	1	Ordinario	Woloszcza parish register	House ditto and filius idem refer back to row8, surname contextual; date out of order. Parent not explicitly named.
+4446	right row 1	Die 26ta 9bris 829	1829-11-26	100	Anasthasia Jwachowa	Anasthasia Jwachowa	Jwachowa			Catholica	F	74	Ordinario	Woloszcza parish register	
+4446	right row 2	Die 8. Xbris 829	1829-12-08	2	Paulus Stebelski rusticus de Maynicz	Paulus Stebelski	Stebelski			Catholica	M	36 annos	Febri nervosa	Maynicz	Rusticus de Maynicz written after name.
+4446	right row 3	Die 8a Xbris 829	1829-12-08	3	Pelagia Gwozdiakowa	Pelagia Gwozdiakowa	Gwozdiakowa			Catholica	F	44 annos	do	Woloszcza parish register	Cause ditto Febri nervosa.
+4446	right row 4	Die 26ta Xbris 829	1829-12-26	96	Maria Czayka uxor Onofrii Czayka	Maria Czayka	Czayka	spouse	Onofrii Czayka	Catholica	F	35 annos	do	Woloszcza parish register	Married name; cause ditto.
+4446	right row 5	Die 26. Xbris 829	1829-12-26	4	Anna Terlecka uxor Pauli Terlecki	Anna Terlecka	Terlecka	spouse	Pauli Terlecki	Catholica	F	45 annos	do	Woloszcza parish register	Married name; cause ditto.
+4446	right row 6	Die 30. Xbris 829	1829-12-30	92	Andreas Necypor laboriosus	Andreas Necypor	Necypor			Catholica	M	38 annos	Ordinario	Woloszcza parish register	Laboriosus. Dean review below dated5 Jan1830.
+4446	right row 7	Die 25ta Januar	1830-01-25	185	Maria Gabryszowa uxor Nicolai Gabrysz	Maria Gabryszowa	Gabryszowa	spouse	Nicolai Gabrysz	Catholica	F	27	Epidemia	Woloszcza parish register	After dean review dated Jan5 1830; married name.

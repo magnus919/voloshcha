@@ -1,0 +1,17 @@
+image	row	date_literal	date_normalized	house	name_phrase	deceased	deceased_surname	related_role	related_name	religion	sex	age	cause	locality_literal	notes
+4448	left row 1	Die 3a Julij	1830-07-03	101	Pelagia Terszak uxor Demionis Terszak	Pelagia Terszak	Terszak	spouse	Demionis Terszak	Catholica	F	47	Febri laboravit	Woloszcza parish register	Married name.
+4448	left row 2	Die 3a Julij	1830-07-03	189	Eva Pawluch uxor Joannis Pawluch	Eva Pawluch	Pawluch	spouse	Joannis Pawluch	Catholica	F	20	Febri laboravit	Woloszcza parish register	Married name.
+4448	left row 3	Die 26ta Julij	1830-07-26	187	Fevronia Dudycz filia Eustachii Dudycz	Fevronia Dudycz	Dudycz	father	Eustachii Dudycz	Catholica	F	dua hebdomades	Ordinario	Woloszcza parish register	
+4448	left row 4	Die 5ta Augusti	1830-08-05	78	Anna Gabrysz uxor Francisci Gabrysz	Anna Gabrysz	Gabrysz	spouse	Francisci Gabrysz	Catholica	F	43	Ordinario	Woloszcza parish register	Married name.
+4448	left row 5	Die 14ta Augusti	1830-08-14	45	Benedictus Lew filius Andrei Lew	Benedictus Lew	Lew	father	Andrei Lew	Catholica	M	6 mensis	Ordinario	Woloszcza parish register	
+4448	left row 6	Die 10a 7bris	1830-09-10	142	Maria Fedzka filia Pantelemonis Fedzko	Maria Fedzka	Fedzka	father	Pantelemonis Fedzko	Catholica	F	1	Ordinario	Woloszcza parish register	
+4448	left row 7	Die 11a 7bris	1830-09-11	34	Basilius Hudyma filius Jacobi Hudyma	Basilius Hudyma	Hudyma	father	Jacobi Hudyma	Catholica	M	8	Ordinario	Woloszcza parish register	
+4448	left row 8	Die 12a 8bris	1830-10-12	27	Carilus Mekitiak filius Joachimi Mekitiak	Carilus Mekitiak	Mekitiak	father	Joachimi Mekitiak	Catholica	M	1	Tussi laboravit	Woloszcza parish register	Given name appears Carilus (Cyrillus variant).
+4448	right row 1	Die 18. 8bris	1830-10-18	110	Nectius [?] Necypor Miles emeritus	Nectius [?] Necypor	Necypor			Catholica	M	60	Ordinario	Woloszcza parish register	Given name qualified; explicitly Miles emeritus, former soldier.
+4448	right row 2	Die 15a 9bris	1830-11-15	82	Tatianna filia Joannis Terszak	Tatianna	Terszak	father	Joannis Terszak	Catholica	F	1	Ordinario	Woloszcza parish register	Surname derived from father.
+4448	right row 3	Die 18a 9bris	1830-11-18	95	Martha Bilinska filia Theodori Bilinski	Martha Bilinska	Bilinska	father	Theodori Bilinski	Catholica	F	3	Ordinario	Woloszcza parish register	
+4448	right row 4	Die 15a 9bris	1830-11-15	136	Eva Gabrysz uxor Ignatii Gabrysz	Eva Gabrysz	Gabrysz	spouse	Ignatii Gabrysz	Catholica	F	55	Ordinario	Woloszcza parish register	Married surname; entry out of date order.
+4448	right row 5	Die 19a 9bris	1830-11-19	46	Anna Stebelska filia defuncti Petri Stebelski	Anna Stebelska	Stebelska	father	defuncti Petri Stebelski	Catholica	F	3	Ordinario	Woloszcza parish register	Father explicitly deceased.
+4448	right row 6	Die 29a 9bris	1830-11-29	104	Michael Udiak filius Stephani Udiak	Michael Udiak	Udiak	father	Stephani Udiak	Catholica	M	1	Ordinario	Woloszcza parish register	
+4448	right row 7	Die 1a Xbris	1830-12-01	144	Joannes Stecyszyn filius Andrei Stecyszyn	Joannes Stecyszyn	Stecyszyn	father	Andrei Stecyszyn	Catholica	M	1	Ordinario	Woloszcza parish register	
+4448	right row 8	Die 19a Xbris	1830-12-19	83	Pelagia Lanowa filia Basilij Lanowy	Pelagia Lanowa	Lanowa	father	Basilij Lanowy	Catholica	F	5	Ordinario	Woloszcza parish register	

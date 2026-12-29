@@ -1,0 +1,19 @@
+image	row	date_literal	date_normalized	house	name_phrase	deceased	deceased_surname	related_role	related_name	religion	sex	age	cause	locality_literal	notes
+4445	left row 1	Die 17a Februar	1829-02-17	23	Petrus Stecyszyn filius Josaphati Stecyszyn	Petrus Stecyszyn	Stecyszyn	father	Josaphati Stecyszyn	Catholica	M	3	Ordinario	Woloszcza parish register	
+4445	left row 2	Die 18a Februar	1829-02-18	87	Simeon Bodnik filius Barbara Bodnik	Simeon Bodnik	Bodnik	mother	Barbara Bodnik	Catholica	M	3 dies	Ordinario	Woloszcza parish register	
+4445	left row 3	Die 5ta Martij	1829-03-05	15	Elias Hudyma filius Simeonis Hudyma	Elias Hudyma	Hudyma	father	Simeonis Hudyma	Catholica	M	1	Ordinario	Woloszcza parish register	
+4445	left row 4	Die 11a Martij	1829-03-11	16	Joannes Hudyma	Joannes Hudyma	Hudyma			Catholica	M	54	Ordinario	Woloszcza parish register	
+4445	left row 5	Die 13 Martij	1829-03-13	65	Joannes Necypor	Joannes Necypor	Necypor			Catholica	M	77	Ordinario	Woloszcza parish register	
+4445	left row 6	Die 19. Martij	1829-03-19	16	Praxeda Hudyma uxor Joannis Hudyma	Praxeda Hudyma	Hudyma	spouse	Joannis Hudyma	Catholica	F	51	Ordinario	Woloszcza parish register	Married surname.
+4445	left row 7	Die 19a Martij	1829-03-19	49	Eva Kaspis filia Joannis Kaspis	Eva Kaspis	Kaspis	father	Joannis Kaspis	Catholica	F	8 dies	Ordinario	Woloszcza parish register	
+4445	left row 8	Die 26a Martij	1829-03-26	34	Anastasia Masiak uxor defuncti Masiak	Anastasia Masiak	Masiak	related	defuncti Masiak	Catholica	F	42	Ordinario	Woloszcza parish register	Phrase explicitly widow (uxor defuncti), husband given name omitted.
+4445	right row 1	Die 30. Martij	1829-03-30	28	Gregorius Mekitiak	Gregorius Mekitiak	Mekitiak			Catholica	M	50	Epidemia	Woloszcza parish register	
+4445	right row 2	Die 2da Aprilis	1829-04-02	27	Tatianna Mekitiak vidua	Tatianna Mekitiak	Mekitiak			Catholica	F	53	Ordinario	Woloszcza parish register	Explicit vidua.
+4445	right row 3	Die 11ta Aprilis	1829-04-11	187	Eva Dudycz filia Eustachii Dadycz	Eva Dudycz	Dudycz	father	Eustachii Dadycz	Catholica	F	17	Epidemia	Woloszcza parish register	
+4445	right row 4	Die 7a Do	1829-04-07	3	Eva Kaciubaylo filia Gregoriij Kaciubaylo	Eva Kaciubaylo	Kaciubaylo	father	Gregoriij Kaciubaylo	Catholica	F	1	Ordinario	Woloszcza parish register	Date out of order following April11; ditto April.
+4445	right row 5	Die 22. Aprilis	1829-04-22	94	Zacharias Terszak	Zacharias Terszak	Terszak			Catholica	M	69	Ordinario	Woloszcza parish register	
+4445	right row 6	Die 26. Do	1829-04-26	50	Maria Pinczak uxor Nicolai Pinczak	Maria Pinczak	Pinczak	spouse	Nicolai Pinczak	Catholica	F	38	Ordinario	Woloszcza parish register	Married surname.
+4445	right row 7	Die 10a Maij	1829-05-10	91	Basilius Terszak	Basilius Terszak	Terszak			Catholica	M	69	Ordinario	Woloszcza parish register	
+4445	right row 8	Die 16. Maij	1829-05-16	73	Hafia Pawluchowa	Hafia Pawluchowa	Pawluchowa			Catholica	F	54	Ordinario	Woloszcza parish register	
+4445	right row 9	Die 8go Czerw.	1829-06-08	7	Pawlo Mekitiak	Pawlo Mekitiak	Mekitiak			Catholica	M	21	Ordinario	Woloszcza parish register	Polish month abbreviation Czerw.
+4445	right row 10	Dnia 27go Lipca	1829-07-27	164	Jacko Stebelski syn Fedka Stebelskiego	Jacko Stebelski	Stebelski	father	Fedka Stebelskiego	Catholica	M	18	Ordinario	Woloszcza parish register	Polish entry, syn instead of filius.
