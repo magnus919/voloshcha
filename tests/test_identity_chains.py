@@ -80,4 +80,11 @@ class Chains(unittest.TestCase):
             self.assertEqual(c.execute("select count(distinct e.id) from observation o join event_participation ep on o.id=ep.observation_id join event e on e.id=ep.event_id where o.person_id='35f273a0-1c5b-5794-9be2-149539eeb112' and o.role='groom' and e.event_type='marriage'").fetchone()[0],2)
             self.assertEqual(c.execute("select count(*) from name_form where kind='other_alias' and name in ('Petro Dydycz','Anna Paryjka')").fetchone()[0],2)
             self.assertEqual(c.execute("select date_precision from event e join record r on r.id=e.source_record_id join page p on p.id=r.page_id where p.locator='Image 4387' and r.row_locator='left row 1'").fetchone()[0],'month')
+    def test_1816_1817_death_household_links(self):
+        with sqlite3.connect(ROOT/'data/voloshcha.sqlite') as c:
+            self.assertEqual(c.execute("select count(*) from record r join page p on p.id=r.page_id join source s on s.id=p.source_id where s.archive_ref='TsDIAL 201/4a/953 — Voloshcha deaths 1811–1820' and p.locator='Image 4388'").fetchone()[0],48)
+            self.assertEqual(c.execute("select count(distinct e.id) from observation o join event_participation ep on o.id=ep.observation_id join event e on e.id=ep.event_id where o.person_id='e90e1c90-1a53-5d86-a012-e32f600bfdf1' and e.event_type='death' and o.role='deceased'").fetchone()[0],1)
+            self.assertEqual(c.execute("select count(distinct e.id) from observation o join event_participation ep on o.id=ep.observation_id join event e on e.id=ep.event_id where o.person_id='4c2463e5-c0dc-5d07-911c-29c416d4058b' and e.event_type='birth' and o.role='father'").fetchone()[0],6)
+            self.assertEqual(c.execute("select count(distinct e.id) from observation o join event_participation ep on o.id=ep.observation_id join event e on e.id=ep.event_id where o.person_id='e2cee653-455f-52f2-b4ce-84896fb2bedf' and e.event_type='death'").fetchone()[0],2)
+            self.assertEqual(c.execute("select count(*) from event e join record r on r.id=e.source_record_id join page p on p.id=r.page_id where p.locator='Image 4388' and e.locality_normalized='Mainych'").fetchone()[0],1)
 if __name__=='__main__':unittest.main()

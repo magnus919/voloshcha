@@ -1,0 +1,49 @@
+image	row	date_literal	date_normalized	house	name_phrase	deceased	deceased_surname	related_role	related_name	religion	sex	age	cause	locality_literal	notes
+4388	left row 1	die 29 August.	1815-08-29	116	Krisztyna Necypor	Krisztyna Necypor				Catholica	F	80	Ordinaria	Woloszcza parish (continued series)	
+4388	left row 2	die 22 8bris	1815-10-22	115	Eustachius Fedecko	Eustachius Fedecko				Catholica	M	64	dito	Woloszcza parish (continued series)	
+4388	left row 3	die 21 9bris	1815-11-21	46	Pelagia Stebelska	Pelagia Stebelska				Catholica	F	50	dito	Woloszcza parish (continued series)	
+4388	left row 4	die 3 Decembr.	1815-12-03	87	Parasceva Stephani Kaczmarz	Parasceva		related	Stephani Kaczmarz	Catholica	F	40	dito	Woloszcza parish (continued series)	No explicit relation term.
+4388	left row 5	27 Xbris	1815-12-27	12	Anasthasya Kalamon	Anasthasya Kalamon				Catholica	F	30	dito	Woloszcza parish (continued series)	
+4388	left row 6	6 Febr 816	1816-02-06	12	Dionysius Stebelski	Dionysius Stebelski				Catholica	M	1	Tussi laboravit	Woloszcza parish (continued series)	
+4388	left row 7	die 1 April	1816-04-01	62	Stephanus Pawluch	Stephanus Pawluch				Catholica	M	60	Ordinaria	Woloszcza parish (continued series)	
+4388	left row 8	die 17 April	1816-04-17	109	Eva Dudycz	Eva Dudycz				Catholica	F	34	dito	Woloszcza parish (continued series)	
+4388	left row 9	die 17 July	1816-07-17	65	Justina uxor Joannis Necypor	Justina		spouse	Joannis Necypor	Catholica	F	50	dito	Woloszcza parish (continued series)	
+4388	left row 10	die 27 July	1816-07-27	142	Georgius filius Antonii Sydoryk	Georgius		father	Antonii Sydoryk	Catholica	M	1	dito	Woloszcza parish (continued series)	
+4388	left row 11	die 27 8bris	1816-10-27	94	Maria filia Gregorii Necypor	Maria		father	Gregorii Necypor	Catholica	F	14 dies	dito	Woloszcza parish (continued series)	
+4388	left row 12	die 28 8bris	1816-10-28	72	Maria filia Lucae Pawluch	Maria		father	Lucae Pawluch	Catholica	F	10	dito	Woloszcza parish (continued series)	
+4388	left row 13	die 6 9bris	1816-11-06	25	Anna Terlecka uxor Zacharii Terlecki	Anna	Terlecka	spouse	Zacharii Terlecki	Catholica	F	45	dito	Woloszcza parish (continued series)	Surname Terlecka explicitly written, maiden status not stated.
+4388	left row 14	10 Decembr.	1816-12-10	8	Anasthasya filia Petri Matyk	Anasthasya		father	Petri Matyk	Catholica	F	15 dies	dito	Woloszcza parish (continued series)	
+4388	left row 15	18 Decembr.	1816-12-18	27	Jacobus Mekitiak	Jacobus Mekitiak				Catholica	M	60	dito	Woloszcza parish (continued series)	
+4388	left row 16	17 Januar 817	1817-01-17	87	Marya filia Pauli Cyczypor [?]	Marya		father	Pauli Cyczypor [?]	Catholica	F	3	Tussi	Woloszcza parish (continued series)	Surname qualified.
+4388	left row 17	8 Februar.	1817-02-08	115	Maria filia Theodori Ochrymowicz	Maria		father	Theodori Ochrymowicz	Catholica	F	2 1/2	Ordinaria	Woloszcza parish (continued series)	
+4388	left row 18	15 Februar.	1817-02-15	33	Juliana filia Josaphati Necyszyn [?]	Juliana		father	Josaphati Necyszyn [?]	Catholica	F	1	dito	Woloszcza parish (continued series)	Father surname qualified.
+4388	left row 19	16 Febr.	1817-02-16	151	Kalamon Romanus	Romanus	Kalamon			Catholica	M	40	dito	Woloszcza parish (continued series)	Surname written first.
+4388	left row 20	20 Febr.	1817-02-20	23	Maria Gwozdziak	Maria Gwozdziak				Catholica	F	50	dito	Woloszcza parish (continued series)	
+4388	left row 21	26 Febr.	1817-02-26	23	Joannes Gwozdziak	Joannes Gwozdziak				Catholica	M	60	dito	Woloszcza parish (continued series)	
+4388	left row 22	14 Mart.	1817-03-14	50	Petrus Tanczyn	Petrus Tanczyn				Catholica	M	55	dito	Woloszcza parish (continued series)	
+4388	left row 23	16 Mart.	1817-03-16	25	Maria Terlecka	Maria Terlecka				Catholica	F	3	Tussi	Woloszcza parish (continued series)	House 79 struck out, 25 written above.
+4388	left row 24	18 Mart.	1817-03-18	93	Catharina Terszak	Catharina Terszak				Catholica	F	1/4	Tussi	Woloszcza parish (continued series)	
+4388	right row 1	20 Martii	1817-03-20	7	Petrus filius Eliae Mikitiak	Petrus		father	Eliae Mikitiak	Catholica	M	1/2	Tussi	Woloszcza parish (continued series)	
+4388	right row 2	12 Aprilis	1817-04-12	34	Maria filia Zachariae Terszak	Maria		father	Zachariae Terszak	Catholica	F	3/4	Tussi	Woloszcza parish (continued series)	Male mark struck, female marked.
+4388	right row 3	24 April	1817-04-24	160	Nicolaus Iwachow	Nicolaus Iwachow				Catholica	M	40	Ordinaria	Woloszcza parish (continued series)	
+4388	right row 4	27 April	1817-04-27	107	Andreas Waytow	Andreas Waytow				Catholica	M	55	Tussi	Woloszcza parish (continued series)	
+4388	right row 5	4 May	1817-05-04	72	Pantelemon Pawluch	Pantelemon Pawluch				Catholica	M	3/4	Tussi	Woloszcza parish (continued series)	Date appears 4, ink obscures initial stroke.
+4388	right row 6	6 May	1817-05-06	22	Plato Sakala a Maynicz	Plato Sakala				Catholica	M	3	dito	a Maynicz	Explicit locality a Maynicz.
+4388	right row 7	11 May	1817-05-11	80	Theodozya Wyhry[?]czow	Theodozya Wyhry[?]czow				Catholica	F	1	dito	Woloszcza parish (continued series)	Surname qualified.
+4388	right row 8	9 Juny	1817-06-09	110	Gregorius Nyczypor	Gregorius Nyczypor				Catholica	M	90	Ordinaria	Woloszcza parish (continued series)	
+4388	right row 9	13 Juny	1817-06-13	108	Alexius Pinczak vel Hruszczak	Alexius Pinczak vel Hruszczak				Catholica	M	1	Tussi	Woloszcza parish (continued series)	Explicit surname alternative vel.
+4388	right row 10	16 Juny	1817-06-16	156	Joannes Czayka	Joannes Czayka				Catholica	M	1 1/2	Tussi	Woloszcza parish (continued series)	
+4388	right row 11	25 Juny	1817-06-25	155	Anasthasya Czayka	Anasthasya Czayka				Catholica	F	8	Tussi	Woloszcza parish (continued series)	
+4388	right row 12	4 July	1817-07-04	20	Marya vel Truski [?]	Marya vel Truski [?]				Catholica	F	1	dito	Woloszcza parish (continued series)	Name phrase unclear.
+4388	right row 13	13 July	1817-07-13	93	Marya Tereszczukowa [?]	Marya Tereszczukowa [?]				Catholica	F	5	dito	Woloszcza parish (continued series)	Surname qualified.
+4388	right row 14	die 19 July	1817-07-19	32	Bartholomaeus Zetyk	Bartholomaeus Zetyk				Catholica	M	1	dito	Woloszcza parish (continued series)	
+4388	right row 15	die 25 July	1817-07-25	134	Justina filia Theodori Bilinski	Justina		father	Theodori Bilinski	Catholica	F	3	dito	Woloszcza parish (continued series)	
+4388	right row 16	die 17 Aug.	1817-08-17	144	Eva Bilinska	Eva Bilinska				Catholica	F	1/2	dito	Woloszcza parish (continued series)	
+4388	right row 17	die 22 August.	1817-08-22	85	Theodorus Pinczak	Theodorus Pinczak				Catholica	M	3	dito	Woloszcza parish (continued series)	
+4388	right row 18	dito dito	1817-08-22		Martha filia Nicolai Necypor	Martha		father	Nicolai Necypor	Catholica	F	1/2	dito	Woloszcza parish (continued series)	House blank.
+4388	right row 19	die 2 7bris	1817-09-02	10	Constantius Boyko	Constantius Boyko				Catholica	M	1	dito	Woloszcza parish (continued series)	
+4388	right row 20	die 4 7bris	1817-09-04	87	Anna Badnik	Anna Badnik				Catholica	F	42	dito	Woloszcza parish (continued series)	
+4388	right row 21	die 18 7bris	1817-09-18	22	Maria filia Leontii Sakalo	Maria		father	Leontii Sakalo	Catholica	F	6	dito	Woloszcza parish (continued series)	Male mark struck through.
+4388	right row 22	die 24 7bris	1817-09-24	19	Maria filia Simeonis Udiak	Maria		father	Simeonis Udiak	Catholica	F	3/4	dito	Woloszcza parish (continued series)	
+4388	right row 23	die 27 7bris	1817-09-27	26	Xenia filia Theodori Czayka	Xenia		father	Theodori Czayka	Catholica	F	2	dito	Woloszcza parish (continued series)	
+4388	right row 24	die 1 8bris	1817-10-01		Catharina Mykolaowa	Catharina Mykolaowa				Catholica	F	70	dito	Woloszcza parish (continued series)	House blank.
