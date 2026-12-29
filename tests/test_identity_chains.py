@@ -71,7 +71,7 @@ class Chains(unittest.TestCase):
             self.assertEqual(c.execute("select count(*) from record r join page p on p.id=r.page_id join source s on s.id=p.source_id where s.archive_ref='TsDIAL 201/4a/953 — Voloshcha deaths 1811–1820' and p.locator='Image 4386'").fetchone()[0],50)
             for pid in ('34693053-e6c4-5e04-86b8-d84065135761','c7d148d1-57cf-559b-9f10-9f6e69df11dc','6ad6a3a4-d7ea-5f84-b7eb-5e55dbb65615','c2cb7a28-b765-56fa-917a-076fa9801e8a'):
                 self.assertEqual(c.execute("select count(distinct e.event_type) from observation o join event_participation ep on o.id=ep.observation_id join event e on e.id=ep.event_id where o.person_id=? and e.event_type in ('birth','death')",(pid,)).fetchone()[0],2)
-            self.assertEqual(c.execute("select count(distinct e.id) from observation o join event_participation ep on o.id=ep.observation_id join event e on e.id=ep.event_id where o.person_id='3f081ead-7777-5972-9f65-9891e797f9dc' and o.role='father' and e.event_type='death'").fetchone()[0],5)
+            self.assertEqual(c.execute("select count(distinct e.id) from observation o join event_participation ep on o.id=ep.observation_id join event e on e.id=ep.event_id where o.person_id='3f081ead-7777-5972-9f65-9891e797f9dc' and o.role='father' and e.event_type='death'").fetchone()[0],6)
     def test_1813_1815_deaths_and_aliases(self):
         with sqlite3.connect(ROOT/'data/voloshcha.sqlite') as c:
             self.assertEqual(c.execute("select count(*) from record r join page p on p.id=r.page_id join source s on s.id=p.source_id where s.archive_ref='TsDIAL 201/4a/953 — Voloshcha deaths 1811–1820' and p.locator='Image 4387'").fetchone()[0],49)
@@ -87,4 +87,11 @@ class Chains(unittest.TestCase):
             self.assertEqual(c.execute("select count(distinct e.id) from observation o join event_participation ep on o.id=ep.observation_id join event e on e.id=ep.event_id where o.person_id='4c2463e5-c0dc-5d07-911c-29c416d4058b' and e.event_type='birth' and o.role='father'").fetchone()[0],6)
             self.assertEqual(c.execute("select count(distinct e.id) from observation o join event_participation ep on o.id=ep.observation_id join event e on e.id=ep.event_id where o.person_id='e2cee653-455f-52f2-b4ce-84896fb2bedf' and e.event_type='death'").fetchone()[0],2)
             self.assertEqual(c.execute("select count(*) from event e join record r on r.id=e.source_record_id join page p on p.id=r.page_id where p.locator='Image 4388' and e.locality_normalized='Mainych'").fetchone()[0],1)
+    def test_1811_1820_death_register_complete(self):
+        with sqlite3.connect(ROOT/'data/voloshcha.sqlite') as c:
+            self.assertEqual(c.execute("select count(*) from record r join page p on p.id=r.page_id join source s on s.id=p.source_id where s.archive_ref='TsDIAL 201/4a/953 — Voloshcha deaths 1811–1820'").fetchone()[0],245)
+            self.assertEqual(c.execute("select count(*) from record_field where field_key='cross_row_relation_reference'").fetchone()[0],2)
+            self.assertEqual(c.execute("select count(distinct e.id) from observation o join event_participation ep on o.id=ep.observation_id join event e on e.id=ep.event_id where o.person_id='3f081ead-7777-5972-9f65-9891e797f9dc' and e.event_type='death' and o.role='father'").fetchone()[0],6)
+            self.assertEqual(c.execute("select count(distinct e.id) from observation o join event_participation ep on o.id=ep.observation_id join event e on e.id=ep.event_id where o.person_id='4540866d-44a4-530b-85b5-9c4e1a66caf5' and e.event_type='death' and o.role='father'").fetchone()[0],3)
+            self.assertEqual(c.execute("select count(distinct e.id) from observation o join event_participation ep on o.id=ep.observation_id join event e on e.id=ep.event_id where o.person_id='d3938828-5e3b-5106-bfa4-921815000431' and e.event_type='marriage' and o.role='groom'").fetchone()[0],2)
 if __name__=='__main__':unittest.main()

@@ -1,0 +1,53 @@
+image	row	date_literal	date_normalized	house	name_phrase	deceased	deceased_surname	related_role	related_name	religion	sex	age	cause	locality_literal	notes
+4389	left row 1	die 2 8bris	1817-10-02	20	Magdalena Kobyk	Magdalena Kobyk				Catholica	F	2 1/2	Tussi	Woloszcza parish (continued series)	
+4389	left row 2	die [struck] 5 Octob.	1817-10-05	65	Stephanus Nyczypor	Stephanus Nyczypor				Catholica	M	70	Ordinaria	Woloszcza parish (continued series)	Earlier date stroke corrected to 5.
+4389	left row 3	die 16 8bris	1817-10-16	20	Marya filia Mathaei Kobyk	Marya		father	Mathaei Kobyk	Catholica	F	2 1/2	Tussi	Woloszcza parish (continued series)	
+4389	left row 4	die 22 8bris	1817-10-22	24	Andreas Bokato	Andreas Bokato				Catholica	M	50	Ordinaria	Woloszcza parish (continued series)	
+4389	left row 5	die 26 Xbris	1817-12-26	154	Justyn Zetyk	Justyn Zetyk				Catholica	M	50	Tussi	Woloszcza parish (continued series)	
+4389	left row 6	20 Febr 818	1818-02-20	153	Joannes Fedenka	Joannes Fedenka				Catholica	M	55	arbor occidit	Woloszcza parish (continued series)	
+4389	left row 7	dito dito	1818-02-20	154	Julianna Gwozdziak filia Harasimi Gwozdziak	Julianna	Gwozdziak	father	Harasimi Gwozdziak	Catholica	F	1	Ordinaria	Woloszcza parish (continued series)	
+4389	left row 8	die 1 Mart.	1818-03-01	56	Theodozya Nyczypor filia Jacobi Nyczypor	Theodozya	Nyczypor	father	Jacobi Nyczypor	Catholica	F	1 1/2	Tussi	Woloszcza parish (continued series)	
+4389	left row 9	die 3 Mart.	1818-03-03	56	Martha filia ejusdem ut supra	Martha		father	Jacobi Nyczypor	Catholica	F	6	dito	Woloszcza parish (continued series)	Father explicitly referenced by preceding row, not repeated verbatim.
+4389	left row 10	27 Martii	1818-03-27	39	Catharina Stebelska	Catharina Stebelska				Catholica	F	90	Ordinaria	Woloszcza parish (continued series)	
+4389	left row 11	30 Martii	1818-03-30	114	Eva filia Marci Hrynyk	Eva		father	Marci Hrynyk	Catholica	F	5	Tussi	Woloszcza parish (continued series)	House appears 114, overwritten.
+4389	left row 12	die 1 April	1818-04-01	28	Joannes Mikitiak	Joannes Mikitiak				Catholica	M	70	Ordinaria	Woloszcza parish (continued series)	
+4389	left row 13	die 2 April	1818-04-02	90	Nicolaus filius Onuphrii Terszak	Nicolaus		father	Onuphrii Terszak	Catholica	M	6	Tussi	Woloszcza parish (continued series)	
+4389	left row 14	die 28 Mart.	1818-03-28	155	Maria filia Isidori Czayka	Maria		father	Isidori Czayka	Catholica	F	6	dito	Woloszcza parish (continued series)	Written March28 after April2, preserve original sequence.
+4389	left row 15	die 23 April	1818-04-23	3	Jacobus Gwozdziak	Jacobus Gwozdziak				Catholica	M	60	Ordinaria	Woloszcza parish (continued series)	
+4389	left row 16	die 2 May	1818-05-02	2	Anna uxor Theodori Gwozdziak	Anna		spouse	Theodori Gwozdziak	Catholica	F	40	dito	Woloszcza parish (continued series)	
+4389	left row 17	20 May	1818-05-20	36	Anna Waylowa	Anna Waylowa				Catholica	F	55	dito	Woloszcza parish (continued series)	
+4389	left row 18	25 May	1818-05-25	22	Constantius filius Theodori Zetyk	Constantius		father	Theodori Zetyk	Catholica	M	2	Tussi	Woloszcza parish (continued series)	
+4389	left row 19	30 May	1818-05-30	142	Eva filia Antonii Sydoryk	Eva		father	Antonii Sydoryk	Catholica	F	1/4	dito	Woloszcza parish (continued series)	
+4389	left row 20	die 31 May	1818-05-31	70	Maria filia Joachimi Nyczypor	Maria		father	Joachimi Nyczypor	Catholica	F	2	Scarlat[?]	Woloszcza parish (continued series)	
+4389	left row 21	22 Juny	1818-06-22	21	Magdalena filia Jacobi Dudycz	Magdalena		father	Jacobi Dudycz	Catholica	F	6	dito	Woloszcza parish (continued series)	
+4389	left row 22	dito	1818-06-22	21	Anna filia ut supra	Anna		father	Jacobi Dudycz	Catholica	F	2	dito	Woloszcza parish (continued series)	Father explicitly refers to preceding row.
+4389	left row 23	2 July	1818-07-02	28	Joannes Mikitiak	Joannes Mikitiak				Catholica	M	30	Ordinaria	Woloszcza parish (continued series)	
+4389	left row 24	1 Aug.	1818-08-01	153	Joannes filius Cosmiani Fedeko	Joannes		father	Cosmiani Fedeko	Catholica	M	1/2	Scarlat[?]	Woloszcza parish (continued series)	
+4389	left row 25	15 August.	1818-08-15	100	Anasthasya filia Joannis Iwachow	Anasthasya		father	Joannis Iwachow	Catholica	F	2	dito	Woloszcza parish (continued series)	
+4389	right row 1	26 August.	1818-08-26	3	Stephanus filius spurius Mariae Woytowa [?]	Stephanus		mother	Mariae Woytowa [?]	Catholica	M	1/2	Scarlat[?]	Woloszcza parish (continued series)	Illegitimate son of named mother; surname qualified.
+4389	right row 2	dito dito	1818-08-26	144	Elias filius Theodori Bilinski	Elias		father	Theodori Bilinski	Catholica	M	3 hebdomades	Scarlat[?]	Woloszcza parish (continued series)	
+4389	right row 3	19 9bris	1818-11-19	104	Simeon filius Stephani Udiak	Simeon		father	Stephani Udiak	Catholica	M	5	Ordinaria	Woloszcza parish (continued series)	
+4389	right row 4	21 9bris	1818-11-21	148	Julianna filia Ignatii Ochrymowicz	Julianna		father	Ignatii Ochrymowicz	Catholica	F	6	dito	Woloszcza parish (continued series)	
+4389	right row 5	25 9bris	1818-11-25	50	Joannes filius defuncti Petri Tanczyn	Joannes		father	Petri Tanczyn	Catholica	M	15	Phthisi laboravit [?]	Woloszcza parish (continued series)	Father explicitly deceased; cause qualified.
+4389	right row 6	30 9bris	1818-11-30	33	Justyn filius Josaphati Necyszyn [?]	Justyn		father	Josaphati Necyszyn [?]	Catholica	M	6	Ordinaria	Woloszcza parish (continued series)	Father surname qualified.
+4389	right row 7	6 Xbris	1818-12-06	135	Catharina filia Basilii Necypor	Catharina		father	Basilii Necypor	Catholica	F	6	Tussi	Woloszcza parish (continued series)	
+4389	right row 8	14 Xbris	1818-12-14	33	Eva filia Josaphati Necyszyn [?]	Eva		father	Josaphati Necyszyn [?]	Catholica	F	1	dito	Woloszcza parish (continued series)	House corrected from 6 to 33; father surname qualified.
+4389	right row 9	1 Januar 819	1819-01-01	36	Matrona filia Georgii Lew	Matrona		father	Georgii Lew	Catholica	F	4	Ordinaria	Woloszcza parish (continued series)	
+4389	right row 10	4 Januar.	1819-01-04		Martha Boyko	Martha Boyko				Catholica	F	60	dito	Woloszcza parish (continued series)	House blank.
+4389	right row 11	3 Febr.	1819-02-03	61	Maria filia Cirilli Pawluch	Maria		father	Cirilli Pawluch	Catholica	F	6 hebd.	dito	Woloszcza parish (continued series)	
+4389	right row 12	26 Febr.	1819-02-26	111	Gregorius filius Petri Halak	Gregorius		father	Petri Halak	Catholica	M	12 1/2	dito	Woloszcza parish (continued series)	
+4389	right row 13	22 Mart.	1819-03-22	2	Praxeda filia Pauli Terlecki ex Maynicz	Praxeda		father	Pauli Terlecki	Catholica	F	3 menses	dito	Woloszcza parish (continued series)	Explicit locality ex Maynicz; paternal locality may differ from child's residence.
+4389	right row 14	die 7 April	1819-04-07	13	Anna filia Gregorii Hruszczak	Anna		father	Gregorii Hruszczak	Catholica	F	19	dito	Woloszcza parish (continued series)	
+4389	right row 15	die 17 April	1819-04-17	13	Pelagia filia Gregorii Hruszczak	Pelagia		father	Gregorii Hruszczak	Catholica	F	17	dito	Woloszcza parish (continued series)	
+4389	right row 16	12 May	1819-05-12	155	Eva filia Isidori Czayka	Eva		father	Isidori Czayka	Catholica	F	1 1/2	dito	Woloszcza parish (continued series)	
+4389	right row 17	24 May	1819-05-24	1	Joannes filius Nicolai Fedorowicz	Joannes		father	Nicolai Fedorowicz	Catholica	M	7 menses	dito	Woloszcza parish (continued series)	
+4389	right row 18	26 May	1819-05-26	109	Theodorus filius Eustachii Dudycz	Theodorus		father	Eustachii Dudycz	Catholica	M	5	dito	Woloszcza parish (continued series)	
+4389	right row 19	31 May	1819-05-31	65	Anna Pinczakowa	Anna Pinczakowa				Catholica	F	67	dito	Woloszcza parish (continued series)	
+4389	right row 20	dito dito	1819-05-31	85	Eva filia Catharinae Pinczak	Eva		mother	Catharinae Pinczak	Catholica	F	3 menses	dito	Woloszcza parish (continued series)	
+4389	right row 21	10 July	1819-07-10	121	Joannes Pagan	Joannes Pagan				Catholica	M	19	Ope naturalis [?]	Woloszcza parish (continued series)	Cause qualified.
+4389	right row 22	30 Julii	1819-07-30		Timotheus Lu[?]nycza	Timotheus Lu[?]nycza				Catholica	M	10	dito	Woloszcza parish (continued series)	House blank, surname qualified.
+4389	right row 23	die 7 Aug.	1819-08-07	123	Petrus filius Joannis Necyszyn [?]	Petrus		father	Joannis Necyszyn [?]	Catholica	M	1 mensis	Ordinaria	Woloszcza parish (continued series)	Father surname qualified.
+4389	right row 24	29 7bris	1819-09-29	104	Ahafia filia Simeonis Udiak	Ahafia		father	Simeonis Udiak	Catholica	F	38	dito	Woloszcza parish (continued series)	
+4389	right row 25	15 8bris	1819-10-15	102	Joachimus filius Antonii Pinczak	Joachimus		father	Antonii Pinczak	Catholica	M	mens[?]	dito	Woloszcza parish (continued series)	Age month(s) no distinct number.
+4389	right row 26	16 9bris	1819-11-16		Theodozia uxor Eustachii Gwozdziak	Theodozia		spouse	Eustachii Gwozdziak	Catholica	F	39	dito	Woloszcza parish (continued series)	House blank.
+4389	right row 27	28 9bris	1819-11-28	102	Praxeda Fedenkowa	Praxeda Fedenkowa				Catholica	F	80	dito	Woloszcza parish (continued series)	
