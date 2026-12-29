@@ -26,6 +26,9 @@ IMAGES={
 MUSEUM_REF='Voloshcha museum 2-19'
 MUSEUM_URL='https://kamenyar.info/wp-content/uploads/2025/01/pdf24_2-19-stysneno.pdf'
 MUSEUM_PAGES={
+ 46:("f8a701e8293d970f52203bc54ff13ecb82328e7bd7c2b903df016c81fc4b1c54",6),
+ 47:("9f5eff3d46e41579628f3980c17cf80e17e05f2b0c0ad7a097e086842759c4ab",6),
+ 48:("572e5c32c49cebb7237e1fdc3072b0f996280780e4c19a2a0035b4d74babbfbb",5),
  34:("a901da50c256d5d0ee21b5d23bcf0f647af7e55d44351ae547f4f5c5d08d712a",6),
  35:("8378a7741b5fab7a2177c50d0fbc68c19639b4b31b2881935dd8039e8196b822",8),
  43:("1f25b65a116e04a234cbabc8c9140c07fa876c2f07c3cc4ad5625d0b75cc552f",6),
@@ -83,22 +86,30 @@ def ingest(c,path,img,museum=False):
  sid=uid('source:1811-1820' if third else 'source:1801-following' if later else 'source');pg=uid('page:'+str(img));link=URL+'#file-'+(fileid or '')
  if museum:
   sid=c.execute('SELECT id FROM source WHERE archive_ref=?',(MUSEUM_REF,)).fetchone()[0]
-  pg=uid(f'museum-2-19:page:{img}');link=MUSEUM_URL+f'#page={img}'
+  pg='e623d6f5-c99b-52f9-8c70-1b2f6977bd5c' if img==47 else uid(f'museum-2-19:page:{img}');link=MUSEUM_URL+f'#page={img}'
  rows=list(csv.DictReader(path.open(),delimiter='\t'))
  assert len(rows)==expected and len({r['row'] for r in rows})==expected
  if museum:
   c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(pg,sid,f'PDF page {img}',link,sha,'transcribed',expected,'All visible marriage rows indexed; original named relationships and dual house-number labels preserved. Unclear readings qualified.'))
+  if img==47:
+   c.execute("UPDATE page SET artifact_sha256=?,status='transcribed',expected_rows=?,notes=? WHERE id=?",(sha,expected,'All visible rows indexed; earlier selected row and its stable IDs retained. Full-page render SHA replaces seed render hash.',pg))
  else:
   c.execute('INSERT OR IGNORE INTO source VALUES(?,?,?,?,?,?,?,?)',(sid,'TsDIAL 201/4a/953 — Voloshcha marriages 1811–1820' if third else REF if not later else 'TsDIAL 201/4a/953 — Voloshcha marriages 1801–1810','Woloszcza Greek Catholic parish marriage register 1811–1820' if third else TITLE if not later else 'Woloszcza Greek Catholic parish marriage register 1801–1810',URL,None,'original' if later else 'certified_copy','Latn','Link only; historical source, exact original wording retained.' if later else 'Link only; historical copy, not independent evidence of original event.'))
   c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(pg,sid,f'Image {img}',link,sha,'transcribed',expected,'All visible marriage entries indexed; register beginning 1811 on image 4377 right, following title image 4375. Source rows preserve exact spellings, age, marital status, parents and witnesses.' if third else 'All visible marriage entries indexed; later register beginning image 4351 right. Source rows preserve exact spellings, age, marital status, parents and witnesses.' if later else 'All visible marriage entries indexed; title image 4326; certification dated 10 December 1837 on image 4343. Source rows preserve exact spellings, age, marital status, parents and witnesses.'))
  for r in rows:
   rid=uid(f'museum-2-19:{img}:{r["row"]}' if museum else f'{img}:{r["row"]}');eid=uid(rid+':marriage')
+  seed=museum and img==47 and r['row']=='right row 2'
+  if seed:
+   rid='94cf76a4-aed9-54ac-8235-d81e7139649a';eid='19d18fd1-c5bf-5030-bfae-caafa3e5371f'
   literal_keys=[k for k in r if k not in ('image','row','date_normalized','notes','groom_father','bride_father','groom_mother','bride_mother','groom_prior_spouse','bride_prior_spouse')]
   transcript=' | '.join(f'{k}: {r[k] or "[blank]"}' for k in literal_keys)
   conf='qualified' if r['notes'] or '[' in transcript.replace('[blank]','') else 'clear'
   cancelled=museum and r.get('entry_status')=='crossed_out'
   c.execute('INSERT OR IGNORE INTO record VALUES(?,?,?,?,?,?,?,?)',(rid,pg,r['row'],'marriage_cancelled' if cancelled else 'marriage',transcript,'Latn',conf,r['notes'] or None))
   if not cancelled:c.execute('INSERT OR IGNORE INTO event VALUES(?,?,?,?,?,?,?,?,?,?)',(eid,'marriage',r['date_literal'],r['date_normalized'],precision(r['date_normalized']),'Gregorian (assumed)',r['locality_literal'],'Voloshcha parish (individual village not established)',r['house'] or None,rid))
+  if seed:
+   c.execute('UPDATE record SET exact_transcription=?,notes=?,confidence=? WHERE id=?',(transcript,r['notes'],conf,rid))
+   c.execute('UPDATE event SET date_original=?,house_number_original=? WHERE id=?',(r['date_literal'],r['house'],eid))
   for k in literal_keys:
    v=r[k];normalized=r['date_normalized'] if k=='date_literal' else None
    c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(rid,k,v or None,normalized,'blank' if not v else 'qualified' if '[' in v else 'clear',None))
@@ -118,8 +129,17 @@ def ingest(c,path,img,museum=False):
   def add(role,key,raw,age=None,surname=None,notes=None):
    if not raw:return None
    pid=uid(rid+':person:'+key);oid=uid(rid+':observation:'+key)
-   c.execute('INSERT OR IGNORE INTO person VALUES(?,?,?,NULL)',(pid,'2026-12-28T00:00:00Z','provisional'))
-   c.execute('INSERT OR IGNORE INTO observation VALUES(?,?,?,?,?,?,?,?)',(oid,rid,pid,role,raw,'Latn',age or None,notes))
+   # The original pilot selected this marriage before the full page was indexed.
+   seed_ids={'bride':'cebf9081-6001-56c8-8717-b10717dce94b','bride-father':'79d07535-25ad-50ec-a299-e946de617fa3','bride-mother':'b956fe15-c5ed-5fb7-9f42-12efd138db8c','groom':'9dae885e-1dee-5284-bd5c-e9e83f8c2c7b','groom-father':'26386994-64e0-591c-bc49-216b514e958c','groom-mother':'ac435969-032d-509a-8aba-807ff5ae90e8','witness-1':'cc16dc19-706b-5cf9-8934-9eee77a32273','witness-2':'3560eee1-e6b4-549f-bc52-a05bfbba32d1'}
+   seeded=seed and key in seed_ids
+   if seeded:
+    oid=seed_ids[key]
+    pid=c.execute('SELECT person_id FROM observation WHERE id=? AND source_record_id=?',(oid,rid)).fetchone()[0]
+    c.execute('UPDATE observation SET name_as_written=?,age_literal=?,notes=? WHERE id=?',(raw,age or None,notes,oid))
+    c.execute("UPDATE name_form SET name=? WHERE observation_id=? AND kind='as_written'",(raw,oid))
+   else:
+    c.execute('INSERT OR IGNORE INTO person VALUES(?,?,?,NULL)',(pid,'2026-12-28T00:00:00Z','provisional'))
+    c.execute('INSERT OR IGNORE INTO observation VALUES(?,?,?,?,?,?,?,?)',(oid,rid,pid,role,raw,'Latn',age or None,notes))
    if role in correction_roles:
     c.execute('UPDATE observation SET name_as_written=? WHERE id=?',(raw,oid))
     c.execute("UPDATE name_form SET name=? WHERE observation_id=? AND kind='as_written'",(raw,oid))
@@ -127,7 +147,7 @@ def ingest(c,path,img,museum=False):
    assert existing_role==role
    original_pids[actual]=pid
    c.execute('INSERT OR IGNORE INTO event_participation VALUES(?,?,?)',(eid,oid,role))
-   c.execute('INSERT OR IGNORE INTO name_form VALUES(?,?,?,?,?,?,?,?,?)',(uid(oid+'as_written'),actual,oid,raw,'Latn',None,'as_written','observed',None))
+   if not seeded:c.execute('INSERT OR IGNORE INTO name_form VALUES(?,?,?,?,?,?,?,?,?)',(uid(oid+'as_written'),actual,oid,raw,'Latn',None,'as_written','observed',None))
    normalized=person_name(re.sub(r'^(?:Nobilis|R\.D\.|Dna|A\.R\.D\.)\s+','',raw,flags=re.I) if museum else raw,surname)
    if not normalized and museum and img>=21:
     # The register has additional given-name spellings; normalize only these new observations.
@@ -144,6 +164,7 @@ def ingest(c,path,img,museum=False):
    return actual
   def rel(a,verb,b,note=None):
    if a and b and a!=b:
+    if seed and c.execute('SELECT 1 FROM relationship_assertion WHERE event_id=? AND subject_person_id=? AND predicate=? AND object_person_id=?',(eid,a,verb,b)).fetchone():return
     c.execute('INSERT OR IGNORE INTO relationship_assertion VALUES(?,?,?,?,?,?,?,?)',(uid(rid+':'+verb+':'+original_pids[a]+':'+original_pids[b]),a,verb,b,eid,rid,'observed',note))
   spouses={}
   for role in ('groom','bride'):
@@ -194,6 +215,12 @@ if __name__=='__main__':
   c.execute('PRAGMA foreign_keys=ON')
   for img in IMAGES:print(img,ingest(c,BASE/'transcriptions'/f'tsdial-201-4a-953-marriages-img{img}.tsv',img))
   for pg in MUSEUM_PAGES:print('museum 2-19',pg,ingest(c,BASE/'transcriptions'/f'museum-2-19-marriages-p{pg:02}.tsv',pg,museum=True))
+  museum_sid=c.execute('SELECT id FROM source WHERE archive_ref=?',(MUSEUM_REF,)).fetchone()[0]
+  for img,sha,note in [
+   (1,'3baf3448ef294f0e6378a00b9453a44902a2ecb7b7b8f067125f30e2220fb805','Front cover labelled Śluby Tom II, 1835–1862.'),
+   (49,'6a82b652af5817f46bd1e7e48b0692383175f4e10e9af9850963479ff40e83df','Sealed German certification dated 11 October 1856 and later handwritten inside-cover note, no wedding entries.'),
+   (50,'f9c6b5b37f85260a9d947396e09cc2e94dcdf044ac6ae2936a0f8919d109f6cd','Back cover, no entries.')]:
+   c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(uid(f'museum-2-19:page:{img}'),museum_sid,f'PDF page {img}',MUSEUM_URL+f'#page={img}',sha,'non_record',0,note))
   c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(uid('page:4343'),uid('source'),'Image 4343',URL+'#file-1012548','b8cadf28802cb715c2377f80b94260c03862bda26618b682933ef80be26b86f8','non_record',0,'Left page certification dated 10 December 1837; right page title of separate death register series.'))
   for img,fid,sha,note in [
    (4383,'1012498','e3c02191d89bdedf0b39bed72eab21c6f5e5876a619c14001c8084942aaa1a0d','Intentionally refilmed same spread as image 4382; caption notes scrambled pages, not additional marriage records.'),
