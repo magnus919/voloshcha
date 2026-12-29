@@ -7,6 +7,9 @@ URL='https://archium.tsdial.archives.gov.ua/file-viewer/138212'
 REF='TsDIAL 201/4a/953 — Voloshcha births 1808–1810 parallel register'
 TITLE='Woloszcza Greek Catholic parish parallel birth and baptism register'
 IMAGES={
+4541:("1011675","185e9d4ffecbffaa9397f466c1323e2ffa644962a66a2218d2c7ed814b151488",8),
+4542:("1011736","b5087564032239aa818cac782c82ed4ba935ef0e884626965f815c39d098d7df",3),
+4543:("1011674","388caa5a0d8347ecf1041aa813255a566398015557217dea05e245944f34e869",2),
 4539:("1011705","39a7df277acc5198564fd220981aa13b2ffad0cd0b3b22750b1225c8c8cefc8b",8),
 4540:("1011681","cf5f2c710aa566bf6acdc994dd9b37bb04464187a1eb527ff00af5c985fad25e",8),
 4536:("1011666","6b4ddc8741bd86665564deb8a39a65654b42cb8d0351d6955220df140d903b34",2),
@@ -145,6 +148,8 @@ def ingest(c,path,img):
     if img==4404:c.execute('UPDATE page SET expected_rows=? WHERE id=?',(expected,pg))
     if img==4474:c.execute("UPDATE page SET source_id=?,status='transcribed',expected_rows=?,notes=? WHERE id=?",(sid,expected,'Full archival page indexed; previous selected Maria Pinczak transcription upgraded to original museum row and parallel citation.',pg))
     if img==4472:c.execute("UPDATE page SET expected_rows=15,notes=? WHERE id=?",('Mixed evidence: 14 sole surviving archive births in missing July–October 1834 leaves; 1 linked November original.',pg))
+    if img in (4541,4542):
+        c.execute("UPDATE page SET expected_rows=?,notes=? WHERE id=?",(9 if img==4541 else 8,'Mixed evidence: one of six missing original November 1840 births indexed directly from this page; eight matched comparisons.' if img==4541 else 'Mixed evidence: five missing original November 1840 births indexed directly from this page; three matched December comparisons.',pg))
     for r in rs:
         rid=uid(f'{img}:{r["row"]}')
         keys=('birth_literal','baptism_literal','house','child','sex','religion','legitimacy','father','mother','parents_condition','sponsor_1','sponsor_2','sponsor_condition','locality_literal')
@@ -218,7 +223,7 @@ def ingest(c,path,img):
             original_has_date=original and original[0] is not None
             c.execute("UPDATE event SET date_normalized=?,date_original=?,date_precision=?,calendar='Gregorian (assumed)' WHERE source_record_id=? AND event_type='baptism'",(date,r['baptism_literal'],p,oid))
             c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(oid,'baptism_date_parallel',r['baptism_literal'],date,'clear',f'Date is confirmed by parallel register {ref}, Image {img}, {r["row"]}; museum record also includes baptism date. {url}' if original_has_date else f'Date is from parallel register {ref}, Image {img}, {r["row"]}; museum record lacks an explicit baptism date. {url}'))
-    assert c.execute('SELECT count(*) FROM record WHERE page_id=?',(pg,)).fetchone()[0]==expected+(14 if img==4472 else 0)
+    assert c.execute('SELECT count(*) FROM record WHERE page_id=?',(pg,)).fetchone()[0]==expected+{4472:14,4541:1,4542:5}.get(img,0)
     return expected
 if __name__=='__main__':
     with sqlite3.connect(BASE/'voloshcha.sqlite') as c:
@@ -252,6 +257,9 @@ if __name__=='__main__':
         c.execute("UPDATE page SET notes=? WHERE id=?",('Six final 1839 births, closing comparison signature dated May1840, right title of 1839 marriage extract.',uid('page:4530')))
         c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(uid('page:4535'),uid('source:954:1840'),'Image 4535','https://archium.tsdial.archives.gov.ua/file-viewer/138213#file-1011735','9dcddfc8473c5f8ffd7ed241e487b53d2d5ef8c0642bba877276edfe693d39ce','non_record',0,'Title of 1840 parallel birth register; left blank.'))
         c.execute("UPDATE page SET notes=? WHERE id=?",('Title repeated on left; two birth entries on right.',uid('page:4536')))
+        c.execute("UPDATE page SET notes=? WHERE id=?",('Last two 1840 birth entries and signed examination against original; right 1840 marriage title.',uid('page:4543')))
+        c.execute("UPDATE source SET edition_kind='certified_copy',rights_note=? WHERE id=?",('Link only; signed examination against the original register on image4543. Six November births absent in the surviving original; discrepancies retained.',uid('source:954:1840')))
+        c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(uid('page:4544'),uid('source:954:1840'),'Image 4544','https://archium.tsdial.archives.gov.ua/file-viewer/138213#file-1011751','ee9c816a3f1b64978412e4f0fa36c282f0e93052776c16f5387f4caaac62098e','non_record',0,'Intentionally refilmed duplicate of 4543, explicitly labeled; no duplicate entries.'))
         c.execute("UPDATE source SET edition_kind='certified_copy',rights_note=? WHERE id=?",('Link only; closing comparison signature May1840 image4530. Omissions and comparative discrepancies preserved; original controls where available.',uid('source:954:1839')))
         assert not c.execute('PRAGMA foreign_key_check').fetchall()
         assert c.execute('PRAGMA integrity_check').fetchone()[0]=='ok'
