@@ -19,6 +19,10 @@ assert(deaths.some(e=>ix.records.get(e.source_record_id).fields.some(f=>f.field_
 assert(!gedcom(d).includes('2 PLAC null'));
 assert(d.houses.length>0&&d.house_observations.length>0);
 const houses=ix.findHouses('65');assert(houses.length>0);assert(ix.houseTimeline(houses[0].id).timeline.length>0);
+assert(houses.every(h=>h.number_literal==='65'));
+for(const h of ix.houseIndex()){assert.equal(h.record_count,new Set(d.house_observations.filter(o=>o.designation_id===h.id).map(o=>o.record_id)).size);assert(h.record_count>0)}
+assert.equal(ix.houseIndex().length,new Set(d.house_observations.map(o=>o.designation_id)).size);
+assert.equal(ix.findHouses(houses[0].id)[0].id,houses[0].id);
 assert(ix.matchPeople('',{house:'65'}).length>0);
 assert(ix.matchPeople('',{year:1824}).some(p=>p.id===f.id));
 assert(!ix.matchPeople('',{year:1800}).some(p=>p.id===f.id));

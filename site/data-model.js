@@ -35,7 +35,9 @@ export function indexData(data){
   }return {direct,mentions}
  };
  const find=(query='',limit=50,filters={})=>{const m=searchMatches(query,filters);return [...m.direct,...m.mentions].slice(0,Math.max(1,Math.min(Number(limit)||50,200)))};
- const findHouses=(query='',limit=50)=>[...houses.values()].filter(h=>normalize(h.number_literal+' '+h.locality_scope+' '+h.id).includes(normalize(query))).sort((a,b)=>a.number_literal.localeCompare(b.number_literal,undefined,{numeric:true})).slice(0,Math.max(1,Math.min(Number(limit)||50,200)));
+ const houseIndex=()=>[...houses.values()].map(h=>({...h,record_count:new Set((houseRows.get(h.id)||[]).map(o=>o.record_id)).size})).filter(h=>h.record_count>0).sort((a,b)=>a.number_literal.localeCompare(b.number_literal,undefined,{numeric:true})||a.locality_scope.localeCompare(b.locality_scope)||a.id.localeCompare(b.id));
+ const findHouses=(query='',limit=50)=>{const q=normalize(query).trim();return houseIndex().filter(h=>!q||normalize(h.number_literal)===q||normalize(h.id)===q||(!/^#?\d/.test(q)&&normalize(h.locality_scope).includes(q))).slice(0,Math.max(1,Math.min(Number(limit)||50,200)))};
+
  const houseTimeline=id=>{const h=houses.get(id);if(!h)return null;const timeline=(houseRows.get(id)||[]).map(o=>({...o,event:events.get(o.event_id),participants:roleRows.get(o.event_id)||[],associated_participants:(roleRows.get(o.event_id)||[]).filter(p=>houseMatchesRole(o,p.role)),record:records.get(o.record_id)})).sort((a,b)=>(a.event.sort_date||a.event.date_normalized||'').localeCompare(b.event.sort_date||b.event.date_normalized||''));return {...h,timeline}};
  const profile=id=>{id=data.redirects?.[id]||id;const p=people.get(id);if(!p)return null;const seen=new Set(), timeline=[];for(const o of individualRows.get(id)||[]){if(seen.has(o.event_id))continue;seen.add(o.event_id);const event=events.get(o.event_id);timeline.push({...event,role:o.role,house_associations:housesForRole(o.event_id,o.role),participants:roleRows.get(o.event_id),record:records.get(event.source_record_id)})}timeline.sort((a,b)=>(a.sort_date||a.date_normalized||'').localeCompare(b.sort_date||b.date_normalized||''));return {...p,timeline,identity_decisions:(data.identity_decisions||[]).filter(d=>(d.resolved_person_id||d.candidate_person_id)===id),relationships:data.relationships.filter(r=>r.subject_person_id===id||r.object_person_id===id)}};
  const neighborhood=(id,depth=1)=>{id=data.redirects?.[id]||id;if(!people.has(id))return null;let known=new Set([id]),front=[id];const d=Math.max(1,Math.min(Number(depth)||1,3));for(let i=0;i<d;i++){const next=[];for(const r of data.relationships){if(r.status==='rejected')continue;let t=front.includes(r.subject_person_id)?r.object_person_id:front.includes(r.object_person_id)?r.subject_person_id:null;if(t&&!known.has(t)){known.add(t);next.push(t)}}front=next}return {people:[...known].map(x=>people.get(x)),relationships:data.relationships.filter(r=>known.has(r.subject_person_id)&&known.has(r.object_person_id))}};
@@ -48,7 +50,7 @@ export function indexData(data){
   const groups=new Map();for(const p of matches){const key=root(p.id);let g=groups.get(key);if(!g){g={key,name:p,anchored:[],unresolved:[]};groups.set(key,g)}(anchor(p)?g.anchored:g.unresolved).push(p)}
   for(const g of groups.values())if(g.anchored.length)g.name=g.anchored[0];
   return [...groups.values()]};
- return {people,records,events,find,matchPeople,searchMatches,sortName,profile,neighborhood,roleRows,houses,findHouses,houseTimeline,eventHouses,groupMatches};
+ return {people,records,events,find,matchPeople,searchMatches,sortName,profile,neighborhood,roleRows,houses,houseIndex,findHouses,houseTimeline,eventHouses,groupMatches};
 }
 const months=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
 function dateGed(s){const [y,m,d]=s.split('-');return d?Number(d)+' '+months[Number(m)-1]+' '+y:m?months[Number(m)-1]+' '+y:y}
