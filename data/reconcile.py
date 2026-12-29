@@ -14,7 +14,12 @@ def apply(c, canonical, merged, reason):
     assert left and right
     assert not ({x[1] for x in left}&{x[1] for x in right}), 'Same-record distinct roles need explicit review'
     assert sum(x[2]=='deceased' for x in left+right)<=1, 'Conflicting deaths'
-    assert sum(x[2]=='child' for x in left+right)<=1, 'Conflicting birth observations'
+    births={x[1] for x in left+right if x[2]=='child'}
+    if len(births)>1:
+        # Only duplicate readings of a single physical entry may share a child
+        # UUID. Distinct original birth entries remain protected.
+        prior={a:b for a,b in c.execute("SELECT comparison_record_id,original_record_id FROM record_equivalence WHERE relationship='earlier_transcription_of'")}
+        assert len({prior.get(r,r) for r in births})==1, 'Conflicting birth observations'
     for oid,rid,_ in right:
         decision=uid(oid+':'+canonical)
         c.execute('INSERT INTO identity_decision VALUES(?,?,?,?,?,?,NULL)',(decision,oid,canonical,'accepted',reason,'2026-12-28T19:08:00Z'))

@@ -185,14 +185,16 @@ assert.equal(new Set(d.record_equivalence.filter(x=>x.relationship==='certified_
 assert(originalDecadeDeaths.every(e=>d.record_equivalence.some(x=>x.original_record_id===e.source_record_id)));
 const parallelRows=d.records.filter(r=>r.record_type==='death_parallel');
 const birthParallelRows=d.records.filter(r=>r.record_type==='birth_parallel');
-assert.equal(d.record_equivalence.length,copyRows.length+parallelRows.length+birthParallelRows.length-1);
-assert(!d.events.some(e=>[...copyRows,...parallelRows,...birthParallelRows].some(r=>r.id===e.source_record_id)));
+const earlierTranscriptions=d.records.filter(r=>r.record_type==='earlier_transcription');
+assert.equal(earlierTranscriptions.length,1);
+assert.equal(d.record_equivalence.length,copyRows.length+parallelRows.length+birthParallelRows.length+earlierTranscriptions.length-1);
+assert(!d.events.some(e=>[...copyRows,...parallelRows,...birthParallelRows,...earlierTranscriptions].some(r=>r.id===e.source_record_id)));
 const barbaraCopy=copyRows.find(r=>r.page_locator==='Image 4346'&&r.row_locator==='right row 4');
 assert(barbaraCopy&&barbaraCopy.exact_transcription.includes('Szakalio consors'));
 const barbaraOriginal=d.record_equivalence.find(r=>r.comparison_record_id===barbaraCopy.id).original_record_id;
 assert(ix.records.get(barbaraOriginal).comparison_record_ids.includes(barbaraCopy.id));
 assert.equal(d.events.filter(e=>e.source_record_id===barbaraOriginal).length,1);
-assert.equal(d.coverage.comparison_records,copyRows.length+parallelRows.length+birthParallelRows.length);
+assert.equal(d.coverage.comparison_records,copyRows.length+parallelRows.length+birthParallelRows.length+earlierTranscriptions.length);
 console.log('Historical death copies preserve their own row citations without adding duplicate events or people.');
 
 const nextMarriageRows=d.records.filter(r=>r.archive_ref==='TsDIAL 201/4a/953 — Voloshcha marriages 1801–1810');
@@ -270,8 +272,8 @@ assert(!onufriiBlock.includes('1 BAPM\n2 DATE'));
 assert(museumBirthEvents.filter(e=>e.event_type==='baptism').every(e=>!e.house_number_original));
 console.log('Museum births with undated baptisms: complete source roles and no fabricated date or house in GEDCOM.');
 
-assert.equal(birthParallelRows.length,219);
-assert.equal(new Set(d.record_equivalence.filter(x=>birthParallelRows.some(r=>r.id===x.comparison_record_id)).map(x=>x.original_record_id)).size,218);
+assert.equal(birthParallelRows.length,246);
+assert.equal(new Set(d.record_equivalence.filter(x=>birthParallelRows.some(r=>r.id===x.comparison_record_id)).map(x=>x.original_record_id)).size,245);
 const eufimia1808=ix.profile('71645e22-565c-5312-ab21-9d7fc72533cd');
 assert(eufimia1808.timeline.some(e=>e.event_type==='birth'&&e.date_normalized==='1808-08-07'&&e.record.comparison_record_ids.length===1));
 assert(eufimia1808.timeline.some(e=>e.event_type==='death'&&e.date_normalized==='1809-02-11'));
@@ -555,9 +557,9 @@ assert.notEqual(ix.roleRows.get(dudycz1814.id).find(o=>o.role==='mother').person
 console.log('Complete 52-page museum volume, 20 new cross-linked baptisms, Parij alias, 1821 twins, distinct mother surnames and elder Udiak verified.');
 
 const volume3rows=d.records.filter(r=>r.archive_ref==='Voloshcha school museum 2-23');
-assert.equal(volume3rows.length,136);
+assert.equal(volume3rows.length,174);
 const volume3events=d.events.filter(e=>volume3rows.some(r=>r.id===e.source_record_id));
-assert.equal(volume3events.length,272);
+assert.equal(volume3events.length,348);
 assert(volume3events.every(e=>e.date_normalized));
 const agripina=volume3events.find(e=>e.event_type==='birth'&&e.date_normalized==='1821-06-15'&&e.house_number_original==='104');
 assert.equal(ix.roleRows.get(agripina.id).find(o=>o.role==='father').person_id,'4540866d-44a4-530b-85b5-9c4e1a66caf5');
@@ -575,15 +577,15 @@ for(const [days,house] of [[['1821-06-07','1821-06-16'],'73'],[['1821-08-01','18
  for(const role of ['father','mother']) assert.equal(new Set(b.flatMap(e=>ix.roleRows.get(e.id).filter(o=>o.role===role).map(o=>o.person_id))).size,1);
  assert.equal(new Set(b.flatMap(e=>ix.roleRows.get(e.id).filter(o=>o.role==='child').map(o=>o.person_id))).size,2);
 }
-assert.equal(volume3rows.filter(r=>ix.records.get(r.id).comparison_record_ids.length===1).length,136);
+assert.equal(volume3rows.filter(r=>ix.records.get(r.id).comparison_record_ids.length===1).length,162);
 console.log('Volume III, distinct dates, twin identities, uncertain repeated entries and young Udiak groom verified.');
 
 const kozma=volume3events.find(e=>e.event_type==='birth'&&e.date_normalized==='1821-11-11'&&e.house_number_original==='65');
 const fedor=d.events.find(e=>e.event_type==='birth'&&e.date_normalized==='1824-06-18');
 for(const role of ['father','mother']) assert.equal(ix.roleRows.get(kozma.id).find(o=>o.role===role).person_id,ix.roleRows.get(fedor.id).find(o=>o.role===role).person_id);
 const kozmaBaptism=volume3events.find(e=>e.event_type==='baptism'&&e.source_record_id===kozma.source_record_id);
-assert.equal(ix.roleRows.get(kozmaBaptism.id).find(o=>o.role==='godfather').person_id,ix.roleRows.get(fedor.id).find(o=>o.role==='godfather').person_id);
-assert.equal(ix.records.get(kozma.source_record_id).comparison_record_ids.length,1);
+assert.equal(ix.roleRows.get(kozmaBaptism.id).find(o=>o.role==='godfather').person_id,ix.roleRows.get(d.events.find(e=>e.event_type==='baptism'&&e.source_record_id===fedor.source_record_id).id).find(o=>o.role==='godfather').person_id);
+assert.equal(ix.records.get(kozma.source_record_id).comparison_record_ids.length,2);
 const tetyna=volume3events.find(e=>e.event_type==='birth'&&e.date_normalized==='1821-12-08'&&e.house_number_original==='118');
 assert(!ix.roleRows.get(tetyna.id).some(o=>o.role==='father'));
 const hudyma=volume3events.find(e=>e.event_type==='birth'&&e.date_normalized==='1821-11-18'&&e.house_number_original==='15');
@@ -627,3 +629,14 @@ for(const [date,house,copyImage,copyRow,copyLiteral] of [['1823-07-25','5','Imag
  assert.equal(ix.records.get(e.source_record_id).comparison_record_ids.length,1);
 }
 console.log('Month and day conflicts preserved in both sources without overwriting original event dates.');
+
+assert.equal(fedor.id,'56c97b7c-e019-539a-931d-3bf59d906224');
+assert.equal(fedor.source_record_id,'3ec635e5-58b2-5b13-9ef5-0de9222b188b');
+assert.equal(ix.roleRows.get(fedor.id).find(o=>o.role==='child').person_id,'ce00b340-6224-5564-949d-971dcd94aa0f');
+assert.equal(d.events.filter(e=>e.date_normalized==='1824-06-18'&&e.event_type==='birth'&&e.house_number_original==='65').length,1);
+assert.equal(ix.profile('204c23c4-56d1-5aa0-a886-0a00e252c911').timeline.filter(e=>e.event_type==='birth'&&e.role==='child').length,1);
+assert(d.record_equivalence.some(r=>r.relationship==='earlier_transcription_of'&&r.comparison_record_id==='22d4a01d-6d28-5b35-8104-3e895c4d4249'&&r.original_record_id===kozma.source_record_id));
+const ben=volume3events.find(e=>e.event_type==='birth'&&e.date_normalized==='1824-03-24'&&e.house_number_original==='56');
+assert.equal(ix.roleRows.get(ben.id).find(o=>o.role==='father').person_id,'44b59f11-2912-5698-a60f-12c32c3b14d0');
+const benBaptism=volume3events.find(e=>e.event_type==='baptism'&&e.source_record_id===ben.source_record_id);assert(ix.roleRows.get(benBaptism.id).some(o=>o.role==='baptizing_priest'));
+console.log('Seeded Fedor record, event and person UUIDs retained; Kozma earlier transcription superseded and no duplicate birth; baptizing priest separately recorded.');

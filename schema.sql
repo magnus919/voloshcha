@@ -116,7 +116,7 @@ CREATE INDEX IF NOT EXISTS house_observation_designation_idx ON house_number_obs
 CREATE TABLE IF NOT EXISTS record_equivalence (
   comparison_record_id TEXT PRIMARY KEY REFERENCES record(id),
   original_record_id TEXT NOT NULL REFERENCES record(id),
-  relationship TEXT NOT NULL CHECK(relationship IN('certified_copy_of','parallel_register_entry')),
+  relationship TEXT NOT NULL CHECK(relationship IN('certified_copy_of','parallel_register_entry','earlier_transcription_of')),
   review_note TEXT,
   CHECK(comparison_record_id<>original_record_id)
 );
