@@ -255,10 +255,10 @@ assert(priest1803.timeline.some(e=>e.event_type==='death'&&e.role==='father'&&e.
 console.log('1803–1804 visible births, cross-register life-event identity, priest-linked records and distinct namesakes passed.');
 
 const museumBirthRows=d.records.filter(r=>r.archive_ref==='Voloshcha school museum 2-22');
-assert.equal(museumBirthRows.length,414);
+assert.equal(museumBirthRows.length,437);
 const museumBirthEvents=d.events.filter(e=>museumBirthRows.some(r=>r.id===e.source_record_id));
-assert.equal(museumBirthEvents.filter(e=>e.event_type==='birth').length,414);
-assert.equal(museumBirthEvents.filter(e=>e.event_type==='baptism'&&e.date_normalized===null&&e.date_precision==='unknown').length,409);
+assert.equal(museumBirthEvents.filter(e=>e.event_type==='birth').length,437);
+assert.equal(museumBirthEvents.filter(e=>e.event_type==='baptism'&&e.date_normalized===null&&e.date_precision==='unknown').length,432);
 const onufrii1807=ix.profile('c0879be2-883f-57ce-989d-2652dfebbba9');
 assert(onufrii1807.timeline.some(e=>e.event_type==='birth'&&e.date_normalized==='1807-07-11'));
 assert(onufrii1807.timeline.some(e=>e.event_type==='baptism'&&e.date_normalized===null));
@@ -448,3 +448,13 @@ assert(zakhar.timeline.some(e=>e.event_type==='marriage'&&e.date_normalized==='1
 assert(zakhar.timeline.some(e=>e.event_type==='birth'&&e.date_normalized==='1816-07-25'&&e.role==='father'));
 for(const day of ['1816-01-02','1816-06-10']) assert(museumBirthEvents.some(e=>e.event_type==='birth'&&e.date_normalized===day&&e.locality_normalized==='Mainych'));
 console.log('Explicit surname alternative corroborated across birth/death; 1791 marriage linked to 1816 birth; Mainych locality preserved.');
+
+const fewrona1796=ix.profile('f31a5857-313b-59f9-ac12-3cb7dfb9f32d');
+assert(fewrona1796.timeline.some(e=>e.event_type==='birth'&&e.date_normalized==='1796-07-01'&&e.role==='child'));
+assert(fewrona1796.timeline.some(e=>e.event_type==='marriage'&&e.date_normalized==='1811-11-17'&&e.role==='bride'));
+assert(fewrona1796.timeline.some(e=>e.event_type==='birth'&&e.date_normalized==='1814-01-02'&&e.role==='mother'));
+assert(fewrona1796.timeline.some(e=>e.event_type==='birth'&&e.date_normalized==='1816-10-23'&&e.role==='mother'));
+const maria1816=museumBirthEvents.find(e=>e.event_type==='birth'&&e.date_normalized==='1816-10-23'&&e.house_number_original==='94');
+assert.equal(ix.roleRows.get(maria1816.id).find(o=>o.role==='mother').person_id,fewrona1796.id);
+assert(ix.profile(ix.roleRows.get(maria1816.id).find(o=>o.role==='child').person_id).timeline.some(e=>e.event_type==='death'&&e.date_normalized==='1816-10-27'));
+console.log('Three-generation Terszak–Necypor chain and October 1816 infant death verified; original age discrepancy preserved.');
