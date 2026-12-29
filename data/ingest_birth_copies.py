@@ -22,6 +22,9 @@ IMAGES={
 4472:('1011754','9c95a36da8644910da00d0c5059047094cb07926f795389b2867846fff959353',1),
 4473:('1011656','6843097815bf4aafc466ec8f5ac9d2aa7775688c567eb688f377b534f08d39b7',16),
 4474:('1011722','6f6a0a3ed4099b9914c387558fc5a549baf584db4ff6ecc7c1df565daa981ae7',13),
+4475:('1011691','264c6d9f93980b2fc943303f0f8f842c5a5ac71d818fafae127e52d20dd4879d',15),
+4476:('1011720','7930a5b6833edad7e4f9a2c32943505193a781ffb3c24b6e18ed335d26dbb4e2',13),
+4477:('1011662','189954a050d99dff360380115514aa5acf14ae54a6d19c747ade8fa0c2475bd2',6),
 4424:('1012556','2ac4318fc32702c348d8b36940aea635804c43254c5a4c2a985869b766d19378',19),
 4425:('1012536','5f46af120e044823ba38218143fab351fd5cc6d21ce54237ac6441da785d43c9',17),
 4426:('1012444','81b8adfce29a7aebd7dfeadee0ee64dcd6b78430d29566b2c8c2e72b6ddc10c7',3),
@@ -180,5 +183,8 @@ if __name__=='__main__':
             c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(uid(f'page:{im}'),uid('source:954:1831-1835'),f'Image {im}','https://archium.tsdial.archives.gov.ua/file-viewer/138213#file-'+fid,sha,'non_record',0,note))
         c.execute("UPDATE page SET notes=? WHERE id=?",('Left page blank; right starts 1831 extracts.',uid('page:4460')))
         c.execute("UPDATE page SET notes=? WHERE id=?",('Transcribed both sides; final crossed-out June 29 row is not a second entry; continuation on next page.',uid('page:4463')))
+        c.execute("UPDATE source SET edition_kind='certified_copy',rights_note=? WHERE id=?",('Link only; archival extract certified de verbo ad verbum by parish priest Michael Janowski 31 December 1835 (image4477), with seal. Observed omissions and disagreements mean original records control where available.',uid('source:954:1831-1835')))
+        c.execute("UPDATE page SET notes=? WHERE id=?",('Final six birth rows and signed/sealed certification, 31 December 1835, that extract agrees word for word with original; observed omissions/discrepancies documented separately.',uid('page:4477')))
+        c.execute("UPDATE page SET notes=? WHERE id=?",('Left March1835; right heading April but six entries are August in original; original April–July folio entirely absent from this extract. Exact matching entries compared; original-only births retained.',uid('page:4475')))
         assert not c.execute('PRAGMA foreign_key_check').fetchall()
         assert c.execute('PRAGMA integrity_check').fetchone()[0]=='ok'
