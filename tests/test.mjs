@@ -2181,3 +2181,28 @@ assert(!ix.roleRows.get(m125.id).some(p=>p.role==='groom_father'));
 assert(ix.records.get(m125.source_record_id).fields.some(f=>f.field_key==='reported_wedding_outcome'&&f.value_normalized==='married_date_not_stated'));
 assert(!ix.records.get(row125('PDF page 56','left row 7').source_record_id).fields.some(f=>f.field_key==='reported_wedding_date'));
 console.log('1848–1849 banns: linked Thomas Czayka from baptism to marriage, repeated proposals, widower continuity, Matwij h65, unknown father and qualified dates verified.');
+const bn126=d.records.filter(r=>r.archive_ref==='Voloshcha museum 2-20'&&['PDF page 57','PDF page 58'].includes(r.page_locator));
+assert.equal(bn126.length,24);
+const bne126=d.events.filter(e=>e.event_type==='marriage_banns'&&bn126.some(r=>r.id===e.source_record_id));
+assert.equal(bne126.length,24);
+assert(!d.events.some(e=>e.event_type==='marriage'&&bn126.some(r=>r.id===e.source_record_id)));
+const row126=(page,row)=>bne126.find(e=>bn126.some(r=>r.id===e.source_record_id&&r.page_locator===page&&r.row_locator===row));
+const bas126=row126('PDF page 57','left row 3');
+assert(role96(bas126,'prospective_groom').person_id.startsWith('16ce5454'));
+assert(role96(bas126,'prospective_bride').person_id.startsWith('c788352b'));
+assert(role96(bas126,'groom_maternal_grandfather_reference').person_id.startsWith('baea6f1b'));
+assert(ix.profile(role96(bas126,'prospective_groom').person_id).timeline.some(e=>e.event_type==='marriage'&&e.date_normalized==='1849-11-12'));
+const pw126=row126('PDF page 57','right row 6');
+assert(role96(pw126,'prospective_groom').person_id.startsWith('958c975a'));
+assert(role96(pw126,'bride_prior_spouse').person_id.startsWith('9604bf9c'));
+const pp126=ix.profile(role96(pw126,'prospective_groom').person_id);
+assert(pp126.timeline.some(e=>e.event_type==='birth'&&e.date_normalized==='1809-02-05'));
+assert(pp126.timeline.some(e=>e.event_type==='marriage'&&e.date_normalized==='1835-05-28'));
+assert(pp126.timeline.some(e=>e.event_type==='marriage'&&e.date_normalized==='1850-02-03'));
+assert(role96(row126('PDF page 57','left row 1'),'bride_maternal_grandfather_reference').person_id.startsWith('d2649ed0'));
+assert.notEqual(role96(row126('PDF page 58','left row 1'),'groom_father').person_id,role96(row126('PDF page 58','left row 1'),'bride_father').person_id);
+for(const row of ['left row 4','left row 5','left row 6']){
+ const e=row126('PDF page 58',row);assert(ix.records.get(e.source_record_id).fields.some(f=>f.field_key==='reported_wedding_outcome'&&f.value_normalized==='married_date_not_stated'));
+}
+assert(!ix.records.get(row126('PDF page 58','left row 3').source_record_id).fields.some(f=>f.field_key==='reported_wedding_date'));
+console.log('1849–1850 banns: repeated Lew–Hrynyk proposal, Pawluch life history, explicitly named previous spouse, maternal ancestors, same-surname distinct households and undated locality weddings verified.');
