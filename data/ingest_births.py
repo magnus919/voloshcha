@@ -172,6 +172,7 @@ sur('Бадецький','Badetskyi','Badecki','Badeckich','Badecka','Bedecki','
 sur('Кульчицький','Kulchytskyi','Kulczycki','Kulczycka')
 given('Франциск','Frantsysk','M','Franciscus')
 given('Франциска','Frantsyska','F','Francisca')
+given('Лонгин','Lonhyn','M','Longin','Lagin')
 def norm_g(token):return G.get(token.casefold().rstrip(':,.;'))
 def norm_s(token):
  token=token.strip('.,:;')
@@ -283,6 +284,8 @@ MUSEUM23_URL='https://kamenyar.info/wp-content/uploads/2025/01/2-23-stysneno.pdf
 MUSEUM23_REF='Voloshcha school museum 2-23'
 MUSEUM23_TITLE='Liber natorum, Tom III, Voloshcha Greek Catholic parish, 1821–1834'
 MUSEUM23_PAGES={
+10:('10','2be0df4dda95d84d6eda91a23aefdeeca6b873c3d6a66bcb2ff604e725a1aaa6',11),
+11:('11','32f09049cbd945155b4e07867e07466ff338c896d36ed218a75538e5e744c345',13),
 8:('8','1b339efa16465cd28dd1a37d2fd2a2c3a85b88ff00bca642b5d3abdbf33f0d58',12),
 9:('9','e1ae7ff1939a5ae21a1c3f5b06099e27239cd907d11840e6bb1121af807721eb',13),
 6:('6','cf5f0f337ee2293ce3efcc1ead70595a3697279e3e6ad47bead0990369272f5e',13),
@@ -392,6 +395,13 @@ def ingest(c,path,img,museum=False):
    if len(parts)>=3 and parts[1].casefold() in {'a','ex','de','z'} and raw_surname(parts[-1]):m_surname=parts[-1]
   mom=add('mother','mother',r['mother'],events,m_surname)
   rel(dad,'father_of',child,'birth');rel(mom,'mother_of',child,'birth')
+  if volume3 and img==11 and r['row']=='left row 5':
+   # Source's Polish marginal note names a presumed father who acknowledged
+   # the child. Record the qualified claim separately from ordinary parentage.
+   literal='Wasyl Hudyma mniemany Ojciec przed ślubem swym wyznaje jego być synem [qualified transcription]'
+   claimant=add('presumed_father_reference','presumed-father','Wasyl Hudyma',['birth'],'Hudyma','Named in marginal acknowledgment, not in parent column; no attendance asserted.')
+   rel(claimant,'presumed_father_of',child,'birth','Marginal wording apparently acknowledges the child before his marriage; presumed father, not independently confirmed paternity. '+literal)
+   c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(rid,'marginal_paternity_note',literal,None,'qualified','Parallel register contains the same marginal statement; no ordinary father relationship inferred.'))
   if dad_of_dad:
    grandfather=add('paternal_grandfather_reference','paternal-grandfather',dad_of_dad,['birth'],f_surname,'Explicit father-of-father phrase; presence or residence not asserted.')
    rel(grandfather,'father_of',dad,'birth','Explicit paternal filius phrase.')
