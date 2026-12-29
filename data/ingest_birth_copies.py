@@ -7,6 +7,10 @@ URL='https://archium.tsdial.archives.gov.ua/file-viewer/138212'
 REF='TsDIAL 201/4a/953 — Voloshcha births 1808–1810 parallel register'
 TITLE='Woloszcza Greek Catholic parish parallel birth and baptism register'
 IMAGES={
+4460:('1011648','c1b6bda33718a346a6341bad45ebe479179222892c12541a631db6a59f53f0a2',6),
+4461:('1011756','8afc0d5f1c1f17462f13c30f75cbcca9950beadbcc3c7855a8417a64bb38e98c',14),
+4462:('1011668','91727afbf7d9fed94cf02ea6478dd7dc1005f45b4dbdd0e95abb6b01d4a3e138',13),
+4463:('1011699','0e89523fbccf421b3835ddfa8431fcc98a7a559f3d278fdecd2dda84b64c1b18',13),
 4424:('1012556','2ac4318fc32702c348d8b36940aea635804c43254c5a4c2a985869b766d19378',19),
 4425:('1012536','5f46af120e044823ba38218143fab351fd5cc6d21ce54237ac6441da785d43c9',17),
 4426:('1012444','81b8adfce29a7aebd7dfeadee0ee64dcd6b78430d29566b2c8c2e72b6ddc10c7',3),
@@ -73,9 +77,15 @@ def ingest(c,path,img):
     late=img>=4392
     ref='TsDIAL 201/4a/953 — Voloshcha births 1821–1830 parallel register' if late else REF
     sid=uid('source:1821-1830' if late else 'source');pg=uid(f'page:{img}');url=URL+'#file-'+fid
+    source_url=URL;source_title=TITLE
+    if img>=4460:
+        source_url='https://archium.tsdial.archives.gov.ua/file-viewer/138213'
+        source_title='Extractus ex libris metricalibus natorum parochiae rit. gr. Woloszczensis, 1831–1835'
+        ref='TsDIAL 201/4a/954 — Voloshcha births 1831–1835 parallel register'
+        sid=uid('source:954:1831-1835');url=source_url+'#file-'+fid
     rs=list(csv.DictReader(path.open(),delimiter='\t'))
     assert len(rs)==expected and len({r['row'] for r in rs})==expected
-    c.execute('INSERT OR IGNORE INTO source VALUES(?,?,?,?,?,?,?,?)',(sid,ref,TITLE,URL,None,'original','Latn','Link only; parallel register; independence not established.'))
+    c.execute('INSERT OR IGNORE INTO source VALUES(?,?,?,?,?,?,?,?)',(sid,ref,source_title,source_url,None,'original','Latn','Link only; parallel register; independence not established.'))
     c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(pg,sid,f'Image {img}',url,sha,'transcribed',expected,'Visually matched surviving parallel birth rows; no extra events or identities. Right page header reads 1822, conflicting with original and chronological sequence 1823; normalized dates use 1823.' if img==4404 else 'Visually matched surviving parallel birth rows; no extra events or identities.'))
     if img==4404:c.execute('UPDATE page SET expected_rows=? WHERE id=?',(expected,pg))
     for r in rs:
@@ -147,10 +157,14 @@ def ingest(c,path,img):
 if __name__=='__main__':
     with sqlite3.connect(BASE/'voloshcha.sqlite') as c:
         c.execute('PRAGMA foreign_keys=ON')
-        for img in sorted(IMAGES):print(img,ingest(c,BASE/'comparisons'/f'tsdial-201-4a-953-births-img{img}.tsv',img))
+        for img in sorted(IMAGES):print(img,ingest(c,BASE/'comparisons'/f'tsdial-201-4a-{954 if img>=4460 else 953}-births-img{img}.tsv',img))
         c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(uid('page:4376'),uid('source'),'Image 4376',URL+'#file-1012486','b5f91d196d173b224535f6c84bcffcedad03893ccd00bb45cd7b72cde5943680','non_record',0,'Refilmed duplicate of image 4375, same birth rows and facing marriage title; not indexed again.'))
         c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(uid('page:4391'),uid('source:1821-1830'),'Image 4391',URL+'#file-1012442','ed982bd65bdc68b53457ec24de51fb1814070003bebff1a81c05b9559424cf24','non_record',0,'Intentionally refilmed duplicate of final 1820 death page and facing title for 1821–1830 birth copies; no duplicate rows.'))
         c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(uid('page:4399'),uid('source:1821-1830'),'Image 4399',URL+'#file-1012448','8ab2549e0cb161fdbc43856878a09dacbdb6574b162a7156f5190d1b5dd56e7f','non_record',0,'Refilmed duplicate of image4398 physical pages12–13; no duplicate entries.'))
         c.execute("UPDATE page SET notes=? WHERE id=?",('Final 1830 entries, closing baptism/confirmation certification by Michael Janowski and comparison signature Simeon Frankowicz, Bykower Capellan; facing page blank. Full two-page image retained as citation.',uid('page:4426')))
+        for im,fid,sha,note in [(4457,'1011714','c61b099af7cbade8283c198a572cd231ac6ce0d2964017249f008f30a7c45b4d','Microfilm cover and condition notices; no genealogical entries.'),(4458,'1011724','9645f12310d043ec11c6925268ec17288e7cf5b6afb0cc8dd42c9e2cf7f81b40','Archive certification sheet; no genealogical entries.'),(4459,'1011661','a2c939a7f47f8c704db5231d3d8636f7d9bafe1a6cbef1a331153be68f236829','Title Extractus ex Libris Metricalibus Natorum Parochiae rit. gr. Woloszczensis, 1831–1835; no births.')]:
+            c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(uid(f'page:{im}'),uid('source:954:1831-1835'),f'Image {im}','https://archium.tsdial.archives.gov.ua/file-viewer/138213#file-'+fid,sha,'non_record',0,note))
+        c.execute("UPDATE page SET notes=? WHERE id=?",('Left page blank; right starts 1831 extracts.',uid('page:4460')))
+        c.execute("UPDATE page SET notes=? WHERE id=?",('Transcribed both sides; final crossed-out June 29 row is not a second entry; continuation on next page.',uid('page:4463')))
         assert not c.execute('PRAGMA foreign_key_check').fetchall()
         assert c.execute('PRAGMA integrity_check').fetchone()[0]=='ok'
