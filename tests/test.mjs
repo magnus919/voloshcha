@@ -255,10 +255,10 @@ assert(priest1803.timeline.some(e=>e.event_type==='death'&&e.role==='father'&&e.
 console.log('1803–1804 visible births, cross-register life-event identity, priest-linked records and distinct namesakes passed.');
 
 const museumBirthRows=d.records.filter(r=>r.archive_ref==='Voloshcha school museum 2-22');
-assert.equal(museumBirthRows.length,215);
+assert.equal(museumBirthRows.length,280);
 const museumBirthEvents=d.events.filter(e=>museumBirthRows.some(r=>r.id===e.source_record_id));
-assert.equal(museumBirthEvents.filter(e=>e.event_type==='birth').length,215);
-assert.equal(museumBirthEvents.filter(e=>e.event_type==='baptism'&&e.date_normalized===null&&e.date_precision==='unknown').length,210);
+assert.equal(museumBirthEvents.filter(e=>e.event_type==='birth').length,280);
+assert.equal(museumBirthEvents.filter(e=>e.event_type==='baptism'&&e.date_normalized===null&&e.date_precision==='unknown').length,275);
 const onufrii1807=ix.profile('c0879be2-883f-57ce-989d-2652dfebbba9');
 assert(onufrii1807.timeline.some(e=>e.event_type==='birth'&&e.date_normalized==='1807-07-11'));
 assert(onufrii1807.timeline.some(e=>e.event_type==='baptism'&&e.date_normalized===null));
@@ -380,3 +380,12 @@ const sofia=ix.profile('c2a5033b-fb00-59a2-8871-239a2ebf5821');
 assert(sofia.timeline.some(e=>e.event_type==='birth'&&e.date_normalized==='1811-07-22'));
 assert(sofia.timeline.some(e=>e.event_type==='death'&&e.date_normalized==='1815-06-15'));
 console.log('1811 birth and death pairs, preserved father UUID and explicitly documented alias verified.');
+
+const matrona=ix.profile('bc4d043a-3ce5-5307-9f1c-b6f76e547a0f');
+assert(matrona.timeline.some(e=>e.event_type==='birth'&&e.date_normalized==='1813-04-18'&&e.house_number_original==='20'));
+assert(matrona.timeline.some(e=>e.event_type==='death'&&e.date_normalized==='1814-07-18'&&e.house_number_original==='20'));
+const matronaBirth=museumBirthEvents.find(e=>e.event_type==='birth'&&e.date_normalized==='1813-04-18'&&e.house_number_original==='20');
+assert.equal(ix.roleRows.get(matronaBirth.id).find(o=>o.role==='father').person_id,'3f081ead-7777-5972-9f65-9891e797f9dc');
+const matronaDeath=matrona.timeline.find(e=>e.event_type==='death');
+assert(!ix.roleRows.get(matronaDeath.id).some(o=>o.role==='father'));
+console.log('1813 Matrona birth and death joined without inventing parentage on death record.');
