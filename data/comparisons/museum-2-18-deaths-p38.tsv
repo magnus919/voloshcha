@@ -1,0 +1,14 @@
+row	copy_image	copy_row	date_literal	date_normalized	house	name_phrase	religion	sex	age	cause	locality_literal	notes
+left row 1	4388	left row 6	die 6ta Februarii	1816-02-06	12	Dionisius Stebelski	Catholica	M	1	Tussi laboravit	Woloszcza parish register	
+left row 2	4388	left row 7	die 1ma Aprilis	1816-04-01	62	Stephanus Pawluch	Catholica	M	60	Ordinaria	Woloszcza parish register	
+left row 3	4388	left row 8	die 17 Ditto	1816-04-17	109	Eva Dudycz	Catholica	M	34	Phthisi laboravit	Woloszcza parish register	Original male mark despite feminine name, copy female; original phthisis cause rather than ordinary.
+left row 4	4388	left row 9	die 17 Julij	1816-07-17	65	Justina uxor Joannis Necypor	Catholica	F	50	Ordinaria	Woloszcza parish register	Original explicit spouse and house independently corroborate archive; possible same Justina named as paternal grandmother in h65 1839 record. Maiden surname absent.
+left row 5	4388	left row 10	die 27 July	1816-07-27	142	Georgius filius Antonij Sydoryk	Catholica	M	1	Ordinaria	Woloszcza parish register	
+left row 6	4388	left row 11	die 27 8bris [?]	1816-10-27	94	Maria filia Gregorii Necypor	Catholica	F	14 dies	Ordinaria	Woloszcza parish register	Month numeral qualified; certified copy reads 8bris and matching October date; age14 days, candidate birth Oct23 age only4 days, keep distinct until resolved.
+left row 7	4388	left row 12	die 28 8bris	1816-10-28	72	Maria filia Lucae Pawluch	Catholica	F	10	Ordinaria	Woloszcza parish register	
+right row 1	4388	left row 13	die 6ta 9bris	1816-11-06	25	Ana Terlecka uxor Zacharij Terlecki	Catholica	F	45	Ordinaria	Woloszcza parish register	Terlecka explicit, maiden status not given.
+right row 2	4388	left row 14	die 10a Xbris	1816-12-10	8	Anasthasia filia Petri Matyk	Catholica	F	15 dies	Ordinaria	Woloszcza parish register	
+right row 3	4388	left row 15	die 18a Xbris	1816-12-18	27	Jacobus Mekitiak	Catholica	M	60	Ordinaria	Woloszcza parish register	
+right row 4	4388	left row 16	die 17a Januar 817	1817-01-17	87	Marya filia Pauli Necypor	Catholica	F	3	Tussi laboravit	Woloszcza parish register	Original surname Necypor, copy qualified Cyczypor.
+right row 5	4388	left row 17	die 8a Februarii	1817-02-08	115	Maria filia Theodori Czerniega	Catholica	F	2 1/2	Ordinaria	Woloszcza parish register	Original father surname Czerniega rather than copy Ochrymowicz; do not assume identity from surname.
+right row 6	4388	left row 18	die 15 Februarii	1817-02-15	33	Juliana filia Josaphati Stecyszyn	Catholica	F	1	Ordinaria	Woloszcza parish register	Original Stecyszyn rather than copy Necyszyn; name and date/house/age otherwise correspond.

@@ -1,0 +1,20 @@
+row	copy_image	copy_row	date_literal	date_normalized	house	name_phrase	religion	sex	age	cause	locality_literal	notes
+left row 1	4386	right row 25	die 19 Februarii	1813-02-19	4	Thymotheus filius Pauli Terlecki	Catholica	M	4	Ordinaria	Woloszcza parish register	
+left row 2	4387	left row 1	die 29 Februarii	1813-02	85	Joanes Pinczak	Catholica	M	29	Ordinaria	Woloszcza parish register	Both original and copy give impossible 29 February 1813; calendar month only.
+left row 3	4387	left row 2	die 4 [Febr struck out] May	1813-05-04	120	Maria Bilinski	Catholica	F	55	Ordinaria	Woloszcza parish register	Month correction visible.
+left row 4	4387	left row 3	die 30 May	1813-05-30	17	Pelagia filia Joannis Stebelski	Catholica	F	13	Ordinaria	Woloszcza parish register	
+left row 5	4387	left row 4	die 13 Juny	1813-06-13	12	Joanes Stebelski	Catholica	M	60	Ordinaria	Woloszcza parish register	
+left row 6	4387	left row 5	die 1ma August	1813-08-01	98	Maximilianus Krowicki [?]	Catholica	M	1	Ordinaria	Woloszcza parish register	Surname qualified.
+left row 7	4387	left row 6	die 15 9bris	1813-11-15	66	Elias filius Simeonis Woytow	Catholica	M	1	In igne combustus	Woloszcza parish register	Cause explicitly burned in fire.
+left row 8	4387	left row 7	die 29 9bris	1813-11-29	62	Eva Fedeka filia Basily Fedeka	Catholica	F	10	Ordinaria	Woloszcza parish register	
+left row 9	4387	left row 8	die 3tia Xbris	1813-12-03	14	Nicolaus Udiak	Catholica	M	50	Refrigeratus	Woloszcza parish register	House14 vs copy19; original cause Refrigeratus (cold exposure).
+left row 10	4387	left row 9	die 18 Xbris	1813-12-18		Maria filia Stephani Udiak	Catholica	F	3	Ordinaria	Woloszcza parish register	House blank.
+right row 1	4387	left row 10	die 22 Xbris	1813-12-22	86	Anna filia Gregorij Sydorowicz	Catholica	F	5	Ordinaria	Woloszcza parish register	
+right row 2	4387	left row 11	die 24 Xbris	1813-12-24	29	Stephanus Mekitiak miles	Catholica	M	50	Ordinaria	Woloszcza parish register	Miles explicitly soldier.
+right row 3	4387	left row 12	die 23 Januar 814	1814-01-23	111	Anna Halak	Catholica	F	60	Ordinaria	Woloszcza parish register	
+right row 4	4387	left row 13	die 23 Februarii	1814-02-23	15	Gregorius Hudyma	Catholica	M	50	Ordinaria	Woloszcza parish register	Original day23 vs copy22.
+right row 5	4387	left row 14	die 1ma Martii	1814-03-01	85	Nicolaus filius Nicitij Pinczak	Catholica	M	2	Ordinaria	Woloszcza parish register	Original father Nicitij vs copy Nicolai.
+right row 6	4387	left row 15	die 2da Martii	1814-03-02	104	Praxeda uxor Simeonis Udiak	Catholica	F	50	Ordinaria	Woloszcza parish register	Original house104 (clear) vs copy144.
+right row 7	4387	left row 16	die 6ta Martii	1814-03-06	6	Theodosia Lewowa	Catholica	F	55	Ordinaria	Woloszcza parish register	Maria Pinczak written beneath near certification; relation or correction not clear; retain as marginal note, no extra event.
+right row 8	4387	left row 17	die 18 Aprilis 814	1814-04-18	20	Alexander Kramacki [?]	Catholica	M	75	Ordinaria	Woloszcza parish register	Surname qualified; certification line above within row.
+right row 9	4387	left row 18	die 21 May	1814-05-21	2	Joanes Terlecki	Catholica	M	60	Ordinaria	Woloszcza parish register	Original day21 vs copy24.

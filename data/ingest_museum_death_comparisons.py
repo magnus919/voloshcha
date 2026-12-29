@@ -14,6 +14,8 @@ from ingest_births import person_name
 BASE=Path(__file__).parent
 PAGES={34:('6ad3e0c0fb17fe892c5ae68a836de8e636d92a4c10fdae12e6873ea896647338',26),33:('ba81b77263816ca48401636442a2441cf68b6e33e92e3d89bf88110ecf113658',25),32:('00eeabf5d84f601d9d64ae38e5ff54cf6efc4c8170a035141757fb313e9e44aa',23)}
 
+PAGES.update({35: ('9d87eea753fdc9c430d0607a8f5ea6df9b4afca967cb2ccad5cfca48097ae56b', 19), 36: ('e8d70270d7d0a692bdc9bbd855be236012d4506ac9c35dbff4d5d494694c8fca', 18), 37: ('51cb76b4a6b13033b4115b8ac6c0cd40ec7af33985e813808e48efbd4fc11580', 18), 38: ('2db25b1effe79f0b9597f54bc8a5db2c4fd6b5e49e66fc2b51c8ac37e473709d', 13), 39: ('6cdd34c4df2ba80edd0d2c1dc6f879940f045843f0558f08980212be4e35f8e7', 16), 40: ('8ad57ebaf489eac75c2846d4fe837b7e4db415b95441459718a5cc300d4a20a2', 18)})
+
 def ingest(c,page):
     sha,expected=PAGES[page]
     pg=uid(f'page:{page}')
