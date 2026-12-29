@@ -1,0 +1,26 @@
+image	row	date_literal	date_normalized	house	name_phrase	deceased	deceased_surname	related_role	related_name	religion	sex	age	cause	locality_literal	notes
+4385	right row 1	die 15 Januar.	1811-01-15	83	Joannes Lanowy	Joannes Lanowy				Catholica	M	2	Ordinaria	Woloszcza parish (continued series)	
+4385	right row 2	dito 25 dito	1811-01-25	144	Stanislaus filius Nicolai Necypor	Stanislaus		father	Nicolai Necypor	Catholica	M	3	dito	Woloszcza parish (continued series)	Day appears 25.
+4385	right row 3	die 16 Febr.	1811-02-16	61	Gregorius Pawluch	Gregorius Pawluch				Catholica	M	50	dito	Woloszcza parish (continued series)	
+4385	right row 4	die 19 Febr.	1811-02-19	123	Julianna Nyczypor	Julianna Nyczypor				Catholica	F	16	Ordinaria	Woloszcza parish (continued series)	
+4385	right row 5	die 20 Mart.	1811-03-20	17	Joannes Hruszczak	Joannes Hruszczak				Catholica	M	40	dito	Woloszcza parish (continued series)	
+4385	right row 6	die 22 Mart.	1811-03-22	75	Parasia Pawluch	Parasia Pawluch				Catholica	F	50	dito	Woloszcza parish (continued series)	House appears 75, overwritten.
+4385	right row 7	die 28 Mart.	1811-03-28	57	Anasthasya Pinczak	Anasthasya Pinczak				Catholica	F	50	dito	Woloszcza parish (continued series)	
+4385	right row 8	12 Aprilis	1811-04-12	54	Maria Matyk	Maria Matyk				Catholica	F	45	dito	Woloszcza parish (continued series)	
+4385	right row 9	15 Aprilis	1811-04-15	75	Petro filius Mathei Nyczypor	Petro		father	Mathei Nyczypor	Catholica	M	10	dito	Woloszcza parish (continued series)	
+4385	right row 10	30 April	1811-04-30	95	Anna Joannis Wrubel	Anna		related	Joannis Wrubel	Catholica	F	26	dito	Woloszcza parish (continued series)	No explicit relation term; preserve named reference without inferring wife or daughter.
+4385	right row 11	16 Septemb.	1811-09-16	116	Basilius Nieczypor	Basilius Nieczypor				Catholica	M	70	dito	Woloszcza parish (continued series)	
+4385	right row 12	25 Octob.	1811-10-25	 	Maria [Antonii struck out; correction unclear] Nyczypor uxor	Maria		spouse	[given name overwritten] Nyczypor	Catholica	F	20	dito	Woloszcza parish (continued series)	House blank; husband's given name struck out and overwritten; do not infer identity.
+4385	right row 13	27 Octob.	1811-10-27	24	Elias filius Andreae Bakata	Elias		father	Andreae Bakata	Catholica	M	10 1/2	dito	Woloszcza parish (continued series)	
+4385	right row 14	die 9 9bris	1811-11-09	26	Gregorius Kostyrka	Gregorius Kostyrka				Catholica	M	1	dito	Woloszcza parish (continued series)	
+4385	right row 15	die 15 Xbris	1811-12-15	63	Marya Pinczak	Marya Pinczak				Catholica	F	3	dito	Woloszcza parish (continued series)	
+4385	right row 16	20 Xbris	1811-12-20	8	Jacobus Gwozdziak	Jacobus Gwozdziak				Catholica	M	50	dito	Woloszcza parish (continued series)	
+4385	right row 17	30 Xbris	1811-12-30	100	Feuronia uxor Nicolai Iwachow	Feuronia		spouse	Nicolai Iwachow	Catholica	F	30	dito	Woloszcza parish (continued series)	Sex male mark struck through and female marked.
+4385	right row 18	2 Januar 812	1812-01-02	120	Andreas filius Eliae Bilinski	Andreas		father	Eliae Bilinski	Catholica	M	1 1/2	dito	Woloszcza parish (continued series)	
+4385	right row 19	3 Januar.	1812-01-03	108	Femia Pinczak	Femia Pinczak				Catholica	F	1	dito	Woloszcza parish (continued series)	
+4385	right row 20	20 Januar.	1812-01-20	45	Borys Lew	Borys Lew				Catholica	M	45	dito	Woloszcza parish (continued series)	
+4385	right row 21	24 Januar.	1812-01-24	9	Maria Kalamon filia Alexii	Maria	Kalamon	father	Alexii	Catholica	F	5	dito	Woloszcza parish (continued series)	Father's surname not written, child's surname explicit.
+4385	right row 22	28 Januar.	1812-01-28	80	Kalaman Basilius Weryzyniec [?]	Kalaman Basilius Weryzyniec [?]				Catholica	M	2	dito	Woloszcza parish (continued series)	Name phrase unclear, no relation inferred.
+4385	right row 23	28 Januar.	1812-01-28	83	Maria Lanowa	Maria Lanowa				Catholica	F	60	dito	Woloszcza parish (continued series)	
+4385	right row 24	3 Febr.	1812-02-03	13	Micha[l] Hruszczak	Micha[l] Hruszczak				Catholica	M	60	dito	Woloszcza parish (continued series)	
+4385	right row 25	3 Febr.	1812-02-03	114	Stanislaus	Stanislaus				Catholica	M	1	dito	Woloszcza parish (continued series)	No last name recorded.
