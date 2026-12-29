@@ -1822,3 +1822,29 @@ assert(d.people.some(p=>p.id.startsWith('295aa15d'))&&d.people.some(p=>p.id.star
 const ter112=row112('PDF page 22','left row 3');assert(role96(ter112,'prospective_groom').person_id.startsWith('58d25ae1'));assert(role96(ter112,'prospective_bride').person_id.startsWith('efac32b7'));
 const cancelled112=row112('PDF page 22','right row 2');assert(ix.records.get(cancelled112.source_record_id).fields.some(f=>f.field_key==='annotation'&&f.value_as_written.includes('Niezgodzili')));
 console.log('1829–1831 banns, Pelagia and Tekla Hruszczak siblings, cross-house records, explicit cancellation and widower history verified.');
+const bn113=d.records.filter(r=>r.archive_ref==='Voloshcha museum 2-20'&&['PDF page 23','PDF page 24','PDF page 25'].includes(r.page_locator));
+assert.equal(bn113.length,31);
+const bne113=d.events.filter(e=>e.event_type==='marriage_banns'&&bn113.some(r=>r.id===e.source_record_id));
+assert.equal(bne113.length,31);assert(!d.events.some(e=>e.event_type==='marriage'&&bn113.some(r=>r.id===e.source_record_id)));
+const row113=(page,row)=>bne113.find(e=>bn113.some(r=>r.id===e.source_record_id&&r.page_locator===page&&r.row_locator===row));
+const ray113=row113('PDF page 23','right row 4');
+assert(role96(ray113,'prospective_bride').person_id.startsWith('c9d240b3'));
+assert(role96(ray113,'bride_prior_spouse').person_id.startsWith('fafdb4b1'));
+const pelD113=ix.profile('ad0f23c2-f0e3-55e8-ab56-32ae8c0761fd');
+assert(pelD113.timeline.some(e=>e.role==='deceased'&&e.date_normalized==='1825-01-04'&&e.house_number_original==='11'));
+const pelM113=ix.profile('0231eee0-e07f-5c12-8b4c-fd7c6750b8d0');
+assert(pelM113.timeline.some(e=>e.role==='deceased'&&e.date_normalized==='1828-12-08'&&e.house_number_original==='11'));
+assert(d.people.some(p=>p.id.startsWith('ea1bd6d0'))); // h15 maiden-name lead is still separate
+const har113=row113('PDF page 23','right row 3');
+assert(role96(har113,'prospective_groom').person_id.startsWith('3338048b'));
+assert(role96(har113,'prospective_bride').person_id.startsWith('14e26953'));
+assert(role96(har113,'bride_father').person_id.startsWith('d95a4742'));
+const and113=row113('PDF page 23','right row 2');assert(role96(and113,'prospective_groom').person_id.startsWith('32d0bae9'));
+assert(d.people.some(p=>p.id.startsWith('4e5c746b'))); // earlier Andrus son Fedka
+const reg113=row113('PDF page 25','right row 4');
+assert(role96(reg113,'prospective_bride').person_id.startsWith('5648cc35'));
+assert(role96(reg113,'bride_father').person_id.startsWith('f6d58b24'));
+const eva113=row113('PDF page 25','right row 5');
+assert(role96(eva113,'prospective_bride').person_id.startsWith('4b97067f'));
+assert(ix.records.get(eva113.source_record_id).fields.some(f=>f.field_key==='bride'&&f.value_as_written.includes('continued on PDF page 26')));
+console.log('1831–1833 banns, Hruszczak parental deaths, Jaryna widowhood, ancestral sibling households and continuation across pages verified.');
