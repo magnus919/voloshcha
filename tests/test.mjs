@@ -255,10 +255,10 @@ assert(priest1803.timeline.some(e=>e.event_type==='death'&&e.role==='father'&&e.
 console.log('1803–1804 visible births, cross-register life-event identity, priest-linked records and distinct namesakes passed.');
 
 const museumBirthRows=d.records.filter(r=>r.archive_ref==='Voloshcha school museum 2-22');
-assert.equal(museumBirthRows.length,280);
+assert.equal(museumBirthRows.length,338);
 const museumBirthEvents=d.events.filter(e=>museumBirthRows.some(r=>r.id===e.source_record_id));
-assert.equal(museumBirthEvents.filter(e=>e.event_type==='birth').length,280);
-assert.equal(museumBirthEvents.filter(e=>e.event_type==='baptism'&&e.date_normalized===null&&e.date_precision==='unknown').length,275);
+assert.equal(museumBirthEvents.filter(e=>e.event_type==='birth').length,338);
+assert.equal(museumBirthEvents.filter(e=>e.event_type==='baptism'&&e.date_normalized===null&&e.date_precision==='unknown').length,333);
 const onufrii1807=ix.profile('c0879be2-883f-57ce-989d-2652dfebbba9');
 assert(onufrii1807.timeline.some(e=>e.event_type==='birth'&&e.date_normalized==='1807-07-11'));
 assert(onufrii1807.timeline.some(e=>e.event_type==='baptism'&&e.date_normalized===null));
@@ -389,3 +389,21 @@ assert.equal(ix.roleRows.get(matronaBirth.id).find(o=>o.role==='father').person_
 const matronaDeath=matrona.timeline.find(e=>e.event_type==='death');
 assert(!ix.roleRows.get(matronaDeath.id).some(o=>o.role==='father'));
 console.log('1813 Matrona birth and death joined without inventing parentage on death record.');
+
+const panteleimonBirth=museumBirthEvents.find(e=>e.event_type==='birth'&&e.date_normalized==='1813-11-23'&&e.house_number_original==='57');
+assert(panteleimonBirth);
+const panteleimonChild=ix.roleRows.get(panteleimonBirth.id).find(o=>o.role==='child');
+assert.equal(panteleimonChild.name_as_written,'Pantilemon');
+const olderSibling=museumBirthEvents.find(e=>e.event_type==='birth'&&e.date_normalized==='1810-01-12'&&e.house_number_original==='57');
+assert(olderSibling);
+for(const role of ['father','mother']) assert.equal(ix.roleRows.get(panteleimonBirth.id).find(o=>o.role===role).person_id,ix.roleRows.get(olderSibling.id).find(o=>o.role===role).person_id);
+const swobod=d.observations.find(o=>o.name_as_written==='Onufrius Swobodziak vel Woytowicz'&&o.role==='father');
+const babyn=d.observations.find(o=>o.name_as_written==='Joanes Lew vulgo Babyn'&&o.role==='father');
+assert(swobod&&babyn);
+for(const [o, name] of [[swobod,'Onufrius Woytowicz'],[babyn,'Joanes Babyn']]) {
+ assert(ix.profile(o.person_id).names.some(n=>n.name===name&&n.kind==='other_alias'));
+ assert(ix.find(name).some(p=>p.id===o.person_id));
+}
+const priestChild=d.observations.find(o=>o.name_as_written==='Jewellotta vel Eva'&&o.role==='child');
+assert(ix.profile(priestChild.person_id).names.some(n=>n.name==='Eva'&&n.kind==='other_alias'));
+console.log('Pinczak sibling parents, recorded alternate surnames and child alternate given name verified.');
