@@ -272,8 +272,8 @@ assert(!onufriiBlock.includes('1 BAPM\n2 DATE'));
 assert(museumBirthEvents.filter(e=>e.event_type==='baptism').every(e=>!e.house_number_original));
 console.log('Museum births with undated baptisms: complete source roles and no fabricated date or house in GEDCOM.');
 
-assert.equal(birthParallelRows.length,831);
-assert.equal(new Set(d.record_equivalence.filter(x=>birthParallelRows.some(r=>r.id===x.comparison_record_id)).map(x=>x.original_record_id)).size,830);
+assert.equal(birthParallelRows.length,842);
+assert.equal(new Set(d.record_equivalence.filter(x=>birthParallelRows.some(r=>r.id===x.comparison_record_id)).map(x=>x.original_record_id)).size,841);
 const eufimia1808=ix.profile('71645e22-565c-5312-ab21-9d7fc72533cd');
 assert(eufimia1808.timeline.some(e=>e.event_type==='birth'&&e.date_normalized==='1808-08-07'&&e.record.comparison_record_ids.length===1));
 assert(eufimia1808.timeline.some(e=>e.event_type==='death'&&e.date_normalized==='1809-02-11'));
@@ -691,8 +691,8 @@ const petrusBaptism=volume3events.find(e=>e.event_type==='baptism'&&e.source_rec
 assert.equal(ix.roleRows.get(petrusBaptism.id).find(o=>o.role==='godfather').person_id,ix.roleRows.get(kozmaBaptism.id).find(o=>o.role==='godfather').person_id);
 const explicitMidwives=d.relationships.filter(r=>r.predicate==='midwife_of');
 const contextualMidwives=d.relationships.filter(r=>r.predicate==='possible_midwife_of');
-assert.equal(explicitMidwives.length,387);assert(explicitMidwives.every(r=>r.status==='observed'));
-assert.equal(contextualMidwives.length,103);assert(contextualMidwives.every(r=>r.status==='hypothesis'));
+assert.equal(explicitMidwives.length,406);assert(explicitMidwives.every(r=>r.status==='observed'));
+assert.equal(contextualMidwives.length,106);assert(contextualMidwives.every(r=>r.status==='hypothesis'));
 assert.equal(new Set([...explicitMidwives,...contextualMidwives].map(r=>r.subject_person_id)).size,17);
 for(const e of volume3events.filter(e=>e.event_type==='baptism'))assert(!ix.roleRows.get(e.id).some(o=>['midwife','possible_midwife'].includes(o.role)));
 const barbaraMidwifeBirth=volume3events.find(e=>e.event_type==='birth'&&e.date_normalized==='1827-12-17'&&e.house_number_original==='46');
@@ -799,10 +799,10 @@ assert(ix.records.get(cfRec.comparison_record_ids[0]).fields.some(f=>f.field_key
 console.log('Terszak sibling, repeated priest daughter sponsors and conflicting grandfather identifications verified.');
 
 const vol4rows=d.records.filter(r=>r.archive_ref==='Voloshcha school museum 2-24');
-assert.equal(vol4rows.length,154);
+assert.equal(vol4rows.length,176);
 const vol4events=d.events.filter(e=>vol4rows.some(r=>r.id===e.source_record_id));
-assert.equal(vol4events.length,308);
-assert.equal(vol4rows.filter(r=>r.comparison_record_ids.length===1).length,127);
+assert.equal(vol4events.length,352);
+assert.equal(vol4rows.filter(r=>r.comparison_record_ids.length===1).length,138);
 assert.equal(volume3events.filter(e=>e.event_type==='birth').map(e=>e.date_normalized).sort().at(-1),'1834-05-09');
 assert.equal(vol4events.filter(e=>e.event_type==='birth').map(e=>e.date_normalized).sort()[0],'1834-06-12');
 const juliannaFedeka=vol4events.find(e=>e.event_type==='birth'&&e.date_normalized==='1834-06-22');
@@ -860,3 +860,14 @@ const possiblyTwins=vol4events.filter(e=>e.event_type==='birth'&&e.date_normaliz
 assert.equal(possiblyTwins.length,2);assert.equal(new Set(possiblyTwins.map(e=>ix.roleRows.get(e.id).find(o=>o.role==='child').person_id)).size,2);
 assert.equal(new Set(possiblyTwins.map(e=>ix.roleRows.get(e.id).find(o=>o.role==='mother').person_id)).size,1);
 console.log('1836 certified birth extract complete, missing date recovered, Terszak siblings reconciled, distinct possible twins retained.');
+
+const extract1837=d.records.filter(r=>r.archive_ref==='TsDIAL 201/4a/954 — Voloshcha births 1837 parallel register');
+assert.equal(extract1837.length,11);
+const anna1837h57=vol4events.find(e=>e.event_type==='birth'&&e.date_normalized==='1837-04-20'&&e.house_number_original==='57');
+for(const role of ['father','mother'])assert.equal(ix.roleRows.get(anna1837h57.id).find(o=>o.role===role).person_id,ix.roleRows.get(maria1835.id).find(o=>o.role===role).person_id);
+const ewa1837h85=vol4events.find(e=>e.event_type==='birth'&&e.date_normalized==='1837-02-24'&&e.house_number_original==='85');
+const joanes1836h85=vol4events.find(e=>e.event_type==='birth'&&e.date_normalized==='1836-01-16'&&e.house_number_original==='85');
+for(const role of ['father','mother'])assert.equal(ix.roleRows.get(ewa1837h85.id).find(o=>o.role===role).person_id,ix.roleRows.get(joanes1836h85.id).find(o=>o.role===role).person_id);
+const maria1837h178=vol4events.find(e=>e.event_type==='birth'&&e.date_normalized==='1837-04-30');
+assert(vol4events.some(e=>e.event_type==='baptism'&&e.source_record_id===maria1837h178.source_record_id&&!e.date_normalized));
+console.log('1837 extract distinguished, sibling parents and literal surname alias preserved; absent baptism date not invented.');
