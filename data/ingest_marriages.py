@@ -8,6 +8,8 @@ REF='TsDIAL 201/4a/953 — Voloshcha marriages 1791–1800'
 TITLE='Extractus ex libris metricalibus copulatorum ab anno 1791 ad 1800 inclusive, Woloszcza Greek Catholic parish'
 def uid(key):return str(uuid.uuid5(uuid.NAMESPACE_URL,'voloshcha-tsdial-201-4a-953-marriages:'+key))
 IMAGES={
+4381:("1012573","8e01f26131e118403fd6de7977adcd8818b3c4c708a129c271de9d3c5c600ecc",13),
+4382:("1012569","d0819b2e497229a70fce87b8faba85b7d727eda03ddfea80c5044e45d50a86e5",10),
 4380:("1012517","448a6c16187a4ab5dbc9192ad52eb7cd65d0f932a477b5f0dedd6c0e9eb2d12d",21),
 4379:("1012488","3248e4ddf41e2596d85d498953237a4bb523551ec41c0e3cf84b38f06e96d3e7",24),
 4377:("1012537","4758884a9aaf89c80aeb4ff99d8405ece7a9abbf4adc0653531922a432e6fa11",12),
@@ -97,5 +99,9 @@ if __name__=='__main__':
   c.execute('PRAGMA foreign_keys=ON')
   for img in IMAGES:print(img,ingest(c,BASE/'transcriptions'/f'tsdial-201-4a-953-marriages-img{img}.tsv',img))
   c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(uid('page:4343'),uid('source'),'Image 4343',URL+'#file-1012548','b8cadf28802cb715c2377f80b94260c03862bda26618b682933ef80be26b86f8','non_record',0,'Left page certification dated 10 December 1837; right page title of separate death register series.'))
+  for img,fid,sha,note in [
+   (4383,'1012498','e3c02191d89bdedf0b39bed72eab21c6f5e5876a619c14001c8084942aaa1a0d','Intentionally refilmed same spread as image 4382; caption notes scrambled pages, not additional marriage records.'),
+   (4384,'1012495','26bb420e38a4c272584f39f5198323c83fcd9e90ac473c9e9937c47b42054509','Blank marriage columns on left; title of death register 1811–1820 on right.')]:
+   c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(uid('page:'+str(img)),uid('source:1811-1820'),'Image '+str(img),URL+'#file-'+fid,sha,'non_record',0,note))
   assert c.execute('PRAGMA integrity_check').fetchone()[0]=='ok'
   assert not c.execute('PRAGMA foreign_key_check').fetchall()
