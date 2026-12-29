@@ -1,0 +1,16 @@
+row	date	date_literal	house	name	sex	age	cause	related_role	related_name	cyrillic	latin	related_cyrillic	related_latin	confidence	notes	locality	name_phrase
+left row 1	1826-01-17	die 17 Januarij 826	160	Joannes Lew	M	5 menses	Ordinaria	father	Nicolai Lew	Іван Лев	Ivan Lev	Микола Лев	Mykola Lev	qualified	House inked, appears 160.		Joannes Lew filius Nicolai Lew
+left row 2	1826-01-29	die 29 Januarij	170	Helena Necypor	F	71	Ordinaria	spouse	Theodori Necypor	Олена Нечипор	Olena Nechypor	Федір Нечипор	Fedir Nechypor	clear	Married surname not necessarily birth surname.		Helena Necypor uxor Theodori Necypor
+left row 3	1826-01-30	die 30 Januarij 826		Maria Kozianowna [?] a Liszko nata	F	24	Ordinaria			Марія Козянувна [?]	Mariia Kozianuvna [?]			qualified	House blank; name phrase qualified, a Liszko nata may indicate birth surname or origin.		Maria Kozianowna [?] a Liszko nata
+left row 4	1826-03-03	die 3tia Martij	25	Marcus Terlecki	M	3	Phthisi laboravit	father	Theodori Terlecki	Марко Терлецький	Marko Terletskyi	Федір Терлецький	Fedir Terletskyi	clear			Marcus Terlecki filius Theodori Terlecki
+left row 5	1826-03-12	die 12a Mar	2	Theodorus Gwozdiak	M	61	Ordinaria			Федір Ґвоздяк	Fedir Gvozdiak			clear			Theodorus Gwozdiak
+left row 6	1826-04-03	die 3a Aprilis	115	Anna Fedekowa	F	71	Ordinaria	spouse	Eustachii Fedekow	Анна Федькова	Anna Fedkova	Остап Федько	Ostap Fedko	clear	Married surname not necessarily birth surname.		Anna Fedekowa uxor Eustachii Fedekow
+left row 7	1826-04-21	die 21 Aprilis	91	Maria Terszak	F	60	Ordinaria	spouse	Basilii Terszak	Марія Тершак	Mariia Tershak	Василь Тершак	Vasyl Tershak	clear	Married surname not necessarily birth surname.		Maria Terszak uxor Basilii Terszak
+left row 8	1826-04-29	die 29 Aprilis	23	Cosmian Gwozdiak	M	46	Ordinaria			Кузьма Ґвоздяк	Kuzma Gvozdiak			clear			Cosmian Gwozdiak
+right row 1	1826-05-18	die 18 Maij	149	Anna Necypor	F	2	Ordinaria	father	Adami Necypor	Анна Нечипор	Anna Nechypor	Адам Нечипор	Adam Nechypor	clear			Anna Necypor filia Adami Necypor
+right row 2	1826-05-21	die 21 Maij	30	Maria Mekitiak	F	1	Ospa	father	Joannis Mekitiak	Марія Микитяк	Mariia Mykytiak	Іван Микитяк	Ivan Mykytiak	clear			Maria Mekitiak filia Joannis Mekitiak
+right row 3	1826-05-26	die 26 Maij	9	Anasthasia Kalamon	F	7	Ordinaria	father	Basilii Kalamon	Анастасія Каламон	Anastasiia Kalamon	Василь Каламон	Vasyl Kalamon	clear			Anasthasia Kalamon filia Basilii Kalamon
+right row 4	1826-06-09	die 9a Junij	19	Nicolaus Udiak	M	1 mense	Ordinaria	father	Simeonis Udiak	Микола Удяк	Mykola Udiak	Симеон Удяк	Symeon Udiak	clear			Nicolaus Udiak filius Simeonis Udiak
+right row 5	1826-06-29	die 29 Junij	148	Hafia Czerewko	F	71	Ordinaria			Агафія Черевко	Ahafiia Cherevko			clear			Hafia Czerewko
+right row 6	1826-06-30	die 30 Junij	5	Theodosia Melko	F	duae hebdomadae	Ordinaria	father	Stephani Melko	Феодосія Мелько	Feodosiia Melko	Степан Мелько	Stepan Melko	clear			Theodosia Melko filia Stephani Melko
+right row 7	1826-07-30	die 30 Julij	181	Fevronia Gabryszowa	F	54	Ordinaria	spouse	Bartholomei Gabrysz	Февронія Габришова	Fevroniia Habryshova	Варфоломій Габриш	Varfolomii Habrysh	clear	Married surname not necessarily birth surname.		Fevronia Gabryszowa uxor Bartholomei Gabrysz
