@@ -714,3 +714,12 @@ INSERT INTO "house_designation" VALUES('0a7c4523-062f-5771-a247-707c4577721e','3
 INSERT INTO "house_designation" VALUES('b0b83a0b-9fd8-5c27-91fe-0019d0cb7ca7','145','Voloshcha','Numbering era unresolved','provisional');
 INSERT INTO "house_designation" VALUES('314e0140-ddff-5c9d-9e6e-902d37701ae1','216','Zady','Numbering era unresolved','provisional');
 INSERT INTO "house_designation" VALUES('4c8c6f75-7ae9-5df9-963e-54f9fe6ce4c7','11','Manastyrets','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('e32f5cd7-da27-5926-8d63-e6cbe02d254a','93','Tynow','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('99802932-cfc9-5bfa-979f-98720f668118','260','Dorozow','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('6a891d22-fe3a-5cbd-bef6-d3f798e2bc52','163','Voloshcha','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('b47e0a44-19cd-5240-bbdb-43e8f87b5793','209','Zady','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('e01055a7-756f-5041-a2da-6652ffffe374','199','Zady','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('140692c1-e4ff-5060-b5d4-6f9f1c98783e','172','Voloshcha','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('254b7b60-73fa-50fe-9c35-386e41893fa2','200','Zady','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('cba9be3a-763a-5c94-a0ae-4dd083b2ab4f','222','Zady','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('1e8f2e32-b4b0-5479-a0b1-02637dfaa9ef','159','Voloshcha','Numbering era unresolved','provisional');
