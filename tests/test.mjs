@@ -255,10 +255,10 @@ assert(priest1803.timeline.some(e=>e.event_type==='death'&&e.role==='father'&&e.
 console.log('1803–1804 visible births, cross-register life-event identity, priest-linked records and distinct namesakes passed.');
 
 const museumBirthRows=d.records.filter(r=>r.archive_ref==='Voloshcha school museum 2-22');
-assert.equal(museumBirthRows.length,389);
+assert.equal(museumBirthRows.length,414);
 const museumBirthEvents=d.events.filter(e=>museumBirthRows.some(r=>r.id===e.source_record_id));
-assert.equal(museumBirthEvents.filter(e=>e.event_type==='birth').length,389);
-assert.equal(museumBirthEvents.filter(e=>e.event_type==='baptism'&&e.date_normalized===null&&e.date_precision==='unknown').length,384);
+assert.equal(museumBirthEvents.filter(e=>e.event_type==='birth').length,414);
+assert.equal(museumBirthEvents.filter(e=>e.event_type==='baptism'&&e.date_normalized===null&&e.date_precision==='unknown').length,409);
 const onufrii1807=ix.profile('c0879be2-883f-57ce-989d-2652dfebbba9');
 assert(onufrii1807.timeline.some(e=>e.event_type==='birth'&&e.date_normalized==='1807-07-11'));
 assert(onufrii1807.timeline.some(e=>e.event_type==='baptism'&&e.date_normalized===null));
@@ -437,3 +437,14 @@ for(const birth of kobykTwins){
 }
 assert.equal(ix.profile('0099c74a-e177-57ca-8a22-74474b2321c8').latin_name,'Kseniia Halak');
 console.log('Kobyk twins born 21 April 1815 retain distinct life histories, shared parents and explicit mother surname.');
+
+const alexius1816=museumBirthEvents.find(e=>e.event_type==='birth'&&e.date_normalized==='1816-04-04'&&e.house_number_original==='108');
+const alexiusChild=ix.roleRows.get(alexius1816.id).find(o=>o.role==='child');
+const alexiusProfile=ix.profile(alexiusChild.person_id);
+assert(alexiusProfile.timeline.some(e=>e.event_type==='death'&&e.date_normalized==='1817-06-13'));
+assert(alexiusProfile.names.some(n=>n.name.includes('Pinczak vel Hruszczak')));
+const zakhar=ix.profile('4f6d7bd3-4d0d-52d8-8c0d-5eb47de3e439');
+assert(zakhar.timeline.some(e=>e.event_type==='marriage'&&e.date_normalized==='1791-11-13'));
+assert(zakhar.timeline.some(e=>e.event_type==='birth'&&e.date_normalized==='1816-07-25'&&e.role==='father'));
+for(const day of ['1816-01-02','1816-06-10']) assert(museumBirthEvents.some(e=>e.event_type==='birth'&&e.date_normalized===day&&e.locality_normalized==='Mainych'));
+console.log('Explicit surname alternative corroborated across birth/death; 1791 marriage linked to 1816 birth; Mainych locality preserved.');

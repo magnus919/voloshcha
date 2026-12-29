@@ -228,6 +228,8 @@ MUSEUM_URL='https://kamenyar.info/wp-content/uploads/2025/01/2-22-stysneno.pdf'
 MUSEUM_REF='Voloshcha school museum 2-22'
 MUSEUM_TITLE='Liber natorum, Tom II, Voloshcha Greek Catholic parish, 1807–1821'
 MUSEUM_PAGES={
+30:('30','0f7b12782350ee174a89e06c8ee290b8911ddafb3527fc457ca69ce53f06d0f0',13),
+31:('31','404a2aeb14d15c8982eb7dd028c2ef9c67e885ae15d5246b897ab038d322b65d',12),
 27:('27','8485db98a29d81591ff0c09970b07b44776dbc3d9eed1870bc7ba788181be445',12),
 28:('28','91cbdca3af33b6c6c65e7f3523f2c325b1e9a2c869dc72d49acb98d8353a3287',14),
 29:('29','f181b30c327dadac1c34cc6a678a1fbef5f122013ac04490b5e96b4e4452cb08',12),
@@ -283,7 +285,7 @@ def ingest(c,path,img,museum=False):
   for k,eid in events.items():
    d=r[k+'_normalized'] or None;lit=r[k+'_literal'] or None
    # Parish heading, not necessarily exact village; names may say ex Mainicz.
-   c.execute('INSERT OR IGNORE INTO event VALUES(?,?,?,?,?,?,?,?,?,?)',(eid,k,lit,d,precision(d) if d else 'unknown','Gregorian (assumed)' if d else None,r['locality_literal'],('Voloshcha' if r['locality_literal'].startswith('Ex Villa Woloszcza') else 'Voloshcha parish (individual village not established)'),house if not museum or k=='birth' else None,rid))
+   c.execute('INSERT OR IGNORE INTO event VALUES(?,?,?,?,?,?,?,?,?,?)',(eid,k,lit,d,precision(d) if d else 'unknown','Gregorian (assumed)' if d else None,r['locality_literal'],('Mainych' if r['locality_literal']=='de Maynicz (explicit child locality)' else 'Voloshcha' if r['locality_literal'].startswith('Ex Villa Woloszcza') else 'Voloshcha parish (individual village not established)'),house if not museum or k=='birth' else None,rid))
   if img>=4365:
    c.execute("UPDATE event SET locality_normalized=? WHERE source_record_id=?",('Voloshcha parish (individual village not established)',rid))
   for k,val in r.items():
