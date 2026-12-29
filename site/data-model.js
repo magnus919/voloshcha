@@ -13,7 +13,7 @@ export function indexData(data){
  const termMatches=(text,t)=>text.includes(t)||(surnameAliases.has(t)&&text.includes(surnameAliases.get(t)));
  const searchText=new Map(sorted.map(p=>[p.id,normalize([p.id,p.display_name,p.latin_name,...Object.keys(data.redirects||{}).filter(k=>data.redirects[k]===p.id),...p.names.map(n=>n.name)].join(' '))]));
  function aliveIn(p,year){const y=Number(year);if(!Number.isInteger(y)||y<1500||y>1900)return false;
-  const dated=(individualRows.get(p.id)||[]).map(o=>({o,e:events.get(o.event_id)})).filter(({o,e})=>e&&e.date_normalized&&(['child','deceased','groom','bride','godfather','godmother','witness'].includes(o.role)));
+  const dated=(individualRows.get(p.id)||[]).map(o=>({o,e:events.get(o.event_id)})).filter(({o,e})=>e&&e.date_normalized&&(['child','deceased','groom','bride','prospective_groom','prospective_bride','godfather','godmother','witness'].includes(o.role)));
   const years=dated.map(({e})=>Number(e.date_normalized.slice(0,4))).filter(Number.isFinite);
   // A dated observed life event or an interval bracketed by two such events.
   // Never infer an unbounded lifespan from a missing birth or death.
@@ -41,7 +41,7 @@ export function indexData(data){
  const neighborhood=(id,depth=1)=>{id=data.redirects?.[id]||id;if(!people.has(id))return null;let known=new Set([id]),front=[id];const d=Math.max(1,Math.min(Number(depth)||1,3));for(let i=0;i<d;i++){const next=[];for(const r of data.relationships){if(r.status==='rejected')continue;let t=front.includes(r.subject_person_id)?r.object_person_id:front.includes(r.object_person_id)?r.subject_person_id:null;if(t&&!known.has(t)){known.add(t);next.push(t)}}front=next}return {people:[...known].map(x=>people.get(x)),relationships:data.relationships.filter(r=>known.has(r.subject_person_id)&&known.has(r.object_person_id))}};
  // Group presentation only: never collapse UUIDs or assert same-person identity
  // based on a matching name. A single unanchored mention remains independently addressable.
- const anchor=p=>p.status==='reconciled'||(individualRows.get(p.id)||[]).some(o=>['child','deceased','groom','bride'].includes(o.role));
+ const anchor=p=>p.status==='reconciled'||(individualRows.get(p.id)||[]).some(o=>['child','deceased','groom','bride','prospective_groom','prospective_bride'].includes(o.role));
  const groupMatches=matches=>{const parent=new Map(matches.map(p=>[p.id,p.id])),seen=new Map();
   const root=id=>{let r=id;while(parent.get(r)!==r)r=parent.get(r);while(parent.get(id)!==id){const n=parent.get(id);parent.set(id,r);id=n}return r};
   for(const p of matches){for(const n of p.names.filter(n=>['canonical_ukrainian','latin_alias'].includes(n.kind))){if(n.name.trim().split(/\s+/).length<2||n.name.includes('['))continue;const k=normalize(n.name),q=seen.get(k);if(q)parent.set(root(p.id),root(q));else seen.set(k,p.id)}}
