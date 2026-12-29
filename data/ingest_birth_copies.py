@@ -7,6 +7,8 @@ URL='https://archium.tsdial.archives.gov.ua/file-viewer/138212'
 REF='TsDIAL 201/4a/953 — Voloshcha births 1808–1810 parallel register'
 TITLE='Woloszcza Greek Catholic parish parallel birth and baptism register'
 IMAGES={
+4398:('1012490','0f7c361bf3c9a6e38b358c17d91ac494a04a9f146af338eff9fcfa70113eb2a6',13),
+4400:('1012539','44b70d0bd70a36072a2882df85ac9eb23fd3d7f7b90413f7db1d63cd29712125',14),
 4396:('1012564','839e47bfd824df21d0d6c9bc0e63e979bab70a0b258f5627e19ab729fe71b055',13),
 4397:('1012563','a06afe45367bb4695b63a1dfd9611087688829a04c227fa5924e3e5cf767c6fa',12),
 4395:('1012502','a6b983dd4d8e61733e01909d116388e55af83c085a806f35f376f310d1413e4e',14),
@@ -64,9 +66,17 @@ def ingest(c,path,img):
             date=r['baptism_normalized'];p=precision(date)
             assert date>=e[0],('baptism before birth',r)
             prior=c.execute("SELECT date_normalized FROM event WHERE source_record_id=? AND event_type='baptism'",(oid,)).fetchone()
-            assert prior and (prior[0] is None or prior[0]==date)
+            assert prior
+            # A contradictory parallel date is a source observation, not permission to overwrite
+            # the original. Require an explicit discrepancy note and retain both record fields.
+            if prior[0] is not None and prior[0]!=date:
+                assert r['notes'] and 'conflict' in r['notes'].lower(),('Unexplained parallel baptism conflict',r,prior)
+                c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(oid,'baptism_date_parallel_conflict',r['baptism_literal'],date,'uncertain',f'Original baptism date {prior[0]}; parallel register {ref}, Image {img}, {r["row"]}, differs. {url}'))
+                continue
+            original=c.execute("SELECT value_as_written FROM record_field WHERE record_id=? AND field_key='baptism_literal'",(oid,)).fetchone()
+            original_has_date=original and original[0] is not None
             c.execute("UPDATE event SET date_normalized=?,date_original=?,date_precision=?,calendar='Gregorian (assumed)' WHERE source_record_id=? AND event_type='baptism'",(date,r['baptism_literal'],p,oid))
-            c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(oid,'baptism_date_parallel',r['baptism_literal'],date,'clear',f'Date is confirmed by parallel register {ref}, Image {img}, {r["row"]}; museum record also includes baptism date. {url}' if img>=4394 else f'Date is from parallel register {ref}, Image {img}, {r["row"]}; museum record has birth date only. {url}'))
+            c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(oid,'baptism_date_parallel',r['baptism_literal'],date,'clear',f'Date is confirmed by parallel register {ref}, Image {img}, {r["row"]}; museum record also includes baptism date. {url}' if original_has_date else f'Date is from parallel register {ref}, Image {img}, {r["row"]}; museum record lacks an explicit baptism date. {url}'))
     assert c.execute('SELECT count(*) FROM record WHERE page_id=?',(pg,)).fetchone()[0]==expected
     return expected
 if __name__=='__main__':
@@ -75,5 +85,6 @@ if __name__=='__main__':
         for img in sorted(IMAGES):print(img,ingest(c,BASE/'comparisons'/f'tsdial-201-4a-953-births-img{img}.tsv',img))
         c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(uid('page:4376'),uid('source'),'Image 4376',URL+'#file-1012486','b5f91d196d173b224535f6c84bcffcedad03893ccd00bb45cd7b72cde5943680','non_record',0,'Refilmed duplicate of image 4375, same birth rows and facing marriage title; not indexed again.'))
         c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(uid('page:4391'),uid('source:1821-1830'),'Image 4391',URL+'#file-1012442','ed982bd65bdc68b53457ec24de51fb1814070003bebff1a81c05b9559424cf24','non_record',0,'Intentionally refilmed duplicate of final 1820 death page and facing title for 1821–1830 birth copies; no duplicate rows.'))
+        c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(uid('page:4399'),uid('source:1821-1830'),'Image 4399',URL+'#file-1012448','8ab2549e0cb161fdbc43856878a09dacbdb6574b162a7156f5190d1b5dd56e7f','non_record',0,'Refilmed duplicate of image4398 physical pages12–13; no duplicate entries.'))
         assert not c.execute('PRAGMA foreign_key_check').fetchall()
         assert c.execute('PRAGMA integrity_check').fetchone()[0]=='ok'

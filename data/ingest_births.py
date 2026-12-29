@@ -98,7 +98,7 @@ given('Параскевія','Paraskeviia','F','Parascevia','Parasceva','Parasce
 given('Пелагія','Pelahiia','F','Pelagia','Pellagia','Pelahia','Plagia','Pelazia','Palag')
 given('Єва','Yeva','F','Eva','Ewa','Jewka')
 given('Тетяна','Tetiana','F','Thatianna','Tathia','Tatianna','Tatiana')
-given('Ксенія','Kseniia','F','Xenia','Xenka','Xeska','Xiczka')
+given('Ксенія','Kseniia','F','Xenia','Xenka','Xeska','Xiczka','Xiska')
 given('Магдалина','Mahdalyna','F','Magdalena','Magdalenna')
 given('Агнеса','Ahnesa','F','Agnes','Agna','Agniga')
 given('Агафія','Ahafiia','F','Agatha','Agafia','Ahasia','Haska','Ahafia','Ahaphia','Hafia')
@@ -283,6 +283,8 @@ MUSEUM23_URL='https://kamenyar.info/wp-content/uploads/2025/01/2-23-stysneno.pdf
 MUSEUM23_REF='Voloshcha school museum 2-23'
 MUSEUM23_TITLE='Liber natorum, Tom III, Voloshcha Greek Catholic parish, 1821–1834'
 MUSEUM23_PAGES={
+8:('8','1b339efa16465cd28dd1a37d2fd2a2c3a85b88ff00bca642b5d3abdbf33f0d58',12),
+9:('9','e1ae7ff1939a5ae21a1c3f5b06099e27239cd907d11840e6bb1121af807721eb',13),
 6:('6','cf5f0f337ee2293ce3efcc1ead70595a3697279e3e6ad47bead0990369272f5e',13),
 7:('7','2dea00276698d577f90028599b42aca4d05161f46962bef23e4ce76db9a1d529',12),
 5:('5','2c4f1856c7030ecbb1a0cd795a7768460502e0f4e49ac22115e2e98d4d8d6e91',14),
