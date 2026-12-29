@@ -26,6 +26,9 @@ IMAGES={
 MUSEUM_REF='Voloshcha museum 2-19'
 MUSEUM_URL='https://kamenyar.info/wp-content/uploads/2025/01/pdf24_2-19-stysneno.pdf'
 MUSEUM_PAGES={
+ 34:("a901da50c256d5d0ee21b5d23bcf0f647af7e55d44351ae547f4f5c5d08d712a",6),
+ 35:("8378a7741b5fab7a2177c50d0fbc68c19639b4b31b2881935dd8039e8196b822",8),
+ 36:("b6eb0c109f7de97475e8d6f60dcfe4879e732b0f8f6a2e1347f55a9fee66bacf",10),
  31:("6f611d0f4793b848e579040aea81b296290d129a6c288108ee07822dd3af55b8",8),
  32:("0fbb46a23a6467f36c72e00c1275d024d6ce349f376eed2209d8842682cd985c",7),
  33:("8272d7183325774f9a9c333ef1f82047d20fa616cd462379cac12942fd82b05a",7),
@@ -97,12 +100,20 @@ def ingest(c,path,img,museum=False):
    c.execute('UPDATE event SET house_number_original=? WHERE id=?',(r['house'],eid))
    c.execute("UPDATE record_field SET value_as_written=? WHERE record_id=? AND field_key='house'",(r['house'],rid))
    c.execute("DELETE FROM house_number_observation WHERE event_id=? AND number_literal='81'",(eid,))
+  correction_roles=({(30,'right row 2'):('groom','groom_father'),(30,'right row 4'):('bride','bride_father','bride_mother'),(32,'left row 3'):('groom',)}.get((img,r['row']),()) if museum else ())
+  if correction_roles:
+   c.execute('UPDATE record SET exact_transcription=?,notes=?,confidence=? WHERE id=?',(transcript,r['notes'],conf,rid))
+   for k in ('groom','bride'):
+    if k in correction_roles:c.execute("UPDATE record_field SET value_as_written=?,verification=? WHERE record_id=? AND field_key=?",(r[k],'qualified' if '[' in r[k] else 'clear',rid,k))
   original_pids={}
   def add(role,key,raw,age=None,surname=None,notes=None):
    if not raw:return None
    pid=uid(rid+':person:'+key);oid=uid(rid+':observation:'+key)
    c.execute('INSERT OR IGNORE INTO person VALUES(?,?,?,NULL)',(pid,'2026-12-28T00:00:00Z','provisional'))
    c.execute('INSERT OR IGNORE INTO observation VALUES(?,?,?,?,?,?,?,?)',(oid,rid,pid,role,raw,'Latn',age or None,notes))
+   if role in correction_roles:
+    c.execute('UPDATE observation SET name_as_written=? WHERE id=?',(raw,oid))
+    c.execute("UPDATE name_form SET name=? WHERE observation_id=? AND kind='as_written'",(raw,oid))
    actual,existing_role=c.execute('SELECT person_id,role FROM observation WHERE id=?',(oid,)).fetchone()
    assert existing_role==role
    original_pids[actual]=pid
@@ -116,6 +127,8 @@ def ingest(c,path,img,museum=False):
     if given:
      family=surname_guess(surname)
      normalized=tuple(g+(' '+f if f else '') for g,f in zip(given,family or ('','')))
+   if not normalized and role in correction_roles:
+    c.execute("DELETE FROM name_form WHERE observation_id=? AND kind IN ('canonical_ukrainian','latin_alias')",(oid,))
    if normalized:
     for value,script,kind in [(normalized[0],'Cyrl','canonical_ukrainian'),(normalized[1],'Latn','latin_alias')]:
      c.execute('INSERT INTO name_form VALUES(?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET name=excluded.name,notes=excluded.notes',(uid(oid+kind),actual,oid,value,script,'uk',kind,'proposed','Proposed normalization; original marriage phrase retained, surname form does not establish maiden status unless explicitly expressed.'))
