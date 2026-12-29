@@ -255,10 +255,10 @@ assert(priest1803.timeline.some(e=>e.event_type==='death'&&e.role==='father'&&e.
 console.log('1803–1804 visible births, cross-register life-event identity, priest-linked records and distinct namesakes passed.');
 
 const museumBirthRows=d.records.filter(r=>r.archive_ref==='Voloshcha school museum 2-22');
-assert.equal(museumBirthRows.length,167);
+assert.equal(museumBirthRows.length,215);
 const museumBirthEvents=d.events.filter(e=>museumBirthRows.some(r=>r.id===e.source_record_id));
-assert.equal(museumBirthEvents.filter(e=>e.event_type==='birth').length,167);
-assert.equal(museumBirthEvents.filter(e=>e.event_type==='baptism'&&e.date_normalized===null&&e.date_precision==='unknown').length,162);
+assert.equal(museumBirthEvents.filter(e=>e.event_type==='birth').length,215);
+assert.equal(museumBirthEvents.filter(e=>e.event_type==='baptism'&&e.date_normalized===null&&e.date_precision==='unknown').length,210);
 const onufrii1807=ix.profile('c0879be2-883f-57ce-989d-2652dfebbba9');
 assert(onufrii1807.timeline.some(e=>e.event_type==='birth'&&e.date_normalized==='1807-07-11'));
 assert(onufrii1807.timeline.some(e=>e.event_type==='baptism'&&e.date_normalized===null));
@@ -370,3 +370,13 @@ const mykytaFather=ix.profile('8e8b7576-2db6-56ff-a357-39b61bfdf9c5');
 assert(mykytaFather.timeline.some(e=>e.event_type==='birth'&&e.date_normalized==='1808-11-07'&&e.house_number_original==='144'));
 assert(mykytaFather.timeline.some(e=>e.event_type==='marriage'&&e.date_normalized==='1817-11-16'&&e.role==='groom_father'));
 console.log('1818 mothers and 1816 prior spouse are explicit graph roles, 1795 Andrii reconciled across house move and marriage.');
+
+const julianaBirth=museumBirthEvents.find(e=>e.event_type==='birth'&&e.date_normalized==='1811-12-29'&&e.house_number_original==='20');
+assert(julianaBirth);
+const julianaId=ix.roleRows.get(julianaBirth.id).find(o=>o.role==='child').person_id;
+assert(ix.profile(julianaId).timeline.some(e=>e.event_type==='death'&&e.date_normalized==='1812-02-09'));
+assert.equal(ix.roleRows.get(julianaBirth.id).find(o=>o.role==='father').person_id,'3f081ead-7777-5972-9f65-9891e797f9dc');
+const sofia=ix.profile('c2a5033b-fb00-59a2-8871-239a2ebf5821');
+assert(sofia.timeline.some(e=>e.event_type==='birth'&&e.date_normalized==='1811-07-22'));
+assert(sofia.timeline.some(e=>e.event_type==='death'&&e.date_normalized==='1815-06-15'));
+console.log('1811 birth and death pairs, preserved father UUID and explicitly documented alias verified.');
