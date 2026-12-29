@@ -8,6 +8,8 @@ REF='TsDIAL 201/4a/953 — Voloshcha births 1808–1810 parallel register'
 TITLE='Woloszcza Greek Catholic parish parallel birth and baptism register'
 IMAGES={
 4512:("1011729","61ae10202e01db55e44a7cb7d6316d325ac6eb93b8cb142760336b7c78cfcb78",24),
+4521:("1011717","9807ae21b6d3a9a101a89b50eb955564ac20ada7fee3cc8270a8f980ac9aa27e",9),
+4522:("1011765","f29c4446b64f89b56bee8fd2d63b225591038bfad971de9c5dbfd50594116fda",14),
 4513:("1011706","0d12a8bccda615193bd40a084d2203c8999025f4ce72301820e1d594953e87ac",11),
 4511:("1011746","eef8cf196934f26697d266ecb15628e2b0bf04bafe417e02ac52202fd9475918",11),
 4502:('1011650','07f05c1d107d295ccfb0b374ee3552df720c80002728ebb0be0db91fb75f087b',34),
@@ -111,6 +113,10 @@ def ingest(c,path,img):
         source_title='Extractus ex libris metricalibus natorum pro parochia rit. gr. cath. Woloszczensi destinatorum, 1837'
         ref='TsDIAL 201/4a/954 — Voloshcha births 1837 parallel register'
         sid=uid('source:954:1837')
+    if 4521<=img<=4525:
+        source_title='Voloshcha parish parallel birth register, 1838'
+        ref='TsDIAL 201/4a/954 — Voloshcha births 1838 parallel register'
+        sid=uid('source:954:1838')
     if img==4474:pg='4f705037-0382-5993-9dab-49ca53f76a40' # Seeded archival page UUID preserved.
     rs=list(csv.DictReader(path.open(),delimiter='\t'))
     assert len(rs)==expected and len({r['row'] for r in rs})==expected
@@ -218,5 +224,6 @@ if __name__=='__main__':
         c.execute("UPDATE page SET notes=? WHERE id=?",('Left blank; right eleven January 1837 birth rows; collective parish heading Woloszcza, Mainicz and Lady.',uid('page:4511')))
         c.execute("UPDATE source SET edition_kind='certified_copy',rights_note=? WHERE id=?",('Link only; 1837 word-for-word extract certified 15 February 1838 with signature and seal, image4513. Some names/house numbers and dates differ; exact source differences retained.',uid('source:954:1837')))
         c.execute("UPDATE page SET notes=? WHERE id=?",('Ten valid birth rows on left, one on right followed by signed/sealed certification dated15 February 1838. Left physical row4 struck out as duplicate of Feodorus recorded February25; not counted as new birth.',uid('page:4513')))
+        c.execute("UPDATE page SET notes=? WHERE id=?",('Left prior year death certification; right nine first 1838 birth rows. Faded handwriting; comparison to original retains discrepancies.',uid('page:4521')))
         assert not c.execute('PRAGMA foreign_key_check').fetchall()
         assert c.execute('PRAGMA integrity_check').fetchone()[0]=='ok'
