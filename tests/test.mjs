@@ -1089,3 +1089,29 @@ const romanKaspis=ix.profile('96048a5b-1868-57ab-901e-0f840912267c');
 assert(romanKaspis.timeline.some(e=>e.event_type==='death'&&e.date_normalized==='1821-05-05'&&e.role==='spouse'));
 assert(romanKaspis.timeline.some(e=>e.event_type==='death'&&e.date_normalized==='1821-06-15'&&e.role==='father'));
 console.log('Mixed original/comparison death page complete; five infant/adult birth–death reconciliations and same-day maternal death documented.');
+const orig1821to23=d.records.filter(r=>r.archive_ref==='Voloshcha school museum 2-18'&&['PDF page 46','PDF page 47','PDF page 48'].includes(r.page_locator));
+assert.equal(orig1821to23.length,46);
+assert(orig1821to23.every(r=>r.record_type==='death'));
+for(const [id,birth,death] of [
+ ['ee5b8262-1f4e-5bfe-8f6b-cdf939bb5d9c','1821-06-02','1821-07-17'],
+ ['1355c41c-9c4d-5585-9008-e69579338ea5','1822-05-21','1823-01-08'],
+ ['1ecfb8b0-3801-52d4-8f48-be88fa3579bd','1819-12-25','1821-08-15'],
+ ['32ab4111-3b5d-5e67-92dc-f179cb7ed2cb','1821-08-01','1821-09-22'],
+ ['2ec5b081-77e1-578b-8cb5-c468d18f9ef2','1813-11-20','1822-07-16'],
+ ['4c63939c-f856-57f1-8103-f20de0f53c63','1821-07-02','1823-04-05'],
+ ['d55eb447-e99b-5568-8f99-37baf0d134b7','1821-03-18','1823-05-26']
+]){
+ const p=ix.profile(id);
+ assert(p.timeline.some(e=>e.event_type==='birth'&&e.date_normalized===birth));
+ assert(p.timeline.some(e=>e.event_type==='death'&&e.date_normalized===death));
+}
+assert.notEqual(ix.profile('32ab4111-3b5d-5e67-92dc-f179cb7ed2cb').id,ix.profile('f5b57c91-c1e4-5cde-accb-672ee1d8ee25').id);
+assert.notEqual(ix.profile('d55eb447-e99b-5568-8f99-37baf0d134b7').id,ix.profile('1ba6752b-772c-5bf7-b430-7256c410e87c').id);
+const firstWifeLew=ix.profile('ad7744e3-a67e-5334-a8e8-8e1dbe4e4048');
+assert(firstWifeLew.timeline.some(e=>e.event_type==='death'&&e.date_normalized==='1821-11-15'));
+assert.equal(ix.profile('986e8482-5877-56ff-a88f-55bd93702271').id,'c0b4b52e-6120-5d1f-a301-8845ea8266a7');
+assert.equal(ix.profile('9f5d3ed1-2ed0-5461-a1ca-8f4b2954405d').id,'dd550f42-5884-5b19-b898-30edf9fcbde2');
+const tym=ix.profile('e86a5acb-24ce-55ba-95ff-e74c8794e9c4');
+assert(tym.timeline.some(e=>e.event_type==='death'&&e.date_normalized==='1822-10-03'&&e.role==='spouse'));
+assert(tym.timeline.some(e=>e.event_type==='birth'&&e.date_normalized==='1834-11-10'&&e.role==='father'));
+console.log('Complete 1821–1823 original death rows, child identities and twins, two documented first-wife deaths and later families verified.');

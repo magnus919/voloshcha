@@ -1,0 +1,14 @@
+row	date	date_literal	house	name	sex	age	cause	related_role	related_name	cyrillic	latin	related_cyrillic	related_latin	confidence	notes	locality	name_phrase
+left row 1	1822-04-01	die 1 Aprilis	165	Pelagia	F	47	Ordinaria	spouse	Gregorii Pawluch	Пелагія	Pelahiia	Григорій Павлух	Hryhorii Pavlukh	clear			Pelagia uxor Gregorii Pawluch
+left row 2	1822-04-30	die 30 Aprilis	119	Andreas Dudycz	M	62	Ordinaria			Андрій Дудич	Andrii Dudych			clear			Andreas Dudycz
+left row 3	1822-06-27	die 27a Junij	1	Maria Hordniska	F	3	Aquis suffocata	father	Theodori Hordniski	Марія Гординська	Mariia Hordynska	Федір Гординський	Fedir Hordynskyi	qualified	Surname appears Hordniska/Hordniski. Cause drowned.		Maria Hordniska filia Theodori Hordniski
+left row 4	1822-07-16	die 16ta Julij	109	Maria Halak	F	8 1/2	Ordinaria	father	Michaelis Halak	Марія Галак	Mariia Halak	Михайло Галак	Mykhailo Halak	clear	Father explicitly deceased (defuncti).		Maria Halak filia defuncti Michaelis Halak
+left row 5	1822-07-17	die 17a Julij	28	Barbara Mekitiak	F	20	Phthisi laboravit	father	Gregorii Mekitiak	Варвара Микитяк	Varvara Mykytiak	Григорій Микитяк	Hryhorii Mykytiak	clear			Barbara Mekitiak filia Gregorii Mekitiak
+left row 6	1822-08-05	die 5a August	161	Antonius Hruszczak	M	1	Ordinaria	father	Ignatii Hruszczak	Антон Грущак	Anton Hrushchak	Ігнатій Грущак	Ihnatii Hrushchak	clear			Antonius Hruszczak filius Ignatii Hruszczak
+left row 7	1822-08-24	die 24 August	23	Catharina	F	4	Ordinaria	father	Cosmiani Gwozdiak	Катерина	Kateryna	Кузьма Ґвоздяк	Kuzma Gvozdiak	clear			Catharina filia Cosmiani Gwozdiak
+right row 1	1822-09-29	die 29a 7bris	55	Alexius Terlecki	M	82	Ordinaria			Олексій Терлецький	Oleksii Terletskyi			clear			Alexius Terlecki
+right row 2	1822-10-03	die 3tia 8bris	6	Eva Hruszczak	F	47	Phthisi laboravit	spouse	Thymothei Hruszczak	Єва Грущак	Yeva Hrushchak	Тимофій Грущак	Tymofii Hrushchak	clear	Married surname not necessarily birth surname.		Eva Hruszczak uxor Thymothei Hruszczak
+right row 3	1822-11-12	die 12 9bris	29	Stephanus Lew	M	79	Ordinaria			Степан Лев	Stepan Lev			clear			Stephanus Lew
+right row 4	1822-12-19	die 19 Xbris	46	Stephanus Stebelski	M	87	Ordinaria			Степан Стебельський	Stepan Stebelskyi			clear			Stephanus Stebelski
+right row 5	1823-01-05	die 5a Januaris 823	153	Eva	F	57	Ordinaria	spouse	Joannis Fedeka	Єва	Yeva	Іван Федько	Ivan Fedko	clear			Eva uxor Joannis Fedeka
+right row 6	1823-01-08	die 8a Januaris 823	154	Regina	F	1/2	Ordinaria	father	Herasimi Gwozdiak	Регіна	Rehina	Герасим Ґвоздяк	Herasym Gvozdiak	qualified	Father added beneath name, certification overlaps.		Regina Herasimi Gwozdiak filia
