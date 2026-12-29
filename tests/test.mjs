@@ -1439,3 +1439,29 @@ assert(ix.profile(role96(widow99,'bride').person_id).timeline.some(e=>e.event_ty
 assert(role96(w99('PDF page 28','left row 3'),'groom').person_id.startsWith('bffebf98'));
 assert(role96(w99('PDF page 29','right row 1'),'bride').person_id.startsWith('41bd9279'));
 console.log('1849–1850 marriage coverage, Czayka maternal ancestry, distinct Necypor spouses and widow/remarriage continuity verified.');
+const w51to53=d.records.filter(r=>r.archive_ref==='Voloshcha museum 2-19'&&['PDF page 31','PDF page 32','PDF page 33'].includes(r.page_locator));
+assert.equal(w51to53.length,22);
+const w100Events=d.events.filter(e=>e.event_type==='marriage'&&w51to53.some(r=>r.id===e.source_record_id));
+assert.equal(w100Events.length,22);
+const w100=(page,row)=>w100Events.find(e=>w51to53.some(r=>r.id===e.source_record_id&&r.row_locator===row&&r.page_locator===page));
+for(const event of w100Events){
+ const r=ix.records.get(event.source_record_id),off=role96(event,'marriage_officiant_reference');
+ assert(off.person_id.startsWith(r.page_locator==='PDF page 33'?'b8eccfae':'e431bf98'));
+}
+const doubleMarriage100=w100('PDF page 31','right row 1');
+assert(role96(doubleMarriage100,'groom').person_id.startsWith('0bca1ea8'));
+assert(role96(doubleMarriage100,'bride').person_id.startsWith('752680b9'));
+assert(role96(doubleMarriage100,'groom_father').person_id.startsWith('e1a5471d'));
+assert(role96(doubleMarriage100,'groom_mother').person_id.startsWith('0110b153'));
+assert(role96(doubleMarriage100,'bride_mother').person_id.startsWith('6d197576'));
+assert(role96(doubleMarriage100,'bride_maternal_grandfather_reference').person_id.startsWith('d95a4742'));
+assert(ix.roleRows.get(doubleMarriage100.id).some(o=>o.role==='witness'&&o.person_id.startsWith('83b197cb')));
+const mariaCzajka100=w100('PDF page 31','left row 1');
+assert(role96(mariaCzajka100,'bride').person_id.startsWith('cd6e49bb'));
+assert(role96(mariaCzajka100,'bride_father').person_id.startsWith('ed9d8445'));
+assert(role96(mariaCzajka100,'bride_mother').person_id.startsWith('08353ef8'));
+assert(role96(w100('PDF page 31','left row 2'),'bride').person_id.startsWith('9ccea240'));
+assert(role96(w100('PDF page 31','left row 3'),'bride').person_id.startsWith('f374fb53'));
+assert(role96(w100('PDF page 32','left row 1'),'groom').person_id.startsWith('25eb8f0d'));
+assert(role96(w100('PDF page 33','left row 2'),'groom').person_id.startsWith('0edd0604'));
+console.log('1851–1853 weddings, double family connection with named witness, merged Czayka household and distinct named priests verified.');
