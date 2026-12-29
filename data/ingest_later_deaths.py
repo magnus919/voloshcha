@@ -1,7 +1,7 @@
 """Ingest the 1811–1820 archival *copy* as primary surviving evidence.
 A later matching original must be reconciled as a parallel source, not a new event.
 """
-import csv, sqlite3, uuid
+import csv, sqlite3, uuid, re
 from pathlib import Path
 from ingest_births import person_name, surname_token, precision
 BASE=Path(__file__).parent
@@ -10,7 +10,7 @@ TITLE='Copia libri metrices mortuorum, Woloszcza Greek Catholic parish, 1811–1
 URL='https://archium.tsdial.archives.gov.ua/file-viewer/138212'
 def uid(key):return str(uuid.uuid5(uuid.NAMESPACE_URL,'voloshcha-tsdial-201-4a-953-deaths-1811-1820:'+key))
 SOURCE=uid('source')
-IMAGES={4386:('1012507','28cd637a1fcf63ae9691417044e895a5a1176a1c8ae0ebe74972edb47a555c32',50),4385:('1012440','b3ceabf5c568ee8931600d2643ec6e884f686b58505445843c23793c62aff05d',25)}
+IMAGES={4387:('1012500','41fe22e238d43b94d3496e0c807f57d45c14fdf7760acb1866150ca1ea541ef8',49),4386:('1012507','28cd637a1fcf63ae9691417044e895a5a1176a1c8ae0ebe74972edb47a555c32',50),4385:('1012440','b3ceabf5c568ee8931600d2643ec6e884f686b58505445843c23793c62aff05d',25)}
 def ingest(c,path,img):
  fid,sha,expected=IMAGES[img];pg=uid(f'page:{img}');url=URL+'#file-'+fid
  rows=list(csv.DictReader(path.open(),delimiter='\t'))
@@ -38,6 +38,15 @@ def ingest(c,path,img):
    if n:
     for val,script,kind in [(n[0],'Cyrl','canonical_ukrainian'),(n[1],'Latn','latin_alias')]:
      c.execute('INSERT INTO name_form VALUES(?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET name=excluded.name,notes=excluded.notes',(uid(oid+kind),actual,oid,val,script,'uk',kind,'proposed','Proposed normalization; exact register wording retained.'))
+   # Explicit "vel" is a documented surname alternative, not a second person.
+   alt=re.fullmatch(r"([A-Za-zÀ-ž]+) ([A-Za-zÀ-ž]+) vel ([A-Za-zÀ-ž]+)",name)
+   if alt:
+    given,base,alternative=alt.groups()
+    aliases=[(given+' '+alternative,'Latn',None)]
+    normalized=person_name(given,alternative)
+    if normalized:aliases.extend([(normalized[0],'Cyrl','uk'),(normalized[1],'Latn','uk')])
+    for val,script,language in set(aliases):
+     c.execute('INSERT OR IGNORE INTO name_form VALUES(?,?,?,?,?,?,?,?,?)',(uid(oid+'vel:'+script+':'+val),actual,oid,val,script,language,'other_alias','proposed','Explicit alternate surname after vel; full literal wording preserved.'))
    return actual
   role=r['related_role'];related=r['related_name']
   surname=r['deceased_surname'] or surname_token(r['deceased'])
