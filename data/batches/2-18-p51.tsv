@@ -1,0 +1,18 @@
+row	date	date_literal	house	name	sex	age	cause	related_role	related_name	cyrillic	latin	related_cyrillic	related_latin	confidence	notes	locality	name_phrase
+left row 1	1825-01-04	die 4ta Januaris	11	Joannes Hruszczak	M	60	Ordinaria			Іван Грущак	Ivan Hrushchak			clear			Joannes Hruszczak
+left row 2	1825-01-25	die 25 Januaris	147	Martha	F	44	Ordinaria	spouse	Joannis Necypor	Марфа	Marfa	Іван Нечипор	Ivan Nechypor	clear			Martha uxor Joannis Necypor
+left row 3	1825-02-15	die 15a Februaris	22	Catherina Zetyk	F	12	Ordinaria	father	Theodori Zetyk	Катерина Зетик	Kateryna Zetyk	Федір Зетик	Fedir Zetyk	clear			Catherina Zetyk filia Theodori Zetyk
+left row 4	1825-03-02	die 2da Martij	9	Martha	F	49	Ordinaria	spouse	Leontij Kalamon	Марфа	Marfa	Леонтій Каламон	Leontii Kalamon	clear			Martha uxor Leontij Kalamon
+left row 5	1825-03-10	die 10a Martij	102	Stephanus Fedeko	M	75	Ordinaria			Степан Федько	Stepan Fedko			clear			Stephanus Fedeko
+left row 6	1825-03-10	die 10a Martij	118	Jacobus Steciuk	M	85	Ordinaria			Яків Стецюк	Yakiv Stetsiuk			clear			Jacobus Steciuk
+left row 7	1825-03-14	die 14 Martij	152	Helena	F	4	Ordinaria	father	Gregorii Bilinski	Олена	Olena	Григорій Білінський	Hryhorii Bilinskyi	clear			Helena filia Gregorii Bilinski
+left row 8	1825-03-15	die 15 Martij	154	Maria Gwozdiak	F	4 menses	Ordinaria	father	Joannis Gwozdiak	Марія Ґвоздяк	Mariia Gvozdiak	Іван Ґвоздяк	Ivan Gvozdiak	qualified	Female column number resembles 4 rather than usual 1; filia.		Maria Gwozdiak filia Joannis Gwozdiak
+right row 1	1825-03-30	die 30 Martij	22	Maria	F	49	Epidemia	spouse	Theodori Zetyk	Марія	Mariia	Федір Зетик	Fedir Zetyk	clear			Maria uxor Theodori Zetyk
+right row 2	1825-05-05	die 5ta May	163	Barbara Kaspis	F	2	Ordinaria	father	Theodori Kaspis	Варвара Каспіс	Varvara Kaspis	Федір Каспіс	Fedir Kaspis	clear			Barbara Kaspis filia Theodori Kaspis
+right row 3	1825-05-08	die 8a May	69	Procopius Necypor	M	15	Ordinaria	father	Joannis Necypor	Прокіп Нечипор	Prokip Nechypor	Іван Нечипор	Ivan Nechypor	clear			Procopius Necypor filius Joannis Necypor
+right row 4	1825-07-13	die 13 Julij	89	Joannes Hanka	M	30	Suffocatus in aqua fluvio Stryi casualiter	father	Stephani Hanka	Іван Ганка	Ivan Hanka	Степан Ганка	Stepan Hanka	qualified	River looks Stryi; accidental drowning. Surname Hanka.		Joannes Hanka filius Stephani Hanka
+right row 5	1825-07-27	die 27 Julij	70	Maria Necypor	F	32	Phthisi laboravit	spouse	Joachimi Necypor	Марія Нечипор	Mariia Nechypor	Яким Нечипор	Yakym Nechypor	clear	Married surname not necessarily birth surname.		Maria Necypor uxor Joachimi Necypor
+right row 6	1825-08-06	die 6ta Aug	117	Joannes Necypor	M	80	Ordinaria			Іван Нечипор	Ivan Nechypor			clear			Joannes Necypor
+right row 7	1825-08-27	die 27 August	33	Elias Kostyrko	M	5 menses	Suffocatum	father	Petri Kostyrka	Ілля Костирко	Illia Kostyrko	Петро Костирка	Petro Kostyrka	clear			Elias Kostyrko filius Petri Kostyrka
+right row 8	1825-12-21	die 21 Xbris	8	Helena Rizel	F	70	Ordinaria	spouse	Jacobi Rizel	Олена Різель	Olena Rizel	Яків Різель	Yakiv Rizel	qualified	Surname qualified. Married surname not necessarily birth surname.		Helena Rizel uxor Jacobi Rizel
+right row 9	1825-12-25	die 25ta Xbris	23	Laurentius Lew ex Bobr [?]	M	53	Ordinaria			Лаврентій Лев	Lavrentii Lev			qualified	Origin phrase ex Bobr [?] is partly obscured.	ex Bobr [?]	Laurentius Lew ex Bobr [?]

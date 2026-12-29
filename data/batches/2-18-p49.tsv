@@ -1,0 +1,17 @@
+row	date	date_literal	house	name	sex	age	cause	related_role	related_name	cyrillic	latin	related_cyrillic	related_latin	confidence	notes	locality	name_phrase
+left row 1	1823-12-24	die 24ta Xbris	111	Stephanus Halak	M	28	Ordinaria	father	Petri Halak	Степан Галак	Stepan Halak	Петро Галак	Petro Halak	clear			Stephanus Halak filius Petri Halak
+left row 2	1823-12-25	die 25ta Xbris	100	Gregorius Iwachow	M	78	Ordinaria			Григорій Івахів	Hryhorii Ivakhiv			clear			Gregorius Iwachow
+left row 3	1823-12-27	die 27 Xbris	112	Joannes	M	1 mense	Ordinaria	father	Petri Terlecki	Іван	Ivan	Петро Терлецький	Petro Terletskyi	clear			Joannes filius Petri Terlecki
+left row 4	1823-12-27	die 27 Xbris	17	Alexius Hruszczak	M	66	Ordinaria			Олексій Грущак	Oleksii Hrushchak			clear			Alexius Hruszczak
+left row 5	1824-01-12	die 12 Januaris 824	21	Maria Krupaczowa	F	59	Ordinaria			Марія Крупачова	Mariia Krupachova			clear			Maria Krupaczowa
+left row 6	1824-01-23	die 23 Januaris	62	Joannes Fedeka	M	2	Tussis	father	Basilij Fedeka	Іван Федько	Ivan Fedko	Василь Федько	Vasyl Fedko	clear			Joannes Fedeka filius Basilij Fedeka
+left row 7	1824-02-06	die 6ta Februar	83	Anna Lanowa	F	36	Ordinaria	spouse	Basilij Lanowy	Анна Ланова	Anna Lanova	Василь Лановий	Vasyl Lanovyi	clear	Married surname not necessarily birth surname.		Anna Lanowa uxor Basilij Lanowy
+right row 1	1824-02-08	die 8 Februar	83	Maximilianus Lanowy	M	2 1/2	Ordinaria	father	Basilij Lanowy	Максиміліан Лановий	Maksymilian Lanovyi	Василь Лановий	Vasyl Lanovyi	clear			Maximilianus Lanowy filius Basilij Lanowy
+right row 2	1824-02-18	die 18 Februaris	23	Maria Gwozdiak	F	3/4	Ordinaria	father	Cosmiani Gwozdiak	Марія Ґвоздяк	Mariia Gvozdiak	Кузьма Ґвоздяк	Kuzma Gvozdiak	clear			Maria Gwozdiak filia Cosmiani Gwozdiak
+right row 3	1824-02-21	die 21 Februaris	5	Elias Stebelski	M	1/2	Ordinaria	father	Andreij Stebelski	Ілля Стебельський	Illia Stebelskyi	Андрій Стебельський	Andrii Stebelskyi	clear			Elias Stebelski filius Andreij Stebelski
+right row 4	1824-02-22	die 22 Februaris	87	Maria Necypor	F	29	Ordinaria	spouse	Pauli Necypor	Марія Нечипор	Mariia Nechypor	Павло Нечипор	Pavlo Nechypor	clear	Married surname not necessarily birth surname.		Maria Necypor uxor Pauli Necypor
+right row 5	1824-03-03	die 3 Martij	26	Theodorus Czayka	M	61	Ordinaria			Федір Чайка	Fedir Chaika			clear			Theodorus Czayka
+right row 6	1824-03-08	die 8a Martij	161	Helena Hruszczakowa	F	1	Ordinaria	father	Ignatij Hruszczak	Олена Грущак	Olena Hrushchak	Ігнатій Грущак	Ihnatii Hrushchak	clear			Helena Hruszczakowa filia Ignatij Hruszczak
+right row 7	1824-03-09	die 9a Martij		Theodorus Koszubaylo	M	57	Ordinaria			Федір Кошубайло	Fedir Koshubailo			qualified	House mark not a clear number. Surname qualified.		Theodorus Koszubaylo
+right row 8	1824-03-13	die 13 Martij	83	Theodorus Lanowy	M	79	Ordinaria			Федір Лановий	Fedir Lanovyi			clear			Theodorus Lanowy
+right row 9	1824-03-14	die 14ta Martij	171	Elias Sakalec	M	1/2	Ordinaria	father	Nicolaj Sakalec	Ілля Сакалець	Illia Sakalets	Микола Сакалець	Mykola Sakalets	clear			Elias Sakalec filius Nicolaj Sakalec

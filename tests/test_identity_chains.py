@@ -113,4 +113,29 @@ class Chains(unittest.TestCase):
             self.assertEqual(c.execute("select count(*) from record r join page p on p.id=r.page_id join source s on s.id=p.source_id where s.archive_ref='Voloshcha school museum 2-22'").fetchone()[0],659)
             self.assertEqual(c.execute("select count(*) from record r join page p on p.id=r.page_id join source s on s.id=p.source_id where s.archive_ref='TsDIAL 201/4a/953 — Voloshcha births 1821–1830 parallel register'").fetchone()[0],489)
             self.assertEqual(c.execute("select count(*) from record r join page p on p.id=r.page_id join source s on s.id=p.source_id where s.archive_ref='TsDIAL 201/4a/954 — Voloshcha births 1831–1835 parallel register'").fetchone()[0],236)
+    def test_no_postmortem_life_events(self):
+        # Births shortly after a father's death can be legitimate. Active
+        # participation after death cannot; unknown/partial dates stay unjudged.
+        from datetime import date
+        with sqlite3.connect(ROOT/'data/voloshcha.sqlite') as c:
+            known_deaths={pid:d for pid,d in c.execute("SELECT o.person_id,e.date_normalized FROM event e JOIN event_participation ep ON ep.event_id=e.id JOIN observation o ON o.id=ep.observation_id WHERE e.event_type='death' AND o.role='deceased'") if d and len(d)==10}
+            conflicts=[]
+            for pid,d,kind,role in c.execute("SELECT o.person_id,e.date_normalized,e.event_type,o.role FROM event e JOIN event_participation ep ON ep.event_id=e.id JOIN observation o ON o.id=ep.observation_id WHERE e.event_type IN ('birth','baptism','marriage')"):
+                death=known_deaths.get(pid)
+                if not death or not d or len(d)!=10 or d<=death:
+                    continue
+                try:
+                    days=(date.fromisoformat(d)-date.fromisoformat(death)).days
+                except ValueError:
+                    continue
+                if role in ('mother','child','groom','bride','godfather','godmother','witness','midwife') or (role=='father' and kind=='birth' and days>280):
+                    conflicts.append((pid,death,d,kind,role))
+            self.assertFalse(conflicts,conflicts)
+            first='eb449ae1-c9dd-51e4-9be2-d4b47af32934'
+            second='5dcf8f63-9675-5fe6-aa83-fd3d27b6a1eb'
+            self.assertEqual(c.execute("SELECT count(*) FROM identity_decision WHERE candidate_person_id=? AND disposition='superseded'",(first,)).fetchone()[0],4)
+            self.assertEqual(c.execute("SELECT count(*) FROM identity_decision WHERE candidate_person_id=? AND disposition='rejected' AND supersedes_id IS NOT NULL",(first,)).fetchone()[0],4)
+            self.assertEqual(known_deaths[first],'1808-04-15')
+            self.assertEqual(known_deaths[second],'1825-07-27')
+
 if __name__=='__main__':unittest.main()
