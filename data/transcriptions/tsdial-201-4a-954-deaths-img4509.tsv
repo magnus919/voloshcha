@@ -1,0 +1,6 @@
+image	row	date_literal	date_normalized	house	name_phrase	deceased	deceased_surname	related_role	related_name	religion	sex	age	cause	locality_literal	notes	burial_literal	burial_normalized	mother_explicit	maternal_grandfather	maternal_grandmother
+4509	left row 1	17ma Decembris	1836-12-17	14	Marianna Wozniak vidua	Marianna	Wozniak			Catholica	F	80 annorum	Ordinario		Widow, spouse not named.					
+4509	left row 2	19na Decembris	1836-12-19	33	Elias Matyk filius Cosmani Matyk	Elias	Matyk	father	Cosmani Matyk	Catholica	M	10 mensis	Ob thussim [?]		Likely cough (tussim); uncertain source spelling.					
+4509	left row 3	24ta Decembris	1836-12-24	20	Matthias Kobyk rusticus existens [?]	Matthias	Kobyk			Catholica	M	60 annorum	Ordinario		Descriptive phrase uncertain.					
+4509	left row 4	26ta Decembris	1836-12-26	165	Maria filia Athanasii Pawluch rustici Woloszensis	Maria	Pawluch	father	Athanasii Pawluch	Catholica	F	13 annorum	dto. Ordinario		Cause ditto refers to Ordinario. 					
+4509	left row 5	26ta Decembris	1836-12-26	72	Feuronia filia Isidori Udiak	Feuronia	Udiak	father	Isidori Udiak	Catholica	F	2 annorum	Ob scarlatina		Explicit scarlet fever. Certification follows; signed June 1837.					

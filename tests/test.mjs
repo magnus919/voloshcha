@@ -3064,3 +3064,12 @@ assert.equal(role145(d1834(4497,'right row 7'),'deceased'),role145(birthAtlas('T
 assert.equal(role145(d1834(4499,'right row 1'),'deceased'),role145(birthAtlas('TsDIAL 201/4a/954 — Voloshcha births 1831–1835 parallel register','Image 4472','right row 5'),'child'));
 assert.equal(cause1831(d1834(4499,'left row 1')),'in aqua suffocatum');
 console.log('Complete 1834–35 death series: explicit mother-only identity, father and child deaths nine days apart, widow remarriage and distinct namesakes.');
+const d1836s=deaths954.filter(e=>e.date_normalized?.startsWith('1836')),d1837s=deaths954.filter(e=>e.date_normalized?.startsWith('1837'));assert.equal(d1836s.length,21);assert.equal(d1837s.length,21);
+for(const [page,n] of [[4508,16],[4509,5],[4519,12],[4520,9]])assert.equal(deaths954.filter(e=>d.records.find(r=>r.id===e.source_record_id).page_locator==='Image '+page).length,n);
+const d1836=(img,row)=>deaths954.find(e=>e.row_locator===row&&d.records.find(r=>r.id===e.source_record_id).page_locator==='Image '+img);
+const helena1837=d1836(4520,'left row 9'),pantelemon1813Helena=birthAtlas('Voloshcha school museum 2-22','PDF page 23','left row 3');assert.equal(role145(helena1837,'deceased'),role145(pantelemon1813Helena,'mother'));assert.equal(role145(helena1837,'spouse'),role145(pantelemon1813Helena,'father'));assert.equal(helena1837.date_normalized,'1837-12-02');assert.equal(helena1837.house_number_original,'57');assert.equal(role145(birthAtlas('Voloshcha school museum 2-24','PDF page 26','left row 3'),'paternal_grandmother_reference'),role145(helena1837,'deceased'));
+assert.equal(d1836(4519,'right row 9').date_normalized,'1837');assert.equal(d1836(4519,'right row 9').date_precision,'year');
+const dominica1836=d1836(4508,'right row 3');assert.equal(role145(dominica1836,'deceased'),role145(birthAtlas('Voloshcha school museum 2-24','PDF page 10','left row 6'),'child'));assert(!role145(dominica1836,'father'));
+assert.equal(role145(d1836(4519,'right row 11'),'mother')!==undefined,true);
+assert.equal(d1836(4520,'left row 2').locality_normalized,'Zady');assert.equal(d1836(4520,'left row 1').locality_normalized,'Mainych');
+console.log('Complete 1836–37 death registers: Helena Sarachmanowa ancestry, mother-only infant, precise localities and impossible February date preserved at year precision.');
