@@ -3322,3 +3322,11 @@ assert.equal(role145(b1899(26),'mother'),role145(b1891(59),'mother'));
 assert.notEqual(role145(b1899(26),'mother'),role145(b1889(1),'mother'));
 assert.equal(b1899(46).house_number_original,'343');
 console.log('Complete 1899 birth register, mother-only and unnamed stillborn, exact wedding crosslinks, competing maternal pedigrees, and Baran house evidence.');
+const deaths1899=d.events.filter(e=>e.event_type==='death'&&e.archive_ref==='TsDIAL 201/4a/956 — Voloshcha deaths 1888–1899'&&e.date_normalized.startsWith('1899-'));
+assert.equal(deaths1899.length,35);
+const d1899=n=>deaths1899.find(e=>serial956ByRecord.get(e.source_record_id)===n);
+assert.deepEqual(deaths1899.map(e=>serial956ByRecord.get(e.source_record_id)).sort((a,b)=>a-b),Array.from({length:35},(_,i)=>i+1));
+for(const [dn,bn,role] of [[11,5,'father'],[16,10,'father'],[23,18,'mother'],[24,22,'father'],[25,24,'father'],[27,15,'father'],[28,40,'father']]){assert.equal(role145(d1899(dn),'deceased'),role145(b1899(bn),'child'));assert.equal(role145(d1899(dn),role),role145(b1899(bn),role));}
+assert.equal(role145(d1899(19),'deceased'),role145(b1899(4),'father'));
+assert(!role145(d1899(23),'father'));
+console.log('Complete 1899 deaths, nine linked infant lives and Michael Pinczak death corroborated.');
