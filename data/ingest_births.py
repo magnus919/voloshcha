@@ -2,6 +2,10 @@
 Names and relationships are explicitly sourced; no name-based identity merges.
 """
 import csv,re,sqlite3,uuid
+try:
+    from . import original_birth_comparisons
+except ImportError:
+    import original_birth_comparisons
 from pathlib import Path
 from datetime import date
 BASE=Path(__file__).parent
@@ -383,6 +387,7 @@ ORIGINAL7709_IMAGES={3: ('1796140', '5c3086223d522ba75f0eb8fef8f93d948ef65dc3037
 ORIGINAL7709_IMAGES.update({8: ('1796114', '315c8f7a2bfc240272cb9112ca3dd30eccdd757e286330c8f2dee9e780133d8c', 10, 10), 9: ('1796028', '99a1dfaac3399d1dfd909aec6d37632d9f042f76a00f7b589bd9b8e523d619a3', 10, 10), 10: ('1796190', 'e9aaa7552e3353af83a3b77e7fe51f980d97bb980c73bb658af64430ea1fe4d7', 10, 10), 11: ('1796038', '7018047d912ae8267c06701d9a2e7947312098c4add2bf3300b9ec8f830dd1d9', 10, 10), 12: ('1796126', '16d205bb836b5230d3f71a16535b96c18370e0ad23e868b5b4d866ec7f2010dc', 10, 10), 13: ('1796151', '3a0f8262f00f71ae4ded393b230d818963149a23571e9a09f89d5f7f3799ff4e', 10, 10)})
 ORIGINAL7709_IMAGES.update({14: ('1796091', '60749dbac24a1244a3fbe8f8af1a1f18d6b025b8959f3b225e4f27962c898c30', 10, 10), 15: ('1796213', 'f83bdea316b6ddd0b6b353b06274a67bcb457cea8ea28283401844f1fa0d2bba', 10, 10), 16: ('1796102', '74f1ae7d144a10ed8660ef8cdcffe0be818a49106c451c4729d66ded2eec0074', 10, 10), 17: ('1796119', '0710bfb6530b7be264d024d0430e5256568580889e4bc93cf297a5d0e433a29f', 10, 10), 18: ('1796188', 'd75f4355d18fef991b0e15adbee78f46e094387fbbd150e2c6d1ba8aba2f388a', 10, 10)})
 ORIGINAL7709_IMAGES.update({19: ('1796206', '5332e8fb6b07822252a7b9c240db974d55849d45347788bf21fdc17726e29604', 11, 11), 20: ('1796204', '9507a858a58460b63623dd3878b0ec83d2eb76b9457e51a6b37f8aca263b9f9d', 10, 10), 21: ('1796189', '03f8cb28407f0b5a3f20584f0b3b02649e6c8fe1a6480555a4318e01244a6889', 10, 10), 22: ('1796111', '78a56f44d684f9df24676f1450e4defb72fc104bef885f1217f3097df0c05052', 10, 10)})
+ORIGINAL7709_IMAGES.update({23: ('1796054', 'f940750b8867f5cf84aeeb08ae08fd6a43e9d5da8c66a7cbc0c1d22f8de5524f', 10, 10), 24: ('1796153', '0113d49b9c7d661a8723a868c786c94dd523ec12f9abdc433836d1f6e6195aca', 11, 11), 25: ('1796109', 'f269426055ded6ffaf61ac315982e845bef45ebe1a28ff4eb4a7798813699f85', 10, 10), 26: ('1796105', '6786b0b35b82106d045dd9f9d4062e17b51b2dc72a83d878b4c8c12d9600215c', 10, 10), 27: ('1796056', '62d21a8d43613249a12183b4e22d48fc9ebdce4d97fa25574933729a8689447b', 10, 10), 28: ('1796209', 'f3e5d4b66569e8301304b178184f8f148997246b9fea13a96e4c17bde4ab01a6', 11, 11), 29: ('1796128', '539a63e8d4b309fece7245a888bf099accd0ae9b9ede3fd6f2463eb1119c2a04', 10, 10), 30: ('1796142', '035f5ee858f02bfdfc8f8252401a295583d380aab4efb7549b363d9b968531e1', 10, 10)})
 ORIGINAL7709_URL='https://archium.tsdial.archives.gov.ua/file-viewer/144982'
 def ingest(c,path,img,museum=False,gap954=False,gap955=False,gap956=False,original7709=False):
  volume3=museum=='2-23'
@@ -447,6 +452,9 @@ def ingest(c,path,img,museum=False,gap954=False,gap955=False,gap956=False,origin
  if volume4 and img==16:c.execute('UPDATE page SET notes=? WHERE id=?',('Explicit multi-generation parentage; left physical row5 is struck out as duplicate of Feodorus h46 February25, no extra birth. Right first row amended date/house; original literal and comparison retained.',pg))
  for r in rows:
   rid=museum_birth_record_id('2-24' if volume4 else '2-23' if volume3 else '2-22',img,r['row']) if museum else parallel_uid(f'{img}:{r["row"]}') if gap954 else uid(f'955:{img}:{r["row"]}') if gap955 else uid(f'956:{img}:{r["row"]}') if gap956 else uid(f'7709:{img}:{r["row"]}') if original7709 else uid(f'{img}:{r["row"]}')
+  if original7709 and r['birth_normalized'][:4] in ('1896','1899'):
+   original_birth_comparisons.compare(c,r,img,pg,rid,link,uid,person_name,original_birth_comparisons.load_mapping())
+   continue
   fedor=rid==FEDOR_RECORD; maria=rid==MARIA_RECORD
   events=FEDOR_EVENTS if fedor else {'birth':MARIA_BIRTH,'baptism':uid(rid+':baptism')} if maria else {k:uid(rid+':'+k) for k in ('birth','baptism')}
   stillborn=r.get('birth_outcome')=='stillborn'
@@ -667,7 +675,9 @@ def ingest(c,path,img,museum=False,gap954=False,gap955=False,gap956=False,origin
    officer=add('supplemental_ceremony_officiant','supplemental-ceremony-officiant','Josephus Podluski Parochus r.g.c. in Popiele',['supplemental_baptism_confirmation'],'Podluski','Explicit signed supplemental ceremonies 18 June, not the initial March baptism.')
    rel(officer,'officiated_supplemental_ceremony',child,'supplemental_baptism_confirmation','Signed note records supplemental ceremonies of baptism and confirmation in presence of the named sponsors.')
    c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(rid,'supplemental_ceremony_date','18 Junii 850','1850-06-18','clear','Signed note; separate from recorded 11 March baptism.'))
- if original7709 or gap956 or gap955 or gap954 or (img==4454 and not museum):
+ if original7709:
+  assert c.execute("SELECT count(*) FROM record WHERE page_id=? AND record_type IN ('birth_and_baptism','stillbirth','birth_parallel')",(pg,)).fetchone()[0]==expected
+ elif gap956 or gap955 or gap954 or (img==4454 and not museum):
   assert c.execute("SELECT count(*) FROM record WHERE page_id=? AND record_type IN ('birth_and_baptism','stillbirth')",(pg,)).fetchone()[0]==expected
  else:assert c.execute('SELECT count(*) FROM record WHERE page_id=?',(pg,)).fetchone()[0]==expected
  return expected
@@ -679,8 +689,8 @@ if __name__=='__main__':
   for page in sorted(MUSEUM23_PAGES):print('museum-2-23',page,ingest(c,BASE/'transcriptions'/f'museum-2-23-births-p{page:02}.tsv',page,'2-23'))
   for page in sorted(MUSEUM24_PAGES):print('museum-2-24',page,ingest(c,BASE/'transcriptions'/f'museum-2-24-births-p{page:02}.tsv',page,'2-24'))
   for img in sorted(GAP954_IMAGES):print('gap954',img,ingest(c,BASE/'transcriptions'/f'tsdial-201-4a-954-births-gap-img{img}.tsv',img,gap954=True))
-  for img in sorted(ORIGINAL7709_IMAGES):print('original7709',img,ingest(c,BASE/'transcriptions'/f'tsdial-201-4a-7709-births-img{img:04}.tsv',img,original7709=True))
   for img in sorted(GAP956_IMAGES):print('gap956',img,ingest(c,BASE/'transcriptions'/f'tsdial-201-4a-956-births-img{img}.tsv',img,gap956=True))
+  for img in sorted(ORIGINAL7709_IMAGES):print('original7709',img,ingest(c,BASE/'transcriptions'/f'tsdial-201-4a-7709-births-img{img:04}.tsv',img,original7709=True))
   for img in sorted(GAP955_IMAGES):print('gap955',img,ingest(c,BASE/'transcriptions'/f'tsdial-201-4a-955-births-img{img}.tsv',img,gap955=True))
   for img,anchor,sha,note in [(4626,'1007285','27c747f11e0607b9aab98a52c75aab775ab176eafc23c7e993b3a0ff9ffed96e','Blank death table and 1846 birth title page; no birth entries.'),(4617,'1007291','6f845e15041eaa171f8d27f0535b00cc1c172b5206d0638358e0a29ac56b29d7','Intentionally refilmed duplicate of image 4616; all six rows identical, no additional births.'),(4603,'1007331','d77fe13eb15032c86b1c5181976bafaab83bc61216f671727296fe5f5e23ad55','Intentionally refilmed duplicate of image 4602; no additional births.'),(4585,'1007281','f2adfd13372abe5e162d86cd6b374f2f3118dcff05bcccd2a039a155636232b4','Archive label: metric book, Voloshcha, 1843–1851, 98 folios.'),(4586,'1007273','02000ef3dee926d96cee2da2f95fb4a83b3f5113b9b140acb86a6a5347ef54e0','Archival foliation note; no vital records.'),(4594,'1007320','275c033bda6c09c09aaa0fce7cc295329d1ac6a27468fc58ddce3841ba1fcdf4','Both birth-register pages blank after final 1843 birth entries.')]:
    c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(uid('955:page:'+str(img)),uid('955:source:births'),f'Image {img}',GAP955_URL+'#file-'+anchor,sha,'non_record',0,note))

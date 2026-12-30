@@ -300,8 +300,9 @@ assert(!undatedBlock.includes('1 BAPM\n2 DATE'));
 assert(museumBirthEvents.filter(e=>e.event_type==='baptism').every(e=>!e.house_number_original));
 console.log('Museum births with undated baptisms: complete source roles and no fabricated date or house in GEDCOM.');
 
-assert.equal(birthParallelRows.length,1121);
-assert.equal(new Set(d.record_equivalence.filter(x=>birthParallelRows.some(r=>r.id===x.comparison_record_id)).map(x=>x.original_record_id)).size,1120);
+const historicalBirthParallelRows=birthParallelRows.filter(r=>r.archive_ref!=='TsDIAL 201/4a/7709 — Voloshcha original births');
+assert.equal(historicalBirthParallelRows.length,1121);
+assert.equal(new Set(d.record_equivalence.filter(x=>historicalBirthParallelRows.some(r=>r.id===x.comparison_record_id)).map(x=>x.original_record_id)).size,1120);
 const eufimia1808=ix.profile('71645e22-565c-5312-ab21-9d7fc72533cd');
 assert(eufimia1808.timeline.some(e=>e.event_type==='birth'&&e.date_normalized==='1808-08-07'&&e.record.comparison_record_ids.length===1));
 assert(eufimia1808.timeline.some(e=>e.event_type==='death'&&e.date_normalized==='1809-02-11'));
@@ -3389,3 +3390,24 @@ assert.equal(role145(ob7709('1895',11)[0],'child'),role145(d1896(11),'deceased')
 assert.equal(role145(ob7709('1895',19)[0],'child'),role145(d1896(12),'deceased'));
 assert.equal(role145(ob7709('1895',16)[0],'child'),role145(d1896(20),'deceased'));
 console.log('1895 John Baran exact birth, separately named sister and canonical ancestral grandparents, distinct twins, and three matched infant deaths including differing house claims.');
+const cmp7709=d.records.filter(r=>r.archive_ref==='TsDIAL 201/4a/7709 — Voloshcha original births'&&r.record_type==='birth_parallel');
+assert.equal(cmp7709.length,70);
+const cmp7709ids=new Set(cmp7709.map(r=>r.id)), cmp7709eq=d.record_equivalence.filter(q=>cmp7709ids.has(q.comparison_record_id));
+assert.equal(cmp7709eq.length,70);assert.equal(new Set(cmp7709eq.map(q=>q.original_record_id)).size,70);
+assert(cmp7709eq.every(q=>q.relationship==='parallel_register_entry'&&births1896.some(e=>e.source_record_id===q.original_record_id)));
+assert(!d.events.some(e=>cmp7709ids.has(e.source_record_id))); // independent source, no invented births
+assert.equal(originalBirth7709.filter(e=>e.date_normalized.startsWith('1895-')).length,51);
+assert.deepEqual(originalBirth7709.filter(e=>e.date_normalized.startsWith('1897-')).map(e=>serial956ByRecord.get(e.source_record_id)).sort((a,b)=>a-b),[1,2,3,4,5,6,7]);
+const originalCmpHouses=d.house_observations.filter(o=>cmp7709ids.has(o.record_id));assert.equal(originalCmpHouses.length,2);
+assert.deepEqual(originalCmpHouses.map(o=>o.number_literal).sort(),['121','185']);
+const cmpObs=d.observations.filter(o=>cmp7709ids.has(o.source_record_id));
+assert.equal(cmpObs.filter(o=>o.role==='midwife').length,9);
+const corrected11=cmp7709.find(r=>r.page_locator==='Image 24'&&r.row_locator==='right row 1');assert(corrected11);
+for(const r of ['maternal_grandfather_reference','maternal_grandmother_reference']){
+ const obs=cmpObs.find(o=>o.source_record_id===corrected11.id&&o.role===r);assert(obs);
+ assert.equal(obs.person_id,parent1893(ob7709('1893',31)[0],r));
+ assert.equal(obs.event_id,b1896(11).id);
+}
+assert.equal(role145(ob7709('1895',46)[0],'child'),role145(d1896(8),'deceased'));
+assert.equal(role145(ob7709('1897',5)[0],'child'),role145(d1899(15),'deceased'));
+console.log('Original 1896 register: 70 independent comparisons with no duplicate events, two divergent house claims preserved, nine omitted midwives, corrected maternal pedigree and matched deaths.');
