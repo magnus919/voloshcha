@@ -2522,9 +2522,9 @@ assert.notEqual(role145(h147new,'mother'),role145(h147old,'mother'));
 console.log('Final 1843 births: seven records, Tanczyn siblings and all grandparents linked, same-name grandmothers and different spouses retained as separate identities.');
 
 const m955=d.records.filter(r=>r.archive_ref==='TsDIAL 201/4a/955 — Voloshcha marriages 1843–1851');
-assert.equal(m955.length,8);
+assert.equal(m955.length,12);
 assert(m955.every(r=>!d.events.some(e=>e.source_record_id===r.id)));
-assert.equal(new Set(d.record_equivalence.filter(x=>m955.some(r=>r.id===x.comparison_record_id)&&x.relationship==='certified_copy_of').map(x=>x.original_record_id)).size,8);
+assert.equal(new Set(d.record_equivalence.filter(x=>m955.some(r=>r.id===x.comparison_record_id)&&x.relationship==='certified_copy_of').map(x=>x.original_record_id)).size,12);
 const m955const=d.events.find(e=>e.event_type==='marriage'&&e.source_record_id==='41217d9d-119e-5414-b37e-4162bab3af2a');
 assert.equal(role145(m955const,'groom'),role145(h147new,'father'));
 assert.equal(role145(m955const,'bride'),role145(h147new,'mother'));
@@ -2532,3 +2532,20 @@ assert.equal(role145(m955const,'bride_father'),role145(h147new,'maternal_grandfa
 assert.notEqual(role145(m955const,'bride_mother'),role145(h147new,'maternal_grandmother_reference'));
 assert(ix.records.get(ix.records.get(m955const.source_record_id).comparison_record_ids[0]).exact_transcription.includes('Anna Stoyko'));
 console.log('Eight visually matched 1843 marriage copies cite existing events; h147 remarriage links proven, conflicting maternal-grandmother references kept distinct.');
+
+const death955=d.records.filter(r=>r.archive_ref==='TsDIAL 201/4a/955 — Voloshcha deaths 1843–1851');
+assert.equal(death955.length,32);
+assert.equal(d.events.filter(e=>e.event_type==='death'&&death955.some(r=>r.id===e.source_record_id)).length,32);
+assert(death955.every(r=>r.citation.startsWith('https://archium.tsdial.archives.gov.ua/file-viewer/138214#file-')));
+const death148=(date,house)=>d.events.find(e=>e.event_type==='death'&&e.date_normalized===date&&e.house_number_original===house&&death955.some(r=>r.id===e.source_record_id));
+for(const [date,h,birth] of [['1843-03-25','108','1842-05-11'],['1843-08-25','60','1843-01-10'],['1843-10-10','118','1829-09-21'],['1843-10-18','118','1825-04-19'],['1843-10-30','155','1843-10-15'],['1843-01-05','20','1840-02-13']]){
+ const de=death148(date,h),be=at145(birth,h);
+ assert.equal(role145(de,'deceased'),role145(be,'child'));
+ assert.equal(role145(de,'father'),role145(be,'father'));
+}
+assert.equal(role145(death148('1843-09-10','15'),'father'),undefined);
+assert.equal(role145(death148('1843-10-10','118'),'father'),role145(death148('1843-10-18','118'),'father'));
+assert.notEqual(role145(death148('1843-10-10','118'),'deceased'),role145(death148('1843-10-18','118'),'deceased'));
+assert.equal(death148('1843-10-10','118').locality_normalized,'Zady');
+assert.equal(death148('1843-01-30','11').locality_normalized,'Mainych');
+console.log('Complete 1843 death copy: 32 entries, six independently matched births, distinct siblings, named mother only, locality-specific house observations preserved.');
