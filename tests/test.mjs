@@ -2471,3 +2471,15 @@ const annaCzayka=d.events.find(e=>e.event_type==='birth'&&e.date_normalized==='1
 for(const role of ['father','mother','maternal_grandfather_reference','maternal_grandmother_reference'])assert.equal(ix.roleRows.get(petrusCzayka.id).find(o=>o.role===role).person_id,ix.roleRows.get(annaCzayka.id).find(o=>o.role===role).person_id);
 assert.notEqual(ix.roleRows.get(petrusCzayka.id).find(o=>o.role==='paternal_grandmother_reference').person_id,ix.roleRows.get(annaCzayka.id).find(o=>o.role==='paternal_grandmother_reference').person_id);
 console.log('May–June 1843: nine distinct records, two mother-only children, documented Czayka sibling and competing grandmother references preserved.');
+const fifth955Rows=d.records.filter(r=>r.archive_ref==='TsDIAL 201/4a/955 — Voloshcha births 1843–1851'&&r.page_locator==='Image 4591');
+assert.equal(fifth955Rows.length,9);
+const fifth955Births=d.events.filter(e=>e.event_type==='birth'&&fifth955Rows.some(r=>r.id===e.source_record_id));
+assert.equal(fifth955Births.length,9);
+assert.equal(d.events.filter(e=>e.event_type==='baptism'&&fifth955Rows.some(r=>r.id===e.source_record_id)).length,9);
+const catharinaBaran=fifth955Births.find(e=>e.house_number_original==='191');
+const cyrillusBaran=d.events.find(e=>e.date_normalized==='1831-06-20'&&e.house_number_original==='11'&&e.event_type==='birth');
+for(const role of ['father','mother'])assert.equal(ix.roleRows.get(catharinaBaran.id).find(o=>o.role===role).person_id,ix.roleRows.get(cyrillusBaran.id).find(o=>o.role===role).person_id);
+assert(ix.roleRows.get(catharinaBaran.id).some(o=>o.role==='paternal_grandfather_reference'));
+assert(!ix.roleRows.get(catharinaBaran.id).some(o=>o.role==='paternal_grandmother_reference'));
+assert.notEqual(ix.roleRows.get(catharinaBaran.id).find(o=>o.role==='child').person_id,ix.roleRows.get(cyrillusBaran.id).find(o=>o.role==='child').person_id);
+console.log('1843 Catharina Baran links to Cyrillus parents, names paternal grandfather, leaves unstated grandmother absent.');
