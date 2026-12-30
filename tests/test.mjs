@@ -2524,9 +2524,9 @@ assert.notEqual(role145(h147new,'mother'),role145(h147old,'mother'));
 console.log('Final 1843 births: seven records, Tanczyn siblings and all grandparents linked, same-name grandmothers and different spouses retained as separate identities.');
 
 const m955=d.records.filter(r=>r.archive_ref==='TsDIAL 201/4a/955 — Voloshcha marriages 1843–1851');
-assert.equal(m955.length,70);
+assert.equal(m955.length,80);
 assert(m955.every(r=>!d.events.some(e=>e.source_record_id===r.id)));
-assert.equal(new Set(d.record_equivalence.filter(x=>m955.some(r=>r.id===x.comparison_record_id)&&x.relationship==='certified_copy_of').map(x=>x.original_record_id)).size,70);
+assert.equal(new Set(d.record_equivalence.filter(x=>m955.some(r=>r.id===x.comparison_record_id)&&x.relationship==='certified_copy_of').map(x=>x.original_record_id)).size,80);
 const m955const=d.events.find(e=>e.event_type==='marriage'&&e.source_record_id==='41217d9d-119e-5414-b37e-4162bab3af2a');
 assert.equal(role145(m955const,'groom'),role145(h147new,'father'));
 assert.equal(role145(m955const,'bride'),role145(h147new,'mother'));
@@ -2536,8 +2536,8 @@ assert(ix.records.get(ix.records.get(m955const.source_record_id).comparison_reco
 console.log('Eight visually matched 1843 marriage copies cite existing events; h147 remarriage links proven, conflicting maternal-grandmother references kept distinct.');
 
 const death955=d.records.filter(r=>r.archive_ref==='TsDIAL 201/4a/955 — Voloshcha deaths 1843–1851');
-assert.equal(death955.length,399);
-assert.equal(d.events.filter(e=>e.event_type==='death'&&death955.some(r=>r.id===e.source_record_id)).length,399);
+assert.equal(death955.length,445);
+assert.equal(d.events.filter(e=>e.event_type==='death'&&death955.some(r=>r.id===e.source_record_id)).length,445);
 assert(death955.every(r=>r.citation.startsWith('https://archium.tsdial.archives.gov.ua/file-viewer/138214#file-')));
 const death148=(date,house)=>d.events.find(e=>e.event_type==='death'&&e.date_normalized===date&&e.house_number_original===house&&death955.some(r=>r.id===e.source_record_id));
 for(const [date,h,birth] of [['1843-03-25','108','1842-05-11'],['1843-08-25','60','1843-01-10'],['1843-10-10','118','1829-09-21'],['1843-10-18','118','1825-04-19'],['1843-10-30','155','1843-10-15'],['1843-01-05','20','1840-02-13']]){
@@ -2999,3 +2999,16 @@ const regina1851=b1851(4693,'left row 5'),reginaBap1851=d.events.find(e=>e.sourc
 assert.equal(role145(regina1851,'paternal_grandfather_reference'),role145(thomas99,'bride_father'));assert.equal(role145(regina1851,'maternal_grandmother_father_reference'),role145(thomas99,'groom_father'));assert.equal(role145(reginaBap1851,'godmother'),role145(thomas99,'bride'));assert.equal(role145(reginaBap1851,'sponsor_spouse_reference'),role145(thomas99,'groom'));assert.notEqual(role145(regina1851,'mother'),role145(reginaBap1851,'godmother'));
 assert.equal(b1851(4690,'right row 2').date_normalized,'1851-02-02');assert.equal(b1851(4692,'right row 4').house_number_original,'78');
 console.log('Complete 1851 births: 52 serial numbers distinct from house numbers, acknowledged twins and separate male sponsors, documented Kostyrka–Czajka godparent connection and conflicting surname retained.');
+const death1851=d.events.filter(e=>e.event_type==='death'&&e.date_normalized?.startsWith('1851-')&&e.archive_ref==='TsDIAL 201/4a/955 — Voloshcha deaths 1843–1851');assert.equal(death1851.length,46);
+const d1851=(image,row)=>death1851.find(e=>d.records.find(r=>r.id===e.source_record_id).page_locator==='Image '+image&&e.row_locator===row);
+for(const [page,n] of [[4695,12],[4696,26],[4697,8]])assert.equal(death1851.filter(e=>d.records.find(r=>r.id===e.source_record_id).page_locator==='Image '+page).length,n);
+assert(death1851.every(e=>d.fields.find(f=>f.record_id===e.source_record_id&&f.field_key==='burial_literal')?.value_normalized));
+const copy1851=m955.filter(r=>['Image 4693','Image 4694'].includes(r.page_locator));assert.equal(copy1851.length,10);assert(copy1851.every(r=>d.record_equivalence.some(x=>x.comparison_record_id===r.id)));
+for(const [bi,br,di,dr] of [[4690,'left row 3',4696,'left row 3'],[4690,'left row 5',4696,'left row 8'],[4690,'right row 3',4696,'left row 13'],[4691,'left row 3',4696,'right row 2'],[4690,'right row 2',4696,'right row 4'],[4689,'right row 1',4696,'right row 8'],[4692,'left row 1',4696,'right row 9'],[4691,'left row 4',4696,'right row 10'],[4689,'right row 7',4696,'right row 12'],[4692,'right row 5',4697,'left row 1'],[4693,'left row 4',4697,'left row 7'],[4693,'left row 6',4697,'left row 8']])assert.equal(role145(b1851(bi,br),'child'),role145(d1851(di,dr),'deceased'));
+assert.equal(role145(d1851(4696,'left row 5'),'deceased'),role145(twins1850[1],'child'));assert.notEqual(role145(d1851(4696,'left row 5'),'deceased'),role145(twins1850[0],'child'));
+assert.equal(role145(d1851(4697,'left row 1'),'deceased'),role145(twins1851[1],'child'));assert.notEqual(role145(d1851(4697,'left row 1'),'deceased'),role145(twins1851[0],'child'));
+assert.equal(role145(d1851(4697,'left row 1'),'father'),role145(twins1851[1],'father'));assert.notEqual(role145(d1851(4697,'left row 1'),'father'),role145(twins1851[1],'mother_former_spouse_reference'));
+const priest1851=d1851(4697,'left row 5'),julianDeath1851=d1851(4697,'left row 3');assert.equal(priest1851.date_normalized,'1851-11-17');assert.equal(role145(priest1851,'deceased'),role145(julian1848,'maternal_grandfather_reference'));assert.equal(role145(julianDeath1851,'deceased'),role145(julian1848,'child'));assert.equal(julianDeath1851.date_normalized,'1851-11-13');
+assert.equal(d1851(4697,'left row 8').date_normalized,b1851(4693,'left row 6').date_normalized);assert.equal(d.fields.find(f=>f.record_id===d1851(4697,'left row 8').source_record_id&&f.field_key==='age').value_as_written,'1/4 hora');
+assert.notEqual(role145(b1851(4690,'left row 3'),'father'),role145(d1851(4696,'left row 3'),'father'));
+console.log('Complete 1851 deaths and certified marriage copies: 46 deaths, 10 independent citations, separate deceased twins, explicit acknowledged father, priest and grandson deaths, and conflicting father claims preserved.');

@@ -760,3 +760,6 @@ INSERT INTO "house_designation" VALUES('57d676dd-9d0d-5573-92a8-e01bd943ba68','3
 INSERT INTO "house_designation" VALUES('0b39c544-5ce1-5db4-9c08-101d3decf790','184','Voloshcha','Numbering era unresolved','provisional');
 INSERT INTO "house_designation" VALUES('835ffcf7-8588-55cb-9823-c5b000e6494f','179','Voloshcha parish (individual village not established)','Numbering era unresolved','provisional');
 INSERT INTO "house_designation" VALUES('989a2c23-6eb2-54e7-b75e-d3f7b00a82aa','198','Voloshcha parish (individual village not established)','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('58679fc7-9629-54ad-8e07-d0aede0bdd85','186','Voloshcha','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('9b9d88d5-fecf-52e6-9cd6-a29c62009a60','126','Voloshcha','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('582f9201-30dd-538c-8fed-6fbc7b97b350','198','Voloshcha','Numbering era unresolved','provisional');
