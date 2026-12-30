@@ -382,6 +382,7 @@ GAP956_URL='https://archium.tsdial.archives.gov.ua/file-viewer/138215'
 ORIGINAL7709_IMAGES={3: ('1796140', '5c3086223d522ba75f0eb8fef8f93d948ef65dc303725296331f42059e42a11c', 12, 12), 4: ('1796046', 'c2f5dc591ef23e730a9a78ea8558e199f5115a3a081bfe8e48cc6f2561f14aca', 10, 10), 5: ('1796094', '87b73e4c6730126ce25097bb40650c2564591ef62e12ca402c013fd3b3be8f3c', 10, 10), 6: ('1796124', '8fe9913e1f9ae33d69d4cffcd4fb8f2dbd26296b18dda17dd08ef4d9414ef3e0', 11, 11), 7: ('1796161', '4d36d8a236ea01834af5311a11682338ebbb13ca68daf5c6f212c52d47c50764', 10, 10)}
 ORIGINAL7709_IMAGES.update({8: ('1796114', '315c8f7a2bfc240272cb9112ca3dd30eccdd757e286330c8f2dee9e780133d8c', 10, 10), 9: ('1796028', '99a1dfaac3399d1dfd909aec6d37632d9f042f76a00f7b589bd9b8e523d619a3', 10, 10), 10: ('1796190', 'e9aaa7552e3353af83a3b77e7fe51f980d97bb980c73bb658af64430ea1fe4d7', 10, 10), 11: ('1796038', '7018047d912ae8267c06701d9a2e7947312098c4add2bf3300b9ec8f830dd1d9', 10, 10), 12: ('1796126', '16d205bb836b5230d3f71a16535b96c18370e0ad23e868b5b4d866ec7f2010dc', 10, 10), 13: ('1796151', '3a0f8262f00f71ae4ded393b230d818963149a23571e9a09f89d5f7f3799ff4e', 10, 10)})
 ORIGINAL7709_IMAGES.update({14: ('1796091', '60749dbac24a1244a3fbe8f8af1a1f18d6b025b8959f3b225e4f27962c898c30', 10, 10), 15: ('1796213', 'f83bdea316b6ddd0b6b353b06274a67bcb457cea8ea28283401844f1fa0d2bba', 10, 10), 16: ('1796102', '74f1ae7d144a10ed8660ef8cdcffe0be818a49106c451c4729d66ded2eec0074', 10, 10), 17: ('1796119', '0710bfb6530b7be264d024d0430e5256568580889e4bc93cf297a5d0e433a29f', 10, 10), 18: ('1796188', 'd75f4355d18fef991b0e15adbee78f46e094387fbbd150e2c6d1ba8aba2f388a', 10, 10)})
+ORIGINAL7709_IMAGES.update({19: ('1796206', '5332e8fb6b07822252a7b9c240db974d55849d45347788bf21fdc17726e29604', 11, 11), 20: ('1796204', '9507a858a58460b63623dd3878b0ec83d2eb76b9457e51a6b37f8aca263b9f9d', 10, 10), 21: ('1796189', '03f8cb28407f0b5a3f20584f0b3b02649e6c8fe1a6480555a4318e01244a6889', 10, 10), 22: ('1796111', '78a56f44d684f9df24676f1450e4defb72fc104bef885f1217f3097df0c05052', 10, 10)})
 ORIGINAL7709_URL='https://archium.tsdial.archives.gov.ua/file-viewer/144982'
 def ingest(c,path,img,museum=False,gap954=False,gap955=False,gap956=False,original7709=False):
  volume3=museum=='2-23'
@@ -527,7 +528,7 @@ def ingest(c,path,img,museum=False,gap954=False,gap955=False,gap956=False,origin
    normalized=None if stillborn and role=='child' else person_name(raw,surname)
    if (gap956 or original7709) and role.endswith('_reference'):
     genitives={'pantelimonis':'Pantelemon','herasimi':'Harasimus','harasimi':'Harasimus','joachimi':'Joachimus','justini':'Justinus','isidori':'Isidorus','cyrilli':'Cyrillus','constantini':'Constantinus','eustachii':'Eustachius','bartholomei':'Bartholomeus','alexii':'Alexius','theodosiae':'Theodosia','feuroniae':'Feuronia','justinae':'Justina','irinae':'Irina','helenae':'Helena','helene':'Helena','parasceviae':'Parascevia'}
-    if original7709:genitives.update({'benedicti':'Benedictus','panteleimonis':'Pantelemon','pantaleimonis':'Pantelemon','blasii':'Blasius','mathiae':'Mathias','gregorii':'Gregorius','michaelis':'Michael','joannis':'Joannes','nicolai':'Nicolaus'})
+    if original7709:genitives.update({'benedicti':'Benedictus','panteleimonis':'Pantelemon','pantaleimonis':'Pantelemon','blasii':'Blasius','mathiae':'Mathias','gregorii':'Gregorius','michaelis':'Michael','joannis':'Joannes','nicolai':'Nicolaus','pakhomii':'Pakhomius'})
     form=genitives.get(raw.split()[0].casefold().rstrip('.,:'))
     if form:normalized=person_name(form,surname) or normalized
 
@@ -631,7 +632,7 @@ def ingest(c,path,img,museum=False,gap954=False,gap955=False,gap956=False,origin
   for i,raw in enumerate([s.strip() for field in ('sponsor_1','sponsor_2') for s in r[field].split(';') if s.strip()],1):
    g=norm_g(raw.split()[0]); role='godfather' if g and g[2]=='M' else 'godmother' if g and g[2]=='F' else 'sponsor'
    mentioned=referenced_name(raw,'spouse')
-   if original7709 and not mentioned and (explicit_spouse:=re.search(r'\buxor (Benedicti|Panteleimonis|Joachimi|Herasimi|Harasimi) ([A-Za-zÀ-ž]+)',raw,re.I)) and '[?]' not in raw:mentioned=explicit_spouse.group(1)+' '+explicit_spouse.group(2)
+   if original7709 and not mentioned and (explicit_spouse:=re.search(r'\buxor (Benedicti|Panteleimonis|Joachimi|Herasimi|Harasimi|Pakhomii) ([A-Za-zÀ-ž]+)',raw,re.I)) and '[?]' not in raw:mentioned=explicit_spouse.group(1)+' '+explicit_spouse.group(2)
    if (original7709 or gap956 or (gap955 and img>=4689)) and re.search(r'\b(?:uxor|vidua|filia)\b',raw,re.I):role='godmother'
    if gap955 and img==4693 and r['row']=='left row 5' and i==2:role='godmother';mentioned='Thomae Czajka'
    if gap955 and img==4636 and r['row']=='right row 5':
