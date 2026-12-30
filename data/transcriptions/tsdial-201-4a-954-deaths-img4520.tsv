@@ -1,0 +1,10 @@
+image	row	date_literal	date_normalized	house	name_phrase	deceased	deceased_surname	related_role	related_name	religion	sex	age	cause	locality_literal	notes	burial_literal	burial_normalized	mother_explicit	maternal_grandfather	maternal_grandmother
+4520	left row 1	10ma Junii	1837-06-10	21	Joannes Bokato rusticus ex Maynicz	Joannes	Bokato			Catholica	M	50	Ordinaria	Maynicz						
+4520	left row 2	2da Julii	1837-07-02	118	Xenia uxor Joannis Steciuk rustici ex Zady	Xenia	Steciuk	spouse	Joannis Steciuk	Catholica	F	50	Ordinaria	Zady						
+4520	left row 3	21ma Julii	1837-07-21	15	Andreas Alexandri Terlecki filius rustici	Andreas	Terlecki	father	Alexandri Terlecki	Catholica	M	1 anni	Ordinaria							
+4520	left row 4	14ta Augusti	1837-08-14	160	Regina filia Basilii Iwaciow rustici Woloszczensis	Regina	Iwaciow	father	Basilii Iwaciow	Catholica	F	4 anni	Ordinaria	Woloszczensis	Surname reading qualified.					
+4520	left row 5	19na 7bris	1837-09-19	73	Marya filia Cyrilli Hruszczak rustici Woloszczensis	Marya	Hruszczak	father	Cyrilli Hruszczak	Catholica	F	1 anni	Ordinaria	Woloszczensis						
+4520	left row 6	12ma 8bris	1837-10-12	167	Joannis filius Andreae Nyczypor	Joannis	Nyczypor	father	Andreae Nyczypor	Catholica	M	6 mensium	Ordinaria							
+4520	left row 7	15ta 8bris	1837-10-15	5	Anna filia Stephani Melkow rustici ex Maynicz	Anna	Melkow	father	Stephani Melkow	Catholica	F	1 anni	Ordinaria	Maynicz						
+4520	left row 8	10ma Novembris	1837-11-10	164	Theodorus Stebelski rusticus Woloszczensis	Theodorus	Stebelski			Catholica	M	52 anni	Ordinaria	Woloszczensis						
+4520	left row 9	2da Decembris	1837-12-02	57	Helena uxor Jachimi Pinczak rustici Woloszczensis	Helena	Pinczak	spouse	Jachimi Pinczak	Catholica	F	53	Ordinaria	Woloszczensis	Compare Pantelemon Pinczak parental pedigree in 1839 and 1842 baptisms at same house; no maiden surname in death entry.					
