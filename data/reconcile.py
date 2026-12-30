@@ -25,7 +25,10 @@ def apply(c, canonical, merged, reason):
             ('00e09447-aba5-53e0-a92a-1ad3ea94a89c','09a029c8-6667-58fc-b515-bd941f402016'):({'maternal_grandmother_reference'},{'godmother'}),
         }
         roles=({x[2] for x in left if x[1]==clergy_record},{x[2] for x in right if x[1]==clergy_record})
-        assert shared=={clergy_record} and reviewed.get((canonical,merged))==roles, 'Same-record distinct roles need explicit review'
+        julianus_record='5f671bc9-8b7c-5e1c-8db7-d35366fe064e'
+        julianus_roles=({x[2] for x in left if x[1]==julianus_record},{x[2] for x in right if x[1]==julianus_record})
+        julianus_review=shared=={julianus_record} and (canonical,merged)==('44b59f11-2912-5698-a60f-12c32c3b14d0','26815e18-4905-5b9e-958e-96ceb00ec49e') and julianus_roles==({'maternal_grandfather_reference'},{'baptizing_priest'})
+        assert (shared=={clergy_record} and reviewed.get((canonical,merged))==roles) or julianus_review, 'Same-record distinct roles need explicit review'
     assert sum(x[2]=='deceased' for x in left+right)<=1, 'Conflicting deaths'
     births={x[1] for x in left+right if x[2]=='child'}
     if len(births)>1:
