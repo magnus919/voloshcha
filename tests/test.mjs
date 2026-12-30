@@ -3330,3 +3330,16 @@ for(const [dn,bn,role] of [[11,5,'father'],[16,10,'father'],[23,18,'mother'],[24
 assert.equal(role145(d1899(19),'deceased'),role145(b1899(4),'father'));
 assert(!role145(d1899(23),'father'));
 console.log('Complete 1899 deaths, nine linked infant lives and Michael Pinczak death corroborated.');
+const marriages1899=d.events.filter(e=>e.event_type==='marriage'&&e.archive_ref==='TsDIAL 201/4a/956 — Voloshcha marriages 1888–1899'&&e.date_normalized.startsWith('1899-'));
+assert.equal(marriages1899.length,26);
+const m1899=n=>marriages1899.find(e=>serial956ByRecord.get(e.source_record_id)===n);
+assert.deepEqual(marriages1899.map(e=>serial956ByRecord.get(e.source_record_id)).sort((a,b)=>a-b),Array.from({length:26},(_,i)=>i+1));
+assert.equal(role145(m1899(25),'bride'),role145(b1899(4),'mother'));
+assert.equal(role145(m1899(25),'bride_prior_spouse'),role145(d1899(19),'deceased'));
+assert.equal(role145(m1899(25),'bride'),role145(m1891(15),'bride'));
+assert.equal(role145(m1899(15),'bride_prior_spouse'),role145(d1899(4),'deceased'));
+assert.equal(role145(m1899(23),'groom'),role145(b1899(61),'father'));
+assert.equal(role145(m1899(23),'bride'),role145(b1899(61),'mother'));
+assert.notEqual(role145(m1899(14),'groom'),role145(m1899(17),'groom'));
+assert.notEqual(role145(m1899(7),'bride'),role145(b1899(16),'mother'));
+console.log('Complete 1899 marriages, two independently corroborated widow histories, exact December family and conflicting maternal claims preserved.');
