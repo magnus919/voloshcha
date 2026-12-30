@@ -3123,7 +3123,7 @@ const houseConflict1840=lateMarriageCopy(4546,'left row 4');assert(houseConflict
 const conflictingParent1839=lateMarriageCopy(4532,'right row 5');assert(conflictingParent1839.exact_transcription.includes('Cosmi Fedecka'));assert(ix.records.get(original954Late(conflictingParent1839).source_record_id).exact_transcription.includes('Nicodemi Fedeczka'));
 assert(comparison954Late.every(r=>ix.records.get(original954Late(r).source_record_id).comparison_record_ids.includes(r.id)));
 console.log('Complete 73 certified 1836–1842 marriage comparison entries: unique original links, literal parent/house conflicts, no duplicate events.');
-const births956=d.events.filter(e=>e.event_type==='birth'&&e.archive_ref==='TsDIAL 201/4a/956 — Voloshcha births 1888–1899');
+const births956=d.events.filter(e=>e.event_type==='birth'&&e.archive_ref==='TsDIAL 201/4a/956 — Voloshcha births 1888–1899'&&e.date_normalized.startsWith('1888-'));
 assert.equal(births956.length,61);
 const b956=(img,row)=>births956.find(e=>ix.records.get(e.source_record_id).page_locator==='Image '+img&&e.row_locator===row);
 for(const [img,n] of [[4701,7],[4702,15],[4703,15],[4704,18],[4705,6]])assert.equal(births956.filter(e=>ix.records.get(e.source_record_id).page_locator==='Image '+img).length,n);
@@ -3170,3 +3170,29 @@ assert(!role145(d956(19),'father'));assert.notEqual(role145(d956(6),'deceased'),
 assert.equal(d956(5).date_normalized,'1888-03-20');assert.equal(role145(d956(5),'deceased'),role145(m956(4),'groom'));assert.equal(role145(d956(5),'deceased'),role145(m956(17),'bride_prior_spouse'));assert.equal(d.fields.find(f=>f.record_id===d956(5).source_record_id&&f.field_key==='cause').value_as_written,'Ordinario pneumonia');
 assert.notEqual(role145(d956(4),'deceased'),role145(m956(14),'bride_father')); // competing Theodorus, no named spouse in death
 console.log('Complete 1888 death register: 27 entries, seven birth–death matches, mother-only child, explicit age and burial dates, distinct siblings, March marriage and death corroborated by November widow remarriage.');
+const births1889=d.events.filter(e=>e.event_type==='birth'&&e.archive_ref==='TsDIAL 201/4a/956 — Voloshcha births 1888–1899'&&e.date_normalized.startsWith('1889-'));
+assert.equal(births1889.length,49);
+const b1889=n=>births1889.find(e=>serial956ByRecord.get(e.source_record_id)===n);
+assert.deepEqual(births1889.map(e=>serial956ByRecord.get(e.source_record_id)).sort((a,b)=>a-b),[...Array.from({length:48},(_,i)=>i+1),4].sort((a,b)=>a-b));
+assert(births1889.every(e=>e.locality_normalized==='Voloshcha'&&e.house_number_original));
+const twins1889=births1889.filter(e=>serial956ByRecord.get(e.source_record_id)===4);
+assert.equal(twins1889.length,2);
+assert.notEqual(role145(twins1889[0],'child'),role145(twins1889[1],'child'));
+for(const role of ['father','mother','paternal_grandfather_reference','paternal_grandmother_reference','maternal_grandfather_reference','maternal_grandmother_reference','midwife']){
+ assert(role145(twins1889[0],role));assert.equal(role145(twins1889[0],role),role145(twins1889[1],role));
+}
+const twinBaptisms1889=twins1889.map(e=>d.events.find(x=>x.source_record_id===e.source_record_id&&x.event_type==='baptism'));
+for(const role of ['godfather','godmother']){assert(role145(twinBaptisms1889[0],role));assert.equal(role145(twinBaptisms1889[0],role),role145(twinBaptisms1889[1],role));}
+for(const [n,mar] of [[2,5],[5,1],[32,10],[33,11],[40,6],[45,2],[48,15]]){
+ assert.equal(role145(b1889(n),'father'),role145(m956(mar),'groom'));
+ assert.equal(role145(b1889(n),'mother'),role145(m956(mar),'bride'));
+}
+assert.notEqual(role145(b1889(23),'paternal_grandfather_reference'),role145(b1889(23),'maternal_grandfather_reference'));
+assert(!role145(b1889(27),'father'));
+const previousWidow1889=ix.roleRows.get(b1889(27).id).find(o=>o.role==='mother_former_spouse_reference');
+assert.equal(previousWidow1889.name_as_written,'Ludovicum Lew');
+assert(!role145(b1889(18),'father'));
+assert.equal(role145(b1889(28),'paternal_grandfather_reference'),role145(m956(4),'groom_father'));
+assert.equal(role145(b1889(28),'paternal_grandmother_reference'),role145(m956(4),'groom_mother'));
+assert.notEqual(role145(b1889(28),'father'),role145(m956(4),'groom'));
+console.log('Complete 1889 births: 49 children, twin shared adults but separate identities, mother-only birth and explicit prior spouse, seven marriage crosslinks, competing same-name grandfathers, Pawluch siblings.');
