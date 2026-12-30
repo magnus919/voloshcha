@@ -2551,7 +2551,7 @@ assert.equal(death148('1843-01-30','11').locality_normalized,'Mainych');
 console.log('Complete 1843 death copy: 32 entries, six independently matched births, distinct siblings, named mother only, locality-specific house observations preserved.');
 
 const births1844=d.events.filter(e=>e.event_type==='birth'&&e.date_normalized.startsWith('1844-')&&e.archive_ref==='TsDIAL 201/4a/955 — Voloshcha births 1843–1851');
-assert.equal(births1844.length,39);
+assert.equal(births1844.length,45);
 const lud=at145('1844-01-03','177');
 for(const side of ['paternal','maternal']){
  const grandma=role145(lud,`${side}_grandmother_reference`); assert(grandma);
@@ -2655,3 +2655,17 @@ assert(town1637.citation.includes('18dc2fb339a0337e8d0272f61dbc8ddb4fc756de07348
 const townSource=d.records.find(r=>r.id===town1637.source_record_id);assert(townSource.exact_transcription.includes('Navim rubri coloris in campo ceruleo'));
 assert(d.relationships.some(r=>r.record_id===town1637.source_record_id&&r.predicate==='spouse_of'));
 console.log('1637 original town charter: explicit spouses, original folios, civic emblem, Gregorian date and quoted legal grant distinct from implementation.');
+
+const jul1844=at145('1844-10-21','99'),hel1821=at145('1821-02-12','99'),par1839=at145('1839-11-06','99');
+assert.equal(role145(jul1844,'mother'),role145(hel1821,'child'));
+assert.equal(role145(jul1844,'maternal_grandfather_reference'),role145(hel1821,'father'));
+assert.equal(role145(jul1844,'maternal_grandmother_reference'),role145(par1839,'mother'));
+assert.equal(role145(jul1844,'maternal_grandmother_father_reference'),role145(par1839,'maternal_grandfather_reference'));
+assert.notEqual(role145(jul1844,'maternal_grandmother_mother_reference'),role145(par1839,'maternal_grandmother_reference'));
+assert(jul1844.citation.endsWith('#file-1007328'));
+const dem1844=at145('1844-11-07','129'),the1840=at145('1840-01-29','129');
+for(const role of ['father','mother','paternal_grandfather_reference','paternal_grandmother_reference','maternal_grandfather_reference','maternal_grandmother_reference'])assert.equal(role145(dem1844,role),role145(the1840,role));
+const mic1844=at145('1844-11-21','29'),isi1816=at145('1816-02-27','29');
+assert.equal(role145(mic1844,'father'),role145(isi1816,'child'));
+assert.notEqual(role145(mic1844,'mother'),role145(at145('1839-08-29','29'),'mother'));
+console.log('Six October–November baptisms: direct Matik/Malik ancestor independently corroborated, conflicting mother preserved, and 1816 child later father.');
