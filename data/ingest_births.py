@@ -394,7 +394,8 @@ ORIGINAL7709_IMAGES.update({49: ('1796211', 'e884a3fd0f4caaa04a98900ba6f2affcc5b
 ORIGINAL7709_IMAGES.update({57: ('1796093', '49812bb8d485d45583fa548fc8348634d5f0d0744372bd452f04cb881c4006e2', 10, 10), 58: ('1796083', '5b110b73939ab15fbfaa30ad7c1cf004a47c775d51cce4869f22952e39d48abd', 11, 11), 59: ('1796036', '5af18f263dcf61d694793c94445d8a298f2c77b805f589185fa09fc62e56a362', 10, 10), 60: ('1796118', '35d81c6221694fa8122300f53920d29806634f5a4c2a033b9b9a720627749624', 10, 10), 61: ('1796061', 'a80d80831640bc299a6070c3f307a2570e8dc1a2b2f15f72e7eeb7505684dedf', 10, 10), 62: ('1796216', 'ff697103733257113a3a09972f647b3807d28522e67dbca007d9d11b20ec66c6', 10, 10), 63: ('1796141', '17b97740a84e89263f38e0eda06f0a6e76ad165ff4b432eb36c63b91c6a8848c', 10, 10), 64: ('1796184', '488e0c88a715dd887a497f89f3d3e44e03fdfe60e5d3f16ef1af55b478106f71', 11, 11)})
 ORIGINAL7709_IMAGES.update({65: ('1796071', '2a32d224ff368b85042d6c5329b5b778b9c736b0e35eda3a2829ec86ad92d348', 10, 10), 66: ('1796086', '54fbec63cb6fac2ed6b7a8623bea30695ae7614e9bd676408645b152005b562b', 10, 10), 67: ('1796214', 'ff3e28a31798413d8d8ffcebc8ceb5e2e1a28f50e85ed7529b5df9e666338e39', 11, 11), 68: ('1796183', '2b0cae40d85c0c832619dfe81bc140d64065369cdf5a50d0387dd57260c4898d', 10, 10), 69: ('1796082', 'fd91ac055a452b7b41f400ebd0e1bc07245cb4ef21a359526a72bb52d4e9c87b', 10, 10), 70: ('1796164', '7f1b490f7915b3a1696879b0290702c314c10b763ae6f0c2e7f275a508290ef7', 10, 10), 71: ('1796147', 'c3b7fbd9570a50bd79f4bc60365db26f661eebd93d31e9d48c805260e2e39ae3', 10, 10), 72: ('1796059', 'd2636ae76e14b37e799f779e9648e2e0fca897df7fc1e7b9534e0e94e84addbf', 10, 10), 73: ('1796137', 'c9d7ba067046266f1a1f41793710a86b2b02681f034e3514262dbd2e2630a32b', 10, 10), 74: ('1796168', 'cb05be4d47e9b9ed17004e814b7b9e40dcc72f724bf11ff73e980679a4671293', 10, 10), 75: ('1796096', '25a12b51ea454efc736b45423089305efe27cda67f8450019f0d25f3e0180c5b', 10, 10), 76: ('1796158', '580eff051c76afe11615585ff3b5f0c0c24162c13ceb69db68c43a6acecf9e50', 10, 10)})
 ORIGINAL7709_IMAGES.update({77: ('1796125', 'e9526992d1a851a17d1618d41619c7effebd7ce59186ee6e1955ce5d798c1502', 10, 10), 78: ('1796040', '06e48674acf2ef3910e07d89e23ae0039a9904cde240ec5247933560ebd1eb81', 9, 9), 79: ('1796221', 'f726f86e7a4c465af81115578fe7d177754a7fe34e10438f6bae1797440637e4', 10, 10), 80: ('1796099', '0ccd5102472ef10665d8f48fdaaaa0fb5b71a468e23412ff77be6401e259ac2c', 10, 10), 81: ('1796085', 'f584a67dc6fce14aa409b75cbaa2cfa48a9ec060d98be839100bb5891be8a7a7', 9, 9), 82: ('1796101', '3c8619bafb423e771567022911f5d44beeb67a07b6fa4a1c6e7a5c1e28cbecd2', 10, 10), 83: ('1796121', '7f41693beb68a3d5f12fc8d9e207fb8f9fdc24f5169b88e8247c82f80290883f', 10, 10), 84: ('1796199', 'db2a4a183737d688bb43433948ffecda18349915f1065a586953fdf483bbd2c7', 10, 10), 85: ('1796192', 'fd3d29ac9d21eb0058e632391ad5edd1ed0c86503fcf8d95942e323e05ff7a7c', 7, 7), 86: ('1796080', 'f25d4f749ece7aa82b6e882ca160377be80544814d1c71fcb3437bf38b85e991', 3, 3), 87: ('1796149', 'e45821bc0599e8796916f128f277f112377e27d26aa9d7a27753bf2740c9874e', 10, 10), 88: ('1796025', 'c87c3972e36258838a2efe995fe1b33f118a4493c30328b18520824dbb2fb4ec', 10, 10)})
-ORIGINAL7709_IMAGES.update({89: ('1796047', 'f979241c0f0f697ff019144440b730c1562fd2673aec58f552611b1e9d7d8606', 10, 10), 90: ('1796116', '6e279ccc4b149eee0e5c7343af3ab1f0c692748b3bb0f340c9ff7809d2bcafe6', 10, 10), 91: ('1796122', 'dc7267b2f61b34748f877ba01b585007db15cd3c1835d31a400cae7f7899c460', 10, 10), 92: ('1796075', 'a7060fc1b07ff1e89321d36c16944f6ad175768d9dc46b961870ddf49567c5c3', 10, 10), 93: ('1796103', 'af71ee438695710e2a203c2b0c7ef581dcd6bde777074fe9bb331305955fba20', 10, 10), 94: ('1796050', 'fe4a3050693795c9635693d89e33f3d849dd8b5ee8569a98d8a0762c3fe2e090', 11, 11), 95: ('1796034', 'e5f7da9ba2918222583679dc832bd12aec95ab3a996aeab924c61d89ee624cf8', 9, 9), 96: ('1796171', 'efea5ef1888f9533c7fd054a772b01218547dd18ff7030b4a48ca03a3b0ef104', 10, 10), 97: ('1796076', '0a611bdc5ea8c3f389107078035a5934f1160ae1f9bd26491f2dae3942d81db9', 10, 10), 98: ('1796072', 'b7b2e0b3dd1c84adccbf43a4d06cc09fae856829f1cd36be93c30613d451f435', 9, 9), 99: ('1796123', '6219e5007f741a43fdbd9aa7eb06dac8a604a37f6c9ad4da90f4ad272abc95df', 10, 10), 100: ('1796108', '4f1141077e982fd9391d09cabc03092d8386dabd2ef6bcc02ddce64e17364ddb', 10, 10)})
+ORIGINAL7709_IMAGES.update({89: ('1796047', 'f979241c0f0f697ff019144440b730c1562fd2673aec58f552611b1e9d7d8606', 10, 10), 90: ('1796116', '6e279ccc4b149eee0e5c7343af3ab1f0c692748b3bb0f340c9ff7809d2bcafe6', 10, 10), 91: ('1796122', 'dc7267b2f61b34748f877ba01b585007db15cd3c1835d31a400cae7f7899c460', 10, 10), 92: ('1796075', 'a7060fc1b07ff1e89321d36c16944f6ad175768d9dc46b961870ddf49567c5c3', 10, 10), 93: ('1796103', 'af71ee438695710e2a203c2b0c7ef581dcd6bde777074fe9bb331305955fba20', 10, 10), 94: ('1796050', 'fe4a3050693795c9635693d89e33f3d849dd8b5ee8569a98d8a0762c3fe2e090', 11, 11), 95: ('1796034', 'e5f7da9ba2918222583679dc832bd12aec95ab3a996aeab924c61d89ee624cf8', 9, 9), 96: ('1796171', 'efea5ef1888f9533c7fd054a772b01218547dd18ff7030b4a48ca03a3b0ef104', 10, 10), 97: ('1796076', '0a611bdc5ea8c3f389107078035a5934f1160ae1f9bd26491f2dae3942d81db9', 10, 10), 98: ('1796072', 'b7b2e0b3dd1c84adccbf43a4d06cc09fae856829f1cd36be93c30613d451f435', 10, 10), 99: ('1796123', '6219e5007f741a43fdbd9aa7eb06dac8a604a37f6c9ad4da90f4ad272abc95df', 10, 10), 100: ('1796108', '4f1141077e982fd9391d09cabc03092d8386dabd2ef6bcc02ddce64e17364ddb', 10, 10)})
+ORIGINAL7709_IMAGES.update({101: ('1796210', '0b71f38b815d58b4ce55cf04480e551fa9a44205918e4a8c8f859b1b7e7a8ae4', 10, 10), 102: ('1796177', '8d464f5cb3db151e55776727b2f15836cac7cb8142f02e8e5f6ed7bb30e3432b', 10, 10), 103: ('1796041', '7875b49192a57578bf1e063177880c4d83878c28db9a08858164a66718e348ae', 10, 10), 104: ('1796217', '279763ca458dac4af2c9b36fb4cf6ed8e06ecb31a95e08ff1f96d6bf59b23de8', 9, 9)})
 ORIGINAL7709_URL='https://archium.tsdial.archives.gov.ua/file-viewer/144982'
 def ingest(c,path,img,museum=False,gap954=False,gap955=False,gap956=False,original7709=False):
  volume3=museum=='2-23'
@@ -452,10 +453,12 @@ def ingest(c,path,img,museum=False,gap954=False,gap955=False,gap956=False,origin
  elif gap956 and 4723<=img<=4727:note=f'1891 certified register of Voloshcha births; {expected} visible children. Annual serial separate from house; adjacent Mainych excluded. No independent baptism date where absent.'
  elif gap956 and 4712<=img<=4716:note=f'1889 certified register of Voloshcha births; {expected} visible children. Annual serial separate from house; two children share twin serial 4. Image4713 is duplicate refilm, not indexed. Adjacent Mainych excluded.'
  elif gap956:note=f'1888 certified register of Voloshcha births; {expected} visible entries for Voloshcha. Explicit village heading and annual serial numbers distinct from house numbers. On image4705 the adjacent Mainych births are outside village scope.'
- if original7709:note=f'Original parish birth register, printed pages {2*(img-1)}–{2*(img-1)+1}; {expected} visible children. One date recorded unless a second date explicitly written. Annual serial is distinct from house number.'
+ if original7709:note=f'Original parish birth register, printed pages {2*(img-1)-(2 if img>=86 else 0)}–{2*(img-1)+1-(2 if img>=86 else 0)}; {expected} visible children. One date recorded unless a second date explicitly written. Annual serial is distinct from house number.'
+ if original7709 and img==98:note+=' Nine numbered children and a separate unnumbered Cyrillic interlinear notice; no serial or house inferred.'
  if museum:note='Original birth register, distinct birth and baptism date columns; exact dates and parents’ condition retained.' if volume3 or volume4 else 'Original birth register; printed instructions specify birth date only. Baptism date not separately documented; retained as undated event with named godparents.'
  c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(pg,sid,f'PDF page {img}' if museum else f'Image {img}',link,sha,'transcribed',total,note))
  if img>=4328 or original7709:c.execute('UPDATE page SET notes=? WHERE id=?',(note,pg))
+ if original7709 and img==98:c.execute('UPDATE page SET expected_rows=? WHERE id=?',(total,pg))
  if volume4 and img==16:c.execute('UPDATE page SET notes=? WHERE id=?',('Explicit multi-generation parentage; left physical row5 is struck out as duplicate of Feodorus h46 February25, no extra birth. Right first row amended date/house; original literal and comparison retained.',pg))
  for r in rows:
   rid=museum_birth_record_id('2-24' if volume4 else '2-23' if volume3 else '2-22',img,r['row']) if museum else parallel_uid(f'{img}:{r["row"]}') if gap954 else uid(f'955:{img}:{r["row"]}') if gap955 else uid(f'956:{img}:{r["row"]}') if gap956 else uid(f'7709:{img}:{r["row"]}') if original7709 else uid(f'{img}:{r["row"]}')
@@ -464,6 +467,8 @@ def ingest(c,path,img,museum=False,gap954=False,gap955=False,gap956=False,origin
    continue
   fedor=rid==FEDOR_RECORD; maria=rid==MARIA_RECORD
   events=FEDOR_EVENTS if fedor else {'birth':MARIA_BIRTH,'baptism':uid(rid+':baptism')} if maria else {k:uid(rid+':'+k) for k in ('birth','baptism')}
+  cyrl_notice=original7709 and img==98 and r['row']=='right interlinear notice below row 3'
+  source_script='Cyrl' if cyrl_notice else 'Latn'
   stillborn=r.get('birth_outcome')=='stillborn'
   if stillborn:
    assert not r['baptism_literal'] and not r['baptism_normalized'] and not r['sponsor_1'] and not r['sponsor_2'] and not r.get('baptizing_priest')
@@ -472,7 +477,8 @@ def ingest(c,path,img,museum=False,gap954=False,gap955=False,gap956=False,origin
   transcript=' | '.join(f'{k}: {r[k] or "[blank]"}' for k in ('birth_literal','baptism_literal','house','child','sex','religion','legitimacy','father','mother','parents_condition','sponsor_1','sponsor_2','sponsor_condition','locality_literal'))
   for field in ('paternal_grandfather','paternal_grandmother','maternal_grandfather','maternal_grandmother','paternal_grandmother_father','paternal_grandmother_mother','maternal_grandmother_father','maternal_grandmother_mother'):
    if r.get(field):transcript+=' | '+field+': '+r[field]
-  if r.get('paternity_note'):transcript+=' | paternal_acknowledgement: '+r['paternity_note']
+  if cyrl_notice:transcript+=' | original interlinear text: '+r['notes']
+  if r.get('paternity_note') and not cyrl_notice:transcript+=' | paternal_acknowledgement: '+r['paternity_note']
   if r.get('serial_number'):transcript+=' | numerus_serialis: '+r['serial_number']+' (annual entry number; not house)'
   if not gap956 and not original7709 and r.get('serial_number'):transcript+=' | numerus_serialis: '+r['serial_number']+' (annual entry number; not house)'
   if stillborn:transcript+=' | birth_outcome: stillborn (explicit source wording: '+r['child']+')' if original7709 or gap956 and img>=4747 else ' | birth_outcome: stillborn (explicit todgeboren)'
@@ -480,7 +486,8 @@ def ingest(c,path,img,museum=False,gap954=False,gap955=False,gap956=False,origin
   if r.get('baptizing_priest'):transcript+=' | baptizing_priest: '+r['baptizing_priest']
   if r.get('midwife_approval_as_written'):transcript+=' | midwife_approval_as_written: '+r['midwife_approval_as_written']
   conf='qualified' if notes or '[' in transcript.replace('[blank]','') else 'clear'
-  c.execute('INSERT OR IGNORE INTO record VALUES(?,?,?,?,?,?,?,?)',(rid,pg,r['row'],'stillbirth' if stillborn else 'birth_and_baptism',transcript,'Latn',conf,notes))
+  c.execute('INSERT OR IGNORE INTO record VALUES(?,?,?,?,?,?,?,?)',(rid,pg,r['row'],'stillbirth' if stillborn else 'birth_and_baptism',transcript,source_script,conf,notes))
+  if original7709 and img==98 and r['row']=='right row 3':c.execute('UPDATE record SET exact_transcription=?,notes=?,confidence=? WHERE id=?',(transcript,notes,conf,rid))
   if original7709 and stillborn: c.execute('UPDATE record SET exact_transcription=? WHERE id=?',(transcript,rid))
   if fedor or maria:
    # Upgrade selected pilot transcription in place while retaining public record,
@@ -507,6 +514,7 @@ def ingest(c,path,img,museum=False,gap954=False,gap955=False,gap956=False,origin
    if k in {'image','row','notes','birth_normalized','baptism_normalized'}:continue
    normalized={'birth_literal':r['birth_normalized'],'baptism_literal':r['baptism_normalized'],'sex':{'M':'male','F':'female'}.get(r['sex'])}.get(k)
    c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(rid,k,val or None,normalized,'blank' if not val else 'qualified' if '[' in val or (k in ('birth_literal','baptism_literal') and len(normalized or '')<10) else 'clear',None))
+   if original7709 and img==98 and r['row']=='right row 3' and k in ('parents_condition','sponsor_condition'):c.execute('UPDATE record_field SET value_as_written=?,verification=? WHERE record_id=? AND field_key=?',(val,'clear',rid,k))
    if corrected and k=='mother':
     c.execute("UPDATE record_field SET value_as_written=?,verification=? WHERE record_id=? AND field_key='mother'",(val,'qualified',rid))
   original_pids={}
@@ -520,7 +528,7 @@ def ingest(c,path,img,museum=False,gap954=False,gap955=False,gap956=False,origin
     if prior:oid,pid=prior
    c.execute('INSERT OR IGNORE INTO person VALUES(?,?,?,NULL)',(pid,'2026-12-28T00:00:00Z','provisional'))
    # Never overwrite previously reconciled observation pointers on reingestion.
-   c.execute('INSERT OR IGNORE INTO observation VALUES(?,?,?,?,?,?,?,?)',(oid,rid,pid,role,raw,'Latn',None,refnote))
+   c.execute('INSERT OR IGNORE INTO observation VALUES(?,?,?,?,?,?,?,?)',(oid,rid,pid,role,raw,source_script,None,refnote))
    if (corrected and role=='mother') or maria:
     c.execute('UPDATE observation SET name_as_written=? WHERE id=?',(raw,oid))
    actual,existing_role=c.execute('SELECT person_id,role FROM observation WHERE id=?',(oid,)).fetchone()
@@ -532,7 +540,7 @@ def ingest(c,path,img,museum=False,gap954=False,gap955=False,gap956=False,origin
    else:role=existing_role
    original_pids[actual]=pid
    for k in eventtypes:c.execute('INSERT OR IGNORE INTO event_participation VALUES(?,?,?)',(events[k],oid,role))
-   c.execute('INSERT OR IGNORE INTO name_form VALUES(?,?,?,?,?,?,?,?,?)',(uid(oid+'as_written'),actual,oid,raw,'Latn',None,'as_written','observed',None))
+   c.execute('INSERT OR IGNORE INTO name_form VALUES(?,?,?,?,?,?,?,?,?)',(uid(oid+'as_written'),actual,oid,raw,source_script,None,'as_written','observed',None))
    if corrected and role=='mother':
     c.execute("UPDATE name_form SET name=? WHERE id=?",(raw,uid(oid+'as_written')))
    # A single source may explicitly name a surname alternative (vel, vulgo)
@@ -541,6 +549,7 @@ def ingest(c,path,img,museum=False,gap954=False,gap955=False,gap956=False,origin
    alt=re.fullmatch(r"([A-Za-zÀ-ž]+) ([A-Za-zÀ-ž]+) (?:vel|vulgo|recte) ([A-Za-zÀ-ž]+)",raw,re.I)
    given_alt=re.fullmatch(r"([A-Za-zÀ-ž]+) vel ([A-Za-zÀ-ž]+)",raw,re.I) if role=='child' else None
    normalized=None if stillborn and role=='child' else person_name(raw,surname)
+   if cyrl_notice:normalized={'child':('Марко Нечипор','Marko Nechypor'),'father':('Василь Нечипор','Vasyl Nechypor'),'mother':('Катерина','Kateryna')}.get(role)
    if (gap956 or original7709) and role.endswith('_reference'):
     genitives={'pantelimonis':'Pantelemon','herasimi':'Harasimus','harasimi':'Harasimus','joachimi':'Joachimus','justini':'Justinus','isidori':'Isidorus','cyrilli':'Cyrillus','constantini':'Constantinus','eustachii':'Eustachius','bartholomei':'Bartholomeus','alexii':'Alexius','theodosiae':'Theodosia','feuroniae':'Feuronia','justinae':'Justina','irinae':'Irina','helenae':'Helena','helene':'Helena','parasceviae':'Parascevia'}
     if original7709:genitives.update({'benedicti':'Benedictus','panteleimonis':'Pantelemon','pantaleimonis':'Pantelemon','blasii':'Blasius','mathiae':'Mathias','gregorii':'Gregorius','michaelis':'Michael','joannis':'Joannes','nicolai':'Nicolaus','pakhomii':'Pakhomius'})
@@ -589,7 +598,7 @@ def ingest(c,path,img,museum=False,gap954=False,gap955=False,gap956=False,origin
   if (gap956 or original7709) and not r['father'] and re.match(r'^\S+ \S+ filia',r['mother'],re.I):
    f_surname=surname_token(r['mother']) # Explicit maternal surname used as normalized search form, not a paternal assertion.
   child=add('child','child',r['child'] or '[name not recorded]',events,f_surname, None if r['child'] else 'The child name cell is blank; editorial placeholder, not a literal name.')
-  dad=add('father','father',r['father'],events,f_surname,'Explicit acknowledgment in the source note. '+r['paternity_note'] if r.get('paternity_note') else None)
+  dad=add('father','father',r['father'],events,f_surname,'Named father in interlinear legitimation notice; no dated acknowledgment asserted.' if cyrl_notice else 'Explicit acknowledgment in the source note. '+r['paternity_note'] if r.get('paternity_note') else None)
   dad_of_mom=(r.get('maternal_grandfather') or None) if explicit_pedigree else referenced_name(r['mother'],'father')
   m_surname=(grand_surname(dad_of_mom) if explicit_pedigree else surname_token(dad_of_mom or '')) # only documented paternal name, not husband's
   if not dad_of_mom and len(r['mother'].split())==2: m_surname=surname_token(r['mother']) # explicit recorded surname form, maiden status unestablished
