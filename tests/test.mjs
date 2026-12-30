@@ -2502,3 +2502,18 @@ for(const role of ['father','mother','paternal_grandfather_reference','maternal_
 const magdalenaH154=at145('1843-09-11','154'), thomasH154=at145('1840-10-18','154');
 for(const role of ['father','mother','paternal_grandfather_reference','maternal_grandfather_reference'])assert.equal(role145(magdalenaH154,role),role145(thomasH154,role));
 console.log('September–October 1843: nine births, two documented children become parents, repeated Andreas names remain distinct, no fabricated father.');
+const seventh955Rows=d.records.filter(r=>r.archive_ref==='TsDIAL 201/4a/955 — Voloshcha births 1843–1851'&&r.page_locator==='Image 4593');
+assert.equal(seventh955Rows.length,7);
+assert(seventh955Rows.every(r=>r.citation==='https://archium.tsdial.archives.gov.ua/file-viewer/138214#file-1007356'));
+const seventh955Births=d.events.filter(e=>e.event_type==='birth'&&seventh955Rows.some(r=>r.id===e.source_record_id));
+assert.equal(seventh955Births.length,7);
+assert.equal(d.events.filter(e=>e.event_type==='baptism'&&seventh955Rows.some(r=>r.id===e.source_record_id)).length,7);
+const tanczyn1843=at145('1843-12-07','26'), tanczyn1842=at145('1842-08-09','26');
+for(const role of ['father','mother','paternal_grandfather_reference','paternal_grandmother_reference','maternal_grandfather_reference','maternal_grandmother_reference'])assert.equal(role145(tanczyn1843,role),role145(tanczyn1842,role));
+assert.notEqual(role145(tanczyn1843,'child'),role145(tanczyn1842,'child'));
+const paw146=at145('1843-12-02','146'), prevPaw146=at145('1840-10-19','146');
+assert.notEqual(role145(paw146,'paternal_grandmother_reference'),role145(paw146,'maternal_grandmother_reference'));
+assert.notEqual(role145(paw146,'paternal_grandfather_reference'),role145(prevPaw146,'paternal_grandfather_reference'));
+const h147new=at145('1843-12-23','147'),h147old=at145('1835-10-12','147');
+assert.notEqual(role145(h147new,'father'),role145(h147old,'father'));
+console.log('Final 1843 births: seven records, Tanczyn siblings and all grandparents linked, same-name grandmothers and different spouses retained as separate identities.');

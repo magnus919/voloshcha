@@ -371,7 +371,7 @@ def migrate_partial_kozma(c):
   c.execute('DELETE FROM relationship_assertion WHERE event_id=?',(eid,))
   c.execute('DELETE FROM event WHERE id=?',(eid,))
 # Unique births in the historical 1843–1851 copy; stable page/row IDs.
-GAP955_IMAGES={4592:('1007267','13912ccf711f567f128b2f166ef646ad70b95612ecbd823c28dc2488dcea5e34',9,9),4591:('1007315','d7ee9e5236ebeec861f661ae6cf2acce1d1ec130f38687f4209f1feabbbcbe74',9,9),4590:('1007367','4c4ee10dc45887a14e5427c8804e48ca07a8126482605b959fdb96d5bca74b5f',9,9),4589:('1007335','151665fb5504b16880c43cf123cafbdf58033bd98a52f1de3daa23e5228ee43a',10,10),4588:('1007369','e44fa81e82da57d662b54bcdd112b0bed04d3b34ee26c59ada9dad4898b03ee4',13,13),4587:('1007318','bfcb502e8df21f9b46ea8c4f9fbe1f2b6158a3b9565687a9f57d8fbfc27099b1',6,6)}
+GAP955_IMAGES={4593:('1007356','910d32e2edaf06b5655e522326965c73817d938c4fd609b0f9bcbc0926e18641',7,7),4592:('1007267','13912ccf711f567f128b2f166ef646ad70b95612ecbd823c28dc2488dcea5e34',9,9),4591:('1007315','d7ee9e5236ebeec861f661ae6cf2acce1d1ec130f38687f4209f1feabbbcbe74',9,9),4590:('1007367','4c4ee10dc45887a14e5427c8804e48ca07a8126482605b959fdb96d5bca74b5f',9,9),4589:('1007335','151665fb5504b16880c43cf123cafbdf58033bd98a52f1de3daa23e5228ee43a',10,10),4588:('1007369','e44fa81e82da57d662b54bcdd112b0bed04d3b34ee26c59ada9dad4898b03ee4',13,13),4587:('1007318','bfcb502e8df21f9b46ea8c4f9fbe1f2b6158a3b9565687a9f57d8fbfc27099b1',6,6)}
 GAP955_URL='https://archium.tsdial.archives.gov.ua/file-viewer/138214'
 def ingest(c,path,img,museum=False,gap954=False,gap955=False):
  volume3=museum=='2-23'
