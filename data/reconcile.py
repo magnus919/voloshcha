@@ -12,7 +12,20 @@ def apply(c, canonical, merged, reason):
     left=c.execute('SELECT id,source_record_id,role FROM observation WHERE person_id=?',(canonical,)).fetchall()
     right=c.execute('SELECT id,source_record_id,role FROM observation WHERE person_id=?',(merged,)).fetchall()
     assert left and right
-    assert not ({x[1] for x in left}&{x[1] for x in right}), 'Same-record distinct roles need explicit review'
+    shared={x[1] for x in left}&{x[1] for x in right}
+    if shared:
+        # The 1847 Podluski entry explicitly states that the maternal
+        # grandfather officiated and his wife was a godparent. These three
+        # reviewed observation pairs are narrowly scoped to this exact row.
+        # No general same-record or same-name merge is authorized.
+        clergy_record='28c8a300-9929-5ab0-bec5-4037da224c3d'
+        reviewed={
+            ('139dd548-f6b9-5db1-b0fc-d9cfa4fe7cf8','d12bbd1d-7f39-5c7e-8820-098db211dea7'):({'maternal_grandfather_reference'},{'baptizing_priest'}),
+            ('139dd548-f6b9-5db1-b0fc-d9cfa4fe7cf8','c5a96a7f-bfad-5e5b-bfff-66e9aa59c3e0'):({'maternal_grandfather_reference','baptizing_priest'},{'sponsor_spouse_reference'}),
+            ('00e09447-aba5-53e0-a92a-1ad3ea94a89c','09a029c8-6667-58fc-b515-bd941f402016'):({'maternal_grandmother_reference'},{'godmother'}),
+        }
+        roles=({x[2] for x in left if x[1]==clergy_record},{x[2] for x in right if x[1]==clergy_record})
+        assert shared=={clergy_record} and reviewed.get((canonical,merged))==roles, 'Same-record distinct roles need explicit review'
     assert sum(x[2]=='deceased' for x in left+right)<=1, 'Conflicting deaths'
     births={x[1] for x in left+right if x[2]=='child'}
     if len(births)>1:

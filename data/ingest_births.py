@@ -371,7 +371,7 @@ def migrate_partial_kozma(c):
   c.execute('DELETE FROM relationship_assertion WHERE event_id=?',(eid,))
   c.execute('DELETE FROM event WHERE id=?',(eid,))
 # Unique births in the historical 1843–1851 copy; stable page/row IDs.
-GAP955_IMAGES={4630:('1007300','d74d2da3103c11cf6a1127dec5eb4294133885db83f736eb0b57c69a23c4fd0e',15,15),4631:('1007266','642fb1de31b866821793e48fd86d00dfe2554c45bdbceb88068dc4efe8c7b279',8,8),4629:('1007284','4fc799a051560a237c0b64417d41b6a5af2172c4e35f7dcb53a85365c32fe413',16,16),4627:('1007319','ebd36e2fead8b435e3225d949bf54ea9fea3102436f21514c20cef34843199de',7,7),4628:('1007321','11be6fde5fe5841bd90c9fa7c540ed76ecb16fe018678c99ad7c3f48992fd55f',14,14),4622:('1007258','fe198780deffab5251c4defec9ebe476d9d47793f6ed5a6f44263af244021afb',6,6),4621:('1007338','105dded498255b0c4053e9f584763d1ea9cf95b75b4bd8c809efd603b6a085a2',7,7),4620:('1007329','92dc2591f7d0b9e730bab45c9bab779842a214b3ede76ef28c859f425932b6d5',6,6),4619:('1007334','5f23fff62e56655f4f9fcf382f81c7ec57e97661ab3e53282a4c2b2e94bd0401',6,6),4618:('1007349','0d730ae639b755646330ce01f03e69130b42fd846f5522f367539b7f8531db78',6,6),4616:('1007355','d7cda33ade3e63efe5446007ba76e77cd86da4bdff12abfaaf287a73db69f1aa',6,6),4615:('1007293','76b1bae5f89f88e1c514061fe754f4e478f059200f25363acc900a3bb98995c0',3,3),4610:('1007352','16454e2a67421eab82fde6a10f00fb50dce2df8f00a40c5943bfe1c6f5d30c5a',1,1),4609:('1007278','968610f4ccfb5e5c7787dd06a6f04cb3ef10b0b54a099a1d879b70b94b039f57',6,6),4608:('1007328','683c9049200a636da43cb6fb6df148a7b0bea39ef51df35eb8bab18219383518',6,6),4607:('1007286','cc93a661bdd038167ec4228c0781cf2dd64d7d0d40b4779ef28fed98dac68244',6,6),4606:('1007305','90fc238f53082ea25cd6adba3ebf9ff425bf94dca7ee0ee92319986ab10d185b',6,6),4605:('1007350','aa42c99fd9fd2db84698c7985d71fbaf736ce78fa75f7505741f3f9d279ebf84',6,6),4604:('1007298','a9bbc363bf04dfe8023f4a6c354982f815394899b88955ab152a718b2bcd953a',6,6),4602:('1007289','2f2ab034f48fe3170d64e8b56774cb2bf0df8669141e9f91c7b0f865d52217bb',6,6),4600:('1007279','c0c40c4ad90b124c79c05c7641a82a5d89d50b84ecb3087439d9091df38f7eff',3,3),4601:('1007268','19f16f86f10058b906e94f90dd9ce834e59871be0db7ebbc4d4c8081dded4844',6,6),4593:('1007356','910d32e2edaf06b5655e522326965c73817d938c4fd609b0f9bcbc0926e18641',7,7),4592:('1007267','13912ccf711f567f128b2f166ef646ad70b95612ecbd823c28dc2488dcea5e34',9,9),4591:('1007315','d7ee9e5236ebeec861f661ae6cf2acce1d1ec130f38687f4209f1feabbbcbe74',9,9),4590:('1007367','4c4ee10dc45887a14e5427c8804e48ca07a8126482605b959fdb96d5bca74b5f',9,9),4589:('1007335','151665fb5504b16880c43cf123cafbdf58033bd98a52f1de3daa23e5228ee43a',10,10),4588:('1007369','e44fa81e82da57d662b54bcdd112b0bed04d3b34ee26c59ada9dad4898b03ee4',13,13),4587:('1007318','bfcb502e8df21f9b46ea8c4f9fbe1f2b6158a3b9565687a9f57d8fbfc27099b1',6,6)}
+GAP955_IMAGES={4639:('1007337','b9b4a288d7ebf6f9e18717dfca4365a7d218e3f853dbeebc94d382b3966b36cc',6,6),4638:('1007283','b1d8195bc30dcc5c599754dbda7b4d14e312dc04bb442783dff163284412d3ac',11,11),4637:('1007275','2b91356f90681e2e03621b69dc4f561114b16c7fa223d06581fd4b4ce00633eb',13,13),4636:('1007259','af79b9531a30f4cedbe3c5e140ec3d780518e44813b072022411f7a1dcebc3e7',11,11),4635:('1007272','48f7a5dbe005908af472bdd0f22a8c09210176bc760a033fbbbebdffaf55597d',6,6),4630:('1007300','d74d2da3103c11cf6a1127dec5eb4294133885db83f736eb0b57c69a23c4fd0e',15,15),4631:('1007266','642fb1de31b866821793e48fd86d00dfe2554c45bdbceb88068dc4efe8c7b279',8,8),4629:('1007284','4fc799a051560a237c0b64417d41b6a5af2172c4e35f7dcb53a85365c32fe413',16,16),4627:('1007319','ebd36e2fead8b435e3225d949bf54ea9fea3102436f21514c20cef34843199de',7,7),4628:('1007321','11be6fde5fe5841bd90c9fa7c540ed76ecb16fe018678c99ad7c3f48992fd55f',14,14),4622:('1007258','fe198780deffab5251c4defec9ebe476d9d47793f6ed5a6f44263af244021afb',6,6),4621:('1007338','105dded498255b0c4053e9f584763d1ea9cf95b75b4bd8c809efd603b6a085a2',7,7),4620:('1007329','92dc2591f7d0b9e730bab45c9bab779842a214b3ede76ef28c859f425932b6d5',6,6),4619:('1007334','5f23fff62e56655f4f9fcf382f81c7ec57e97661ab3e53282a4c2b2e94bd0401',6,6),4618:('1007349','0d730ae639b755646330ce01f03e69130b42fd846f5522f367539b7f8531db78',6,6),4616:('1007355','d7cda33ade3e63efe5446007ba76e77cd86da4bdff12abfaaf287a73db69f1aa',6,6),4615:('1007293','76b1bae5f89f88e1c514061fe754f4e478f059200f25363acc900a3bb98995c0',3,3),4610:('1007352','16454e2a67421eab82fde6a10f00fb50dce2df8f00a40c5943bfe1c6f5d30c5a',1,1),4609:('1007278','968610f4ccfb5e5c7787dd06a6f04cb3ef10b0b54a099a1d879b70b94b039f57',6,6),4608:('1007328','683c9049200a636da43cb6fb6df148a7b0bea39ef51df35eb8bab18219383518',6,6),4607:('1007286','cc93a661bdd038167ec4228c0781cf2dd64d7d0d40b4779ef28fed98dac68244',6,6),4606:('1007305','90fc238f53082ea25cd6adba3ebf9ff425bf94dca7ee0ee92319986ab10d185b',6,6),4605:('1007350','aa42c99fd9fd2db84698c7985d71fbaf736ce78fa75f7505741f3f9d279ebf84',6,6),4604:('1007298','a9bbc363bf04dfe8023f4a6c354982f815394899b88955ab152a718b2bcd953a',6,6),4602:('1007289','2f2ab034f48fe3170d64e8b56774cb2bf0df8669141e9f91c7b0f865d52217bb',6,6),4600:('1007279','c0c40c4ad90b124c79c05c7641a82a5d89d50b84ecb3087439d9091df38f7eff',3,3),4601:('1007268','19f16f86f10058b906e94f90dd9ce834e59871be0db7ebbc4d4c8081dded4844',6,6),4593:('1007356','910d32e2edaf06b5655e522326965c73817d938c4fd609b0f9bcbc0926e18641',7,7),4592:('1007267','13912ccf711f567f128b2f166ef646ad70b95612ecbd823c28dc2488dcea5e34',9,9),4591:('1007315','d7ee9e5236ebeec861f661ae6cf2acce1d1ec130f38687f4209f1feabbbcbe74',9,9),4590:('1007367','4c4ee10dc45887a14e5427c8804e48ca07a8126482605b959fdb96d5bca74b5f',9,9),4589:('1007335','151665fb5504b16880c43cf123cafbdf58033bd98a52f1de3daa23e5228ee43a',10,10),4588:('1007369','e44fa81e82da57d662b54bcdd112b0bed04d3b34ee26c59ada9dad4898b03ee4',13,13),4587:('1007318','bfcb502e8df21f9b46ea8c4f9fbe1f2b6158a3b9565687a9f57d8fbfc27099b1',6,6)}
 GAP955_URL='https://archium.tsdial.archives.gov.ua/file-viewer/138214'
 def ingest(c,path,img,museum=False,gap954=False,gap955=False):
  volume3=museum=='2-23'
@@ -409,7 +409,7 @@ def ingest(c,path,img,museum=False,gap954=False,gap955=False):
  if gap954 and img>=4541:note='Mixed evidence: six November 1840 births absent from surviving original leaves are indexed from the parallel copy; remaining rows match original births. No duplicate events.'
  if gap954 and img>=4562:note='Surviving archival parallel register after original volume IV ends 29 March 1842; later entries indexed directly. No duplicate events.'
  if gap955:note='Historical copy of the Greek Catholic birth register. All visible birth entries transcribed, each distinct dated birth and baptism; exact names, condition and pedigrees retained. Printed page 1 starts January 1843.' if img==4587 else f'Historical copy, {"January–March" if img==4588 else "March–May" if img==4589 else "May–June" if img==4590 else "June–August"} 1843; {expected} visible birth rows, separate baptism dates, explicit pedigrees, named godparents and role qualifications. Footer names Michael Janowski as Voloshcha parish priest; no row-level officiant assumption.'
- if gap955 and img>=4600:note=f'{1846 if img>=4627 else 1845 if img>=4615 else 1844} historical birth register copy; {expected} visible rows; named grandmothers’ parents preserved as separate sourced relationships where stated.'
+ if gap955 and img>=4600:note=f'{1847 if img>=4635 else 1846 if img>=4627 else 1845 if img>=4615 else 1844} historical birth register copy; {expected} visible rows; named grandmothers’ parents preserved as separate sourced relationships where stated.'
  if museum:note='Original birth register, distinct birth and baptism date columns; exact dates and parents’ condition retained.' if volume3 or volume4 else 'Original birth register; printed instructions specify birth date only. Baptism date not separately documented; retained as undated event with named godparents.'
  c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(pg,sid,f'PDF page {img}' if museum else f'Image {img}',link,sha,'transcribed',total,note))
  if img>=4328:c.execute('UPDATE page SET notes=? WHERE id=?',(note,pg))
@@ -418,15 +418,20 @@ def ingest(c,path,img,museum=False,gap954=False,gap955=False):
   rid=museum_birth_record_id('2-24' if volume4 else '2-23' if volume3 else '2-22',img,r['row']) if museum else parallel_uid(f'{img}:{r["row"]}') if gap954 else uid(f'955:{img}:{r["row"]}') if gap955 else uid(f'{img}:{r["row"]}')
   fedor=rid==FEDOR_RECORD; maria=rid==MARIA_RECORD
   events=FEDOR_EVENTS if fedor else {'birth':MARIA_BIRTH,'baptism':uid(rid+':baptism')} if maria else {k:uid(rid+':'+k) for k in ('birth','baptism')}
+  stillborn=r.get('birth_outcome')=='stillborn'
+  if stillborn:
+   assert not r['baptism_literal'] and not r['baptism_normalized'] and not r['sponsor_1'] and not r['sponsor_2'] and not r.get('baptizing_priest')
+   events.pop('baptism')
   notes=r['notes'] or None
   transcript=' | '.join(f'{k}: {r[k] or "[blank]"}' for k in ('birth_literal','baptism_literal','house','child','sex','religion','legitimacy','father','mother','parents_condition','sponsor_1','sponsor_2','sponsor_condition','locality_literal'))
   for field in ('paternal_grandfather','paternal_grandmother','maternal_grandfather','maternal_grandmother','paternal_grandmother_father','paternal_grandmother_mother','maternal_grandmother_father','maternal_grandmother_mother'):
    if r.get(field):transcript+=' | '+field+': '+r[field]
+  if stillborn:transcript+=' | birth_outcome: stillborn (explicit todgeboren)'
   if r.get('midwife'):transcript+=' | midwife_name: '+r['midwife']+' | midwife_role_evidence: '+r['midwife_role_evidence']
   if r.get('baptizing_priest'):transcript+=' | baptizing_priest: '+r['baptizing_priest']
   if r.get('midwife_approval_as_written'):transcript+=' | midwife_approval_as_written: '+r['midwife_approval_as_written']
   conf='qualified' if notes or '[' in transcript.replace('[blank]','') else 'clear'
-  c.execute('INSERT OR IGNORE INTO record VALUES(?,?,?,?,?,?,?,?)',(rid,pg,r['row'],'birth_and_baptism',transcript,'Latn',conf,notes))
+  c.execute('INSERT OR IGNORE INTO record VALUES(?,?,?,?,?,?,?,?)',(rid,pg,r['row'],'stillbirth' if stillborn else 'birth_and_baptism',transcript,'Latn',conf,notes))
   if fedor or maria:
    # Upgrade selected pilot transcription in place while retaining public record,
    # event, observation and person UUIDs. Correct sponsor roles to baptism only.
@@ -484,7 +489,7 @@ def ingest(c,path,img,museum=False,gap954=False,gap955=False):
    # literal phrase, and separately searchable alternate form.
    alt=re.fullmatch(r"([A-Za-zÀ-ž]+) ([A-Za-zÀ-ž]+) (?:vel|vulgo|recte) ([A-Za-zÀ-ž]+)",raw,re.I)
    given_alt=re.fullmatch(r"([A-Za-zÀ-ž]+) vel ([A-Za-zÀ-ž]+)",raw,re.I) if role=='child' else None
-   normalized=person_name(raw,surname)
+   normalized=None if stillborn and role=='child' else person_name(raw,surname)
    # Latin genitives in explicitly extracted grandparent phrases are not
    # new given names. Scope these readings to named ancestral references.
    if not normalized and role in ('paternal_grandfather_reference','paternal_grandmother_reference','maternal_grandfather_reference','maternal_grandmother_reference'):
@@ -579,6 +584,9 @@ def ingest(c,path,img,museum=False,gap954=False,gap955=False):
   for i,raw in enumerate([s.strip() for field in ('sponsor_1','sponsor_2') for s in r[field].split(';') if s.strip()],1):
    g=norm_g(raw.split()[0]); role='godfather' if g and g[2]=='M' else 'godmother' if g and g[2]=='F' else 'sponsor'
    mentioned=referenced_name(raw,'spouse')
+   if gap955 and img==4636 and r['row']=='right row 5':
+    role='godfather' if i==1 else 'godmother'
+    if i==2:mentioned='Michaelis Janowski'
    s_surname=surname_token(raw) if not mentioned and not re.search(r'\b(uxor|consors|zona|filia)\b',raw,re.I) else None
    sponsor=add(role,f'sponsor-{i}',raw,['baptism'],s_surname)
    rel(sponsor,role+'_of',child,'baptism')
@@ -591,7 +599,7 @@ def ingest(c,path,img,museum=False,gap954=False,gap955=False):
     ref=add('sponsor_parent_reference',f'sponsor-{i}-father',parent,['baptism'],surname_token(parent),'Named as father of sponsor; presence or residence not asserted.')
     rel(ref,'father_of',sponsor,'baptism','Explicit daughter phrase.')
  if gap955 or gap954 or (img==4454 and not museum):
-  assert c.execute("SELECT count(*) FROM record WHERE page_id=? AND record_type='birth_and_baptism'",(pg,)).fetchone()[0]==expected
+  assert c.execute("SELECT count(*) FROM record WHERE page_id=? AND record_type IN ('birth_and_baptism','stillbirth')",(pg,)).fetchone()[0]==expected
  else:assert c.execute('SELECT count(*) FROM record WHERE page_id=?',(pg,)).fetchone()[0]==expected
  return expected
 if __name__=='__main__':
