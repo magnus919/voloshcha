@@ -3378,3 +3378,14 @@ const [twin1894a,twin1894b]=ob7709('1894',47);assert(twin1894a&&twin1894b);asser
 const barnaba1894=ob7709('1894',30)[0];assert.equal(role145(barnaba1894,'mother'),role145(m1899(7),'bride'));assert(!role145(barnaba1894,'father'));assert.notEqual(role145(barnaba1894,'mother'),role145(b1899(16),'mother'));
 const joannes1894=ob7709('1894',18)[0];assert.equal(role145(joannes1894,'father'),'81d0ed9d-882b-5fd9-8a19-45a12981ff3b');
 console.log('Complete original 1894 birth register: 50 children including distinct twins, mother-only Barnaba independently corroborated by 1899 marriage with competing maternal pedigree preserved.');
+const john1895=ob7709('1895',45)[0];assert.equal(john1895.date_normalized,'1895-12-18');assert.equal(john1895.house_number_original,'343');assert.equal(john1895.citation,'https://archium.tsdial.archives.gov.ua/file-viewer/144982#file-1796111');
+assert.notEqual(role145(john1895,'child'),role145(b1899(46),'child'));
+for(const r of ['father','mother']) assert.equal(role145(john1895,r),role145(b1899(46),r));
+for(const r of ['paternal_grandfather_reference','paternal_grandmother_reference','maternal_grandfather_reference','maternal_grandmother_reference']){assert(parent1893(john1895,r));assert.equal(parent1893(john1895,r),parent1893(b1899(46),r));}
+assert.equal(parent1893(john1895,'paternal_grandfather_reference'),parent1893(baran1893,'paternal_grandfather_reference'));
+assert.equal(parent1893(john1895,'paternal_grandmother_reference'),parent1893(baran1893,'paternal_grandmother_reference'));
+const [a1895,b1895tw]=ob7709('1895',12);assert(a1895&&b1895tw);assert.notEqual(role145(a1895,'child'),role145(b1895tw,'child'));for(const r of ['father','mother'])assert.equal(role145(a1895,r),role145(b1895tw,r));
+assert.equal(role145(ob7709('1895',11)[0],'child'),role145(d1896(11),'deceased'));
+assert.equal(role145(ob7709('1895',19)[0],'child'),role145(d1896(12),'deceased'));
+assert.equal(role145(ob7709('1895',16)[0],'child'),role145(d1896(20),'deceased'));
+console.log('1895 John Baran exact birth, separately named sister and canonical ancestral grandparents, distinct twins, and three matched infant deaths including differing house claims.');
