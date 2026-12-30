@@ -28,7 +28,12 @@ def apply(c, canonical, merged, reason):
         julianus_record='5f671bc9-8b7c-5e1c-8db7-d35366fe064e'
         julianus_roles=({x[2] for x in left if x[1]==julianus_record},{x[2] for x in right if x[1]==julianus_record})
         julianus_review=shared=={julianus_record} and (canonical,merged)==('44b59f11-2912-5698-a60f-12c32c3b14d0','26815e18-4905-5b9e-958e-96ceb00ec49e') and julianus_roles==({'maternal_grandfather_reference'},{'baptizing_priest'})
-        assert (shared=={clergy_record} and reviewed.get((canonical,merged))==roles) or julianus_review, 'Same-record distinct roles need explicit review'
+        paulina_record='4341bf58-8fa3-5be0-8615-4e2cbeba572a'
+        paulina_roles=({x[2] for x in left if x[1]==paulina_record},{x[2] for x in right if x[1]==paulina_record})
+        # The signed June18 note identifies the same named grandfather/priest,
+        # separate from the March baptism. Only this exact observation pair.
+        paulina_review=shared=={paulina_record} and (canonical,merged)==('05e8d0ad-903f-539a-a621-9d212fe8c473','60f26312-341b-5627-a45c-8321f0de854b') and paulina_roles==({'paternal_grandfather_reference'},{'supplemental_ceremony_officiant'})
+        assert (shared=={clergy_record} and reviewed.get((canonical,merged))==roles) or julianus_review or paulina_review, 'Same-record distinct roles need explicit review'
     assert sum(x[2]=='deceased' for x in left+right)<=1, 'Conflicting deaths'
     births={x[1] for x in left+right if x[2]=='child'}
     if len(births)>1:

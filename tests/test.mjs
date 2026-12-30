@@ -1435,8 +1435,10 @@ const thomas99=w99('PDF page 28','left row 1');
 assert(role96(thomas99,'groom').person_id.startsWith('83b197cb'));
 assert(role96(thomas99,'groom_father').person_id.startsWith('d95a4742'));
 assert(role96(thomas99,'groom_mother').person_id.startsWith('c5ba5978'));
-assert(role96(thomas99,'groom_maternal_grandfather_reference').person_id.startsWith('646e2a00'));
-assert(role96(thomas99,'groom_maternal_grandmother_reference').person_id.startsWith('cad2ed2d'));
+assert.equal(role96(thomas99,'groom_maternal_grandfather_reference').person_id,ix.profile('646e2a00-8d7a-5660-b347-df7c4e281163').id);
+assert.equal(ix.profile('646e2a00-8d7a-5660-b347-df7c4e281163').id,'f2a25e2b-3ebe-559c-bf30-5f1c109a0d26');
+assert.equal(role96(thomas99,'groom_maternal_grandmother_reference').person_id,ix.profile('cad2ed2d-3ddb-5f29-a4d9-87fb7dbb61a7').id);
+assert.equal(ix.profile('cad2ed2d-3ddb-5f29-a4d9-87fb7dbb61a7').id,'3a331cbc-cad1-5ffb-83b4-613417fc34d8');
 assert(role96(thomas99,'bride_father').person_id.startsWith('e1a5471d'));
 assert(role96(thomas99,'bride_mother').person_id.startsWith('0110b153'));
 const necyporWedding99=w99('PDF page 30','left row 3');
@@ -1487,7 +1489,7 @@ assert(role96(cosma101,'groom_father').person_id.startsWith('76720c0b'));
 assert(role96(cosma101,'groom_mother').person_id.startsWith('dbcf9684'));
 const joachim101=w101('PDF page 34','right row 1');
 assert(role96(joachim101,'groom').person_id.startsWith('d382f118'));
-assert(role96(joachim101,'groom_maternal_grandfather_reference').person_id.startsWith('646e2a00'));
+assert.equal(role96(joachim101,'groom_maternal_grandfather_reference').person_id,ix.profile('646e2a00-8d7a-5660-b347-df7c4e281163').id);
 const fedeka101=w101('PDF page 35','right row 1');
 assert(role96(fedeka101,'groom').person_id.startsWith('23e8db05'));
 assert(role96(w99('PDF page 30','right row 2'),'groom').name_as_written.includes('Fedeka'));
@@ -1882,7 +1884,7 @@ assert(ix.profile(role96(bok114,'prospective_bride').person_id).timeline.some(e=
 const fr114=row114('PDF page 26','left row 1');
 assert(role96(fr114,'prospective_bride').person_id.startsWith('33373848'));
 assert(role96(fr114,'bride_father').person_id.startsWith('147bb8df'));
-assert(d.people.some(p=>p.id.startsWith('646e2a00'))); // possible Wozniak sibling, not merged
+assert.equal(ix.profile('646e2a00-8d7a-5660-b347-df7c4e281163').id,'f2a25e2b-3ebe-559c-bf30-5f1c109a0d26'); // 1850 birth pedigrees corroborate this exact Wozniak identity; old URL resolves
 assert.notEqual(row114('PDF page 27','left row 2').source_record_id,row114('PDF page 27','left row 3').source_record_id);
 const hru114=row114('PDF page 28','left row 4'),hru114b=row114('PDF page 28','left row 5');
 assert.notEqual(role96(hru114,'prospective_bride').person_id,role96(hru114b,'prospective_bride').person_id);
@@ -2160,7 +2162,7 @@ assert(!d.events.some(e=>e.event_type==='marriage'&&bn125.some(r=>r.id===e.sourc
 const row125=(page,row)=>bne125.find(e=>bn125.some(r=>r.id===e.source_record_id&&r.page_locator===page&&r.row_locator===row));
 const t125=row125('PDF page 56','left row 2');
 assert(role96(t125,'prospective_groom').person_id.startsWith('83b197cb'));
-assert(role96(t125,'groom_maternal_grandfather_reference').person_id.startsWith('646e2a00'));
+assert.equal(role96(t125,'groom_maternal_grandfather_reference').person_id,ix.profile('646e2a00-8d7a-5660-b347-df7c4e281163').id);
 const tprofile125=ix.profile(role96(t125,'prospective_groom').person_id);
 assert(tprofile125.timeline.some(e=>e.event_type==='birth'&&e.date_normalized==='1825-04-17'));
 assert(tprofile125.timeline.some(e=>e.event_type==='marriage'&&e.date_normalized==='1849-02-05'));
@@ -2959,3 +2961,16 @@ const julianDeath1849=d1849(4674,'left row 7');assert.equal(role145(julianDeath1
 const pinDeath1849=d1849(4674,'right row 7');assert.equal(role145(pinDeath1849,'father'),role145(pin1848,'father'));assert.equal(role145(pinDeath1849,'mother'),role145(pin1848,'mother'));assert.notEqual(role145(pinDeath1849,'deceased'),role145(pin1848,'child'));
 const h65s=[d1849(4672,'right row 10'),d1849(4672,'right row 14')];assert.equal(role145(h65s[0],'father'),role145(h65s[1],'father'));assert.notEqual(role145(h65s[0],'deceased'),role145(h65s[1],'deceased'));
 console.log('1849 death and marriage register complete: 44 deaths and 15 comparison records, explicit birth/death house history, distinct namesakes and parent-only relationships.');
+const b1850s=d.events.filter(e=>e.event_type==='birth'&&e.date_normalized?.startsWith('1850-')&&e.archive_ref==='TsDIAL 201/4a/955 — Voloshcha births 1843–1851');
+assert.equal(b1850s.length,65);
+const b1850=(image,row)=>b1850s.find(e=>d.records.find(r=>r.id===e.source_record_id).page_locator==='Image '+image&&e.row_locator===row);
+for(const [page,n] of [[4677,5],[4678,10],[4679,9],[4680,12],[4681,12],[4682,12],[4683,5]])assert.equal(b1850s.filter(e=>d.records.find(r=>r.id===e.source_record_id).page_locator==='Image '+page).length,n);
+assert(b1850s.every(e=>e.house_number_original));
+const twins1850=[b1850(4682,'right row 3 twin 1'),b1850(4682,'right row 3 twin 2')];assert.notEqual(role145(twins1850[0],'child'),role145(twins1850[1],'child'));assert.equal(role145(twins1850[0],'father'),role145(twins1850[1],'father'));assert.equal(role145(twins1850[0],'mother'),role145(twins1850[1],'mother'));
+const paulina1850=b1850(4678,'right row 4'),paulinaBap=d.events.find(e=>e.source_record_id===paulina1850.source_record_id&&e.event_type==='baptism'),paulinaRites=d.events.find(e=>e.source_record_id===paulina1850.source_record_id&&e.event_type==='supplemental_baptism_confirmation');
+assert.equal(paulinaBap.date_normalized,'1850-03-11');assert.equal(paulinaRites.date_normalized,'1850-06-18');assert(!role145(paulinaBap,'baptizing_priest'));assert.equal(role145(paulinaRites,'supplemental_ceremony_officiant'),role145(paulina1850,'paternal_grandfather_reference'));assert.equal(role145(paulinaRites,'child'),role145(paulina1850,'child'));
+const boy1850=b1850(4680,'left row 2');assert(d.fields.find(f=>f.record_id===boy1850.source_record_id&&f.field_key==='paternity_note')?.value_as_written.includes('Hryn Dilajko'));assert(role145(boy1850,'father'));
+const maria1850=b1850(4678,'left row 2'),maria1848b=b1848('Image 4649','right row 2');assert.equal(role145(maria1850,'mother'),role145(maria1848b,'mother'));assert.notEqual(role145(maria1850,'child'),role145(maria1848b,'child'));
+assert.equal(b1850(4683,'left row 4').house_number_original,'188');
+const elias1850=b1850(4681,'left row 5'),ben1850=b1850(4680,'left row 3');assert.equal(role145(elias1850,'paternal_grandfather_reference'),role145(ben1850,'maternal_grandfather_reference'));assert.equal(role145(elias1850,'paternal_grandmother_reference'),role145(ben1850,'maternal_grandmother_reference'));
+console.log('Complete 1850 births: 65 entries, 65 baptisms and separately dated supplementary rite, distinct twins, named acknowledged father and source-backed family ties.');
