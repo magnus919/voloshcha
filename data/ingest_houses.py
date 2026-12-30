@@ -22,7 +22,7 @@ def ingest(c):
             roles=[role for role in ('groom','bride') if fields.get(role+'_house')==number]
             role='_and_'.join(roles) if roles else 'unspecified'
             number_scope=scope
-            if event_type=='marriage_banns':
+            if event_type=='marriage_banns' or (event_type=='marriage' and any(fields.get(r+'_house_scope') for r in roles)):
                 scopes={fields.get(r+'_house_scope') for r in roles}
                 scopes.discard(None);scopes.discard('')
                 # A duplicated number in different villages is not a single house.
@@ -30,7 +30,7 @@ def ingest(c):
                 # a misleading shared observation under the current schema.
                 if len(scopes)>1:continue
                 if scopes:number_scope=next(iter(scopes))
-                role='_and_'.join('prospective_'+r for r in roles) if roles else 'unspecified'
+                if event_type=='marriage_banns':role='_and_'.join('prospective_'+r for r in roles) if roles else 'unspecified'
             existing=c.execute('SELECT designation_id FROM house_number_observation WHERE event_id=? AND number_literal=?',(eid,number)).fetchone()
             if existing:
                 if role!='unspecified':c.execute('UPDATE house_number_observation SET role=? WHERE event_id=? AND number_literal=?',(role,eid,number))
