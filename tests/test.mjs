@@ -3156,7 +3156,7 @@ assert.equal(role145(m956(2),'groom'),role145(b956(4705,'left row 4'),'father'))
 const local1888=d.house_observations.filter(h=>h.event_id===m956(16).id).map(h=>[h.role,h.number_literal,ix.houses.get(h.designation_id).locality_scope]);
 assert(local1888.some(h=>h[0]==='groom'&&h[1]==='27'&&h[2]==='Myn [?], locality unresolved'));assert(local1888.some(h=>h[0]==='bride'&&h[1]==='140'&&h[2]==='Voloshcha'));
 console.log('Complete 17 marriages in Voloshcha in 1888, ancestral Baran–Necypor wedding, separate bride/groom houses, documented widow remarriage, sibling weddings and newborn Barbara corroborated.');
-const deaths956=d.events.filter(e=>e.event_type==='death'&&e.archive_ref==='TsDIAL 201/4a/956 — Voloshcha deaths 1888–1899');
+const deaths956=d.events.filter(e=>e.event_type==='death'&&e.archive_ref==='TsDIAL 201/4a/956 — Voloshcha deaths 1888–1899'&&e.date_normalized.startsWith('1888-'));
 assert.equal(deaths956.length,27);
 const serial956ByRecord=new Map(d.fields.filter(f=>f.field_key==='serial_number').map(f=>[f.record_id,Number(f.value_as_written)]));
 const d956=n=>deaths956.find(e=>serial956ByRecord.get(e.source_record_id)===n);
@@ -3211,3 +3211,27 @@ assert.notEqual(role145(m1889(5),'bride_mother'),role145(b1889(46),'maternal_gra
 assert.notEqual(role145(m1889(4),'groom_father'),role145(m956(14),'bride_father'));
 for(const [n,scope] of [[7,'Bor [?], locality unresolved'],[15,'Mainych [?]']])assert.equal(d.fields.find(f=>f.record_id===m1889(n).source_record_id&&f.field_key==='groom_house_scope').value_as_written,scope);
 console.log('Complete 1889 marriage register: 15 entries, married siblings and December newborn linked, conflicting maternal surname preserved, distinct Theodorus Necypor households, external groom house scopes.');
+const deaths1889=d.events.filter(e=>e.event_type==='death'&&e.archive_ref==='TsDIAL 201/4a/956 — Voloshcha deaths 1888–1899'&&e.date_normalized.startsWith('1889-'));
+assert.equal(deaths1889.length,33);
+const d1889=n=>deaths1889.find(e=>serial956ByRecord.get(e.source_record_id)===n);
+assert.deepEqual(deaths1889.map(e=>serial956ByRecord.get(e.source_record_id)).sort((a,b)=>a-b),Array.from({length:33},(_,i)=>i+1));
+assert(deaths1889.every(e=>e.locality_normalized==='Voloshcha'&&e.house_number_original));
+for(const [n,b] of [[17,16],[23,15],[24,35],[25,10],[31,44],[32,46]]){
+ assert.equal(role145(d1889(n),'deceased'),role145(b1889(b),'child'));assert.equal(role145(d1889(n),'father'),role145(b1889(b),'father'));
+}
+assert.equal(role145(d1889(4),'deceased'),role145(b956(4705,'left row 4'),'child'));
+const twinMelania1889=twins1889.find(e=>e.row_locator.endsWith('Melania'));
+const twinBasilius1889=twins1889.find(e=>e.row_locator.endsWith('Basilius'));
+assert.equal(role145(d1889(19),'deceased'),role145(twinMelania1889,'child'));
+assert.notEqual(role145(d1889(19),'deceased'),role145(twinBasilius1889,'child'));
+assert.notEqual(role145(d1889(23),'deceased'),role145(d1889(25),'deceased'));
+assert.equal(role145(d1889(23),'father'),role145(d1889(26),'father'));
+assert.notEqual(role145(d1889(24),'father'),role145(d1889(32),'father'));
+assert.equal(role145(d1889(6),'father'),role145(d1889(8),'father'));
+assert.notEqual(role145(d1889(6),'deceased'),role145(d1889(8),'deceased'));
+assert(!role145(d1889(30),'father'));assert(role145(d1889(30),'mother'));
+assert.equal(role145(d1889(11),'deceased'),'d1d031d2-9919-55d8-9bb4-624656b7f524');
+assert.equal(role145(d1889(11),'spouse'),'3abb051b-89ae-50a4-97cb-f6d4114b9b33');
+assert.equal(role145(d1889(29),'deceased'),'2ced7221-d290-5de9-8130-ed80be9e1099');
+assert.equal(role145(d1889(29),'spouse'),'fe9b2c9b-7784-573b-8294-2d0f148c3126');
+console.log('Complete 1889 deaths: 33 exact serials, eight independently matched births, twins preserved, same-name unrelated children and fathers distinct, two spouse histories corroborated by original marriages.');
