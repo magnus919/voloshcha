@@ -2551,7 +2551,7 @@ assert.equal(death148('1843-01-30','11').locality_normalized,'Mainych');
 console.log('Complete 1843 death copy: 32 entries, six independently matched births, distinct siblings, named mother only, locality-specific house observations preserved.');
 
 const births1844=d.events.filter(e=>e.event_type==='birth'&&e.date_normalized.startsWith('1844-')&&e.archive_ref==='TsDIAL 201/4a/955 — Voloshcha births 1843–1851');
-assert.equal(births1844.length,15);
+assert.equal(births1844.length,21);
 const lud=at145('1844-01-03','177');
 for(const side of ['paternal','maternal']){
  const grandma=role145(lud,`${side}_grandmother_reference`); assert(grandma);
@@ -2569,3 +2569,13 @@ assert.equal(role145(at145('1844-04-01','148'),'father'),role145(at145('1842-02-
 assert.equal(role145(at145('1844-04-02','172'),'mother'),role145(at145('1840-12-19','172'),'mother'));
 assert.notEqual(role145(at145('1844-04-02','172'),'paternal_grandmother_reference'),role145(at145('1840-12-19','172'),'paternal_grandmother_reference'));
 console.log('Six spring 1844 births: matching earlier parents, two same-name grandfathers remain distinct and conflicting grandmother claims preserved.');
+const ambros1844=at145('1844-04-06','21'), maria1844mainych=at145('1844-04-10','21');
+assert.notEqual(role145(ambros1844,'father'),role145(maria1844mainych,'father'));
+assert.equal(role145(ambros1844,'mother'),role145(at145('1841-05-10','21'),'mother'));
+assert.equal(role145(at145('1844-04-21','2'),'father'),role145(at145('1841-11-27','2'),'father'));
+const catharina1844=at145('1844-04-11','25');
+assert.equal(role145(catharina1844,'paternal_grandfather_reference'),role145(at145('1842-08-09','25'),'paternal_grandfather_reference'));
+assert.notEqual(role145(catharina1844,'father'),role145(at145('1842-08-09','25'),'father'));
+assert.equal(role145(catharina1844,'maternal_grandmother_father_reference'),undefined);
+assert.equal(d.records.filter(r=>r.citation?.includes('file-1007331')).length,0);
+console.log('Six April 1844 births: distinct parental localities and siblings, explicit ancestors, refilmed duplicate excluded.');
