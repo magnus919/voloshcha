@@ -1,0 +1,19 @@
+image	row	date_literal	date_normalized	house	name_phrase	deceased	deceased_surname	related_role	related_name	religion	sex	age	cause	locality_literal	notes	burial_literal	burial_normalized	mother_explicit	maternal_grandfather	maternal_grandmother
+4549	left row 1	2 Martii	1840-03-02	61	Anna Pawluch filia Gregorii Pawluch	Anna	Pawluch	father	Gregorii Pawluch	Catholica	F	3/4	Ordinaria							
+4549	left row 2	5 Martii	1840-03-05	15	Joannes Necypor	Joannes	Necypor			Catholica	M	70	Ordinaria							
+4549	left row 3	7 Martii	1840-03-07	13	Simeon Hruszczak	Simeon	Hruszczak			Catholica	M	58	Ordinaria							
+4549	left row 4	7 Martii	1840-03-07	32	Maria Sanocka filia Joannis Sanocki	Maria	Sanocka	father	Joannis Sanocki	Catholica	F	1	Ordinaria							
+4549	left row 5	9 Martii	1840-03-09	88	Xenia Necypor uxor Basilii Necypor	Xenia	Necypor	spouse	Basilii Necypor	Catholica	F	37	Ordinaria							
+4549	left row 6	9 Martii	1840-03-09	160	Joannes Jwachow filius Basilii Jwachow	Joannes	Jwachow	father	Basilii Jwachow	Catholica	M	1	Ordinaria							
+4549	left row 7	11 Martii	1840-03-11	171	Maria Sakalec uxor Nicolai Sakalec	Maria	Sakalec	spouse	Nicolai Sakalec	Catholica	F	37	Ordinaria							
+4549	left row 8	14 Martii	1840-03-14	26	Stefanus Tanczyn	Stefanus	Tanczyn			Catholica	M	72	Ordinaria							
+4549	left row 9	20 Martii	1840-03-20	66	Simeon Woytow	Simeon	Woytow			Catholica	M	71	Ordinaria							
+4549	right row 1	5 Aprilis	1840-04-05	121	Procopius Necypor	Procopius	Necypor			Catholica	M	75	Ordinaria		Compare Tatianna wife Procopius at h121 1836.					
+4549	right row 2	28 Aprilis	1840-04-28		Anna Rygil	Anna	Rygil			Catholica	F	64	Ordinaria		House blank.					
+4549	right row 3	29 Aprilis	1840-04-29	6	Eva Melko uxor Stephani Melko	Eva	Melko	spouse	Stephani Melko	Catholica	F	65	Ordinaria							
+4549	right row 4	5 Maji	1840-05-05	9	Theodorus Kalamon filius Basilii Kalamon	Theodorus	Kalamon	father	Basilii Kalamon	Catholica	M	20	Ordinaria							
+4549	right row 5	3 8bris	1840-10-03	23	Anna Lew filia Herasimi Lew	Anna	Lew	father	Herasimi Lew	Catholica	F	2/4	Ordinaria							
+4549	right row 6	13 8bris	1840-10-13	110	Helena Necypor	Helena	Necypor			Catholica	F	59	Ordinaria							
+4549	right row 7	20 8bris	1840-10-20	152	Tecla Bilinska	Tecla	Bilinska			Catholica	F	59	Ordinaria							
+4549	right row 8	4 Xbris	1840-12-04	66	Maria Woytowa	Maria	Woytowa			Catholica	F	55	Ordinaria							
+4549	right row 9	5 Xbris	1840-12-05	87	Catharina Necypor filia Pantelemonis Necypor	Catharina	Necypor	father	Pantelemonis Necypor	Catholica	F	10 dies	Ordinaria							

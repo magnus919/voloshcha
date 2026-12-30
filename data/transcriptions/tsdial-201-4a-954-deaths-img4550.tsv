@@ -1,0 +1,9 @@
+image	row	date_literal	date_normalized	house	name_phrase	deceased	deceased_surname	related_role	related_name	religion	sex	age	cause	locality_literal	notes	burial_literal	burial_normalized	mother_explicit	maternal_grandfather	maternal_grandmother
+4550	left row 1	7 Xbris	1840-12-07	161	Catharina Hruszczak filia Ignatii Hruszczak	Catharina	Hruszczak	father	Ignatii Hruszczak	Catholica	F	3/4	Ordinaria		Age faint.					
+4550	left row 2	10 Xbris	1840-12-10	96	Benedictus Malik filius Simeonis Malik	Benedictus	Malik	father	Simeonis Malik	Catholica	M	3/4	Ordinaria		Surname reading qualified.					
+4550	left row 3	11 Xbris	1840-12-11	28	Philippus Kostyrka filius Onofrii Kostyrka	Philippus	Kostyrka	father	Onofrii Kostyrka	Catholica	M	1	Ordinaria							
+4550	left row 4	17 Xbris	1840-12-17	34	Regina Hadyma filia Laurentii Hadyma	Regina	Hadyma	father	Laurentii Hadyma	Catholica	F	2	Ordinaria							
+4550	left row 5	18 Xbris	1840-12-18	90	Gregorius Mekitiak filius Joannis Mekitiak	Gregorius	Mekitiak	father	Joannis Mekitiak	Catholica	M	23	Morbo Extra Ordinario arbor occysit eum [?]		Literal seems to say a tree killed him; wording qualified.					
+4550	left row 6	19 Xbris	1840-12-19	49	Benedictus Kuspis filius Joannis Kuspis	Benedictus	Kuspis	father	Joannis Kuspis	Catholica	M	3/4	Ordinaria							
+4550	left row 7	20 Xbris	1840-12-20	32	Andreas Sanocki filius Joannis Sanocki	Andreas	Sanocki	father	Joannis Sanocki	Catholica	M	8 dies	Ordinaria							
+4550	left row 8	27 Xbris	1840-12-27	31	Theodorus Lew filius Simeonis Lew	Theodorus	Lew	father	Simeonis Lew	Catholica	M	6	Ordinaria		Final 1840 entry; signed certification footer.					

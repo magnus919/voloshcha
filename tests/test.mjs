@@ -3073,3 +3073,13 @@ const dominica1836=d1836(4508,'right row 3');assert.equal(role145(dominica1836,'
 assert.equal(role145(d1836(4519,'right row 11'),'mother')!==undefined,true);
 assert.equal(d1836(4520,'left row 2').locality_normalized,'Zady');assert.equal(d1836(4520,'left row 1').locality_normalized,'Mainych');
 console.log('Complete 1836–37 death registers: Helena Sarachmanowa ancestry, mother-only infant, precise localities and impossible February date preserved at year precision.');
+const d1839s=deaths954.filter(e=>e.date_normalized?.startsWith('1839')),d1840s=deaths954.filter(e=>e.date_normalized?.startsWith('1840'));assert.equal(d1839s.length,23);assert.equal(d1840s.length,31);
+assert.equal(deaths954.filter(e=>e.date_normalized?.startsWith('1838')).length,0);
+for(const [page,n] of [[4534,23],[4548,5],[4549,18],[4550,8]])assert.equal(deaths954.filter(e=>d.records.find(r=>r.id===e.source_record_id).page_locator==='Image '+page).length,n);
+const d1839=(img,row)=>deaths954.find(e=>e.row_locator===row&&d.records.find(r=>r.id===e.source_record_id).page_locator==='Image '+img);
+const jeremias1839=d1839(4534,'right row 22'),regina1813J=birthAtlas('Voloshcha school museum 2-22','PDF page 21','right row 7');assert.equal(role145(jeremias1839,'deceased'),role145(regina1813J,'father'));assert.equal(jeremias1839.date_normalized,'1839-11-10');assert.equal(jeremias1839.house_number_original,'87');
+assert.equal(role145(d1836(4508,'right row 4'),'spouse'),role145(d1839(4549,'right row 1'),'deceased'));
+assert.equal(role145(d1839(4548,'right row 2'),'deceased'),role145(birthAtlas('Voloshcha school museum 2-23','PDF page 46','left row 2'),'mother'));
+const mariaH1839=birthAtlas('Voloshcha school museum 2-24','PDF page 21','left row 2');assert.notEqual(role145(mariaH1839,'child'),role145(d1839(4534,'right row 15'),'deceased'));assert.equal(role145(mariaH1839,'father'),role145(d1839(4534,'right row 15'),'father'));
+assert.equal(d1839(4534,'right row 5').date_precision,'month');assert(cause1831(d1839(4550,'left row 5')).includes('arbor'));
+console.log('1839–1840 death copies complete; explicit coverage gap 1838, Jeremias and spouse identities corroborated, conflicting deaths never merged.');
