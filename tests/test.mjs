@@ -2551,7 +2551,7 @@ assert.equal(death148('1843-01-30','11').locality_normalized,'Mainych');
 console.log('Complete 1843 death copy: 32 entries, six independently matched births, distinct siblings, named mother only, locality-specific house observations preserved.');
 
 const births1844=d.events.filter(e=>e.event_type==='birth'&&e.date_normalized.startsWith('1844-')&&e.archive_ref==='TsDIAL 201/4a/955 — Voloshcha births 1843–1851');
-assert.equal(births1844.length,15);
+assert.equal(births1844.length,27);
 const lud=at145('1844-01-03','177');
 for(const side of ['paternal','maternal']){
  const grandma=role145(lud,`${side}_grandmother_reference`); assert(grandma);
@@ -2569,3 +2569,37 @@ assert.equal(role145(at145('1844-04-01','148'),'father'),role145(at145('1842-02-
 assert.equal(role145(at145('1844-04-02','172'),'mother'),role145(at145('1840-12-19','172'),'mother'));
 assert.notEqual(role145(at145('1844-04-02','172'),'paternal_grandmother_reference'),role145(at145('1840-12-19','172'),'paternal_grandmother_reference'));
 console.log('Six spring 1844 births: matching earlier parents, two same-name grandfathers remain distinct and conflicting grandmother claims preserved.');
+const ambros1844=at145('1844-04-06','21'), maria1844mainych=at145('1844-04-10','21');
+assert.notEqual(role145(ambros1844,'father'),role145(maria1844mainych,'father'));
+assert.equal(role145(ambros1844,'mother'),role145(at145('1841-05-10','21'),'mother'));
+assert.equal(role145(at145('1844-04-21','2'),'father'),role145(at145('1841-11-27','2'),'father'));
+const catharina1844=at145('1844-04-11','25');
+assert.equal(role145(catharina1844,'paternal_grandfather_reference'),role145(at145('1842-08-09','25'),'paternal_grandfather_reference'));
+assert.notEqual(role145(catharina1844,'father'),role145(at145('1842-08-09','25'),'father'));
+assert.equal(role145(catharina1844,'maternal_grandmother_father_reference'),undefined);
+assert.equal(d.records.filter(r=>r.citation?.includes('file-1007331')).length,0);
+console.log('Six April 1844 births: distinct parental localities and siblings, explicit ancestors, refilmed duplicate excluded.');
+const bas1844=at145('1844-07-29','60'), bas1843=at145('1843-01-10','60');
+assert.notEqual(role145(bas1844,'child'),role145(bas1843,'child'));
+assert.equal(role145(bas1844,'father'),role145(bas1843,'father'));
+assert.equal(role145(bas1843,'child'),role145(death148('1843-08-25','60'),'deceased'));
+assert.equal(role145(at145('1844-06-09','83'),'father'),undefined);
+assert.equal(at145('1844-09-01','102').date_original,'1 7bris');
+assert.equal(role145(at145('1844-09-01','102'),'father'),role145(at145('1841-05-07','102'),'father'));
+console.log('Six summer 1844 births: sibling name reuse after documented infant death, mother-only entry, September abbreviated month, and explicit cantor-related sponsors.');
+
+const medievalEvents=d.events.filter(e=>['charter_grant','charter_law','charter_confirmation','court_appearance'].includes(e.event_type));
+assert.equal(medievalEvents.length,11);
+const grant1425=medievalEvents.find(e=>e.event_type==='charter_grant');
+assert.equal(grant1425.date_normalized,'1425-03-21');
+assert(grant1425.citation.startsWith('https://polona.pl/item-view/'));
+assert(grant1425.calendar.startsWith('Julian'));
+const drobysz1442=ix.find('Drobysz').find(p=>p.latin_name==='Drobysz');assert(drobysz1442);
+assert.equal(ix.profile(drobysz1442.id).timeline.filter(e=>e.event_type==='court_appearance').length,7);
+assert(ix.searchMatches('Drobysz',{year:1442}).direct.some(p=>p.id===drobysz1442.id));
+assert(!ix.searchMatches('Drobysz',{year:1942}).direct.length);
+const law1443=medievalEvents.find(e=>e.event_type==='charter_law'), confirmation1530=medievalEvents.find(e=>e.event_type==='charter_confirmation');
+assert.equal(law1443.page_id,confirmation1530.page_id);assert.notEqual(law1443.source_record_id,confirmation1530.source_record_id);
+assert(!d.relationships.some(r=>r.subject_person_id===drobysz1442.id||r.object_person_id===drobysz1442.id));
+assert(gedcom(d,drobysz1442.id).includes('2 DATE JULIAN 19 MAR 1442'));
+console.log('Medieval attestations: direct archive citations, same physical parchment distinct historical events, exact historical calendar, search by 1442, no invented kinship.');
