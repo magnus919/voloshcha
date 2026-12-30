@@ -2522,9 +2522,9 @@ assert.notEqual(role145(h147new,'mother'),role145(h147old,'mother'));
 console.log('Final 1843 births: seven records, Tanczyn siblings and all grandparents linked, same-name grandmothers and different spouses retained as separate identities.');
 
 const m955=d.records.filter(r=>r.archive_ref==='TsDIAL 201/4a/955 — Voloshcha marriages 1843–1851');
-assert.equal(m955.length,32);
+assert.equal(m955.length,48);
 assert(m955.every(r=>!d.events.some(e=>e.source_record_id===r.id)));
-assert.equal(new Set(d.record_equivalence.filter(x=>m955.some(r=>r.id===x.comparison_record_id)&&x.relationship==='certified_copy_of').map(x=>x.original_record_id)).size,32);
+assert.equal(new Set(d.record_equivalence.filter(x=>m955.some(r=>r.id===x.comparison_record_id)&&x.relationship==='certified_copy_of').map(x=>x.original_record_id)).size,48);
 const m955const=d.events.find(e=>e.event_type==='marriage'&&e.source_record_id==='41217d9d-119e-5414-b37e-4162bab3af2a');
 assert.equal(role145(m955const,'groom'),role145(h147new,'father'));
 assert.equal(role145(m955const,'bride'),role145(h147new,'mother'));
@@ -2534,8 +2534,8 @@ assert(ix.records.get(ix.records.get(m955const.source_record_id).comparison_reco
 console.log('Eight visually matched 1843 marriage copies cite existing events; h147 remarriage links proven, conflicting maternal-grandmother references kept distinct.');
 
 const death955=d.records.filter(r=>r.archive_ref==='TsDIAL 201/4a/955 — Voloshcha deaths 1843–1851');
-assert.equal(death955.length,237);
-assert.equal(d.events.filter(e=>e.event_type==='death'&&death955.some(r=>r.id===e.source_record_id)).length,237);
+assert.equal(death955.length,321);
+assert.equal(d.events.filter(e=>e.event_type==='death'&&death955.some(r=>r.id===e.source_record_id)).length,321);
 assert(death955.every(r=>r.citation.startsWith('https://archium.tsdial.archives.gov.ua/file-viewer/138214#file-')));
 const death148=(date,house)=>d.events.find(e=>e.event_type==='death'&&e.date_normalized===date&&e.house_number_original===house&&death955.some(r=>r.id===e.source_record_id));
 for(const [date,h,birth] of [['1843-03-25','108','1842-05-11'],['1843-08-25','60','1843-01-10'],['1843-10-10','118','1829-09-21'],['1843-10-18','118','1825-04-19'],['1843-10-30','155','1843-10-15'],['1843-01-05','20','1840-02-13']]){
@@ -2904,3 +2904,20 @@ assert.equal(role145(julian1848,'father'),role145(podluski1847,'father'));assert
 const pin1848=b1848('Image 4648','right row 1'),nec1848=b1848('Image 4650','left row 3');assert.equal(role145(pin1848,'maternal_grandfather_reference'),role145(nec1848,'maternal_grandfather_reference'));assert.equal(role145(pin1848,'maternal_grandmother_reference'),role145(nec1848,'maternal_grandmother_reference'));assert.notEqual(role145(pin1848,'mother'),role145(nec1848,'mother'));
 assert.equal(role145(pin1848,'maternal_grandmother_father_reference'),role145(nec1848,'maternal_grandmother_father_reference'));
 console.log('1848 birth register complete: 31 rows, distinct twins and sponsor roles, mother-only births, stated and inferred dates, original clergy and Czayka relationships.');
+const death1848=d.events.filter(e=>e.event_type==='death'&&e.date_normalized?.startsWith('1848-')&&e.archive_ref==='TsDIAL 201/4a/955 — Voloshcha deaths 1843–1851');
+assert.equal(death1848.length,84);
+const d1848=(page,row)=>death1848.find(e=>d.records.find(r=>r.id===e.source_record_id).page_locator===page&&e.row_locator===row);
+const match1848=(date,house)=>death1848.find(e=>e.date_normalized===date&&e.house_number_original===house);
+const tDeath1848=[d1848('Image 4657','left row 5'),d1848('Image 4657','left row 6')];
+for(let i=0;i<2;i++){assert.equal(role145(tDeath1848[i],'deceased'),role145(twins1848[i],'child'));assert.equal(tDeath1848[i].date_normalized,'1848-03-22');assert.equal(role145(tDeath1848[i],'father'),role145(twins1848[i],'father'));}
+assert.notEqual(role145(tDeath1848[0],'deceased'),role145(tDeath1848[1],'deceased'));
+const epidemic1848=[d1848('Image 4655','right row 7'),d1848('Image 4655','right row 8')];
+for(const r of ['father','mother','maternal_grandfather_reference','maternal_grandmother_reference'])assert.equal(role145(epidemic1848[0],r),role145(epidemic1848[1],r));
+assert.notEqual(role145(epidemic1848[0],'deceased'),role145(epidemic1848[1],'deceased'));
+const regina1848=d1848('Image 4655','right row 6');assert.notEqual(role145(regina1848,'deceased'),role145(epidemic1848[0],'mother'));
+const czayka1848=d1848('Image 4657','right row 2');assert.equal(czayka1848.date_normalized,'1848-05-01');assert.equal(czayka1848.house_number_original,'39');assert.equal(role145(czayka1848,'deceased'),role145(at145('1820-09-26','39'),'father'));
+const marriageCopy1848=m955.filter(r=>['Image 4652','Image 4654','Image 4655'].includes(r.page_locator));assert.equal(marriageCopy1848.length,16);assert(marriageCopy1848.every(r=>d.record_equivalence.some(x=>x.comparison_record_id===r.id)));
+for(const [dd,dh,bd,bh] of [['1848-09-11','184','1843-09-15','143'],['1848-09-16','149','1844-03-30','119'],['1848-09-24','88','1845-01-24','101'],['1848-10-01','17','1839-01-27','17'],['1848-10-02','9','1843-04-25','9'],['1848-10-14','201','1836-10-28','22'],['1848-10-24','114','1838-07-27','114']]){
+ const de=dd==='1848-09-16'?d1848('Image 4658','left row 10'):match1848(dd,dh),be=at145(bd,bh);assert.equal(role145(de,'deceased'),role145(be,'child'));assert.equal(role145(de,'father'),role145(be,'father'));assert.equal(role145(de,'mother'),role145(be,'mother'));
+}
+console.log('1848 deaths and marriage copies complete: 84 deaths, 16 certified comparisons, twins, epidemic family, documented adult death and birth-to-death identities.');
