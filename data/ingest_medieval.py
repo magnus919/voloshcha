@@ -1,0 +1,40 @@
+#!/usr/bin/env python3
+"""Index source-verified medieval Voloshcha mentions, not inferred genealogy."""
+import json, sqlite3, uuid
+from pathlib import Path
+BASE = Path(__file__).resolve().parent
+DATA = BASE / 'transcriptions' / 'medieval-voloshcha.json'
+
+def uid(key):
+    return str(uuid.uuid5(uuid.NAMESPACE_URL, 'voloshcha-medieval:' + key))
+
+def ingest(c):
+    d = json.loads(DATA.read_text())
+    for key, s in d['sources'].items():
+        c.execute('INSERT OR IGNORE INTO source VALUES (?,?,?,?,?,?,?,?)', (uid('source:'+key),s['archive_ref'],s['title'],s['url'],s['sha'],s['edition'],'Latn',s['rights']))
+    for r in d['records']:
+        sk=r['source']; source=d['sources'][sk]; page=uid('page:'+sk+':'+r['page']); rid=uid('record:'+r['id']); eid=uid('event:'+r['id'])
+        page_count=sum(q['source']==sk and q['page']==r['page'] for q in d['records'])
+        c.execute('INSERT OR IGNORE INTO page VALUES (?,?,?,?,?,?,?,?)',(page,uid('source:'+sk),r['page'],r['url'],source['sha'],'partial',page_count,'Selected Voloshcha-related clauses/entries only; other material on this page not yet indexed.'))
+        c.execute('INSERT OR IGNORE INTO record VALUES (?,?,?,?,?,?,?,?)',(rid,page,r['row'],r['type'],r['text'],'Latn','qualified',r['notes']))
+        c.execute('INSERT OR IGNORE INTO event VALUES (?,?,?,?,?,?,?,?,?,?)',(eid,r['type'],r['date_literal'],r['date'],'day','Julian (historical source date)',r['locality'],'Voloshcha (document subject; event location in original)',None,rid))
+        c.execute('UPDATE record SET exact_transcription=?,notes=? WHERE id=?',(r['text'],r['notes'],rid))
+        c.execute('UPDATE event SET date_original=?,date_normalized=? WHERE id=?',(r['date_literal'],r['date'],eid))
+        for field,literal,norm in [('date_as_recorded',r['date_literal'],r['date']),('locality_as_recorded',r['locality'],None),('scope','Selected relevant excerpt; not complete original document',None)]:
+            c.execute('INSERT OR REPLACE INTO record_field VALUES (?,?,?,?,?,?)',(rid,field,literal,norm,'qualified',None))
+        for person,role,original in r['people']:
+            pid=uid('person:'+person); oid=uid('observation:'+r['id']+':'+person+':'+role)
+            cy,latin=d['people'][person]
+            c.execute('INSERT OR IGNORE INTO person VALUES (?,?,?,?)',(pid,'2026-12-30T02:19:00Z','provisional',None))
+            c.execute('INSERT OR IGNORE INTO observation VALUES (?,?,?,?,?,?,?,?)',(oid,rid,pid,role,original,'Latn',None,'Named in the document in this capacity; not an assertion of residence or kinship.'))
+            c.execute('INSERT OR IGNORE INTO event_participation VALUES (?,?,?)',(eid,oid,role))
+            for kind,name,script,language,verified in [('as_written',original,'Latn','la','observed'),('canonical_ukrainian',cy,'Cyrl','uk','proposed'),('latin_alias',latin,'Latn',None,'proposed')]:
+                n=uid('name:'+person+':'+kind+':'+name)
+                c.execute('INSERT OR IGNORE INTO name_form VALUES (?,?,?,?,?,?,?,?,?)',(n,pid,oid,name,script,language,kind,verified,'Historical name form; normalized names are search aliases, not claims about ethnicity.'))
+    assert c.execute('PRAGMA integrity_check').fetchone()[0]=='ok'
+    assert not c.execute('PRAGMA foreign_key_check').fetchall()
+
+if __name__=='__main__':
+    with sqlite3.connect(BASE/'voloshcha.sqlite') as c:
+        c.execute('PRAGMA foreign_keys=ON')
+        ingest(c)

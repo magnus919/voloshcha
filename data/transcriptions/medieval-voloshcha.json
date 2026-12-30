@@ -1,0 +1,365 @@
+{
+  "sources": {
+    "perg352": {
+      "archive_ref": "Princes Czartoryski Library, 352 Perg.",
+      "title": "Władysław Jagiełło’s grant of estates including Wołoszcza; Kraków, 21 March 1425",
+      "url": "https://polona.pl/item/57983645",
+      "edition": "original",
+      "sha": null,
+      "rights": "Public-domain parchment; selected directly relevant excerpts only; original scan at Polona, not hosted here."
+    },
+    "perg792": {
+      "archive_ref": "Princes Czartoryski Library, 792 Perg.",
+      "title": "12 April 1530 confirmation of the incorporated 25 June 1443 charter, Voloshcha among named estates",
+      "url": "https://cyfrowe.mnk.pl/publication/13335",
+      "edition": "original",
+      "sha": "c7667ceaf9e5d109c3e4b0cf4e79652059e310e89a7d2f7f9e4d3e58f2e31ec3",
+      "rights": "Public-domain parchment; original 1530 document reproduces 1443 charter, not a second independent 1443 source; selected relevant excerpts only."
+    },
+    "agz13": {
+      "archive_ref": "Akta grodzkie i ziemskie XIII (Lwów, 1888), Przemyśl land-court records",
+      "title": "Najdawniejsze zapiski sądów przemyskich i przeworskiego 1436–1468; printed historical source edition",
+      "url": "https://books.google.com/books?id=ro0TAQAAMAAJ",
+      "edition": "other",
+      "sha": null,
+      "rights": "Public-domain printed transcription of the court records (1888), not the original manuscript; page images at Google Books."
+    }
+  },
+  "people": {
+    "jagiello": [
+      "Владислав II Ягайло",
+      "Władysław II Jagiełło"
+    ],
+    "mezyk": [
+      "Ян Менжик",
+      "Jan Mężyk"
+    ],
+    "wladyslaw3": [
+      "Владислав III",
+      "Władysław III"
+    ],
+    "ogledow": [
+      "Миколай з Оглендова",
+      "Mikołaj of Oględów"
+    ],
+    "sigismund1": [
+      "Сигізмунд I",
+      "Sigismund I"
+    ],
+    "korczbok": [
+      "Адам Корчбок",
+      "Adam Korczbok"
+    ],
+    "borzecki": [
+      "Адам Божецький",
+      "Adam Borzęcki"
+    ],
+    "drobysz": [
+      "Дробиш",
+      "Drobysz"
+    ],
+    "nicolaus-byeskouicze": [
+      "Миколай з Бєсковиць",
+      "Nicolaus of Byeskouicze"
+    ],
+    "georgius-ryboticze": [
+      "Юрій з Риботич",
+      "Georgius of Ryboticze"
+    ],
+    "albertus-podleski": [
+      "Альберт з Подлєскє",
+      "Albertus of Podleski"
+    ],
+    "petrus-pylchouicze": [
+      "Петро з Пільхович",
+      "Petrus of Pylchouicze"
+    ]
+  },
+  "records": [
+    {
+      "source": "perg352",
+      "page": "Recto, scan 1 of 3",
+      "url": "https://polona.pl/item-view/06e7a5c5-002c-49cd-a5c4-c70b52828703?page=0",
+      "row": "Grant clause naming Voloshcha and inn",
+      "id": "1425-grant",
+      "type": "charter_grant",
+      "date": "1425-03-21",
+      "date_literal": "21 March 1425 (archive catalog)",
+      "locality": "Kraków; Woloszcza (estate named)",
+      "notes": "Selected relevant clause, not a complete transcription. Date and grantee confirmed by official item description; original parchment visually inspected. Grants estate with inn, not proof of grantee's residence. Other witnesses and places not yet indexed.",
+      "text": "[Selected excerpts, qualified reading] Iohannem Manzyk de Dambrowa … Woloszcza cum thaberna …",
+      "people": [
+        [
+          "jagiello",
+          "charter_issuer",
+          "Wladislaus"
+        ],
+        [
+          "mezyk",
+          "grantee",
+          "Iohannem Manzyk de Dambrowa"
+        ]
+      ]
+    },
+    {
+      "source": "perg792",
+      "page": "Recto, PDF page 1",
+      "url": "https://cyfrowe.mnk.pl/Content/13131/download#page=1",
+      "row": "Incorporated 1443 charter, opening and law clause",
+      "id": "1443-law",
+      "type": "charter_law",
+      "date": "1443-06-25",
+      "date_literal": "feria tercia in crastino sancti Joannis Baptiste … Millesimo quadringentesimo quadragesimo tercio",
+      "locality": "Buda; Wloscz (estate named)",
+      "notes": "Selected visually verified excerpts from 1443 text incorporated in 1530 original. Changes named estates including Voloshcha from Polish law to Środa law; catalog spelling Wlosscz. Petitioner named as estate holder, no residence asserted.",
+      "text": "[Selected excerpts] Nos Wladislaus … Nicolai de Oglandow fidelis nostri dilecti … Wloscz … villas suas … de Jure Polonico in Jus Theutonicum quod Szedense dicitur transferimus perpetuo duraturum.",
+      "people": [
+        [
+          "wladyslaw3",
+          "charter_issuer",
+          "Wladislaus"
+        ],
+        [
+          "ogledow",
+          "petitioner",
+          "Nicolai de Oglandow"
+        ]
+      ]
+    },
+    {
+      "source": "perg792",
+      "page": "Recto, PDF page 1",
+      "url": "https://cyfrowe.mnk.pl/Content/13131/download#page=1",
+      "row": "1530 confirmation, opening and ratification clause",
+      "id": "1530-confirmation",
+      "type": "charter_confirmation",
+      "date": "1530-04-12",
+      "date_literal": "feria tercia proxima post dominicam Ramispalmarum … Anno domini Millesimo quingentesimo trigesimo",
+      "locality": "Kraków; Wloscz (estate named)",
+      "notes": "Original confirmation of 1443 charter at the request of two named nobles. Same physical parchment as the incorporated 1443 record; not independent evidence of the earlier event. Selected relevant clauses, not a full transcription.",
+      "text": "[Selected excerpts] Nos Sigismundus … nobilium Ade Korczbok et Ade Borzecki … Wloscz … approbavimus ratificavimus et confirmavimus.",
+      "people": [
+        [
+          "sigismund1",
+          "charter_issuer",
+          "Sigismundus"
+        ],
+        [
+          "korczbok",
+          "petitioner",
+          "Ade Korczbok"
+        ],
+        [
+          "borzecki",
+          "petitioner",
+          "Ade Borzecki"
+        ]
+      ]
+    },
+    {
+      "source": "agz13",
+      "page": "Printed page 115",
+      "url": "https://books.google.com/books?id=ro0TAQAAMAAJ&pg=PA115",
+      "row": "Entry 1623",
+      "id": "1442-1623",
+      "type": "court_appearance",
+      "date": "1442-02-19",
+      "date_literal": "19 Lutego 1442 r. (session CXXIV, printed p114)",
+      "locality": "Przemyśl; Wloscz (party's stated origin)",
+      "notes": "Published source text visually verified, session date verified at printed p114, CXXIV. Drobisz of Wloscz represented by unnamed messenger, who requested first-term postponement citing ordinary illness, against Nicolaus of Byeskouicze. No inferred residence for opposing party.",
+      "text": "Nuncius a nobili Drobisio de Wloscz primum terminum prorogavit simplici infirmitate contra nobil. Nicolaum de Byeskouicze; ad primos terminos.",
+      "people": [
+        [
+          "drobysz",
+          "court_party",
+          "Drobisio de Wloscz"
+        ],
+        [
+          "nicolaus-byeskouicze",
+          "court_party",
+          "Nicolaum de Byeskouicze"
+        ]
+      ]
+    },
+    {
+      "source": "agz13",
+      "page": "Printed page 116",
+      "url": "https://books.google.com/books?id=ro0TAQAAMAAJ&pg=PA116",
+      "row": "Entry 1645, session CXXVII",
+      "id": "1442-1645",
+      "type": "court_appearance",
+      "date": "1442-03-19",
+      "date_literal": "19 Marca 1442 r.",
+      "locality": "Przemyśl; Wloscz (party's stated origin)",
+      "notes": "Printed source visually verified, including date heading. Nicolaus is plaintiff against Drobisz; next court term, must stand and respond. Same parties as entry 1623; not genealogical kinship.",
+      "text": "Nicolaus de Byeskouicze actor contra Drobisz de Wloscz terminum habent ad prox. terminos alias sdani rok. Et quocunque modo vellet reponere terminum perdet, sed debet stare et respondere.",
+      "people": [
+        [
+          "drobysz",
+          "court_party",
+          "Drobisz de Wloscz"
+        ],
+        [
+          "nicolaus-byeskouicze",
+          "plaintiff",
+          "Nicolaus de Byeskouicze"
+        ]
+      ]
+    },
+    {
+      "source": "agz13",
+      "page": "Printed page 120",
+      "url": "https://books.google.com/books?id=ro0TAQAAMAAJ&pg=PA120",
+      "row": "Entry 1709",
+      "id": "1442-1709",
+      "type": "court_appearance",
+      "date": "1442-04-16",
+      "date_literal": "16 April 1442 (session dating in Smereka study)",
+      "locality": "Przemyśl; Wloscz (party's stated origin)",
+      "notes": "Printed source visually verified, session date from Smereka; verify heading. Same litigants; next final hearing after feast of St John. Not evidence of family relationship.",
+      "text": "Actor nobil. Nicolaus de Beszkouicze cum nobili Drobisio de Wloscz terminum habent post f. s. Iohannis peremptorium et sentenciatum alias sdani.",
+      "people": [
+        [
+          "drobysz",
+          "court_party",
+          "Drobisio de Wloscz"
+        ],
+        [
+          "nicolaus-byeskouicze",
+          "plaintiff",
+          "Nicolaus de Beszkouicze"
+        ]
+      ]
+    },
+    {
+      "source": "agz13",
+      "page": "Printed page 157",
+      "url": "https://books.google.com/books?id=ro0TAQAAMAAJ&pg=PA157",
+      "row": "Entry 2205",
+      "id": "1444-2205",
+      "type": "court_appearance",
+      "date": "1444-03-30",
+      "date_literal": "30 Marca 1444 r. (session CLXXIII, p155)",
+      "locality": "Przemyśl; Wloscze (party or estate named)",
+      "notes": "Printed entry and preceding session heading visually verified. Georgius obtained penalty against Drobysz for nonappearance (nyestanye). No family relationship or residence inferred.",
+      "text": "Georgius de Ryboticze condampnavit Drobyszonem de Wloscze in pena nyestanye.",
+      "people": [
+        [
+          "georgius-ryboticze",
+          "court_party",
+          "Georgius de Ryboticze"
+        ],
+        [
+          "drobysz",
+          "court_party",
+          "Drobyszonem de Wloscze"
+        ]
+      ]
+    },
+    {
+      "source": "agz13",
+      "page": "Printed page 162",
+      "url": "https://books.google.com/books?id=ro0TAQAAMAAJ&pg=PA162",
+      "row": "Entry 2280",
+      "id": "1444-2280",
+      "type": "court_appearance",
+      "date": "1444-11-23",
+      "date_literal": "23 Listopada 1444 r. (session CLXXVII, p161)",
+      "locality": "Przemyśl; Wloscze (party or estate named)",
+      "notes": "Printed entry and session heading visually verified. Drobysz owed one mark less three groschen to Albertus, due two weeks before Christmas; if unpaid, to give two oxen the following day. No inferred kinship.",
+      "text": "Drobysz de Woloscze tenetur solvere marcam minus tribus grossis duabus septimanis ante f. Nativit. Chri. nobili Alberto de Podleski. Si non daret, debet dare duos boves in crastino.",
+      "people": [
+        [
+          "drobysz",
+          "debtor",
+          "Drobysz de Woloscze"
+        ],
+        [
+          "albertus-podleski",
+          "creditor",
+          "Alberto de Podleski"
+        ]
+      ]
+    },
+    {
+      "source": "agz13",
+      "page": "Printed page 182",
+      "url": "https://books.google.com/books?id=ro0TAQAAMAAJ&pg=PA182",
+      "row": "Entry 2559",
+      "id": "1445-2559",
+      "type": "court_appearance",
+      "date": "1445-12-16",
+      "date_literal": "16 Grudnia 1445 r. (entry 2558 heading, p182)",
+      "locality": "Przemyśl; Wloscze (party or estate named)",
+      "notes": "Printed entry and immediately preceding dated entry verified. Dispute about the village of Wloscze, plaintiff Petrus of Pylchouicze and Drobysz of Wloscz; both parties to respond at the next general court session.",
+      "text": "Datus est terminus inter Petrum de Pylchouicze actorem et Drobyszyum de Wloscz hic ad colloquium gle. prox. in causa pro villa Wloscze de terminis presentibus et ibidem in colloquio in ista causa fiat responsio et proposicio parte ex utraque.",
+      "people": [
+        [
+          "petrus-pylchouicze",
+          "plaintiff",
+          "Petrum de Pylchouicze"
+        ],
+        [
+          "drobysz",
+          "court_party",
+          "Drobyszyum de Wloscz"
+        ]
+      ]
+    },
+    {
+      "source": "agz13",
+      "page": "Printed page 191",
+      "url": "https://books.google.com/books?id=ro0TAQAAMAAJ&pg=PA191",
+      "row": "Entry 2673",
+      "id": "1446-2673",
+      "type": "court_appearance",
+      "date": "1446-01-04",
+      "date_literal": "4 Stycznia 1446 r. (session CCI, p189)",
+      "locality": "Przemyśl; Wloscze (party or estate named)",
+      "notes": "Printed entry and session CCI heading verified. Nicolaus of Oglandow agrees to support Petrus of Pylchouicze in claim against Drobysz over 60 marks; Monastirz is mentioned as pledged village. Text has damaged/omitted portions in the edition; selected excerpt only. Nicolaus matches the unusual byname and local land claim in the 1443 charter and entry 2674, not merely a first-name match.",
+      "text": "[Selected excerpt] Nobil. Nicolaus de Oglandow obligavit se nobili Petro de Pylchouicze consulere cum omni potestate et secum stare in causa, quam habet contra Drobysium super [sex]aginta marcas … villam obligavit Manastirz …",
+      "people": [
+        [
+          "ogledow",
+          "court_party",
+          "Nicolaus de Oglandow"
+        ],
+        [
+          "petrus-pylchouicze",
+          "court_party",
+          "Petro de Pylchouicze"
+        ],
+        [
+          "drobysz",
+          "court_party",
+          "Drobysium"
+        ]
+      ]
+    },
+    {
+      "source": "agz13",
+      "page": "Printed page 191",
+      "url": "https://books.google.com/books?id=ro0TAQAAMAAJ&pg=PA191",
+      "row": "Entry 2674",
+      "id": "1446-2674",
+      "type": "court_appearance",
+      "date": "1446-01-04",
+      "date_literal": "4 Stycznia 1446 r. (session CCI, p189)",
+      "locality": "Przemyśl; Wloscze (party or estate named)",
+      "notes": "Printed entry and session CCI heading verified. Petrus undertakes not to obstruct Nicolaus of Oglandow regarding his hereditary property in Wloscze. Nicolaus also petitioned in the 1443 charter; same unusual byname, village property and close chronology support identity.",
+      "text": "Nobil. Petrus de Pylchouicze obligavit se nobili Nicolao de Oglandow, quod ipsum non debet impedire pro hereditate sua in villa Wloscze et citasions etc.",
+      "people": [
+        [
+          "petrus-pylchouicze",
+          "court_party",
+          "Petrus de Pylchouicze"
+        ],
+        [
+          "ogledow",
+          "court_party",
+          "Nicolao de Oglandow"
+        ]
+      ]
+    }
+  ]
+}
