@@ -84,6 +84,7 @@ GAP954_TOTAL={4480: 10, 4481: 9, 4482: 9, 4483: 10, 4484: 10, 4485: 5, 4486: 4, 
 GAP956_REF='TsDIAL 201/4a/956 — Voloshcha marriages 1888–1899'
 GAP956_URL='https://archium.tsdial.archives.gov.ua/file-viewer/138215'
 GAP956_IMAGES={4707: ('1012608', '3ea01551588f8a432d67f9ccbee5752e81af50f0ede8bb0dea8cb9058b27ea94', 6), 4708: ('1012605', '6898ef31c06b4213eb21f6cc6dd68b755b4c97d0d2501d2c6c5a8d73a8159c34', 11)}
+GAP956_IMAGES.update({4717: ('1012591', '40810edb079aa2ae83176451042a29a127769350556aa56d20926e37574c36ad', 6), 4718: ('1012603', 'b5acff199df506876230570b8d9b4be075ae479bb2d27b521c251c9f3a63c01e', 9)})
 def ingest(c,path,img,museum=False,gap954=False,gap956=False):
  if museum:
   sha,expected=MUSEUM_PAGES[img]
