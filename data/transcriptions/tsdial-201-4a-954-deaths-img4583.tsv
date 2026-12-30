@@ -1,0 +1,17 @@
+image	row	date_literal	date_normalized	house	name_phrase	deceased	deceased_surname	related_role	related_name	religion	sex	age	cause	locality_literal	notes	burial_literal	burial_normalized	mother_explicit	maternal_grandfather	maternal_grandmother
+4583	left row 1	9 Aprilis	1842-04-09	116	Theodorus Necypor ex Zady	Theodorus	Necypor			Catholica	M	51	Ordynario	Zady						
+4583	left row 2	18 Aprilis	1842-04-18	17	Maria filia Mathei Kalamon ex Maynicz	Maria	Kalamon	father	Mathei Kalamon	Catholica	F	8	Ordynario	Maynicz						
+4583	left row 3	23 Aprilis	1842-04-23	53	Maria uxor Joannes Bilinski ex Woloszcza	Maria	Bilinska	spouse	Joannes Bilinski	Catholica	F	52	Ordynario	ex Woloszcza						
+4583	left row 4	28 Aprilis	1842-04-28	107	Maria uxor Andrei Woytow ex Woloszcza	Maria	Woytow	spouse	Andrei Woytow	Catholica	F	77	Ordynario	ex Woloszcza						
+4583	left row 5	29 Aprilis	1842-04-29	182	Maria uxor Adami Stapnicki ex Woloszcza	Maria	Stapnicka	spouse	Adami Stapnicki	Catholica	F	20	Ordynario	ex Woloszcza						
+4583	left row 6	7 Maji	1842-05-07	5	Charatina filia Ignatii Melko ex Maynicz	Charatina	Melko	father	Ignatii Melko	Catholica	F	1	Ordynario	Maynicz	Given name as written, likely Catharina.					
+4583	left row 7	16 Maji	1842-05-16	57	Joachimus Pinczak ex Woloszcza	Joachimus	Pinczak			Catholica	M	62	Ordynario	ex Woloszcza	Compare Helena wife Jachimus h57 death 1837, and three births naming couple.					
+4583	left row 8	24 Maji	1842-05-24	190	Melania filia Annae Woytowicz ex Woloszcza	Melania	Woytowicz	mother	Annae Woytowicz	Catholica	F	1	Ordynario	ex Woloszcza	Mother only named; no father inferred.					
+4583	right row 1	7 Junii	1842-06-07	89	Alexius filius Gregorii Kaczmarz ex Woloszcza	Alexius	Kaczmarz	father	Gregorii Kaczmarz	Catholica	M	3 mensis	Ordynario	ex Woloszcza						
+4583	right row 2	16 9bris	1842-11-16	60	Maria filia Stephani Woytowicz	Maria	Woytowicz	father	Stephani Woytowicz	Catholica	F	6	Ordynario							
+4583	right row 3	22 9bris	1842-11-22	167	Joannes filius Andrei Necypor	Joannes	Necypor	father	Andrei Necypor	Catholica	M	4	Ordynario							
+4583	right row 4	1 Xbris	1842-12-01	1	Maria Kaciubayto uxor Gregorii Kaciubayto ex Maynicz	Maria	Kaciubayto	spouse	Gregorii Kaciubayto	Catholica	F	40	Ordynario	Maynicz	Surname reading qualified.					
+4583	right row 5	1 Xbris	1842-12-01	150	Michael Lew filius parens ignotus Mariae Lew	Michael	Lew	mother	Mariae Lew	Catholica	M	9	Ordynario		Explicit unknown father; only named mother Maria.					
+4583	right row 6	2 Xbris	1842-12-02	178	Alexius Spodar filius Bazylii Spodar	Alexius	Spodar	father	Bazylii Spodar	Catholica	M	7	Ordynario							
+4583	right row 7	2 Xbris	1842-12-02	178	Maria filia Bazylii Spodar	Maria	Spodar	father	Bazylii Spodar	Catholica	F	5	Kur		Cause literally Kur; no modern diagnosis asserted. Same day and house as brother Alexius, distinct causes as written.					
+4583	right row 8	3 Xbris	1842-12-03	34	Harasymus filius Elie Czayka	Harasymus	Czayka	father	Elie Czayka	Catholica	M	1	Kur		Cause literally Kur; no modern diagnosis asserted. 					

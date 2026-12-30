@@ -1,0 +1,12 @@
+image	row	date_literal	date_normalized	house	name_phrase	deceased	deceased_surname	related_role	related_name	religion	sex	age	cause	locality_literal	notes	burial_literal	burial_normalized	mother_explicit	maternal_grandfather	maternal_grandmother
+4584	left row 1	11 Xbris	1842-12-11	149	Gregorius Necypor filius Adami Necypor	Gregorius	Necypor	father	Adami Necypor	Catholica	M	9	Kur		Cause literally Kur; no modern diagnosis asserted. Father given name corrected to Adami in source.					
+4584	left row 2	12 Xbris	1842-12-12	40	Eva filia Adalberti Badecki rustici	Eva	Badecki	father	Adalberti Badecki	Catholica	F	1	Kur		Cause literally Kur; no modern diagnosis asserted. 					
+4584	left row 3	12 Xbris	1842-12-12	87	Joannes Bodnik filius Eve Bodnik	Joannes	Bodnik	mother	Eve Bodnik	Catholica	M	8	Kur		Cause literally Kur; no modern diagnosis asserted. Mother only named.					
+4584	left row 4	15 Xbris	1842-12-15	65	Procopius Necypor filius Alexii Necypor	Procopius	Necypor	father	Alexii Necypor	Catholica	M	7	Kur		Cause literally Kur; no modern diagnosis asserted. 					
+4584	left row 5	15 Xbris	1842-12-15	178	Catharina Spodar filia Bazylii Spodar	Catharina	Spodar	father	Bazylii Spodar	Catholica	F	2	Kur		Cause literally Kur; no modern diagnosis asserted. Third sibling in h178 death sequence.					
+4584	left row 6	16 Xbris	1842-12-16	156	Ahafia Czayka filia Nicolai Czayka	Ahafia	Czayka	father	Nicolai Czayka	Catholica	F	6	Kur		Cause literally Kur; no modern diagnosis asserted. 					
+4584	left row 7	16 Xbris	1842-12-16	149	Anna Necypor filia Adami Necypor	Anna	Necypor	father	Adami Necypor	Catholica	F	5	Kur		Cause literally Kur; no modern diagnosis asserted. 					
+4584	left row 8	17 Xbris	1842-12-17	123	Catharina Kiwacki filia Joannes Kiwacki	Catharina	Kiwacki	father	Joannes Kiwacki	Catholica	F	1	Kur		Cause literally Kur; no modern diagnosis asserted. 					
+4584	right row 1	18 Xbris	1842-12-18	18	Maria Jewczyn filia Nicolai Jewczyn	Maria	Jewczyn	father	Nicolai Jewczyn	Catholica	F	6	Kur		Cause literally Kur; no modern diagnosis asserted. 					
+4584	right row 2	19 Xbris	1842-12-19	149	Nicolaus Necypor filius Adami Necypor	Nicolaus	Necypor	father	Adami Necypor	Catholica	M	3	Kur		Cause literally Kur; no modern diagnosis asserted. Third sibling at h149 in December.					
+4584	right row 3	26 Xbris	1842-12-26	26	Praxeda Tanczyn filia Elie Tanczyn	Praxeda	Tanczyn	father	Elie Tanczyn	Catholica	F	2	Kur		Cause literally Kur; no modern diagnosis asserted. Final 1842 entry; signed certification dated 14 February 1843.					

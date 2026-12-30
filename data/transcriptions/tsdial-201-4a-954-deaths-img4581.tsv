@@ -1,0 +1,16 @@
+image	row	date_literal	date_normalized	house	name_phrase	deceased	deceased_surname	related_role	related_name	religion	sex	age	cause	locality_literal	notes	burial_literal	burial_normalized	mother_explicit	maternal_grandfather	maternal_grandmother
+4581	left row 1	23 7bris	1841-09-23	34	Theodorus filius Danieli Masiak	Theodorus	Masiak	father	Danieli Masiak	Catholica	M	1 mensis	Ordinaria							
+4581	left row 2	25 7bris	1841-09-25	69	Joannes Necypor rusticus Woloszczensis	Joannes	Necypor			Catholica	M	66	Desinteria	Woloszczensis						
+4581	left row 3	25 7bris	1841-09-25	96	Benedictus Czayka filius Onophrii Czayka	Benedictus	Czayka	father	Onophrii Czayka	Catholica	M	2	Desinteria							
+4581	left row 4	26 7bris	1841-09-26	174	Hafia uxor Gregorii Hruszczak	Hafia	Hruszczak	spouse	Gregorii Hruszczak	Catholica	F	49	Desinteria							
+4581	left row 5	2 8bris	1841-10-02	132	Necitus filius Stephani Stecyszyn	Necitus	Stecyszyn	father	Stephani Stecyszyn	Catholica	M	9	Desinteria							
+4581	left row 6	6 8bris	1841-10-06	81	Laurentius filius Bazylii Necypor	Laurentius	Necypor	father	Bazylii Necypor	Catholica	M	2 mensis	Ordinaria							
+4581	left row 7	9 8bris	1841-10-09	36	Maria filia Joachimi Lew	Maria	Lew	father	Joachimi Lew	Catholica	F	2 mensis	Desinteria							
+4581	left row 8	14 8bris	1841-10-14	36	Gregorius filius Joachimi Lew	Gregorius	Lew	father	Joachimi Lew	Catholica	M	6	Desinteria							
+4581	right row 1	15 8bris	1841-10-15	121	Joachimus Bagan de Hruszow	Joachimus	Bagan			Catholica	M	40	Ordinaria		de Hruszow retained as origin wording, not asserted as death locality.					
+4581	right row 2	29 8bris	1841-10-29	117	Joannes Jwachow rusticus Woloszczensis	Joannes	Jwachow			Catholica	M	63	Ordinaria	Woloszczensis						
+4581	right row 3	20 9bris	1841-11-20	36	Helena Lew filia Joachimi Lew	Helena	Lew	father	Joachimi Lew	Catholica	F	9	Desinteria							
+4581	right row 4	7 Xbris	1841-12-07	25	Michael Kostyrka filius Elie Kostyrka	Michael	Kostyrka	father	Elie Kostyrka	Catholica	M	12 dies	Ordinaria							
+4581	right row 5	8 Xbris	1841-12-08	72	Eva Pawluch filia Izydori Pawluch	Eva	Pawluch	father	Izydori Pawluch	Catholica	F	16 mensis	Ordinaria							
+4581	right row 6	13 Xbris	1841-12-13	23	Anna Lew filia Harasymi Lew	Anna	Lew	father	Harasymi Lew	Catholica	F	8 dies	Ordinaria							
+4581	right row 7	21 Xbris	1841-12-21	113	Alexius Bilinski rusticus Woloszczensis	Alexius	Bilinski			Catholica	M	40	Ordinaria	Woloszczensis						
