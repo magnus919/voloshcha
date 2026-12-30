@@ -2534,8 +2534,8 @@ assert(ix.records.get(ix.records.get(m955const.source_record_id).comparison_reco
 console.log('Eight visually matched 1843 marriage copies cite existing events; h147 remarriage links proven, conflicting maternal-grandmother references kept distinct.');
 
 const death955=d.records.filter(r=>r.archive_ref==='TsDIAL 201/4a/955 — Voloshcha deaths 1843–1851');
-assert.equal(death955.length,53);
-assert.equal(d.events.filter(e=>e.event_type==='death'&&death955.some(r=>r.id===e.source_record_id)).length,53);
+assert.equal(death955.length,99);
+assert.equal(d.events.filter(e=>e.event_type==='death'&&death955.some(r=>r.id===e.source_record_id)).length,99);
 assert(death955.every(r=>r.citation.startsWith('https://archium.tsdial.archives.gov.ua/file-viewer/138214#file-')));
 const death148=(date,house)=>d.events.find(e=>e.event_type==='death'&&e.date_normalized===date&&e.house_number_original===house&&death955.some(r=>r.id===e.source_record_id));
 for(const [date,h,birth] of [['1843-03-25','108','1842-05-11'],['1843-08-25','60','1843-01-10'],['1843-10-10','118','1829-09-21'],['1843-10-18','118','1825-04-19'],['1843-10-30','155','1843-10-15'],['1843-01-05','20','1840-02-13']]){
@@ -2786,3 +2786,18 @@ assert.notEqual(role145(and50,'mother'),role145(anna54,'mother'));
 const maria11=at145('1845-12-28','11'),oldMaria11=at145('1839-01-30','11');
 assert.equal(maria11.locality_normalized,'Mainych');assert.equal(at145('1845-12-20','21').locality_normalized,'Mainych');assert.equal(role145(maria11,'father'),role145(oldMaria11,'father'));assert.notEqual(role145(maria11,'child'),role145(oldMaria11,'child'));
 console.log('Complete 1845 births: all 40 rows, Fedeka sisters and marriage corroborated by godparent, Mainych explicit, children distinct.');
+const death1845=d.events.filter(e=>e.event_type==='death'&&e.date_normalized.startsWith('1845-')&&e.archive_ref==='TsDIAL 201/4a/955 — Voloshcha deaths 1843–1851');
+assert.equal(death1845.length,46);
+for(const e of death1845)assert(d.fields.find(f=>f.record_id===e.source_record_id&&f.field_key==='burial_literal').value_normalized);
+assert.equal(d.fields.find(f=>f.record_id===death148('1845-12-31','52').source_record_id&&f.field_key==='burial_literal').value_normalized,'1846-01-02');
+for(const [dd,h,bd] of [['1845-02-06','72','1842-12-12'],['1845-03-01','123','1825-05-09'],['1845-03-15','121','1842-11-10'],['1845-04-06','121','1835-08-26'],['1845-06-01','178','1843-02-16'],['1845-07-20','146','1843-12-02'],['1845-07-29','187','1843-03-18'],['1845-08-05','52','1844-11-24'],['1845-08-10','147','1844-10-11'],['1845-09-07','29','1844-09-14'],['1845-09-11','5','1843-07-22'],['1845-09-11','26','1844-12-16'],['1845-10-14','119','1819-09-19'],['1845-11-03','36','1843-06-17']]){
+ const de=death148(dd,h),be=(h==='187'?d.events.find(e=>e.event_type==='birth'&&e.date_normalized===bd&&e.house_number_original===h&&e.row_locator==='right row 5'):at145(bd,h));assert.equal(role145(de,'deceased'),role145(be,'child'));assert.equal(role145(de,'father'),role145(be,'father'));
+}
+for(const [dd,h,bd] of [['1845-03-19','32','1845-03-15'],['1845-03-20','31','1845-01-25']]){
+ const de=death148(dd,h),be=at145(bd,h);assert.equal(role145(de,'deceased'),role145(be,'child'));assert.equal(role145(de,'mother'),role145(be,'mother'));assert.equal(role145(de,'father'),undefined);
+}
+assert.notEqual(role145(death148('1845-02-02','32'),'deceased'),role145(death148('1845-04-05','32'),'deceased'));
+assert.equal(death148('1845-09-11','5').locality_normalized,'Mainych');
+assert.equal(death148('1845-11-30','10').locality_normalized,'Mainych');
+assert.equal(role145(death148('1845-11-23','161'),'deceased'),role145(at145('1845-10-05','161'),'paternal_grandmother_reference'));
+console.log('Complete 1845 death register: 46 deaths, burial rollover, 18 life-history matches, Mainych explicit, distinct namesakes.');
