@@ -81,15 +81,21 @@ GAP954_URL="https://archium.tsdial.archives.gov.ua/file-viewer/138213"
 GAP954_IMAGES={4479: ('1011704', 'cef89eb8e6b59eda766d71472a7fe393fd4a871c70ef0d4a1357df7655f75f02', 5), 4480: ('1011688', 'bf838040f8272ca5e150a66752f27f5bfaaa61eb83ac0bbab3936d856a54ff03', 10), 4481: ('1011718', '2a4cd12fdec51b7ec1477f36eb098b0e2e614f21fd351d220e5cfb84f643e94b', 9), 4482: ('1011694', 'ea52f26abd7f2df425a9f45b904c55ae3a85ab2134bdcf70f07b563e2a2f18a3', 9), 4483: ('1011743', '243f905a5c4f83633a6093b1b140e15f74a7f9f857f9f30b989a6d285b172169', 10), 4484: ('1011690', '4961eaacfebc02177275dfb68a0c9f0fc13a9057ebea35eca7c7b8fedd3bafeb', 10), 4485: ('1011758', 'd0f18510d381fd04b930a193953cc6af1d82b970605bc9332bff6af23121e66b', 4)}
 COPY954_IMAGES={4485: ('1011758', 'd0f18510d381fd04b930a193953cc6af1d82b970605bc9332bff6af23121e66b', 1), 4486: ('1011657', '5ef4f3e9845d51696335d38e1e783c77c2ca20e60f7f598e7ee1c66536697ab7', 4)}
 GAP954_TOTAL={4480: 10, 4481: 9, 4482: 9, 4483: 10, 4484: 10, 4485: 5, 4486: 4, 4479: 5}
-def ingest(c,path,img,museum=False,gap954=False):
+GAP956_REF='TsDIAL 201/4a/956 — Voloshcha marriages 1888–1899'
+GAP956_URL='https://archium.tsdial.archives.gov.ua/file-viewer/138215'
+GAP956_IMAGES={4707: ('1012608', '3ea01551588f8a432d67f9ccbee5752e81af50f0ede8bb0dea8cb9058b27ea94', 6), 4708: ('1012605', '6898ef31c06b4213eb21f6cc6dd68b755b4c97d0d2501d2c6c5a8d73a8159c34', 11)}
+def ingest(c,path,img,museum=False,gap954=False,gap956=False):
  if museum:
   sha,expected=MUSEUM_PAGES[img]
   fileid=None
+ elif gap956:fileid,sha,expected=GAP956_IMAGES[img]
  elif gap954:fileid,sha,expected=GAP954_IMAGES[img]
  else:fileid,sha,expected=IMAGES[img]
  later=img>=4351
  third=img>=4377
  sid=uid('source:1811-1820' if third else 'source:1801-following' if later else 'source');pg=uid('page:'+str(img));link=URL+'#file-'+(fileid or '')
+ if gap956:
+  sid=uid('956:source:marriages');pg=uid('956:marriage-page:'+str(img));link=GAP956_URL+'#file-'+fileid
  if gap954:
   sid=uid('954:source:marriages');pg=uid('954:marriage-page:'+str(img));link=GAP954_URL+'#file-'+fileid
  if museum:
@@ -101,6 +107,9 @@ def ingest(c,path,img,museum=False,gap954=False):
   c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(pg,sid,f'PDF page {img}',link,sha,'transcribed',expected,'All visible marriage rows indexed; original named relationships and dual house-number labels preserved. Unclear readings qualified.'))
   if img==47:
    c.execute("UPDATE page SET artifact_sha256=?,status='transcribed',expected_rows=?,notes=? WHERE id=?",(sha,expected,'All visible rows indexed; earlier selected row and its stable IDs retained. Full-page render SHA replaces seed render hash.',pg))
+ elif gap956:
+  c.execute('INSERT OR IGNORE INTO source VALUES(?,?,?,?,?,?,?,?)',(sid,GAP956_REF,'Voloshcha Greek Catholic parish, Liber copulatorum certified copy',GAP956_URL,None,'certified_copy','Latn','Link only. Surviving certified copy; exact original source roles and separate spouse house numbers.'))
+  c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(pg,sid,f'Image {img}',link,sha,'transcribed',expected,'All visible Voloshcha marriage rows. Adjacent Mainych entries outside village scope.'))
  elif gap954:
   c.execute('INSERT OR IGNORE INTO source VALUES(?,?,?,?,?,?,?,?)',(sid,GAP954_REF,'Woloszcza Greek Catholic parish certified marriage copy',GAP954_URL,None,'certified_copy','Latn','Link only. Surviving archival copy used as primary where earlier original unavailable; overlapping rows linked without duplicate events.'))
   c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(pg,sid,f'Image {img}',link,sha,'transcribed',GAP954_TOTAL[img],'All visible marriage rows; primary copy before surviving original and parallel citation for overlapping entries.'))
@@ -108,7 +117,7 @@ def ingest(c,path,img,museum=False,gap954=False):
   c.execute('INSERT OR IGNORE INTO source VALUES(?,?,?,?,?,?,?,?)',(sid,'TsDIAL 201/4a/953 — Voloshcha marriages 1811–1820' if third else REF if not later else 'TsDIAL 201/4a/953 — Voloshcha marriages 1801–1810','Woloszcza Greek Catholic parish marriage register 1811–1820' if third else TITLE if not later else 'Woloszcza Greek Catholic parish marriage register 1801–1810',URL,None,'original' if later else 'certified_copy','Latn','Link only; historical source, exact original wording retained.' if later else 'Link only; historical copy, not independent evidence of original event.'))
   c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(pg,sid,f'Image {img}',link,sha,'transcribed',expected,'All visible marriage entries indexed; register beginning 1811 on image 4377 right, following title image 4375. Source rows preserve exact spellings, age, marital status, parents and witnesses.' if third else 'All visible marriage entries indexed; later register beginning image 4351 right. Source rows preserve exact spellings, age, marital status, parents and witnesses.' if later else 'All visible marriage entries indexed; title image 4326; certification dated 10 December 1837 on image 4343. Source rows preserve exact spellings, age, marital status, parents and witnesses.'))
  for r in rows:
-  rid=uid(f'museum-2-19:{img}:{r["row"]}' if museum else f'954:marriage:{img}:{r["row"]}' if gap954 else f'{img}:{r["row"]}');eid=uid(rid+':marriage')
+  rid=uid(f'museum-2-19:{img}:{r["row"]}' if museum else f'956:marriage:{img}:{r["row"]}' if gap956 else f'954:marriage:{img}:{r["row"]}' if gap954 else f'{img}:{r["row"]}');eid=uid(rid+':marriage')
   seed=museum and img==47 and r['row']=='right row 2'
   if seed:
    rid='94cf76a4-aed9-54ac-8235-d81e7139649a';eid='19d18fd1-c5bf-5030-bfae-caafa3e5371f'
@@ -117,7 +126,7 @@ def ingest(c,path,img,museum=False,gap954=False):
   conf='qualified' if r['notes'] or '[' in transcript.replace('[blank]','') else 'clear'
   cancelled=museum and r.get('entry_status')=='crossed_out'
   c.execute('INSERT OR IGNORE INTO record VALUES(?,?,?,?,?,?,?,?)',(rid,pg,r['row'],'marriage_cancelled' if cancelled else 'marriage',transcript,'Latn',conf,r['notes'] or None))
-  if not cancelled:c.execute('INSERT OR IGNORE INTO event VALUES(?,?,?,?,?,?,?,?,?,?)',(eid,'marriage',r['date_literal'],r['date_normalized'],precision(r['date_normalized']),'Gregorian (assumed)',r['locality_literal'],'Mainych' if gap954 and r['locality_literal']=='Mainycz' else 'Voloshcha parish (individual village not established)',r['house'] or None,rid))
+  if not cancelled:c.execute('INSERT OR IGNORE INTO event VALUES(?,?,?,?,?,?,?,?,?,?)',(eid,'marriage',r['date_literal'],r['date_normalized'],precision(r['date_normalized']),'Gregorian (assumed)',r['locality_literal'],'Voloshcha' if gap956 else 'Mainych' if gap954 and r['locality_literal']=='Mainycz' else 'Voloshcha parish (individual village not established)',r['house'] or None,rid))
   if seed:
    c.execute('UPDATE record SET exact_transcription=?,notes=?,confidence=? WHERE id=?',(transcript,r['notes'],conf,rid))
    c.execute('UPDATE event SET date_original=?,house_number_original=? WHERE id=?',(r['date_literal'],r['house'],eid))
@@ -160,6 +169,10 @@ def ingest(c,path,img,museum=False,gap954=False):
    c.execute('INSERT OR IGNORE INTO event_participation VALUES(?,?,?)',(eid,oid,role))
    if not seeded:c.execute('INSERT OR IGNORE INTO name_form VALUES(?,?,?,?,?,?,?,?,?)',(uid(oid+'as_written'),actual,oid,raw,'Latn',None,'as_written','observed',None))
    normalized=person_name(re.sub(r'^(?:Nobilis|R\.D\.|Dna|A\.R\.D\.)\s+','',raw,flags=re.I) if museum else raw,surname)
+   if gap956 and not normalized:
+    gen={'cyrilli':'Cyrillus','parasceviae':'Parascevia','joachimi':'Joachimus','bartholomei':'Bartholomeus','pantelimonis':'Pantelemon','herasimi':'Harasimus','justini':'Justinus','eustachii':'Eustachius','juliannae':'Juliana','julianna':'Juliana','irinae':'Irina','theodosiae':'Theodosia','victoriae':'Victoria','constantini':'Constantinus','danielli':'Daniel','mariae':'Maria','annae':'Anna'}
+    token=gen.get(raw.split()[0].casefold().rstrip('.,:'))
+    if token:normalized=person_name(token,surname)
    if not normalized and museum and img>=21:
     # The register has additional given-name spellings; normalize only these new observations.
     variants={'agripina':('Агрипина','Ahrypyna'),'melania':('Меланія','Melaniia'),'marycia':('Марія','Mariia')}
@@ -183,15 +196,17 @@ def ingest(c,path,img,museum=False,gap954=False):
    if not museum and third and r[role+'_status'] in ('Vidua','Viduus') and not prior:
     # The 1812 entry explicitly uses 'uxor' beside the widow mark.
     prior=re.search(r'\buxor\s+(.+)',r[role],re.I)
-   prior_raw=r.get(role+'_prior_spouse','') if museum or gap954 else r.get(role+'_prior_spouse') or (prior.group(1) if prior else '')
+   prior_raw=r.get(role+'_prior_spouse','') if museum or gap954 or gap956 else r.get(role+'_prior_spouse') or (prior.group(1) if prior else '')
    surname=surname_token(father or (re.sub(r'^Nobilis\s+','',r[role],flags=re.I) if museum else r[role])) if not prior_raw else None
-   if museum and img>=21 and prior_raw and father:surname=surname_token(father)
+   if (gap956 or (museum and img>=21)) and prior_raw and father:surname=surname_token(father)
    if museum and img>=21 and not surname and r[role].startswith(('R.D. ','Dna ')):surname=surname_token(re.sub(r'^(?:R\.D\.|Dna)\s+','',r[role]))
    spouses[role]=add(role,role,r[role],r[role+'_age'],surname)
    f=add(role+'_father',role+'-father',father,None,surname_token(father),'Explicitly named father in spouse phrase; presence or residence not asserted.')
    rel(f,'father_of',spouses[role],'Explicit paternal name in spouse phrase.')
    mother=r.get(role+'_mother','')
    mother_surname=surname_token(mother)
+   if gap956 and len(mother.split())>=4 and mother.split()[1:3]==['de','progenie']:
+    mother_surname=mother.split()[3] if mother.split()[3]!='ignota' else None
    if not mother_surname and len(mother.split())==3 and mother.split()[1].casefold() in ('de','z','a'):
     mother_surname=mother.split()[2]
    maternal_grandfather=r.get(role+'_maternal_grandfather','')
@@ -219,7 +234,7 @@ def ingest(c,path,img,museum=False,gap954=False):
    raw=r[f'witness_{i}'];w=add('witness',f'witness-{i}',raw,None,surname_token(raw))
    # Witness is linked to event by role, not presumed kinship.
    for sp in spouses.values():rel(w,'witness_of',sp)
- assert c.execute('SELECT count(*) FROM record WHERE page_id=?'+(" AND record_type='marriage'" if gap954 else ''),(pg,)).fetchone()[0]==expected
+ assert c.execute('SELECT count(*) FROM record WHERE page_id=?'+(" AND record_type='marriage'" if gap954 or gap956 else ''),(pg,)).fetchone()[0]==expected
  return expected
 # Certified 1843 copy: match examined rows to existing original marriage records.
 # It is a separately citable source, never another wedding or duplicate person.
@@ -282,6 +297,7 @@ if __name__=='__main__':
   c.execute('PRAGMA foreign_keys=ON')
   for img in IMAGES:print(img,ingest(c,BASE/'transcriptions'/f'tsdial-201-4a-953-marriages-img{img}.tsv',img))
   for pg in MUSEUM_PAGES:print('museum 2-19',pg,ingest(c,BASE/'transcriptions'/f'museum-2-19-marriages-p{pg:02}.tsv',pg,museum=True))
+  for img in GAP956_IMAGES:print('marriage primary956',img,ingest(c,BASE/'transcriptions'/f'tsdial-201-4a-956-marriages-img{img}.tsv',img,gap956=True))
   for img in GAP954_IMAGES:print('marriage primary954',img,ingest(c,BASE/'transcriptions'/f'tsdial-201-4a-954-marriages-img{img}.tsv',img,gap954=True))
   for img in COPY954_IMAGES:print('marriage copy954',img,ingest_copy954(c,img))
   for img in COPY954_LATE_IMAGES:print('marriage late copy954',img,ingest_copy954(c,img))
