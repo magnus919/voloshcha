@@ -2921,3 +2921,23 @@ for(const [dd,dh,bd,bh] of [['1848-09-11','184','1843-09-15','143'],['1848-09-16
  const de=dd==='1848-09-16'?d1848('Image 4658','left row 10'):match1848(dd,dh),be=at145(bd,bh);assert.equal(role145(de,'deceased'),role145(be,'child'));assert.equal(role145(de,'father'),role145(be,'father'));assert.equal(role145(de,'mother'),role145(be,'mother'));
 }
 console.log('1848 deaths and marriage copies complete: 84 deaths, 16 certified comparisons, twins, epidemic family, documented adult death and birth-to-death identities.');
+const birth1849=d.events.filter(e=>e.event_type==='birth'&&e.date_normalized?.startsWith('1849-')&&e.archive_ref==='TsDIAL 201/4a/955 — Voloshcha births 1843–1851');assert.equal(birth1849.length,78);
+const b1849=(image,row)=>birth1849.find(e=>d.records.find(r=>r.id===e.source_record_id).page_locator==='Image '+image&&e.row_locator===row);
+const serials1849=birth1849.filter(e=>d.fields.some(f=>f.record_id===e.source_record_id&&f.field_key==='serial_number'&&f.value_as_written));
+assert.equal(serials1849.length,72);
+assert.equal(new Set(serials1849.map(e=>d.fields.find(f=>f.record_id===e.source_record_id&&f.field_key==='serial_number').value_as_written)).size,72);
+assert(serials1849.every(e=>!e.house_number_original&&!d.house_observations.some(h=>h.event_id===e.id)));
+const numbered1849=birth1849.filter(e=>e.house_number_original);
+assert.equal(numbered1849.length,6);assert.deepEqual(numbered1849.map(e=>e.house_number_original).sort(),['123','25','27','33','8','94']);
+assert.equal(b1849(4668,'left row 2').date_normalized,'1849-04-30');
+const ack1849=b1849(4667,'left row 2');assert(role145(ack1849,'father'));assert(d.fields.find(f=>f.record_id===ack1849.source_record_id&&f.field_key==='paternity_note').value_as_written.includes('Simeon Sakalec'));
+assert(d.relationships.some(r=>r.predicate==='father_of'&&r.subject_person_id===role145(ack1849,'father')&&r.object_person_id===role145(ack1849,'child')&&r.record_id===ack1849.source_record_id));
+assert.equal(d.fields.find(f=>f.record_id===ack1849.source_record_id&&f.field_key==='legitimacy').value_as_written,'Illegitimi');
+for(const [image,row] of [[4662,'left row 4'],[4664,'left row 1'],[4664,'right row 4'],[4668,'left row 3'],[4669,'left row 2']])assert(!role145(b1849(image,row),'father'));
+const widow1849=b1849(4668,'left row 3');assert(role145(widow1849,'mother_former_spouse_reference'));assert(d.relationships.some(r=>r.predicate==='former_spouse_of'&&r.subject_person_id===role145(widow1849,'mother_former_spouse_reference')&&r.object_person_id===role145(widow1849,'mother')&&r.record_id===widow1849.source_record_id));
+const s1849=b1849(4662,'left row 4');const cath1856=d.events.find(e=>e.event_type==='marriage'&&e.date_normalized==='1856-07-27'&&d.records.find(r=>r.id===e.source_record_id).page_locator==='PDF page 37'&&e.row_locator==='right row 1');
+assert.equal(role145(s1849,'mother'),role145(cath1856,'bride'));assert.equal(role145(s1849,'maternal_grandfather_reference'),role145(cath1856,'bride_father'));assert.equal(role145(s1849,'maternal_grandmother_reference'),role145(cath1856,'bride_mother'));
+const bornJune1849=[b1849(4664,'left row 3'),b1849(4664,'left row 4')];assert.notEqual(role145(bornJune1849[0],'child'),role145(bornJune1849[1],'child'));assert.notEqual(role145(bornJune1849[0],'father'),role145(bornJune1849[1],'father'));
+const newTwinSibling=b1849(4663,'left row 2');assert.notEqual(role145(newTwinSibling,'child'),role145(twins1848[0],'child'));assert.equal(role145(newTwinSibling,'father'),role145(twins1848[0],'father'));assert.equal(role145(newTwinSibling,'mother'),role145(twins1848[0],'mother'));
+const newBokato=b1849(4668,'right row 1');assert.equal(role145(newBokato,'father'),role145(b1847('Image 4639','left row 3'),'father'));assert.notEqual(role145(newBokato,'child'),role145(b1847('Image 4639','left row 3'),'child'));
+console.log('1849 births complete: all 78 entries, explicit serial/house distinction, acknowledged father, widow relationships and distinct children with reconciled parents.');
