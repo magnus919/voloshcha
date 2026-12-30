@@ -1,7 +1,7 @@
 """Selected complete original-register spreads, mixed Latin and historical Cyrillic.
 Source literals are never replaced by transliterations. No identity merges here.
 """
-import csv,sqlite3,uuid,re
+import csv,sqlite3,uuid,re,json
 from pathlib import Path
 try:
  from .ingest_births import person_name, surname_token, norm_g
@@ -23,7 +23,10 @@ PAGES.update({8825: ('1553034', '78ac58ac835c6b012c14ff831d4ffa589b35ea7a0d9bb12
 PAGE_NOTES.update({8825: '14 physical rows; 12 local entries, Maynicz left4 right1 excluded.', 8826: '14 physical rows; 12 local entries, Maynicz left1,5 excluded. Page36 footer records dean visitation/certification dated 24 March 1865 (Cyrillic; signature uncertain).', 8827: '13 physical rows; 11 local children in 10 rows including female twins; Maynicz left4,5 right3 excluded. Right4 explicitly baptized by Latin-rite priest, inserted out of chronological order.', 8828: '14 local entries; right4 later death and burial marginal note, locality reading qualified.', 8829: '13 physical rows; 10 local entries; Maynicz left5 right4,6 excluded. End 1865 and start 1866.', 8830: '14 physical rows; 11 local entries, Maynicz left4,5 right7 excluded. Left2 explicitly baptized by Latin-rite priest.', 8831: '14 physical rows; 9 local entries, Maynicz left5,6 right1,4,5 excluded.', 8832: '15 physical rows; 9 local entries, Maynicz left2,3,4,6 right1,2 excluded. Ends 1866.'})
 PAGES.update({8834: ('1553003', '39973e7c37498ee73a2ed3bd84e8d036efc6e0b1d49ff6e61d8b206cc82045c4', 11, '52–53', 'Latn'), 8835: ('1552948', '3ec94a2f499cfe1208d60688be1a43c6d45923ee691aa281ced3029db00dd472', 16, '54–55', 'Latn'), 8836: ('1553017', 'cb1dbe0046b933ece39c4eaadcd3f963b3c346f934d951aa8d967a8df96af6fe', 14, '56–57', 'Zyyy'), 8837: ('1552960', '18bb84503be941b04a7cda83d4150ad7238f1eac92555e8f96f22c6aa9dc776a', 12, '58–59', 'Cyrl'), 8838: ('1552911', 'c669c92dfd1ec8e6e7ecd95b4096f26c599bb8264f04dc022546319aa2ef5697', 15, '60–61', 'Cyrl')})
 PAGE_NOTES.update({8834: '14 physical rows; 11 local entries, explicit Maynicz right3,5 excluded; left5 servant at Maynicz manor, house15 locality not explicit, retained for separate scope review; left3 explicit undated paternity acknowledgment.', 8835: '16 local entries; first entry has ambiguous month correction, no guessed exact date.', 8836: '15 physical rows; 14 local entries, Maynicz left4 excluded; Latin script through December1867 and Cyrillic from January1868; each row retains its script.', 8837: '16 physical rows; 12 local entries, Maynicz left4,5,6 right7 excluded; Cyrillic; two midwife as-above references explicitly resolved from preceding row.', 8838: '19 physical rows; 15 local entries, Maynicz right2,3,4,7 excluded; Cyrillic.'})
+PAGES.update({8840: ('1552963', 'cd266106a509ef9903ec04fe4ad71d1cc2301a63efd7fe361d368dcb776378c6', 14, '64–65', 'Cyrl'), 8841: ('1552998', 'f9bd6302523ec0c3d9ab3ef0ae7fb6dc445e9ea22999258f29ac07f071f21556', 15, '66–67', 'Cyrl'), 8842: ('1553029', '40698d255cc7e6fd05ab74f7d6394d20f278a541fdb16a5b238fc14377b6f117', 6, '68 (left), inserted correspondence front (right)', 'Cyrl'), 8843: ('1553039', '12bb7bb67580d2d6f4be526ed5cb7bf190ce56e7c1360ff1a08e16577ce2bdf3', 7, 'inserted correspondence reverse (left), 69 (right)', 'Cyrl'), 8844: ('1552971', '60216cdcab6ececbe50db0de0b28b7b8ff13cd00bc8ad77a28d3c2d4a2af1934', 19, '70–71', 'Cyrl')})
+PAGE_NOTES.update({8840: '16 physical rows; 14 local entries; Maynicz left2/right7 excluded; end 1868, start 1869. Separate undated acknowledgment on right1.', 8841: '18 physical rows; 15 local entries; Maynicz left7/right1,5 excluded.', 8842: '8 visible birth rows, 6 local, Maynicz left2/3 excluded. Right page69 covered by correspondence, indexed from 8843. Parish inspection note dated5 (17) June1869. Inserted letter linked to h15 birth.', 8843: '10 visible birth rows, 7 local, Maynicz right1,7,9 excluded. Left page68 covered by correspondence reverse, birth rows indexed from 8842. Parish correspondence continuation and commentary; right5 explicit undated acknowledgment.', 8844: '19 local birth rows, including left2 explicit undated acknowledgment and left3/7 and right7 mother-only births.'})
 NON_RECORDS={8804: ('1552996', '49118cfd6a79699f2fe5a6396851b1f0ed30a30616e0e9339b568c10869d119a', 'Archival cover; no birth entries.'), 8805: ('1552962', 'aa425d749ba3d6350e13cd37f7bf8238eff462e21ab7bdddd1cf61b9a1c3b8cd', 'Administrative/title leaf; no birth entries.'), 8815: ('1552878', '1d6cb2e72e2133968247b6d4a07d25aa83982e046a1cc632db11f3a810925d16', 'Archive explicitly marks documents intentionally repeated; duplicate pp16–17, indexed as image8814.'), 8817: ('1552956', 'd3f31b4dea3cf64132f8a0178a234f3a0bc82dffd03b4386bc5a363f5693fbaa', 'Archive explicitly marks documents intentionally repeated; duplicate pp18–19, indexed as image8816.')}
+NON_RECORDS.update({8845: ('1553015', 'ca42ba21647c4df17fa0947c5a396a81c239d0fc5b209d45f4e642dfd2e82e27', 'Archive explicitly marks documents intentionally repeated; duplicate pp70–71, indexed as image8844.')})
 def uid(x):return str(uuid.uuid5(uuid.NAMESPACE_URL,'voloshcha-original-6360:'+x))
 # Explicitly known historical forms, not a translation of verbless kin assertions.
 GIVEN={}
@@ -60,6 +63,40 @@ def pair_surname(raw):
  t=clean(raw)
  return t[1] if len(t)>1 else None
 def field(r,key,script):return r.get(key+('_literal' if script=='Cyrl' else ''),'')
+def ingest_correspondence(c):
+ path=BASE/'transcriptions'/'tsdial-201-4a-6360-correspondence-8842-8843.json'
+ if not path.exists():return
+ story=json.loads(path.read_text())
+ birthrid=uid(f'{story["child_image"]}:{story["child_row"]}')
+ found=c.execute('SELECT person_id FROM observation WHERE source_record_id=? AND role=?',(birthrid,'child')).fetchall()
+ assert len(found)==1,found
+ child=found[0][0]
+ oid_birth=c.execute('SELECT id FROM observation WHERE source_record_id=? AND role=?',(birthrid,'child')).fetchone()[0]
+ # Explicit source-backed surname Lew/Лев, historical given form Вячеславъ.
+ # These are search aliases, not additional source observations.
+ for kind,name,script,language,reason in [
+  ('canonical_ukrainian','В’ячеслав Лев','Cyrl','uk','Normalized from historical Cyrillic child given name and explicitly named father surname.'),
+  ('latin_alias','Viacheslav Lev','Latn','uk','Search transliteration of the Ukrainian normalized name.'),
+  ('other_alias','Wenceslaus Lew','Latn','la','Latin rendering of the recorded given name and surname, not the literal Cyrillic record.')]:
+  c.execute('INSERT OR IGNORE INTO name_form VALUES(?,?,?,?,?,?,?,?,?)',(uid(birthrid+':story-alias:'+kind),child,oid_birth,name,script,language,kind,'proposed',reason))
+ urls=[]
+ for r in story['records']:
+  img=r['image'];page=uid(f'page:{img}');rid=uid(f'{img}:{r["row"]}');eid=uid(rid+':'+r['kind'])
+  url=c.execute('SELECT canonical_url FROM page WHERE id=?',(page,)).fetchone()[0];urls.append(url)
+  c.execute('INSERT OR IGNORE INTO record VALUES(?,?,?,?,?,?,?,?)',(rid,page,r['row'],r['kind'],r['excerpt'],r['script'],'qualified',r['note']))
+  c.execute('INSERT OR IGNORE INTO event VALUES(?,?,?,?,?,?,?,?,?,?)',(eid,r['kind'],r['date_literal'],r['date'],r['precision'],'Gregorian (assumed)',r['locality'],'Voloshcha (document subject)',None,rid))
+  oid=uid(rid+':observation:subject')
+  c.execute('INSERT OR IGNORE INTO observation VALUES(?,?,?,?,?,?,?,?)',(oid,rid,child,'correspondence_subject',r['subject_literal'],r['script'],None,'Physical letter inserted next to the same named birth entry, specific date and parent evidence. Name or descriptive reference is not a new person or a new name alias.'))
+  c.execute('INSERT OR IGNORE INTO event_participation VALUES(?,?,?)',(eid,oid,'correspondence_subject'))
+  c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(rid,'date_as_recorded',r['date_literal'],r['date'],'qualified',None))
+  c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(rid,'transcription_coverage','Selected legible excerpts; ellipses denote omitted portions.',None,'qualified',None))
+  c.execute('UPDATE page SET expected_rows=? WHERE id=?',(PAGES[img][2]+1,page))
+ note='Parish correspondence: Wenceslaus Lew was brought to the Roman Catholic church in Dublany for baptism on 12 May 1869. An inserted letter dated 22 June discusses a disputed birthplace, Kranzberg versus Voloshcha, and concludes Voloshcha. The local Greek Catholic priest added an emphatic commentary about the Concordia and the relationship between the Latin and Ruthenian rites. Both original documents are indexed separately on this person’s timeline, without duplicating the birth or baptism.'
+ original=c.execute('SELECT notes FROM record WHERE id=?',(birthrid,)).fetchone()[0]
+ if note not in original:c.execute('UPDATE record SET notes=? WHERE id=?',(original+'\n\n'+note,birthrid))
+ for i,url in enumerate(urls,1):
+  c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(birthrid,f'related_source_{i}',f'Parish correspondence, image {story["records"][i-1]["image"]}',url,'qualified','Related historical evidence, not a duplicate life event.'))
+
 def ingest():
  c=sqlite3.connect(BASE/'voloshcha.sqlite');c.execute('pragma foreign_keys=on')
  sid=uid('source')
@@ -160,7 +197,7 @@ def ingest():
      kp=add('sponsor_spouse_reference' if spouse else 'sponsor_father_reference',kin,surname(kin),['baptism'],key=fld+':named-relative')
      rel(kp,'spouse_of' if spouse else 'father_of',sponsor,'baptism')
    if script=='Cyrl':
-    wid=re.search(r'вдова по (?:неб|пок):?\s*([^,]+?)(?:\s*,?\s*а дочка|$)',mother,re.I)
+    wid=re.search(r'вдова по (?:неб|пок)[.:]?\s*([^,]+?)(?:\s*,?\s*а дочка|$)',mother,re.I)
     if wid:
      raw=wid.group(1).strip()
      former=add('mother_former_spouse_reference',raw,surname(raw),['birth']);rel(former,'former_spouse_of',mom,'birth')
@@ -170,5 +207,6 @@ def ingest():
    if new and script=='Latn' and (wid:=re.search(r'vidua post p\.d\. (.+?)(?: et filia|$)',mother,re.I)):
     raw=wid.group(1);former=add('mother_former_spouse_reference',raw,surname(raw),['birth']);rel(former,'former_spouse_of',mom,'birth')
   print(img,n,script)
+ ingest_correspondence(c)
  assert not c.execute('pragma foreign_key_check').fetchall();c.commit()
 if __name__=='__main__':ingest()

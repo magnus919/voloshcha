@@ -1,0 +1,32 @@
+{
+  "child_image": 8842,
+  "child_row": "left row 4",
+  "records": [
+    {
+      "image": 8842,
+      "row": "inserted correspondence no. 36, front",
+      "kind": "parish_correspondence",
+      "script": "Latn",
+      "date": "1869-06-22",
+      "date_literal": "dnia 22° Czerwca 1869 (dated on continuation)",
+      "precision": "day",
+      "locality": "Dublany (Roman Catholic parish correspondence to Voloshcha)",
+      "excerpt": "Do Wielmożnego Urzędu Parafialnego obrz. grec. kat. we Wołoszczy. Dnia 12° Maja r. b. przyniesiono do kościoła obr. łac. Dublańskiego dziecię płci męskiej […]",
+      "subject_literal": "Wacław [given-name reading qualified], syn Jana Lewa",
+      "note": "On 12 May 1869, a male infant was brought to the Roman Catholic church at Dublany for baptism. His father, Jan Lew, and the attendants reported circumstances of the birth; Kranzberg and Voloshcha are both discussed. The Roman Catholic parish wrote to the Greek Catholic parish at Voloshcha. This letter is attached alongside the register entry for Wenceslaus Lew, born 8 May and baptized 12 May 1869 at house 15 as recorded. The letter continues on the next archival image, where its conclusion says the child was born in Voloshcha, not Kranzberg. Selected legible opening, with ellipsis; not a complete transcription."
+    },
+    {
+      "image": 8843,
+      "row": "inserted correspondence no. 36, continuation and parish commentary",
+      "kind": "parish_commentary",
+      "script": "Zyyy",
+      "date": "1869",
+      "date_literal": "1869 (attached correspondence and dated marginal context; exact commentary date uncertain)",
+      "precision": "year",
+      "locality": "Voloshcha Greek Catholic parish",
+      "excerpt": "Dziecię nie urodziło się w Kranzbergu tylko we Wołoszczy. […] Z Urzędu Parafialnego obr. łac. w Dublanach dnia 22° Czerwca 1869. […] Во вѣчную память!!!! […] Конкордія! славна Конкордія!!! […]",
+      "subject_literal": "дѣтина [child referred to in continuation of the same letter]",
+      "note": "The reverse of the inserted letter concludes that the child was born in Voloshcha and is dated 22 June 1869 at Dublany. Below it, the local Greek Catholic priest adds an emphatic Cyrillic commentary about the Concordia, citing 1863 and 1864 and discussing the baptism of a child of a Ruthenian father and a Latin-rite mother. The priest questions the handling of the baptism across rites; this is a historical account of the dispute, not an independent birth or another baptism. Selected legible excerpts from the Polish continuation and Cyrillic commentary; remaining handwriting requires review."
+    }
+  ]
+}
