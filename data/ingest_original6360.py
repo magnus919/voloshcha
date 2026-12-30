@@ -21,6 +21,8 @@ PAGES.update({8806: ('1552950', '3d16a4dba7486b1c954273c8b5a4f145ba5e2d2ec125049
 PAGE_NOTES={8806: 'Partial first surviving leaf; 5 records/fragments, no claim of coverage before May 1861.', 8807: 'Damaged pages; 10 physical rows, 7 local records/fragments, Maynicz left row4 and right rows3–4 excluded.', 8808: '10 physical rows; 9 local entries and 1 explicit Maynicz row excluded.', 8809: '13 physical rows; 9 local entries and 4 explicit Maynicz rows excluded.', 8810: '14 physical rows; 11 local entries and three explicit Maynicz rows excluded (left1,2,7).', 8811: '15 physical rows; 12 local entries, Maynicz left3,5,7 excluded.', 8812: '13 physical rows; 9 local entries, including one Israelite birth with two witnesses and no baptism; Maynicz left4,6 right5,6 excluded.', 8813: '14 local birth entries.', 8814: '14 physical rows; 10 local entries, Maynicz left2,7 right5,7 excluded.', 8816: '14 physical rows; 12 local entries, Maynicz left3,5 excluded; paternal acknowledgment on right2.', 8818: '14 physical rows; 11 local entries, Maynicz left4,5 right5 excluded.', 8819: '14 physical rows; 13 local children in 12 local rows, including one twin pair; Maynicz left2 and right1 (twin girls) excluded.', 8820: '14 local birth entries.', 8821: '14 physical rows; 14 local children in 13 rows including twin pair; right3 explicitly birth at imperial prison Łąka excluded.', 8822: '14 physical rows; 9 local entries; Maynicz left1,6 right2,3,5 excluded.', 8823: '14 physical rows; 11 local entries; Maynicz left3,6 right4 excluded.', 8824: '13 physical rows; 11 local children in 9 local rows, including two twin pairs; Maynicz left2,4 right3,4 excluded.'}
 PAGES.update({8825: ('1553034', '78ac58ac835c6b012c14ff831d4ffa589b35ea7a0d9bb122729398196488bf6d', 12, '34–35', 'Latn'), 8826: ('1553041', '6250bb06298fe59222a2505609c1b656e2f5b4ae391222c9e01eeb1773eec723', 12, '36–37', 'Latn'), 8827: ('1552877', 'ac1c03ecc339565593b9bf9cf84d02798936eae479e05eb9a0af29cf5ab8fc37', 11, '38–39', 'Latn'), 8828: ('1553018', '2c32803f89fe8b7ef44a7207c562a7368a762cc2d2e5eb90a230a730ea66b1f5', 14, '40–41', 'Latn'), 8829: ('1553004', '83a3567989402f5f693de9f21b9ad1a9f2277779f2265bd31bbb46e3e4ea91e8', 10, '42–43', 'Latn'), 8830: ('1553037', 'daedb3723d5c3dbc21f9e10e6e37ef8bdc81d4aeee10122bcf729bae05f8b0dd', 11, '44–45', 'Latn'), 8831: ('1552889', 'da6f6172c0c452878db39dbb2a9787be36b368335d9b5031597c8d04f4a2cd43', 9, '46–47', 'Latn'), 8832: ('1552924', 'd2adff87e31f831facb44c2722d30cac90c8b6ad36803c19d433cc348215a9c7', 9, '48–49', 'Latn')})
 PAGE_NOTES.update({8825: '14 physical rows; 12 local entries, Maynicz left4 right1 excluded.', 8826: '14 physical rows; 12 local entries, Maynicz left1,5 excluded. Page36 footer records dean visitation/certification dated 24 March 1865 (Cyrillic; signature uncertain).', 8827: '13 physical rows; 11 local children in 10 rows including female twins; Maynicz left4,5 right3 excluded. Right4 explicitly baptized by Latin-rite priest, inserted out of chronological order.', 8828: '14 local entries; right4 later death and burial marginal note, locality reading qualified.', 8829: '13 physical rows; 10 local entries; Maynicz left5 right4,6 excluded. End 1865 and start 1866.', 8830: '14 physical rows; 11 local entries, Maynicz left4,5 right7 excluded. Left2 explicitly baptized by Latin-rite priest.', 8831: '14 physical rows; 9 local entries, Maynicz left5,6 right1,4,5 excluded.', 8832: '15 physical rows; 9 local entries, Maynicz left2,3,4,6 right1,2 excluded. Ends 1866.'})
+PAGES.update({8834: ('1553003', '39973e7c37498ee73a2ed3bd84e8d036efc6e0b1d49ff6e61d8b206cc82045c4', 11, '52–53', 'Latn'), 8835: ('1552948', '3ec94a2f499cfe1208d60688be1a43c6d45923ee691aa281ced3029db00dd472', 16, '54–55', 'Latn'), 8836: ('1553017', 'cb1dbe0046b933ece39c4eaadcd3f963b3c346f934d951aa8d967a8df96af6fe', 14, '56–57', 'Zyyy'), 8837: ('1552960', '18bb84503be941b04a7cda83d4150ad7238f1eac92555e8f96f22c6aa9dc776a', 12, '58–59', 'Cyrl'), 8838: ('1552911', 'c669c92dfd1ec8e6e7ecd95b4096f26c599bb8264f04dc022546319aa2ef5697', 15, '60–61', 'Cyrl')})
+PAGE_NOTES.update({8834: '14 physical rows; 11 local entries, explicit Maynicz right3,5 excluded; left5 servant at Maynicz manor, house15 locality not explicit, retained for separate scope review; left3 explicit undated paternity acknowledgment.', 8835: '16 local entries; first entry has ambiguous month correction, no guessed exact date.', 8836: '15 physical rows; 14 local entries, Maynicz left4 excluded; Latin script through December1867 and Cyrillic from January1868; each row retains its script.', 8837: '16 physical rows; 12 local entries, Maynicz left4,5,6 right7 excluded; Cyrillic; two midwife as-above references explicitly resolved from preceding row.', 8838: '19 physical rows; 15 local entries, Maynicz right2,3,4,7 excluded; Cyrillic.'})
 NON_RECORDS={8804: ('1552996', '49118cfd6a79699f2fe5a6396851b1f0ed30a30616e0e9339b568c10869d119a', 'Archival cover; no birth entries.'), 8805: ('1552962', 'aa425d749ba3d6350e13cd37f7bf8238eff462e21ab7bdddd1cf61b9a1c3b8cd', 'Administrative/title leaf; no birth entries.'), 8815: ('1552878', '1d6cb2e72e2133968247b6d4a07d25aa83982e046a1cc632db11f3a810925d16', 'Archive explicitly marks documents intentionally repeated; duplicate pp16–17, indexed as image8814.'), 8817: ('1552956', 'd3f31b4dea3cf64132f8a0178a234f3a0bc82dffd03b4386bc5a363f5693fbaa', 'Archive explicitly marks documents intentionally repeated; duplicate pp18–19, indexed as image8816.')}
 def uid(x):return str(uuid.uuid5(uuid.NAMESPACE_URL,'voloshcha-original-6360:'+x))
 # Explicitly known historical forms, not a translation of verbless kin assertions.
@@ -65,7 +67,8 @@ def ingest():
  c.execute("UPDATE source SET title=? WHERE id=?",('Original Greek Catholic parish birth register, Voloshcha, catalog 1861–1891; partial index',sid))
  for img,(anchor,sha,note) in NON_RECORDS.items():
   c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(uid(f'page:{img}'),sid,f'Image {img}',URL+'#file-'+anchor,sha,'non_record',0,note))
- for img,(anchor,sha,n,pages,script) in PAGES.items():
+ for img,(anchor,sha,n,pages,page_script) in PAGES.items():
+  script=page_script
   path=BASE/'transcriptions'/f'tsdial-201-4a-6360-births-img{img}.tsv'
   if not path.exists():continue
   rows=list(csv.DictReader(path.open(),delimiter='\t'));assert len(rows)==n
@@ -74,9 +77,15 @@ def ingest():
   if img in PAGE_NOTES:
    c.execute('UPDATE page SET expected_rows=?,notes=?,status=? WHERE id=?',(n,'Printed pages '+pages+'; '+PAGE_NOTES[img], 'partial' if img in (8806,8807) else 'transcribed',page))
   for r in rows:
+   script=r.get("row_script") or page_script
+   assert script in ("Cyrl","Latn"), (img,r["row"],script)
    rid=uid(f'{img}:{r["row"]}');note=r.get('notes','');local='Mainych' if 'Mainych' in note or 'Майнчъ' in note else 'Voloshcha'
    # 1871 h3/h28 etc are explicitly Mainych; register otherwise Voloshcha.
    raw={k:v for k,v in r.items() if k not in ('notes','source_uri','image','row','birth_normalized','baptism_normalized','printed_page')}
+   if page_script=='Zyyy':
+    counterpart_keys=('child','religion','legitimacy','father','mother','sponsor_1','sponsor_2','midwife','paternal_grandfather','paternal_grandmother','maternal_grandfather','maternal_grandmother','baptizing_priest')
+    for k in counterpart_keys:
+     raw.pop(k if script=='Cyrl' else k+'_literal',None)
    transcript=' | '.join(k+': '+(v or '[blank]') for k,v in raw.items())
    c.execute('INSERT OR IGNORE INTO record VALUES(?,?,?,?,?,?,?,?)',(rid,page,r['row'],'birth_and_baptism',transcript,script,'qualified' if '[?' in transcript or '[?' in note else 'clear',note))
    for k,v in raw.items():
@@ -155,10 +164,10 @@ def ingest():
     if wid:
      raw=wid.group(1).strip()
      former=add('mother_former_spouse_reference',raw,surname(raw),['birth']);rel(former,'former_spouse_of',mom,'birth')
-   mid=field(r,'midwife',script);m=add('midwife',mid,pair_surname(mid),['birth']);rel(m,'midwife_of',ch,'birth')
+   mid=r.get('midwife_resolved_literal') or field(r,'midwife',script);m=add('midwife',mid,pair_surname(mid),['birth']);rel(m,'midwife_of',ch,'birth')
    if new and not no_rite and r.get('baptizing_priest'):
     raw=r['baptizing_priest'];priest=add('baptizing_priest',raw,pair_surname(raw),['baptism']);rel(priest,'baptized_child',ch,'baptism')
-   if new and script=='Latn' and (wid:=re.search(r'vidua post p\.d\. (.+?) et filia',mother,re.I)):
+   if new and script=='Latn' and (wid:=re.search(r'vidua post p\.d\. (.+?)(?: et filia|$)',mother,re.I)):
     raw=wid.group(1);former=add('mother_former_spouse_reference',raw,surname(raw),['birth']);rel(former,'former_spouse_of',mom,'birth')
   print(img,n,script)
  assert not c.execute('pragma foreign_key_check').fetchall();c.commit()
