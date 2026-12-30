@@ -706,3 +706,8 @@ if __name__=='__main__':
    c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(uid('museum-2-22:page:'+str(page)),uid('museum-2-22:source'),f'PDF page {page}',MUSEUM_URL+'#page='+str(page),sha,'non_record',0,note))
   assert c.execute('PRAGMA integrity_check').fetchone()[0]=='ok'
   assert not c.execute('PRAGMA foreign_key_check').fetchall()
+
+# Selected complete original 6360 spreads preserve the register script.
+if __name__=="__main__":
+ from ingest_original6360 import ingest as ingest_6360
+ ingest_6360()
