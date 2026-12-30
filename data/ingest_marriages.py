@@ -250,11 +250,16 @@ def ingest_copy955(c,img):
   c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(oid,k,f'{COPY955_REF}; Image {img}; {r["row"]}',url,'qualified','Certified copy entry; '+tr+' | '+r['notes']))
  assert c.execute('SELECT count(*) FROM record WHERE page_id=?',(pg,)).fetchone()[0]==n
  return n
+COPY954_LATE_REF="TsDIAL 201/4a/954 — Voloshcha marriages 1836–1842"
+COPY954_LATE_IMAGES={4505: ('1011678', '2f6bbc16ed495d2ecd5a3542091cf29305c12a241cbf71b1a8832f61fea341f7', 2), 4506: ('1011709', 'b63680d1c5fb9cf07d1765016c01a42eee92b04868e127791c5d49c5ed0a89b7', 5), 4515: ('1011692', '852c37e1ab2653410c9963935b7190e77a504861af769155aaa06bd46a4f0d47', 4), 4516: ('1011685', '0d66df97feb98cf84ad7241642142fad2f02099564b2a32e90764967ecd60dc0', 7), 4517: ('1011727', 'f411122289c016d0ac63be58592de72a3ff6b238f30c7ceb531d9b6a236aaa73', 1), 4531: ('1011723', 'af2597e35ace3ef341d77f0cabe77332b3c331dc10af34e4f1c3cc59ee067fc4', 2), 4532: ('1011647', '58e98507923136ed8eaf952e66aba1774d4fed9058e41acfe902b8500bb42533', 9), 4545: ('1011745', 'c12abde46837958fdc039570d6f6b08311186e6c34a4e0df124a4f8ab5c61a28', 3), 4546: ('1011701', '58260ccf6ac7f6a2c3d56d1ed1d6f4bb471253c3e795a13fe890e937ca150a53', 5), 4570: ('1011667', 'e8b1f99624f857ed154511a46c52692f26c85de81bdef9c257c65f840b2902c2', 3), 4571: ('1011711', '497b2e858f872322eb0baacf9664ca222d6318fc9bda363358458b4f6e2cc455', 6), 4572: ('1011749', 'b574c67106ef095ebfd072c6337b9cce3c2dff6bcd753f51d5c658efda24b105', 6), 4573: ('1011651', '68afdfae38d6bba13fd1b7e7fe79ee4d3c6b37bdb5752415a3bbc3cc57000a85', 6), 4574: ('1011655', '86e7c7f7d208caed61a072f7bb8c06d39f8c0719322edbce9b2127f3892b2f93', 6), 4575: ('1011725', 'ec4d4f70f8ca3fff9e4fded034b24ea0d7290eb00adb488b2007a5aa6aca563c', 6), 4576: ('1011697', '89c82e633a244c598c714aa71a62ab83b54a79ba50c28c5eb142cfb19e8fd462', 2)}
 def ingest_copy954(c,img):
- fid,sha,n=COPY954_IMAGES[img]
- sid=uid('954:source:marriages');pg=uid('954:marriage-page:'+str(img));url=GAP954_URL+'#file-'+fid
- c.execute('INSERT OR IGNORE INTO source VALUES(?,?,?,?,?,?,?,?)',(sid,GAP954_REF,'Woloszcza Greek Catholic parish certified marriage copy',GAP954_URL,None,'certified_copy','Latn','Link only; historical copy, independence not asserted.'))
- c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(pg,sid,f'Image {img}',url,sha,'transcribed',GAP954_TOTAL[img],'All visible marriage rows visually compared with surviving school museum original; variant readings retained.'))
+ late=img in COPY954_LATE_IMAGES
+ fid,sha,n=(COPY954_LATE_IMAGES if late else COPY954_IMAGES)[img]
+ ref=COPY954_LATE_REF if late else GAP954_REF
+ total=n if late else GAP954_TOTAL[img]
+ sid=uid('954:source:marriages-late' if late else '954:source:marriages');pg=uid('954:marriage-page:'+str(img));url=GAP954_URL+'#file-'+fid
+ c.execute('INSERT OR IGNORE INTO source VALUES(?,?,?,?,?,?,?,?)',(sid,ref,'Woloszcza Greek Catholic parish certified marriage copy',GAP954_URL,None,'certified_copy','Latn','Link only; historical copy, independence not asserted.'))
+ c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(pg,sid,f'Image {img}',url,sha,'transcribed',total,'All visible marriage rows visually compared with surviving school museum original; variant readings retained.'))
  rows=list(csv.DictReader((BASE/'comparisons'/f'tsdial-201-4a-954-marriages-img{img}.tsv').open(),delimiter='\t'))
  assert len(rows)==n and len({r['row'] for r in rows})==n
  for r in rows:
@@ -269,8 +274,8 @@ def ingest_copy954(c,img):
    v=r[k];c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(rid,k,v or None,r['date_normalized'] if k=='date_literal' else None,'blank' if not v else 'qualified' if '[' in v else 'clear',None))
   c.execute('INSERT OR IGNORE INTO record_equivalence VALUES(?,?,?,?)',(rid,oid,'certified_copy_of',r['notes']))
   k='comparison_copy_'+str(img)+'_'+r['row'].replace(' ','_')
-  c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(oid,k,f'{GAP954_REF}; Image {img}; {r["row"]}',url,'qualified','Certified copy entry; '+tr+' | '+r['notes']))
- assert c.execute('SELECT count(*) FROM record WHERE page_id=?',(pg,)).fetchone()[0]==GAP954_TOTAL[img]
+  c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(oid,k,f'{ref}; Image {img}; {r["row"]}',url,'qualified','Certified copy entry; '+tr+' | '+r['notes']))
+ assert c.execute('SELECT count(*) FROM record WHERE page_id=?',(pg,)).fetchone()[0]==total
  return n
 if __name__=='__main__':
  with sqlite3.connect(BASE/'voloshcha.sqlite') as c:
@@ -279,6 +284,7 @@ if __name__=='__main__':
   for pg in MUSEUM_PAGES:print('museum 2-19',pg,ingest(c,BASE/'transcriptions'/f'museum-2-19-marriages-p{pg:02}.tsv',pg,museum=True))
   for img in GAP954_IMAGES:print('marriage primary954',img,ingest(c,BASE/'transcriptions'/f'tsdial-201-4a-954-marriages-img{img}.tsv',img,gap954=True))
   for img in COPY954_IMAGES:print('marriage copy954',img,ingest_copy954(c,img))
+  for img in COPY954_LATE_IMAGES:print('marriage late copy954',img,ingest_copy954(c,img))
   for img in COPY955_IMAGES:print('marriage copy955',img,ingest_copy955(c,img))
   museum_sid=c.execute('SELECT id FROM source WHERE archive_ref=?',(MUSEUM_REF,)).fetchone()[0]
   for img,sha,note in [

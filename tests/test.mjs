@@ -3109,3 +3109,17 @@ assert.equal(role145(pinWedding,'groom'),role145(birthAtlas('Voloshcha school mu
 const terszakWedding=earlyWedding(4479,'right row 2'),romanCholera=d1831(4491,'right row 3');
 assert.equal(role145(terszakWedding,'bride_father'),role145(romanCholera,'deceased'));assert.notEqual(role145(terszakWedding,'bride_mother'),role145(romanCholera,'spouse'));
 console.log('Complete surviving 1831–1835 certified marriage series: 57 original events and five comparative citations; direct ancestral wedding, sibling marriages and witness, separate maternal identities.');
+const comparison954Late=d.records.filter(r=>r.archive_ref==='TsDIAL 201/4a/954 — Voloshcha marriages 1836–1842');
+assert.equal(comparison954Late.length,73);assert(comparison954Late.every(r=>r.record_type==='marriage_parallel'));
+const original954Late=r=>d.events.find(e=>e.event_type==='marriage'&&e.source_record_id===d.record_equivalence.find(x=>x.comparison_record_id===r.id)?.original_record_id);
+assert(comparison954Late.every(r=>original954Late(r)&&!d.events.some(e=>e.source_record_id===r.id)));
+assert.equal(new Set(comparison954Late.map(r=>original954Late(r).id)).size,73);
+for(const [year,n] of [[1836,7],[1837,12],[1838,0],[1839,11],[1840,8],[1841,18],[1842,17]])assert.equal(comparison954Late.filter(r=>original954Late(r).date_normalized.startsWith(String(year))).length,n);
+for(const [img,n] of [[4505,2],[4506,5],[4515,4],[4516,7],[4517,1],[4531,2],[4532,9],[4545,3],[4546,5],[4570,3],[4571,6],[4572,6],[4573,6],[4574,6],[4575,6],[4576,2]])assert.equal(comparison954Late.filter(r=>r.page_locator==='Image '+img).length,n);
+const lateMarriageCopy=(im,row)=>comparison954Late.find(r=>r.page_locator==='Image '+im&&r.row_locator===row);
+const simeonCopy1841=lateMarriageCopy(4573,'left row 3');assert(simeonCopy1841.exact_transcription.includes('filius Joannis Necypor'));assert.equal(original954Late(simeonCopy1841).date_normalized,'1841-11-28');
+const sakalecCopy1841=lateMarriageCopy(4570,'right row 3');assert(sakalecCopy1841.exact_transcription.includes('nefita ex Judaizmo'));assert.equal(original954Late(sakalecCopy1841).date_normalized,'1841-02-07');
+const houseConflict1840=lateMarriageCopy(4546,'left row 4');assert(houseConflict1840.exact_transcription.includes('166; 18'));assert.equal(original954Late(houseConflict1840).house_number_original,'16; 18');
+const conflictingParent1839=lateMarriageCopy(4532,'right row 5');assert(conflictingParent1839.exact_transcription.includes('Cosmi Fedecka'));assert(ix.records.get(original954Late(conflictingParent1839).source_record_id).exact_transcription.includes('Nicodemi Fedeczka'));
+assert(comparison954Late.every(r=>ix.records.get(original954Late(r).source_record_id).comparison_record_ids.includes(r.id)));
+console.log('Complete 73 certified 1836–1842 marriage comparison entries: unique original links, literal parent/house conflicts, no duplicate events.');
