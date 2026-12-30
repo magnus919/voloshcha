@@ -2723,7 +2723,7 @@ assert.equal(role145(death148('1844-11-13','8'),'deceased'),role145(xeniaTwin,'c
 assert.notEqual(role145(death148('1844-11-13','8'),'deceased'),role145(twins1844.find(e=>e!==xeniaTwin),'child'));
 console.log('Complete 1844 certified death copy: 21 deaths, separate burial dates, evidence-linked birth-to-death identities, one twin dies without merging sibling.');
 const birth1845start=d.events.filter(e=>e.event_type==='birth'&&e.date_normalized.startsWith('1845-')&&e.archive_ref==='TsDIAL 201/4a/955 — Voloshcha births 1843–1851');
-assert.equal(birth1845start.length,34);
+assert.equal(birth1845start.length,40);
 const eva1845=at145('1845-01-07','41'),julianna1845=at145('1845-01-24','101'),longin1845=at145('1845-01-25','31');
 for(const e of [eva1845,julianna1845,longin1845])assert(e.citation.endsWith('#file-1007293'));
 assert.equal(role145(longin1845,'father'),undefined);
@@ -2777,3 +2777,12 @@ assert.equal(john1.locality_normalized,'Mainych');assert.equal(john13.locality_n
 assert.notEqual(role145(john1,'child'),role145(john13,'child'));
 assert.equal(role145(john13,'father'),role145(at145('1841-08-12','13'),'father'));
 console.log('Seven October–December births: two Mainych same-named newborns distinct, Matyk lineage corroborated and differing grandmother claims preserved.');
+assert.equal(birth1845start.filter(e=>e.citation.endsWith('#file-1007258')).length,6);
+const and50=at145('1845-12-07','50'),anna54=at145('1845-09-27','54');
+for(const r of ['maternal_grandfather_reference','maternal_grandmother_reference'])assert.equal(role145(and50,r),role145(anna54,r));
+assert.equal(d.observations.find(o=>o.source_record_id===and50.source_record_id&&o.role==='godmother').person_id,role145(anna54,'mother'));
+assert.equal(d.observations.find(o=>o.source_record_id===and50.source_record_id&&o.role==='sponsor_spouse_reference').person_id,role145(anna54,'father'));
+assert.notEqual(role145(and50,'mother'),role145(anna54,'mother'));
+const maria11=at145('1845-12-28','11'),oldMaria11=at145('1839-01-30','11');
+assert.equal(maria11.locality_normalized,'Mainych');assert.equal(at145('1845-12-20','21').locality_normalized,'Mainych');assert.equal(role145(maria11,'father'),role145(oldMaria11,'father'));assert.notEqual(role145(maria11,'child'),role145(oldMaria11,'child'));
+console.log('Complete 1845 births: all 40 rows, Fedeka sisters and marriage corroborated by godparent, Mainych explicit, children distinct.');
