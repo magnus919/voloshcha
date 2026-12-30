@@ -33,7 +33,15 @@ def apply(c, canonical, merged, reason):
         # The signed June18 note identifies the same named grandfather/priest,
         # separate from the March baptism. Only this exact observation pair.
         paulina_review=shared=={paulina_record} and (canonical,merged)==('05e8d0ad-903f-539a-a621-9d212fe8c473','60f26312-341b-5627-a45c-8321f0de854b') and paulina_roles==({'paternal_grandfather_reference'},{'supplemental_ceremony_officiant'})
-        assert (shared=={clergy_record} and reviewed.get((canonical,merged))==roles) or julianus_review or paulina_review, 'Same-record distinct roles need explicit review'
+        # 6360 has two explicit same-name dual-role attestations: sponsor also
+        # witnesses the named father's acknowledgment. Only these exact pairs.
+        ack_reviews={
+            ('41e06b5a-4473-5b70-aaaa-7bc4b7122adc','d349808d-ad1b-5147-a9a7-329a968a4ed3'):{'a36f1ffd-dc22-5c4e-ac8a-d804a35e7eb6'},
+            ('eff2b03c-2448-5755-8590-648dc5ab346b','17ec63b7-5708-5d9f-957f-050c3b794241'):{'dfaefe45-afc7-5bba-b072-d2f9f80184e7','03705518-fa8c-5bc8-9572-f1a8b3a58aa8'}
+        }
+        ack_roles=({x[2] for x in left if x[1] in shared},{x[2] for x in right if x[1] in shared})
+        ack_review=ack_reviews.get((canonical,merged))==shared and ack_roles==({'godfather'},{'paternity_acknowledgment_witness'})
+        assert (shared=={clergy_record} and reviewed.get((canonical,merged))==roles) or julianus_review or paulina_review or ack_review, 'Same-record distinct roles need explicit review'
     assert sum(x[2]=='deceased' for x in left+right)<=1, 'Conflicting deaths'
     births={x[1] for x in left+right if x[2]=='child'}
     if len(births)>1:
