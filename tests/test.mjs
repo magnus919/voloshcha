@@ -2522,9 +2522,9 @@ assert.notEqual(role145(h147new,'mother'),role145(h147old,'mother'));
 console.log('Final 1843 births: seven records, Tanczyn siblings and all grandparents linked, same-name grandmothers and different spouses retained as separate identities.');
 
 const m955=d.records.filter(r=>r.archive_ref==='TsDIAL 201/4a/955 — Voloshcha marriages 1843–1851');
-assert.equal(m955.length,12);
+assert.equal(m955.length,20);
 assert(m955.every(r=>!d.events.some(e=>e.source_record_id===r.id)));
-assert.equal(new Set(d.record_equivalence.filter(x=>m955.some(r=>r.id===x.comparison_record_id)&&x.relationship==='certified_copy_of').map(x=>x.original_record_id)).size,12);
+assert.equal(new Set(d.record_equivalence.filter(x=>m955.some(r=>r.id===x.comparison_record_id)&&x.relationship==='certified_copy_of').map(x=>x.original_record_id)).size,20);
 const m955const=d.events.find(e=>e.event_type==='marriage'&&e.source_record_id==='41217d9d-119e-5414-b37e-4162bab3af2a');
 assert.equal(role145(m955const,'groom'),role145(h147new,'father'));
 assert.equal(role145(m955const,'bride'),role145(h147new,'mother'));
@@ -2551,7 +2551,7 @@ assert.equal(death148('1843-01-30','11').locality_normalized,'Mainych');
 console.log('Complete 1843 death copy: 32 entries, six independently matched births, distinct siblings, named mother only, locality-specific house observations preserved.');
 
 const births1844=d.events.filter(e=>e.event_type==='birth'&&e.date_normalized.startsWith('1844-')&&e.archive_ref==='TsDIAL 201/4a/955 — Voloshcha births 1843–1851');
-assert.equal(births1844.length,45);
+assert.equal(births1844.length,52);
 const lud=at145('1844-01-03','177');
 for(const side of ['paternal','maternal']){
  const grandma=role145(lud,`${side}_grandmother_reference`); assert(grandma);
@@ -2669,3 +2669,39 @@ const mic1844=at145('1844-11-21','29'),isi1816=at145('1816-02-27','29');
 assert.equal(role145(mic1844,'father'),role145(isi1816,'child'));
 assert.notEqual(role145(mic1844,'mother'),role145(at145('1839-08-29','29'),'mother'));
 console.log('Six October–November baptisms: direct Matik/Malik ancestor independently corroborated, conflicting mother preserved, and 1816 child later father.');
+
+const novtwins=births1844.filter(e=>e.date_normalized==='1844-11-27'&&e.house_number_original==='14');
+assert.equal(novtwins.length,2);
+assert.notEqual(role145(novtwins[0],'child'),role145(novtwins[1],'child'));
+const earlier14=at145('1842-07-22','14');
+for(const role of ['father','mother','paternal_grandmother_reference','maternal_grandfather_reference','maternal_grandmother_reference']){
+ assert.equal(role145(novtwins[0],role),role145(novtwins[1],role));
+ assert.equal(role145(novtwins[0],role),role145(earlier14,role));
+}
+assert.notEqual(role145(novtwins[0],'paternal_grandfather_reference'),role145(earlier14,'paternal_grandfather_reference'));
+for(const role of ['paternal_grandfather_reference','paternal_grandmother_father_reference','paternal_grandmother_mother_reference','maternal_grandmother_father_reference','maternal_grandmother_mother_reference'])assert.equal(role145(novtwins[0],role),role145(novtwins[1],role));
+const novbapt=novtwins.map(e=>d.events.find(b=>b.event_type==='baptism'&&b.source_record_id===e.source_record_id));
+for(const role of ['godfather','godmother','midwife'])assert.equal(role145(novbapt[0],role),role145(novbapt[1],role));
+for(const role of ['father','mother'])assert.equal(role145(at145('1844-11-24','52'),role),role145(at145('1834-07-19','52'),role));
+const dec155=at145('1844-12-13','155');assert.equal(role145(dec155,'maternal_grandfather_reference'),undefined);
+assert.equal(role145(dec155,'mother'),role145(at145('1843-10-15','155'),'mother'));
+const dec77=at145('1844-12-14','77');assert.equal(role145(dec77,'father'),role145(at145('1842-08-24','77'),'father'));
+assert.notEqual(role145(dec77,'maternal_grandmother_reference'),role145(at145('1842-08-24','77'),'maternal_grandmother_reference'));
+console.log('November–December births: two h14 twins remain distinct with shared grandparents/sponsors, h52 parents independently corroborated, and uncertain maternal kinship preserved.');
+const last1844=at145('1844-12-16','26'),and1839=at145('1839-12-08','26');
+assert(last1844.citation.endsWith('#file-1007352'));
+assert.equal(births1844.filter(e=>e.date_normalized>'1844-12-16').length,0);
+for(const role of ['father','mother','paternal_grandfather_reference','paternal_grandmother_reference','maternal_grandfather_reference','maternal_grandmother_reference'])assert.equal(role145(last1844,role),role145(and1839,role));
+assert.notEqual(role145(last1844,'child'),role145(and1839,'child'));
+console.log('Complete 1844 certified births: 52 events, final signed page with one row, same h26 family independently corroborated.');
+const copy1844=m955.filter(r=>['Image 4611','Image 4612'].includes(r.page_locator));
+assert.equal(copy1844.length,8);
+for(const r of copy1844){
+ const eq=d.record_equivalence.find(x=>x.comparison_record_id===r.id&&x.relationship==='certified_copy_of');
+ assert(eq);assert.equal(d.events.filter(e=>e.source_record_id===eq.original_record_id&&e.event_type==='marriage').length,1);
+}
+const lanowy1844=copy1844.find(r=>r.page_locator==='Image 4612'&&r.row_locator==='right row 2');
+assert(lanowy1844.exact_transcription.includes('Romani Lanowy'));
+assert(lanowy1844.exact_transcription.includes('house_literal: 162'));
+assert.equal(d.events.find(e=>e.source_record_id===d.record_equivalence.find(x=>x.comparison_record_id===lanowy1844.id).original_record_id).house_number_original,'153');
+console.log('Complete 1844 marriage copy: 8 records linked to original events, new surname reading and conflicting house designation retained.');

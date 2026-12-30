@@ -214,7 +214,7 @@ def ingest(c,path,img,museum=False):
 # It is a separately citable source, never another wedding or duplicate person.
 COPY955_URL='https://archium.tsdial.archives.gov.ua/file-viewer/138214'
 COPY955_REF='TsDIAL 201/4a/955 — Voloshcha marriages 1843–1851'
-COPY955_IMAGES={4595:('1007312','eba478d182dc592c33463126b6c8fb74136b88ac83ee0084523333ab0d4ee4a5',3),
+COPY955_IMAGES={4612:('1007287','54ac78450d2a40227e603b6a61051fe33e0e52e3fb9a4cf0420cb3b3506e0d1a',5),4611:('1007348','b01765fe771dd9be5faaf46680e356aa2c50b953cc3def2fd756bc381291efcf',3),4595:('1007312','eba478d182dc592c33463126b6c8fb74136b88ac83ee0084523333ab0d4ee4a5',3),
 4596:('1007344','57844f979c2fe2cd939bf2fb86537277ed904fde855e1fec4a64111101399384',5),
 4597:('1007361','0462ff3517b35ce6ee36edbaf9a18103bf78cb40a24735a0910c73494d4c6693',4)}
 def ingest_copy955(c,img):
