@@ -718,8 +718,8 @@ const petrusFedorBrother=volume3events.find(e=>e.event_type==='birth'&&e.date_no
 for(const role of ['father','mother'])assert.equal(ix.roleRows.get(petrusFedorBrother.id).find(o=>o.role===role).person_id,ix.roleRows.get(fedor.id).find(o=>o.role===role).person_id);
 const petrusBaptism=volume3events.find(e=>e.event_type==='baptism'&&e.source_record_id===petrusFedorBrother.source_record_id);
 assert.equal(ix.roleRows.get(petrusBaptism.id).find(o=>o.role==='godfather').person_id,ix.roleRows.get(kozmaBaptism.id).find(o=>o.role==='godfather').person_id);
-const explicitMidwives=d.relationships.filter(r=>r.predicate==='midwife_of'&&!ix.records.get(r.record_id).archive_ref.startsWith('TsDIAL 201/4a/955')&&!ix.records.get(r.record_id).archive_ref.startsWith('TsDIAL 201/4a/956')&&!ix.records.get(r.record_id).archive_ref.startsWith('TsDIAL 201/4a/7709'));
-const contextualMidwives=d.relationships.filter(r=>r.predicate==='possible_midwife_of'&&!ix.records.get(r.record_id).archive_ref.startsWith('TsDIAL 201/4a/955')&&!ix.records.get(r.record_id).archive_ref.startsWith('TsDIAL 201/4a/956')&&!ix.records.get(r.record_id).archive_ref.startsWith('TsDIAL 201/4a/7709'));
+const explicitMidwives=d.relationships.filter(r=>r.predicate==='midwife_of'&&!ix.records.get(r.record_id).archive_ref.startsWith('TsDIAL 201/4a/955')&&!ix.records.get(r.record_id).archive_ref.startsWith('TsDIAL 201/4a/956')&&!ix.records.get(r.record_id).archive_ref.startsWith('TsDIAL 201/4a/7709')&&!ix.records.get(r.record_id).archive_ref.startsWith('TsDIAL 201/4a/6360'));
+const contextualMidwives=d.relationships.filter(r=>r.predicate==='possible_midwife_of'&&!ix.records.get(r.record_id).archive_ref.startsWith('TsDIAL 201/4a/955')&&!ix.records.get(r.record_id).archive_ref.startsWith('TsDIAL 201/4a/956')&&!ix.records.get(r.record_id).archive_ref.startsWith('TsDIAL 201/4a/7709')&&!ix.records.get(r.record_id).archive_ref.startsWith('TsDIAL 201/4a/6360'));
 assert.equal(explicitMidwives.length,667);assert(explicitMidwives.every(r=>r.status==='observed'));
 assert.equal(contextualMidwives.length,110);assert(contextualMidwives.every(r=>r.status==='hypothesis'));
 assert.equal(new Set([...explicitMidwives,...contextualMidwives].map(r=>r.subject_person_id)).size,30);
@@ -3342,7 +3342,7 @@ assert.equal(role145(m1899(15),'bride_prior_spouse'),role145(d1899(4),'deceased'
 assert.equal(role145(m1899(23),'groom'),role145(b1899(61),'father'));
 assert.equal(role145(m1899(23),'bride'),role145(b1899(61),'mother'));
 assert.notEqual(role145(m1899(14),'groom'),role145(m1899(17),'groom'));
-assert.notEqual(role145(m1899(7),'bride'),role145(b1899(16),'mother'));
+assert.equal(role145(m1899(7),'bride'),role145(b1899(16),'mother')); // original correction independently resolves mother identity
 console.log('Complete 1899 marriages, two independently corroborated widow histories, exact December family and conflicting maternal claims preserved.');
 const original7709=d.events.filter(e=>e.archive_ref==='TsDIAL 201/4a/7709 — Voloshcha original births');
 const originalBirth7709=original7709.filter(e=>e.event_type==='birth');
@@ -3376,7 +3376,7 @@ const births1894original=originalBirth7709.filter(e=>e.date_normalized.startsWit
 assert.equal(births1894original.length,50);
 assert.deepEqual([...new Set(births1894original.map(e=>serial956ByRecord.get(e.source_record_id)))].sort((a,b)=>a-b),Array.from({length:49},(_,i)=>i+1));
 const [twin1894a,twin1894b]=ob7709('1894',47);assert(twin1894a&&twin1894b);assert.notEqual(role145(twin1894a,'child'),role145(twin1894b,'child'));for(const r of ['father','mother'])assert.equal(role145(twin1894a,r),role145(twin1894b,r));
-const barnaba1894=ob7709('1894',30)[0];assert.equal(role145(barnaba1894,'mother'),role145(m1899(7),'bride'));assert(!role145(barnaba1894,'father'));assert.notEqual(role145(barnaba1894,'mother'),role145(b1899(16),'mother'));
+const barnaba1894=ob7709('1894',30)[0];assert.equal(role145(barnaba1894,'mother'),role145(m1899(7),'bride'));assert(!role145(barnaba1894,'father'));assert.equal(role145(barnaba1894,'mother'),role145(b1899(16),'mother')); // corrected original supports this link
 const joannes1894=ob7709('1894',18)[0];assert.equal(role145(joannes1894,'father'),'81d0ed9d-882b-5fd9-8a19-45a12981ff3b');
 console.log('Complete original 1894 birth register: 50 children including distinct twins, mother-only Barnaba independently corroborated by 1899 marriage with competing maternal pedigree preserved.');
 const john1895=ob7709('1895',45)[0];assert.equal(john1895.date_normalized,'1895-12-18');assert.equal(john1895.house_number_original,'343');assert.equal(john1895.citation,'https://archium.tsdial.archives.gov.ua/file-viewer/144982#file-1796111');
@@ -3390,14 +3390,14 @@ assert.equal(role145(ob7709('1895',11)[0],'child'),role145(d1896(11),'deceased')
 assert.equal(role145(ob7709('1895',19)[0],'child'),role145(d1896(12),'deceased'));
 assert.equal(role145(ob7709('1895',16)[0],'child'),role145(d1896(20),'deceased'));
 console.log('1895 John Baran exact birth, separately named sister and canonical ancestral grandparents, distinct twins, and three matched infant deaths including differing house claims.');
-const cmp7709=d.records.filter(r=>r.archive_ref==='TsDIAL 201/4a/7709 — Voloshcha original births'&&r.record_type==='birth_parallel');
+const cmp7709=d.records.filter(r=>r.archive_ref==='TsDIAL 201/4a/7709 — Voloshcha original births'&&r.record_type==='birth_parallel'&&Number(r.page_locator.split(' ')[1])<31);
 assert.equal(cmp7709.length,70);
 const cmp7709ids=new Set(cmp7709.map(r=>r.id)), cmp7709eq=d.record_equivalence.filter(q=>cmp7709ids.has(q.comparison_record_id));
 assert.equal(cmp7709eq.length,70);assert.equal(new Set(cmp7709eq.map(q=>q.original_record_id)).size,70);
 assert(cmp7709eq.every(q=>q.relationship==='parallel_register_entry'&&births1896.some(e=>e.source_record_id===q.original_record_id)));
 assert(!d.events.some(e=>cmp7709ids.has(e.source_record_id))); // independent source, no invented births
 assert.equal(originalBirth7709.filter(e=>e.date_normalized.startsWith('1895-')).length,51);
-assert.deepEqual(originalBirth7709.filter(e=>e.date_normalized.startsWith('1897-')).map(e=>serial956ByRecord.get(e.source_record_id)).sort((a,b)=>a-b),[1,2,3,4,5,6,7]);
+assert.deepEqual(originalBirth7709.filter(e=>e.date_normalized.startsWith('1897-')).map(e=>serial956ByRecord.get(e.source_record_id)).sort((a,b)=>a-b),Array.from({length:69},(_,i)=>i+1));
 const originalCmpHouses=d.house_observations.filter(o=>cmp7709ids.has(o.record_id));assert.equal(originalCmpHouses.length,2);
 assert.deepEqual(originalCmpHouses.map(o=>o.number_literal).sort(),['121','185']);
 const cmpObs=d.observations.filter(o=>cmp7709ids.has(o.source_record_id));
@@ -3411,3 +3411,115 @@ for(const r of ['maternal_grandfather_reference','maternal_grandmother_reference
 assert.equal(role145(ob7709('1895',46)[0],'child'),role145(d1896(8),'deceased'));
 assert.equal(role145(ob7709('1897',5)[0],'child'),role145(d1899(15),'deceased'));
 console.log('Original 1896 register: 70 independent comparisons with no duplicate events, two divergent house claims preserved, nine omitted midwives, corrected maternal pedigree and matched deaths.');
+const source6360='TsDIAL 201/4a/6360 — Voloshcha original births';
+const rows6360=d.records.filter(r=>r.archive_ref===source6360);
+assert.equal(rows6360.length,71);
+assert.deepEqual([...new Set(rows6360.map(r=>r.page_locator))].sort(),['Image 8833','Image 8839','Image 8853','Image 8865','Image 8876']);
+assert.equal(rows6360.filter(r=>r.source_script==='Latn').length,15);
+assert.equal(rows6360.filter(r=>r.source_script==='Cyrl').length,56);
+const events6360=d.events.filter(e=>e.archive_ref===source6360);
+assert.equal(events6360.length,142);
+assert.equal(events6360.filter(e=>e.event_type==='birth').length,71);
+const b6360=(img,row)=>{const record=rows6360.find(r=>r.page_locator==='Image '+img&&r.row_locator===row);assert(record);const e=events6360.find(e=>e.source_record_id===record.id&&e.event_type==='birth');assert(e);return e;};
+const j1867=b6360(8833,'left row 4'),cal1868=b6360(8839,'left row 4'),p1871=b6360(8853,'left row 5'),e1873=b6360(8865,'right row 4'),e1875=b6360(8876,'right row 5');
+for(const [e,date,house] of [[j1867,'1867-02-04','101'],[cal1868,'1868-10-08','59'],[p1871,'1871-07-08','232'],[e1873,'1873-10-14','232'],[e1875,'1875-10-14','232']]){
+ assert.equal(e.date_normalized,date);assert.equal(e.house_number_original,house);assert(role145(e,'child'));
+}
+assert.equal(role145(j1867,'child'),role145(ted1893,'father'));
+assert.equal(role145(cal1868,'child'),role145(john1895,'father'));
+assert.equal(role145(e1875,'child'),role145(john1895,'mother'));
+assert.equal(role145(j1867,'mother'),role145(e1875,'mother'));
+assert.equal(role145(j1867,'mother'),parent1893(john1895,'maternal_grandmother_reference'));
+assert.equal(role145(j1867,'mother'),parent1893(ted1893,'paternal_grandmother_reference'));
+assert.equal(role145(j1867,'father'),role145(p1871,'father'));
+assert.equal(role145(e1873,'father'),role145(e1875,'father'));
+assert.notEqual(role145(j1867,'father'),role145(e1875,'father'));
+assert.notEqual(parent1893(j1867,'paternal_grandfather_reference'),role145(e1875,'father')); // two Alexius
+assert.notEqual(role145(j1867,'child'),role145(p1871,'child'));
+assert.notEqual(role145(e1873,'child'),role145(e1875,'child'));
+for(const e of [j1867,p1871,e1873,e1875]){
+ assert.equal(role145(e,'mother'),role145(j1867,'mother'));
+ assert.equal(parent1893(e,'maternal_grandfather_reference'),parent1893(j1867,'maternal_grandfather_reference'));
+ assert.equal(parent1893(e,'maternal_grandmother_reference'),parent1893(j1867,'maternal_grandmother_reference'));
+ assert.equal(parent1893(e,'godmother'),parent1893(j1867,'godmother'));
+ assert.equal(parent1893(e,'sponsor_spouse_reference'),parent1893(j1867,'sponsor_spouse_reference'));
+}
+assert.equal(parent1893(john1895,'godmother'),role145(ted1893,'mother'));
+assert.equal(parent1893(john1895,'sponsor_spouse_reference'),role145(ted1893,'father'));
+assert.equal(d.house_observations.filter(o=>o.event_id===j1867.id&&o.role==='later_source_house_annotation')[0].number_literal,'232');
+const x1875=b6360(8876,'right row 4');assert(!role145(x1875,'father'));assert.equal(d.house_observations.filter(o=>o.event_id===x1875.id&&o.role==='later_source_house_annotation')[0].number_literal,'298');
+assert.equal(b6360(8853,'left row 1').locality_normalized,'Mainych');
+const twins6360=[b6360(8839,'left row 3 Михаилъ'),b6360(8839,'left row 3 Анна')];assert.notEqual(role145(twins6360[0],'child'),role145(twins6360[1],'child'));
+assert.equal(parent1893(e1875,'paternal_grandfather_reference'),parent1893(e1873,'paternal_grandfather_reference'));
+const eObs=d.observations.find(o=>o.source_record_id===e1875.source_record_id&&o.role==='child');assert.equal(eObs.name_as_written,'Емилианна');assert.equal(eObs.source_script,'Cyrl');
+console.log('Five original 1867–1875 spreads, exact Cyrillic and Latin records, distinct fathers and shared Maria, three source-supported direct anchors and godparent links, twin and alternate house observations preserved.');
+const original1897=originalBirth7709.filter(e=>e.date_normalized.startsWith('1897-'));
+const original1898=originalBirth7709.filter(e=>e.date_normalized.startsWith('1898-'));
+assert.equal(original1897.length,69);assert.deepEqual(original1898.map(e=>serial956ByRecord.get(e.source_record_id)).sort((a,b)=>a-b),Array.from({length:50},(_,i)=>i+1));
+const johnBrother=ob7709('1898',13)[0];assert.equal(johnBrother.date_normalized,'1898-03-10');assert.equal(johnBrother.house_number_original,'343');assert.notEqual(role145(johnBrother,'child'),role145(john1895,'child'));
+for(const r of ['father','mother'])assert.equal(role145(johnBrother,r),role145(john1895,r));
+for(const r of ['paternal_grandfather_reference','paternal_grandmother_reference','maternal_grandfather_reference','maternal_grandmother_reference','godmother','sponsor_spouse_reference'])assert.equal(parent1893(johnBrother,r),parent1893(john1895,r));
+const tedBrother=ob7709('1897',8)[0];assert.equal(tedBrother.house_number_original,'232');assert.notEqual(role145(tedBrother,'child'),role145(ted1893,'child'));for(const r of ['father','mother'])assert.equal(role145(tedBrother,r),role145(ted1893,r));
+const twin1897a=ob7709('1897',62)[0],twin1897b=ob7709('1897',63)[0];assert.notEqual(role145(twin1897a,'child'),role145(twin1897b,'child'));for(const r of ['father','mother'])assert.equal(role145(twin1897a,r),role145(twin1897b,r));
+const p1898=ob7709('1898',19)[0];assert.equal(role145(p1898,'child'),role145(d1899(2),'deceased'));assert.equal(role145(p1898,'father'),role145(d1899(2),'father'));
+const motherOnly1898=ob7709('1898',4)[0];assert(!role145(motherOnly1898,'father'));assert.equal(role145(motherOnly1898,'mother'),role145(b6360(8876,'left row 2'),'child'));
+const aAnna=ob7709('1897',59)[0];assert.notEqual(role145(aAnna,'mother'),role145(baran1893,'mother')); // remarriage not corroborated yet
+console.log('Complete original 1897 and first 28 original 1898 births, Baran and Necypor brothers, distinct twins and potential remarriage unmerged, 1899 death and 1875 mother linkage.');
+const cmp1899=d.records.filter(r=>r.archive_ref==='TsDIAL 201/4a/7709 — Voloshcha original births'&&r.record_type==='birth_parallel'&&Number(r.page_locator.split(' ')[1])>=42);assert.equal(cmp1899.length,61);
+const ids1899=new Set(cmp1899.map(r=>r.id)), eq1899=d.record_equivalence.filter(q=>ids1899.has(q.comparison_record_id));assert.equal(eq1899.length,61);assert.equal(new Set(eq1899.map(q=>q.original_record_id)).size,61);assert(!d.events.some(e=>ids1899.has(e.source_record_id)));
+const actualMaria=cmp1899.find(r=>r.page_locator==='Image 46'&&r.row_locator==='right row 3');assert.equal(eq1899.find(q=>q.comparison_record_id===actualMaria.id).original_record_id,b1899(46).source_record_id);assert(actualMaria.exact_transcription.includes('house: 228'));assert(actualMaria.exact_transcription.includes('Emilianna'));assert.equal(b1899(46).house_number_original,'343');assert(d.house_observations.some(o=>o.record_id===actualMaria.id&&o.number_literal==='228'));
+const origCorrection=cmp1899.find(r=>r.page_locator==='Image 43'&&r.row_locator==='right row 3');assert(origCorrection.exact_transcription.includes('Michaelis [Joannis crossed out]'));assert.equal(role145(barnaba1894,'mother'),role145(b1899(16),'mother'));const trueGrandfather=parent1893(barnaba1894,'maternal_grandfather_reference');assert.notEqual(trueGrandfather,parent1893(b1899(16),'maternal_grandfather_reference'));assert(d.observations.some(o=>o.source_record_id===origCorrection.id&&o.role==='maternal_grandfather_reference'&&o.person_id===trueGrandfather));
+assert.equal(original1898.length,50);
+const original1900=originalBirth7709.filter(e=>e.date_normalized.startsWith('1900-'));assert.equal(original1900.length,85);assert.deepEqual(original1900.map(e=>serial956ByRecord.get(e.source_record_id)).sort((a,b)=>a-b),Array.from({length:85},(_,i)=>i+1));
+const liveTwin=ob7709('1900',3)[0],stillTwin=ob7709('1900',4)[0],otherMelania=ob7709('1900',5)[0];assert.notEqual(role145(liveTwin,'child'),role145(stillTwin,'child'));assert.notEqual(role145(liveTwin,'child'),role145(otherMelania,'child'));assert.equal(role145(liveTwin,'mother'),role145(stillTwin,'mother'));assert.equal(role145(liveTwin,'father'),role145(stillTwin,'father'));assert(!original7709.some(e=>e.source_record_id===stillTwin.source_record_id&&e.event_type==='baptism'));assert(!original7709.some(e=>e.source_record_id===ob7709('1898',48)[0].source_record_id&&e.event_type==='baptism'));
+for(const [birth,death] of [[33,30],[39,3],[47,20]])assert.equal(role145(ob7709('1898',birth)[0],'child'),role145(d1899(death),'deceased'));
+console.log('Complete 1898 originals and 61 original 1899 parallel entries, corrected Maria grandfather links mother and marriage, house correction, 1900 twin children and scoped death links.');
+
+const y1901=originalBirth7709.filter(e=>e.date_normalized.startsWith('1901-'));assert.equal(y1901.length,68);assert.deepEqual(y1901.map(e=>serial956ByRecord.get(e.source_record_id)).sort((a,b)=>a-b),Array.from({length:68},(_,i)=>i+1));
+const twin20=ob7709('1900',20)[0],twin21=ob7709('1900',21)[0];assert.notEqual(role145(twin20,'child'),role145(twin21,'child'));for(const r of ['father','mother'])assert.equal(role145(twin20,r),role145(twin21,r));
+const p1900=ob7709('1900',79)[0];assert(!role145(p1900,'father'));assert(role145(p1900,'mother'));
+const necpair=ob7709('1900',81)[0];assert.notEqual(parent1893(necpair,'paternal_grandfather_reference'),parent1893(necpair,'maternal_grandfather_reference'));const prior73=originalBirth7709.find(e=>{const r=d.records.find(x=>x.id===e.source_record_id);return r?.page_locator==='Image 35'&&r?.row_locator==='right row 3'});assert.equal(role145(necpair,'father'),role145(prior73,'father'));
+console.log('Complete 1900 original register, 85 distinct annual serials, separate twins and mother-only child; complete 1901 births.');
+
+const twins1901=[ob7709('1901',24)[0],ob7709('1901',25)[0]];assert.notEqual(role145(twins1901[0],'child'),role145(twins1901[1],'child'));for(const r of ['father','mother'])assert.equal(role145(twins1901[0],r),role145(twins1901[1],r));
+const still1901=ob7709('1901',47)[0];assert(!original7709.some(e=>e.source_record_id===still1901.source_record_id&&e.event_type==='baptism'));assert.equal(still1901.house_number_original,'234');
+for(const serial of [9,18,23,35,48,50,51])assert(!role145(ob7709('1901',serial)[0],'father'));
+assert.notEqual(role145(ob7709('1901',34)[0],'child'),role145(ob7709('1900',31)[0],'child'));for(const r of ['father','mother'])assert.equal(role145(ob7709('1901',34)[0],r),role145(ob7709('1900',31)[0],r)); // same family, distinct child births at h11
+const y1902=originalBirth7709.filter(e=>e.date_normalized.startsWith('1902-'));assert.equal(y1902.length,90);assert.deepEqual(y1902.map(e=>serial956ByRecord.get(e.source_record_id)).sort((a,b)=>a-b),Array.from({length:90},(_,i)=>i+1));
+const twins1902=[ob7709('1902',15)[0],ob7709('1902',16)[0]];assert.notEqual(role145(twins1902[0],'child'),role145(twins1902[1],'child'));for(const r of ['father','mother'])assert.equal(role145(twins1902[0],r),role145(twins1902[1],r));
+console.log('Complete 1901 original register, complete 1902 births, distinct twins and stillbirth/no baptism with evidence-backed joins.');
+
+const y1903=originalBirth7709.filter(e=>e.date_normalized.startsWith('1903-'));assert.equal(y1903.length,65);assert.deepEqual(y1903.map(e=>serial956ByRecord.get(e.source_record_id)).sort((a,b)=>a-b),Array.from({length:65},(_,i)=>i+1));
+const andreasBaran1902=ob7709('1902',31)[0],parasceviaBaran1903=ob7709('1903',42)[0],mariaWojtow1903=ob7709('1903',31)[0];
+assert.equal(andreasBaran1902.house_number_original,'228');assert.equal(parasceviaBaran1903.house_number_original,'228');assert.notEqual(role145(andreasBaran1902,'child'),role145(john1895,'child'));assert.notEqual(role145(andreasBaran1902,'child'),role145(parasceviaBaran1903,'child'));
+for(const e of [andreasBaran1902,parasceviaBaran1903]){for(const r of ['father','mother'])assert.equal(role145(e,r),role145(john1895,r));for(const r of ['paternal_grandfather_reference','paternal_grandmother_reference','maternal_grandfather_reference','maternal_grandmother_reference'])assert.equal(parent1893(e,r),parent1893(john1895,r));}
+assert.equal(parent1893(mariaWojtow1903,'maternal_grandfather_reference'),parent1893(john1895,'paternal_grandfather_reference'));assert.equal(parent1893(mariaWojtow1903,'maternal_grandmother_reference'),parent1893(john1895,'paternal_grandmother_reference'));
+const andreasNecypor1902=ob7709('1902',48)[0];assert.equal(andreasNecypor1902.house_number_original,'232');assert.notEqual(role145(andreasNecypor1902,'child'),role145(ted1893,'child'));for(const r of ['father','mother'])assert.equal(role145(andreasNecypor1902,r),role145(ted1893,r));
+for(const e of [ob7709('1902',28)[0],ob7709('1903',34)[0]]){assert.equal(parent1893(e,'maternal_grandfather_reference'),trueGrandfather);assert.equal(role145(e,'mother'),role145(barnaba1894,'mother'));}
+const justina1901=ob7709('1901',15)[0],maria1902=ob7709('1902',89)[0];assert.notEqual(role145(justina1901,'child'),role145(maria1902,'child'));for(const r of ['father','mother'])assert.equal(role145(justina1901,r),role145(maria1902,r));
+const tw1902=[ob7709('1902',40)[0],ob7709('1902',41)[0]];assert.notEqual(role145(tw1902[0],'child'),role145(tw1902[1],'child'));for(const r of ['father','mother'])assert.equal(role145(tw1902[0],r),role145(tw1902[1],r));
+console.log('Complete 1902 and 1903 births; direct Baran and Necypor siblings, paternal aunt, corrected h85 maternal pedigree, acknowledged paternity and twins verified.');
+const y1904=originalBirth7709.filter(e=>e.date_normalized.startsWith('1904-'));assert.equal(y1904.length,69);assert.deepEqual(y1904.map(e=>serial956ByRecord.get(e.source_record_id)).sort((a,b)=>a-b),Array.from({length:69},(_,i)=>i+1));
+const y1905=originalBirth7709.filter(e=>e.date_normalized.startsWith('1905-'));assert.equal(y1905.length,88);assert.deepEqual(y1905.map(e=>serial956ByRecord.get(e.source_record_id)).sort((a,b)=>a-b),[...Array.from({length:87},(_,i)=>i+1),83].sort((a,b)=>a-b));
+const silvesterSon=ob7709('1903',51)[0],basiliusSon=ob7709('1904',61)[0];assert.equal(silvesterSon.house_number_original,'343');assert.equal(basiliusSon.house_number_original,'59');
+for(const r of ['grandfather_reference','grandmother_reference']){assert.equal(parent1893(silvesterSon,'paternal_'+r),parent1893(john1895,'maternal_'+r));assert.equal(parent1893(basiliusSon,'paternal_'+r),parent1893(john1895,'paternal_'+r));}
+assert.notEqual(role145(silvesterSon,'child'),role145(ted1893,'child'));assert.notEqual(role145(basiliusSon,'father'),role145(john1895,'father'));
+const j1905=ob7709('1905',8)[0];for(const r of ['father','mother'])assert.equal(role145(j1905,r),role145(maria1902,r));assert.notEqual(role145(j1905,'child'),role145(maria1902,'child'));assert.notEqual(role145(j1905,'child'),role145(justina1901,'child'));
+const cousinH86=[ob7709('1905',1)[0],ob7709('1905',21)[0]];for(const r of ['paternal_grandfather_reference','paternal_grandmother_reference'])assert.equal(parent1893(cousinH86[0],r),parent1893(cousinH86[1],r));for(const r of ['father','mother','child'])assert.notEqual(role145(cousinH86[0],r),role145(cousinH86[1],r));
+const still1903=ob7709('1903',61)[0];assert(!original7709.some(e=>e.source_record_id===still1903.source_record_id&&e.event_type==='baptism'));for(const [y,n] of [['1904',45],['1904',52],['1904',58],['1905',13]])assert(!role145(ob7709(y,n)[0],'father'));
+console.log('Complete original 1903 and 1904 birth years, complete 1905 register, source-backed Baran and Necypor uncles, h174 child, h86 brothers, and absent parent evidence.');
+const y1906=originalBirth7709.filter(e=>e.date_normalized.startsWith('1906-'));assert.equal(y1906.length,94);assert.deepEqual(y1906.map(e=>serial956ByRecord.get(e.source_record_id)).filter(n=>Number.isInteger(n)&&n>0).sort((a,b)=>a-b),Array.from({length:93},(_,i)=>i+1));
+const cyrillus1906=ob7709('1906',17)[0];assert.equal(cyrillus1906.house_number_original,'228');assert.equal(cyrillus1906.date_normalized,'1906-02-19');assert.notEqual(role145(cyrillus1906,'child'),role145(john1895,'child'));for(const r of ['father','mother'])assert.equal(role145(cyrillus1906,r),role145(john1895,r));for(const r of ['paternal_grandfather_reference','paternal_grandmother_reference','maternal_grandfather_reference','maternal_grandmother_reference'])assert.equal(parent1893(cyrillus1906,r),parent1893(john1895,r));assert(d.records.find(r=>r.id===cyrillus1906.source_record_id).notes.includes('1939'));
+const twins1905h25=ob7709('1905',83);assert.equal(twins1905h25.length,2);assert.notEqual(role145(twins1905h25[0],'child'),role145(twins1905h25[1],'child'));for(const r of ['father','mother'])assert.equal(role145(twins1905h25[0],r),role145(twins1905h25[1],r));
+const h174Magdalenas=[ob7709('1905',54)[0],ob7709('1906',8)[0]];for(const r of ['paternal_grandfather_reference','paternal_grandmother_reference'])assert.equal(parent1893(h174Magdalenas[0],r),parent1893(h174Magdalenas[1],r));for(const r of ['father','mother','child'])assert.notEqual(role145(h174Magdalenas[0],r),role145(h174Magdalenas[1],r));for(const r of ['father','mother'])assert.equal(role145(h174Magdalenas[1],r),role145(j1905,r));
+const h85Michael1905=ob7709('1905',49)[0];assert.equal(parent1893(h85Michael1905,'maternal_grandfather_reference'),trueGrandfather);assert.equal(role145(h85Michael1905,'mother'),role145(barnaba1894,'mother'));
+const correctedKoca=[ob7709('1904',41)[0],ob7709('1906',21)[0]];for(const r of ['father','mother'])assert.equal(role145(correctedKoca[0],r),role145(correctedKoca[1],r));assert.notEqual(parent1893(correctedKoca[0],'maternal_grandfather_reference'),parent1893(correctedKoca[1],'maternal_grandfather_reference'));
+const corrected350=ob7709('1906',7)[0];const earlier350=originalBirth7709.find(e=>d.records.some(r=>r.id===e.source_record_id&&r.page_locator==='Image 59'&&r.row_locator==='left row 2'));for(const r of ['paternal_grandfather_reference','paternal_grandmother_reference','maternal_grandfather_reference','maternal_grandmother_reference'])assert.equal(parent1893(corrected350,r),parent1893(earlier350,r));assert.equal(corrected350.house_number_original,'350');assert.notEqual(role145(corrected350,'child'),role145(ob7709('1904',3)[0],'child'));
+for(const s of [74,85]){const e=ob7709('1905',s)[0];assert(!original7709.some(x=>x.source_record_id===e.source_record_id&&x.event_type==='baptism'));}
+console.log('Complete 1905 register and 1906 records, twins distinct, John brother Cyrillus, h174 cousins, corrected h85 and h205 pedigrees and stillbirths verified.');
+
+const markoNotice=d.records.find(r=>r.archive_ref==='TsDIAL 201/4a/7709 — Voloshcha original births'&&r.row_locator.includes('interlinear'));assert(markoNotice);assert(markoNotice.exact_transcription.includes('Марко Нечипоръ'));assert(markoNotice.exact_transcription.includes('legitimat'));const markoBirth=y1906.find(e=>e.source_record_id===markoNotice.id);assert.equal(markoBirth.date_normalized,'1906-04-30');assert.equal(markoBirth.house_number_original,null);assert(!serial956ByRecord.get(markoNotice.id));for(const role of ['godfather','godmother','baptizing_priest'])assert(!role145(markoBirth,role));const markoBaptism=original7709.find(e=>e.source_record_id===markoNotice.id&&e.event_type==='baptism');assert(markoBaptism);assert.equal(markoBaptism.date_normalized,null);
+const alexius1906=ob7709('1906',58)[0];assert.equal(alexius1906.house_number_original,'343');for(const r of ['father','mother'])assert.equal(role145(alexius1906,r),role145(silvesterSon,r));for(const r of ['paternal_grandfather_reference','paternal_grandmother_reference','maternal_grandfather_reference','maternal_grandmother_reference'])assert.equal(parent1893(alexius1906,r),parent1893(silvesterSon,r));const alexBap=original7709.find(e=>e.source_record_id===alexius1906.source_record_id&&e.event_type==='baptism');assert.equal(role145(alexBap,'godmother'),role145(john1895,'mother'));assert.notEqual(role145(alexius1906,'child'),role145(silvesterSon,'child'));
+const tim1906=ob7709('1906',63)[0],tim1905=ob7709('1905',59)[0];assert.equal(role145(tim1906,'father'),role145(tim1905,'father'));assert.notEqual(role145(tim1906,'mother'),role145(tim1905,'mother'));
+const end1906=ob7709('1906',93)[0];assert.equal(end1906.date_normalized,'1906-12-30');assert.equal(end1906.house_number_original,'225');assert.equal(parent1893(end1906,'maternal_grandmother_reference'),parent1893(originalBirth7709.find(e=>d.records.some(r=>r.id===e.source_record_id&&r.page_locator==='Image 14'&&r.row_locator==='right row 4')),'maternal_grandmother_reference'));
+console.log('Complete 1906 birth register: 93 annual serials plus separately attested Cyrillic notice, exact cousin and godmother links, distinct wife identities, and final annual entry verified.');
