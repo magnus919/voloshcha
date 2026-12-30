@@ -3278,3 +3278,18 @@ assert.notEqual(role145(d1891(20),'deceased'),role145(m1891(17),'bride'));
 assert.equal(role145(d1891(1),'spouse'),role145(m956(7),'groom'));
 assert(!role145(d1891(3),'father'));assert(!role145(d1891(39),'father'));
 console.log('Complete 1891 deaths: 43 entries, thirteen child lives matched, two widow/widower histories corroborated and original cause/age evidence retained.');
+const births1896=d.events.filter(e=>e.event_type==='birth'&&e.archive_ref==='TsDIAL 201/4a/956 — Voloshcha births 1888–1899'&&e.date_normalized.startsWith('1896-'));
+assert.equal(births1896.length,70);
+const b1896=n=>births1896.find(e=>serial956ByRecord.get(e.source_record_id)===n);
+assert.deepEqual(births1896.map(e=>serial956ByRecord.get(e.source_record_id)).sort((a,b)=>a-b),[...Array.from({length:68},(_,i)=>i+1),9,54].sort((a,b)=>a-b));
+for(const s of [9,54]){const pair=births1896.filter(e=>serial956ByRecord.get(e.source_record_id)===s);assert.equal(pair.length,2);assert.notEqual(role145(pair[0],'child'),role145(pair[1],'child'));assert.equal(role145(pair[0],'mother'),role145(pair[1],'mother'));assert.equal(role145(pair[0],'father'),role145(pair[1],'father'));if(s===54)assert(!role145(pair[0],'father'));}
+assert.equal(role145(b1896(13),'father'),role145(m1891(17),'groom'));
+assert.equal(role145(b1896(12),'father'),role145(m1891(15),'groom'));
+assert.equal(role145(b1896(12),'mother'),role145(m1891(15),'bride'));
+assert.equal(role145(b1896(51),'mother'),role145(m1891(1),'bride'));
+assert.equal(role145(b1896(1),'father'),role145(b1891(31),'father'));
+assert.equal(role145(b1896(10),'father'),role145(b1896(49),'father'));
+assert.notEqual(role145(b1896(10),'child'),role145(b1896(49),'child'));
+assert.notEqual(role145(b1896(58),'father'),role145(b1896(60),'father'));
+assert(!role145(b1896(48),'father')); assert(!role145(b1896(67),'father'));
+console.log('Complete 1896 births: 70 children, two explicitly distinct twin pairs, exact 1891 marriage pedigrees and older household identities reconciled; conflicting or unrecorded grandparents preserved.');
