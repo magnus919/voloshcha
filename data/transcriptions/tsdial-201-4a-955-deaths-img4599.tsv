@@ -1,0 +1,21 @@
+image	row	date_literal	date_normalized	house	name_phrase	deceased	deceased_surname	related_role	related_name	religion	sex	age	cause	locality_literal	notes
+4599	left row 1	2 Februarii	1843-02-02	29	Maria Terlecka filia Isidori Terlecki ex Maynicz	Maria	Terlecka	father	Isidori Terlecki	Catholica	F	3	kur	ex Maynicz	
+4599	left row 2	5 Februarii	1843-02-05	2	Andreas Stebelski filius Basilii Stebelski ex Maynicz	Andreas	Stebelski	father	Basilii Stebelski	Catholica	M	2	kur	ex Maynicz	
+4599	left row 3	5 Februarii	1843-02-05	26	Andreas Kostyrka filius Basilii Kostyrka ex Maynicz	Andreas	Kostyrka	father	Basilii Kostyrka	Catholica	M	2	kur	ex Maynicz	
+4599	left row 4	25 Februarii	1843-02-25	28	Joannes Sakalec rust. Woloszczensis	Joannes	Sakalec			Catholica	M	49	ordinaria	Woloszczensis	
+4599	left row 5	8 Martii	1843-03-08	153	Gregorius Fedeka filius Necetii Fedeka agricola Woloszczensis	Gregorius	Fedeka	father	Necetii Fedeka	Catholica	M	3 menses	ordinaria	Woloszczensis	
+4599	left row 6	9 Martii	1843-03-09	143	Anna filia Matthaei Jakubow agricola uxor e Zady	Anna		father	Matthaei Jakubow	Catholica	F	4	dito	e Zady	Word after agricola appears uxor, inconsistent with age and filia; preserve wording, do not infer spouse.
+4599	left row 7	25 Martii	1843-03-25	108	Eva filia Nicolai Hruszczak agric. Woloszczensis	Eva		father	Nicolai Hruszczak	Catholica	F	10 menses	dito	Woloszczensis	
+4599	left row 8	26 Martii	1843-03-26	154	Harasym Gwozdziak agricola e Zady	Harasym	Gwozdziak			Catholica	M	78	dito	e Zady	
+4599	left row 9	23 Aprilis	1843-04-23	20	Xenia Kobyk uxor Matthaei Kobyk e Maynicz	Xenia	Kobyk	spouse	Matthaei Kobyk	Catholica	F	66	dito	e Maynicz	
+4599	right row 1	20 Junii	1843-06-20	5	Dionisius Melko filius Ignatii Melko agricola e Maynicz	Dionisius	Melko	father	Ignatii Melko	Catholica	M	8 menses	ordinaria	e Maynicz	
+4599	right row 2	23 Junii	1843-06-23	18	Magdalena Jewczyk [?] rust. e Woloszcza	Magdalena	Jewczyk [?]			Catholica	F	52	dito	e Woloszcza	Surname qualified.
+4599	right row 3	24 Augusti	1843-08-24	156	Basilius Czayka filius Nicolai Czayka e Woloszcza	Basilius	Czayka	father	Nicolai Czayka	Catholica	M	1	dito	e Woloszcza	
+4599	right row 4	25 Augusti	1843-08-25	60	Basilius Pauluch filius Thimothei Pauluch	Basilius	Pauluch	father	Thimothei Pauluch	Catholica	M	7 menses	dito	Woloszcza parish (locality unstated)	
+4599	right row 5	10 7bris	1843-09-10	15	Magdalena Necypor filia Reginae Necypor ex Woloszcza	Magdalena	Necypor	mother	Reginae Necypor	Catholica	F	6 menses	dito	ex Woloszcza	Mother only named; no father inferred.
+4599	right row 6	15 7bris	1843-09-15	29	Melania Lew uxor Joannis Lew ex Woloszcza	Melania	Lew	spouse	Joannis Lew	Catholica	F	21	dito	ex Woloszcza	
+4599	right row 7	10 8bris	1843-10-10	118	Anna Steciak filia Joannis Steciak agric. e Zady	Anna	Steciak	father	Joannis Steciak	Catholica	F	14	dito	e Zady	
+4599	right row 8	18 8bris	1843-10-18	118	Maria Steciak filia Joannis Steciak rustica e Zady	Maria	Steciak	father	Joannis Steciak	Catholica	F	18	dito	e Zady	
+4599	right row 9	30 8bris	1843-10-30	155	Lucas Czayka filius Alexii Czayka agricola e Woloszcza	Lucas	Czayka	father	Alexii Czayka	Catholica	M	15 dies	dito	e Woloszcza	
+4599	right row 10	10 9bris	1843-11-10	107	Andreas Woytow filius Jacobi Woytow rust. e Woloszcza	Andreas	Woytow	father	Jacobi Woytow	Catholica	M	7 menses	dito	e Woloszcza	
+4599	right row 11	24 9bris	1843-11-24	62	Praxeda Fedeka uxor Basilii Fedeka rust. ex Woloszcza	Praxeda	Fedeka	spouse	Basilii Fedeka	Catholica	F	63	dito	ex Woloszcza	

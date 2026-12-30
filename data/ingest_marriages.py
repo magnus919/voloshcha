@@ -215,7 +215,8 @@ def ingest(c,path,img,museum=False):
 COPY955_URL='https://archium.tsdial.archives.gov.ua/file-viewer/138214'
 COPY955_REF='TsDIAL 201/4a/955 — Voloshcha marriages 1843–1851'
 COPY955_IMAGES={4595:('1007312','eba478d182dc592c33463126b6c8fb74136b88ac83ee0084523333ab0d4ee4a5',3),
-4596:('1007344','57844f979c2fe2cd939bf2fb86537277ed904fde855e1fec4a64111101399384',5)}
+4596:('1007344','57844f979c2fe2cd939bf2fb86537277ed904fde855e1fec4a64111101399384',5),
+4597:('1007361','0462ff3517b35ce6ee36edbaf9a18103bf78cb40a24735a0910c73494d4c6693',4)}
 def ingest_copy955(c,img):
  fid,sha,n=COPY955_IMAGES[img]
  sid=uid('955:source:marriage-copy');pg=uid('955:page:'+str(img));url=COPY955_URL+'#file-'+fid
