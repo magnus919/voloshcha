@@ -3054,3 +3054,13 @@ const andreas1831=d1831(4489,'right row 1');assert.equal(role145(andreas1831,'de
 assert.equal(role145(d1833(4495,'left row 9'),'deceased'),role145(d1833(4495,'right row 1'),'father'));
 assert.equal(role145(d1833(4496,'right row 2'),'spouse'),role145(d1833(4496,'right row 5'),'deceased'));assert.equal(role145(d1833(4496,'right row 2'),'spouse'),role145(d1832(4494,'left row 10'),'father'));assert.notEqual(role145(d1833(4496,'right row 2'),'deceased'),role145(d1832(4494,'left row 10'),'deceased'));
 console.log('Complete 1833 deaths and start of 1834: scarlet fever, verified families, stable earlier Andreas Terszak marriage UUID, separately recorded siblings.');
+const d1834s=deaths954.filter(e=>e.date_normalized?.startsWith('1834-')),d1835s=deaths954.filter(e=>e.date_normalized?.startsWith('1835-'));assert.equal(d1834s.length,34);assert.equal(d1835s.length,25);
+for(const [page,n] of [[4497,20],[4498,20],[4499,11]])assert.equal(deaths954.filter(e=>d.records.find(r=>r.id===e.source_record_id).page_locator==='Image '+page).length,n);
+const d1834=(img,row)=>deaths954.find(e=>e.row_locator===row&&d.records.find(r=>r.id===e.source_record_id).page_locator==='Image '+img);
+const cyprian1834=d1834(4498,'left row 6'),cyprian1833=birthAtlas('Voloshcha school museum 2-23','PDF page 47','left row 7');assert.equal(role145(cyprian1834,'deceased'),role145(cyprian1833,'child'));assert.equal(role145(cyprian1834,'mother'),role145(cyprian1833,'mother'));assert(!role145(cyprian1834,'father'));assert.notEqual(role145(cyprian1834,'mother'),role145(anna1832,'deceased'));
+assert.equal(role145(d1834(4497,'left row 5'),'father'),role145(d1834(4497,'left row 6'),'deceased'));
+const antonius1834=birthAtlas('Voloshcha school museum 2-23','PDF page 48','right row 2'),parascevia1835=d1834(4499,'left row 9');assert.equal(role145(parascevia1835,'deceased'),role145(antonius1834,'mother'));assert.equal(role145(parascevia1835,'spouse'),role145(antonius1834,'father'));assert.equal(role145(d1834(4498,'left row 7'),'deceased'),role145(antonius1834,'child'));
+assert.equal(role145(d1834(4497,'right row 7'),'deceased'),role145(birthAtlas('TsDIAL 201/4a/954 — Voloshcha births 1831–1835 parallel register','Image 4472','right row 4'),'child'));
+assert.equal(role145(d1834(4499,'right row 1'),'deceased'),role145(birthAtlas('TsDIAL 201/4a/954 — Voloshcha births 1831–1835 parallel register','Image 4472','right row 5'),'child'));
+assert.equal(cause1831(d1834(4499,'left row 1')),'in aqua suffocatum');
+console.log('Complete 1834–35 death series: explicit mother-only identity, father and child deaths nine days apart, widow remarriage and distinct namesakes.');
