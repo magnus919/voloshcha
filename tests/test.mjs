@@ -2551,7 +2551,7 @@ assert.equal(death148('1843-01-30','11').locality_normalized,'Mainych');
 console.log('Complete 1843 death copy: 32 entries, six independently matched births, distinct siblings, named mother only, locality-specific house observations preserved.');
 
 const births1844=d.events.filter(e=>e.event_type==='birth'&&e.date_normalized.startsWith('1844-')&&e.archive_ref==='TsDIAL 201/4a/955 — Voloshcha births 1843–1851');
-assert.equal(births1844.length,33);
+assert.equal(births1844.length,39);
 const lud=at145('1844-01-03','177');
 for(const side of ['paternal','maternal']){
  const grandma=role145(lud,`${side}_grandmother_reference`); assert(grandma);
@@ -2633,3 +2633,18 @@ const korytkos1688=ix.find('Franciszek Korytko').filter(p=>p.latin_name==='Franc
 assert(d.relationships.some(r=>r.predicate==='father_of'&&korytkos1688.some(p=>p.id===r.subject_person_id)&&korytkos1688.some(p=>p.id===r.object_person_id)&&r.subject_person_id!==r.object_person_id&&court1688.some(e=>e.source_record_id===r.record_id)));
 assert(gedcom(d,korytkos1688[0].id).includes('2 DATE 26 FEB 1688'));
 console.log('1688 original court records: two same-named father and son estate holders, named witnesses, distinct Gregorian court dates, exact source anchors, no invented Voloshcha residents.');
+
+const b174=at145('1844-09-27','174'),s103=at145('1844-09-12','103');
+assert(b174&&s103);
+assert.equal(role145(b174,'maternal_grandmother_reference'),role145(s103,'maternal_grandmother_reference'));
+assert.notEqual(role145(b174,'mother'),role145(s103,'mother'));
+assert.equal(role145(b174,'maternal_grandfather_reference'),undefined);
+const baptism174=d.events.find(e=>e.event_type==='baptism'&&e.source_record_id===b174.source_record_id);
+const baptism103=d.events.find(e=>e.event_type==='baptism'&&e.source_record_id===s103.source_record_id);
+const sponsorIds=(e)=>d.observations.filter(o=>o.source_record_id===e.source_record_id&&['sponsor','godfather','godmother'].includes(o.role));
+assert.equal(sponsorIds(baptism174).find(o=>o.name_as_written==='Josaphatus Kuspis').person_id,role145(s103,'father'));
+assert.equal(sponsorIds(baptism103).find(o=>o.name_as_written==='Machryna Necypor').person_id,role145(b174,'mother'));
+assert.notEqual(sponsorIds(baptism103).find(o=>o.name_as_written==='Harasym Hruszczak').person_id,role145(b174,'mother'));
+assert.equal(role145(at145('1844-10-20','96'),'father'),role145(at145('1842-08-20','96'),'father'));
+assert.notEqual(role145(at145('1844-10-20','96'),'child'),role145(at145('1839-08-29','96'),'child'));
+console.log('September–October 1844: exact-name reciprocal godparent links to Fevronia Szych family, three separate names, and cantor’s children distinct across births.');
