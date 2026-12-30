@@ -2551,7 +2551,7 @@ assert.equal(death148('1843-01-30','11').locality_normalized,'Mainych');
 console.log('Complete 1843 death copy: 32 entries, six independently matched births, distinct siblings, named mother only, locality-specific house observations preserved.');
 
 const births1844=d.events.filter(e=>e.event_type==='birth'&&e.date_normalized.startsWith('1844-')&&e.archive_ref==='TsDIAL 201/4a/955 — Voloshcha births 1843–1851');
-assert.equal(births1844.length,27);
+assert.equal(births1844.length,33);
 const lud=at145('1844-01-03','177');
 for(const side of ['paternal','maternal']){
  const grandma=role145(lud,`${side}_grandmother_reference`); assert(grandma);
@@ -2589,7 +2589,7 @@ assert.equal(role145(at145('1844-09-01','102'),'father'),role145(at145('1841-05-
 console.log('Six summer 1844 births: sibling name reuse after documented infant death, mother-only entry, September abbreviated month, and explicit cantor-related sponsors.');
 
 const medievalEvents=d.events.filter(e=>['charter_grant','charter_law','charter_confirmation','court_appearance'].includes(e.event_type));
-assert.equal(medievalEvents.length,11);
+assert.equal(medievalEvents.length,13);
 const grant1425=medievalEvents.find(e=>e.event_type==='charter_grant');
 assert.equal(grant1425.date_normalized,'1425-03-21');
 assert(grant1425.citation.startsWith('https://polona.pl/item-view/'));
@@ -2603,3 +2603,33 @@ assert.equal(law1443.page_id,confirmation1530.page_id);assert.notEqual(law1443.s
 assert(!d.relationships.some(r=>r.subject_person_id===drobysz1442.id||r.object_person_id===drobysz1442.id));
 assert(gedcom(d,drobysz1442.id).includes('2 DATE JULIAN 19 MAR 1442'));
 console.log('Medieval attestations: direct archive citations, same physical parchment distinct historical events, exact historical calendar, search by 1442, no invented kinship.');
+
+const twins1844=births1844.filter(e=>e.date_normalized==='1844-09-04'&&e.house_number_original==='8');
+assert.equal(twins1844.length,2);
+assert.equal(twins1844[0].locality_normalized,'Voloshcha parish (individual village not established)');
+for (const e of twins1844) assert(d.fields.some(f=>f.record_id===e.source_record_id&&f.field_key==='parents_condition'&&f.value_as_written==='Agric. Maynicz'));
+assert.notEqual(role145(twins1844[0],'child'),role145(twins1844[1],'child'));
+for (const role of ['father','mother','paternal_grandfather_reference','paternal_grandmother_reference','maternal_grandfather_reference','maternal_grandmother_reference'])assert.equal(role145(twins1844[0],role),role145(twins1844[1],role));
+const tb=twins1844.map(e=>d.events.find(b=>b.event_type==='baptism'&&b.source_record_id===e.source_record_id));
+assert(tb.every(e=>role145(e,'godmother')));assert.notEqual(role145(tb[0],'godmother'),role145(tb[1],'godmother'));
+const elias1844=at145('1844-09-03','107'), joannes1840=at145('1840-02-04','107');
+assert.equal(role145(elias1844,'father'),role145(joannes1840,'father'));
+assert.equal(role145(elias1844,'mother'),role145(joannes1840,'mother'));
+const mag1844=at145('1844-09-08','22'),mag1839=at145('1839-09-06','22');
+assert.equal(role145(mag1844,'mother'),role145(mag1839,'mother'));
+assert.notEqual(role145(mag1844,'child'),role145(mag1839,'child'));
+assert.notEqual(role145(mag1844,'paternal_grandmother_reference'),role145(mag1839,'paternal_grandmother_reference'));
+const simeon1844=at145('1844-09-12','103'),marya1839=at145('1839-09-29','103');
+assert.equal(role145(simeon1844,'father'),role145(marya1839,'father'));
+assert.equal(role145(simeon1844,'mother'),role145(marya1839,'mother'));
+assert.equal(role145(simeon1844,'maternal_grandfather_reference'),undefined);
+console.log('Six September 1844 births: evidence-linked twin household, sibling identities separately retained, conflicting ancestral claims preserved and no invented maternal grandfather.');
+
+const court1688=medievalEvents.filter(e=>e.date_normalized==='1688-02-26');
+assert.equal(court1688.length,2);
+assert(court1688.every(e=>e.calendar.startsWith('Gregorian')));
+assert(court1688.every(e=>e.citation.startsWith('https://archium.tsdial.archives.gov.ua/file-viewer/220703#file-')));
+const korytkos1688=ix.find('Franciszek Korytko').filter(p=>p.latin_name==='Franciszek Korytko');assert.equal(korytkos1688.length,2);
+assert(d.relationships.some(r=>r.predicate==='father_of'&&korytkos1688.some(p=>p.id===r.subject_person_id)&&korytkos1688.some(p=>p.id===r.object_person_id)&&r.subject_person_id!==r.object_person_id&&court1688.some(e=>e.source_record_id===r.record_id)));
+assert(gedcom(d,korytkos1688[0].id).includes('2 DATE 26 FEB 1688'));
+console.log('1688 original court records: two same-named father and son estate holders, named witnesses, distinct Gregorian court dates, exact source anchors, no invented Voloshcha residents.');

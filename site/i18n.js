@@ -48,3 +48,5 @@ for(const [l,labels] of Object.entries({
 }))Object.assign(translations[l],labels);
 
 for(const [l,labels] of Object.entries({en:{debtor:"Debtor",creditor:"Creditor"},uk:{debtor:"Боржник",creditor:"Кредитор"},pl:{debtor:"Dłużnik",creditor:"Wierzyciel"},ru:{debtor:"Должник",creditor:"Кредитор"}}))Object.assign(translations[l],labels);
+
+for(const [l,label] of Object.entries({en:"Court officer",uk:"Судовий урядник",pl:"Woźny sądowy",ru:"Судебный служитель"}))translations[l].court_officer=label;

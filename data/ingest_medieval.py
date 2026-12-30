@@ -15,11 +15,11 @@ def ingest(c):
     for r in d['records']:
         sk=r['source']; source=d['sources'][sk]; page=uid('page:'+sk+':'+r['page']); rid=uid('record:'+r['id']); eid=uid('event:'+r['id'])
         page_count=sum(q['source']==sk and q['page']==r['page'] for q in d['records'])
-        c.execute('INSERT OR IGNORE INTO page VALUES (?,?,?,?,?,?,?,?)',(page,uid('source:'+sk),r['page'],r['url'],source['sha'],'partial',page_count,'Selected Voloshcha-related clauses/entries only; other material on this page not yet indexed.'))
+        c.execute('INSERT OR IGNORE INTO page VALUES (?,?,?,?,?,?,?,?)',(page,uid('source:'+sk),r['page'],r['url'],r.get('page_sha',source['sha']),'partial',page_count,'Selected Voloshcha-related clauses/entries only; other material on this page not yet indexed.'))
         c.execute('INSERT OR IGNORE INTO record VALUES (?,?,?,?,?,?,?,?)',(rid,page,r['row'],r['type'],r['text'],'Latn','qualified',r['notes']))
-        c.execute('INSERT OR IGNORE INTO event VALUES (?,?,?,?,?,?,?,?,?,?)',(eid,r['type'],r['date_literal'],r['date'],'day','Julian (historical source date)',r['locality'],'Voloshcha (document subject; event location in original)',None,rid))
+        c.execute('INSERT OR IGNORE INTO event VALUES (?,?,?,?,?,?,?,?,?,?)',(eid,r['type'],r['date_literal'],r['date'],'day',r.get('calendar','Julian (historical source date)'),r['locality'],'Voloshcha (document subject; event location in original)',None,rid))
         c.execute('UPDATE record SET exact_transcription=?,notes=? WHERE id=?',(r['text'],r['notes'],rid))
-        c.execute('UPDATE event SET date_original=?,date_normalized=? WHERE id=?',(r['date_literal'],r['date'],eid))
+        c.execute('UPDATE event SET date_original=?,date_normalized=?,calendar=? WHERE id=?',(r['date_literal'],r['date'],r.get('calendar','Julian (historical source date)'),eid))
         for field,literal,norm in [('date_as_recorded',r['date_literal'],r['date']),('locality_as_recorded',r['locality'],None),('scope','Selected relevant excerpt; not complete original document',None)]:
             c.execute('INSERT OR REPLACE INTO record_field VALUES (?,?,?,?,?,?)',(rid,field,literal,norm,'qualified',None))
         for person,role,original in r['people']:
@@ -31,6 +31,9 @@ def ingest(c):
             for kind,name,script,language,verified in [('as_written',original,'Latn','la','observed'),('canonical_ukrainian',cy,'Cyrl','uk','proposed'),('latin_alias',latin,'Latn',None,'proposed')]:
                 n=uid('name:'+person+':'+kind+':'+name)
                 c.execute('INSERT OR IGNORE INTO name_form VALUES (?,?,?,?,?,?,?,?,?)',(n,pid,oid,name,script,language,kind,verified,'Historical name form; normalized names are search aliases, not claims about ethnicity.'))
+        for subject,predicate,obj,note in r.get('relationships',[]):
+            a,b=uid('person:'+subject),uid('person:'+obj)
+            c.execute('INSERT OR IGNORE INTO relationship_assertion VALUES (?,?,?,?,?,?,?,?)',(uid('relationship:'+r['id']+':'+subject+':'+predicate+':'+obj),a,predicate,b,eid,rid,'observed',note))
     assert c.execute('PRAGMA integrity_check').fetchone()[0]=='ok'
     assert not c.execute('PRAGMA foreign_key_check').fetchall()
 

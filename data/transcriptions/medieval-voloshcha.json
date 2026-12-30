@@ -23,6 +23,14 @@
       "edition": "other",
       "sha": null,
       "rights": "Public-domain printed transcription of the court records (1888), not the original manuscript; page images at Google Books."
+    },
+    "tsdial-7-1-72": {
+      "archive_ref": "TsDIAL 7/1/72 — Żydaczów castle court records, 1688",
+      "title": "Żydaczów castle court record book, 1688: selected entries concerning Voloshcha and the Korytko estates",
+      "url": "https://archium.tsdial.archives.gov.ua/file-viewer/220703",
+      "edition": "original",
+      "sha": null,
+      "rights": "Public archival manuscript; original scans linked, not hosted. Selected relevant excerpts only; legal allegations are not findings of guilt."
     }
   },
   "people": {
@@ -73,6 +81,38 @@
     "petrus-pylchouicze": [
       "Петро з Пільхович",
       "Petrus of Pylchouicze"
+    ],
+    "korytko-franciszek-father-1688": [
+      "Францішек Коритко",
+      "Franciszek Korytko"
+    ],
+    "korytko-franciszek-son-1688": [
+      "Францішек Коритко",
+      "Franciszek Korytko"
+    ],
+    "korytko-joint-report-1688": [
+      "Кшиштоф Соколовський",
+      "Krzysztof Sokołowski"
+    ],
+    "pawel-popadyn-1688": [
+      "Павло Попадин",
+      "Paweł Popadyn"
+    ],
+    "iwan-winiarz-1688": [
+      "Іван Вінярж",
+      "Iwan Winiarz"
+    ],
+    "joannes-potrzepiak-1688": [
+      "Ян Потшепяк",
+      "Jan Potrzepiak"
+    ],
+    "thomas-jawlowski-1688": [
+      "Томаш Явловський",
+      "Tomasz Jawłowski"
+    ],
+    "casimir-kopa-1688": [
+      "Казімєж Копа",
+      "Kazimierz Kopa"
     ]
   },
   "records": [
@@ -358,6 +398,93 @@
           "ogledow",
           "court_party",
           "Nicolao de Oglandow"
+        ]
+      ]
+    },
+    {
+      "source": "tsdial-7-1-72",
+      "page": "Image 78, pp. 152–153 (entry spans pp. 151–154)",
+      "url": "https://archium.tsdial.archives.gov.ua/file-viewer/220703#file-79803",
+      "page_sha": "90441433fab0ba2bc7206a7947961d5aeb67874cb2492233faba538a13179235",
+      "row": "p. 151 lower to p. 154 upper; protest of Sokołowski, administrator of Medenychi, against Korytko",
+      "id": "1688-korytko-protest",
+      "type": "court_appearance",
+      "date": "1688-02-26",
+      "date_literal": "Feria Quinta in Crastino Festi Sancti Matthiae Apostoli Anno Domini Millesimo Sexcentesimo Octuagesimo Octavo",
+      "calendar": "Gregorian (historical Polish court session)",
+      "locality": "Żydaczów court; villa Woloscza and other estates named",
+      "notes": "Original manuscript pp151–154. Christophorus Sokolowski, royal estate administrator at Medenychi, lodged a protest involving two men named Franciszek Korytko, explicitly father and son and described as heirs of the estate including Voloshcha. The complaint names laboriosi Paweł Popadyn (Medenychi; surname qualified) and Iwan Winiarz (other village; surname qualified) and alleges mistreatment involving servants and subjects of the Korytkos, including people from Voloshcha. The court inspection of Iwan’s arm is described on p153. No judgment, residence of the Korytkos in Voloshcha or unnamed villagers’ identities asserted. Other parties and precise spellings need further review. Adjacent primary images 77 (#file-79840), 79 (#file-79789). The manuscript session heading says Thursday after St Matthias, which in the Gregorian leap year 1688 is February 26 (Tuesday vigil February 24 on p146 corroborates the historical weekday sequence); the discovery index gives February 25, so retain the literal heading and differing index date. Incident dates may be earlier than the court entry.",
+      "text": "[Selected qualified excerpts] Ex p[ar]te G. Sokol[ow]ski Administrator Medinicen[sis] con[tra] GG. Korytko Protest[ati]o. … Christophorus de Sokolowo seu Ruda Tarnowska Sokolowski … Laboriosi Pawel Popadyn [?] de Villa Medynice et Iwan Winiarz [?] … Franciscum Patrem et Franciscum eiusdem nominis filium Korytkow Bonorum Villa Woloscza et aliorum … aliosq[ue] Subditos de Villis Woloscza … [p153] Laboriosus Iwan Winiarz [?] … in manus dextrae fistula inferiori …",
+      "people": [
+        [
+          "korytko-joint-report-1688",
+          "plaintiff",
+          "Christophorus de Sokolowo seu Ruda Tarnowska Sokolowski"
+        ],
+        [
+          "korytko-franciszek-father-1688",
+          "court_party",
+          "Franciscum Patrem [Korytkow]"
+        ],
+        [
+          "korytko-franciszek-son-1688",
+          "court_party",
+          "Franciscum eiusdem nominis filium Korytkow"
+        ],
+        [
+          "pawel-popadyn-1688",
+          "court_party",
+          "Pawel Popadyn [?] de Villa Medynice"
+        ],
+        [
+          "iwan-winiarz-1688",
+          "court_party",
+          "Iwan Winiarz [?]"
+        ]
+      ],
+      "relationships": [
+        [
+          "korytko-franciszek-father-1688",
+          "father_of",
+          "korytko-franciszek-son-1688",
+          "Explicit “Franciscum Patrem et Franciscum eiusdem nominis filium Korytkow.”"
+        ]
+      ]
+    },
+    {
+      "source": "tsdial-7-1-72",
+      "page": "Image 79, pp. 154–155",
+      "url": "https://archium.tsdial.archives.gov.ua/file-viewer/220703#file-79789",
+      "page_sha": "9774a78f567f9e3e0d652839521b4492ed8e1e668ee01d0cd9b5f27b30d54fb9",
+      "row": "p. 154 lower to p. 155 upper; Sylvarum Lipicen[sium] Vision[is] Relatio",
+      "id": "1688-lipice-forest-inspection",
+      "type": "court_appearance",
+      "date": "1688-02-26",
+      "date_literal": "Feria Quinta in Crastino Festi Sancti Matthiae Apostoli Anno Domini Millesimo Sexcentesimo Octuagesimo Octavo",
+      "calendar": "Gregorian (historical Polish court session)",
+      "locality": "Żydaczów court; Lipice woods; villa Woloscza",
+      "notes": "Original inspection report of Lipice woods, corresponding to discovery index S0125. At the request of administrator Krzysztof Sokołowski, court officer Joannes Potrzepiak (reading qualified) appeared with two named nobles as witnesses (surname readings uncertain). The report describes more than a thousand trunks and timber/trees reportedly cut or taken by subjects from Voloshcha and other estates of the Korytkos. Their personal names are not stated in this entry. No named Voloshcha resident inferred; no conviction asserted. The plural estate-owner reference does not specify which Franciszek. The report was entered under the session heading on image 77; the inspection itself refers to the preceding Tuesday. The manuscript session heading says Thursday after St Matthias, which in the Gregorian leap year 1688 is February 26 (Tuesday vigil February 24 on p146 corroborates the historical weekday sequence); the discovery index gives February 25, so retain the literal heading and differing index date. Incident dates may be earlier than the court entry.",
+      "text": "[Selected qualified excerpts] Sylvarum Lipicen[sium] Vision[is] Relatio. … Ministerialis Regni Generalis Providus Joannes Potrzepiak [?] … una cum Nobilibus Thoma Jawlowski [?] et Casimiro Kopa[cki?] … requisitione Generosi Christophori Sokolowski … ad Sylvas Lipicenses … Feria Tertia in Vigilia Festi Sancti Matthiae Apostoli proxime praeterita … truncos plusquam mille … Subditi de villa Woloscza et aliis ad spectantes Generosorum Korytkow … et arbores exciderunt …",
+      "people": [
+        [
+          "korytko-joint-report-1688",
+          "petitioner",
+          "Christophori Sokolowski"
+        ],
+        [
+          "joannes-potrzepiak-1688",
+          "court_officer",
+          "Joannes Potrzepiak [?]"
+        ],
+        [
+          "thomas-jawlowski-1688",
+          "witness",
+          "Thoma Jawlowski [?]"
+        ],
+        [
+          "casimir-kopa-1688",
+          "witness",
+          "Casimiro Kopa[cki?]"
         ]
       ]
     }
