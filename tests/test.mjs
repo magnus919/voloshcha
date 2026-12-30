@@ -2444,3 +2444,18 @@ assert.notEqual(ix.roleRows.get(catharina955.id).find(o=>o.role==='paternal_gran
 const mag955=second955Births.find(e=>e.house_number_original==='15');
 assert(!ix.roleRows.get(mag955.id).some(o=>o.role==='father'));
 console.log('March 1843 twin births preserve distinct children, shared household, same parents and sponsors; conflicting h80 grandfathers distinct; no invented father.');
+const third955Rows=d.records.filter(r=>r.archive_ref==='TsDIAL 201/4a/955 — Voloshcha births 1843–1851'&&r.page_locator==='Image 4589');
+assert.equal(third955Rows.length,10);
+assert(third955Rows.every(r=>r.citation==='https://archium.tsdial.archives.gov.ua/file-viewer/138214#file-1007335'));
+const third955Births=d.events.filter(e=>e.event_type==='birth'&&third955Rows.some(r=>r.id===e.source_record_id));
+assert.equal(third955Births.length,10);
+assert.equal(d.events.filter(e=>e.event_type==='baptism'&&third955Rows.some(r=>r.id===e.source_record_id)).length,10);
+const longin955=third955Births.find(e=>e.house_number_original==='26');
+assert(!ix.roleRows.get(longin955.id).some(o=>o.role==='father'));
+const andreas955=third955Births.find(e=>e.house_number_original==='9');
+const priorKalamon=d.events.find(e=>e.event_type==='birth'&&e.date_normalized==='1836-03-06'&&e.house_number_original==='9');
+for(const role of ['father','mother'])assert.equal(ix.roleRows.get(andreas955.id).find(o=>o.role===role).person_id,ix.roleRows.get(priorKalamon.id).find(o=>o.role===role).person_id);
+const h23Alexius=third955Births.find(e=>e.house_number_original==='23');
+const h5Nycolaus=d.events.find(e=>e.event_type==='birth'&&e.date_normalized==='1840-05-28'&&e.house_number_original==='5');
+for(const role of ['father','mother','paternal_grandfather_reference','maternal_grandfather_reference'])assert.equal(ix.roleRows.get(h23Alexius.id).find(o=>o.role===role).person_id,ix.roleRows.get(h5Nycolaus.id).find(o=>o.role===role).person_id);
+console.log('March–May 1843 births: all ten rows, distinct birth and baptism, mother-only illegitimate birth and evidence-backed family continuity across houses.');

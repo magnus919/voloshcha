@@ -371,7 +371,7 @@ def migrate_partial_kozma(c):
   c.execute('DELETE FROM relationship_assertion WHERE event_id=?',(eid,))
   c.execute('DELETE FROM event WHERE id=?',(eid,))
 # Unique births in the historical 1843–1851 copy; stable page/row IDs.
-GAP955_IMAGES={4588:('1007369','e44fa81e82da57d662b54bcdd112b0bed04d3b34ee26c59ada9dad4898b03ee4',13,13),4587:('1007318','bfcb502e8df21f9b46ea8c4f9fbe1f2b6158a3b9565687a9f57d8fbfc27099b1',6,6)}
+GAP955_IMAGES={4589:('1007335','151665fb5504b16880c43cf123cafbdf58033bd98a52f1de3daa23e5228ee43a',10,10),4588:('1007369','e44fa81e82da57d662b54bcdd112b0bed04d3b34ee26c59ada9dad4898b03ee4',13,13),4587:('1007318','bfcb502e8df21f9b46ea8c4f9fbe1f2b6158a3b9565687a9f57d8fbfc27099b1',6,6)}
 GAP955_URL='https://archium.tsdial.archives.gov.ua/file-viewer/138214'
 def ingest(c,path,img,museum=False,gap954=False,gap955=False):
  volume3=museum=='2-23'
@@ -408,7 +408,7 @@ def ingest(c,path,img,museum=False,gap954=False,gap955=False):
  if gap954:note='Mixed evidence: 14 births in surviving archival extract fill missing original July–October 1834 leaves, plus one November entry matched to surviving original. No duplicate events.'
  if gap954 and img>=4541:note='Mixed evidence: six November 1840 births absent from surviving original leaves are indexed from the parallel copy; remaining rows match original births. No duplicate events.'
  if gap954 and img>=4562:note='Surviving archival parallel register after original volume IV ends 29 March 1842; later entries indexed directly. No duplicate events.'
- if gap955:note='Historical copy of the Greek Catholic birth register. All visible birth entries transcribed, each distinct dated birth and baptism; exact names, condition and pedigrees retained. Printed page 1 starts January 1843.' if img==4587 else 'Historical copy, January–March 1843; 13 visible birth rows, separate baptism dates, explicit pedigrees, named godparents and role qualifications. Footer names Michael Janowski as Voloshcha parish priest; no row-level officiant assumption.'
+ if gap955:note='Historical copy of the Greek Catholic birth register. All visible birth entries transcribed, each distinct dated birth and baptism; exact names, condition and pedigrees retained. Printed page 1 starts January 1843.' if img==4587 else f'Historical copy, {"January–March" if img==4588 else "March–May"} 1843; {expected} visible birth rows, separate baptism dates, explicit pedigrees, named godparents and role qualifications. Footer names Michael Janowski as Voloshcha parish priest; no row-level officiant assumption.'
  if museum:note='Original birth register, distinct birth and baptism date columns; exact dates and parents’ condition retained.' if volume3 or volume4 else 'Original birth register; printed instructions specify birth date only. Baptism date not separately documented; retained as undated event with named godparents.'
  c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(pg,sid,f'PDF page {img}' if museum else f'Image {img}',link,sha,'transcribed',total,note))
  if img>=4328:c.execute('UPDATE page SET notes=? WHERE id=?',(note,pg))
