@@ -52,6 +52,13 @@ class Chains(unittest.TestCase):
                 subprocess.run(['node','--input-type=module','-e',js,str(build.OUT/'data.json'),A,B,C],cwd=ROOT,check=True)
             finally:
                 build.DB,build.OUT=original
+    def test_unreviewed_same_record_merge_rejected(self):
+        with sqlite3.connect(':memory:') as c:
+            c.executescript((ROOT/'schema.sql').read_text())
+            add_fixture(c)
+            c.execute('UPDATE observation SET source_record_id=? WHERE person_id=?',(test_uid(A+'record'),B))
+            with self.assertRaisesRegex(AssertionError,'Same-record distinct roles need explicit review'):
+                apply(c,A,B,'TEST ONLY: unreviewed same-record roles')
     def test_invalid_graphs(self):
         def person(id,target=None,status='redirected'):return dict(id=id,redirected_to=target,status=status)
         for bad in [[person('a','missing')],[person('a','b'),person('b','a')],[person('a')],[person('a','b','provisional'),person('b',None,'reconciled')]]:
