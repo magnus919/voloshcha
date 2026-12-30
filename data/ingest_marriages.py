@@ -210,11 +210,40 @@ def ingest(c,path,img,museum=False):
    for sp in spouses.values():rel(w,'witness_of',sp)
  assert c.execute('SELECT count(*) FROM record WHERE page_id=?',(pg,)).fetchone()[0]==expected
  return expected
+# Certified 1843 copy: match examined rows to existing original marriage records.
+# It is a separately citable source, never another wedding or duplicate person.
+COPY955_URL='https://archium.tsdial.archives.gov.ua/file-viewer/138214'
+COPY955_REF='TsDIAL 201/4a/955 — Voloshcha marriages 1843–1851'
+COPY955_IMAGES={4595:('1007312','eba478d182dc592c33463126b6c8fb74136b88ac83ee0084523333ab0d4ee4a5',3),
+4596:('1007344','57844f979c2fe2cd939bf2fb86537277ed904fde855e1fec4a64111101399384',5)}
+def ingest_copy955(c,img):
+ fid,sha,n=COPY955_IMAGES[img]
+ sid=uid('955:source:marriage-copy');pg=uid('955:page:'+str(img));url=COPY955_URL+'#file-'+fid
+ c.execute('INSERT OR IGNORE INTO source VALUES(?,?,?,?,?,?,?,?)',(sid,COPY955_REF,'Woloszcza Greek Catholic parish certified marriage copy',COPY955_URL,None,'certified_copy','Latn','Link only; historical copy, independence not asserted.'))
+ c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(pg,sid,f'Image {img}',url,sha,'transcribed',n,'All visible marriage rows visually compared with surviving school museum original; variant readings retained.'))
+ rows=list(csv.DictReader((BASE/'comparisons'/f'tsdial-201-4a-955-marriages-img{img}.tsv').open(),delimiter='\t'))
+ assert len(rows)==n and len({r['row'] for r in rows})==n
+ for r in rows:
+  oid=uid(f'museum-2-19:{r["original_page"]}:{r["original_row"]}')
+  e=c.execute("SELECT date_normalized FROM event WHERE source_record_id=? AND event_type='marriage'",(oid,)).fetchone()
+  assert e and e[0]==r['date_normalized'],(r,e)
+  rid=uid(f'955:copy:{img}:{r["row"]}')
+  fields=[k for k in r if k not in ('image','row','original_page','original_row','date_normalized','notes')]
+  tr=' | '.join(f'{k}: {r[k] or "[blank]"}' for k in fields)
+  c.execute('INSERT OR IGNORE INTO record VALUES(?,?,?,?,?,?,?,?)',(rid,pg,r['row'],'marriage_parallel',tr,'Latn','qualified',r['notes']))
+  for k in fields:
+   v=r[k];c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(rid,k,v or None,r['date_normalized'] if k=='date_literal' else None,'blank' if not v else 'qualified' if '[' in v else 'clear',None))
+  c.execute('INSERT OR IGNORE INTO record_equivalence VALUES(?,?,?,?)',(rid,oid,'certified_copy_of',r['notes']))
+  k='comparison_copy_'+str(img)+'_'+r['row'].replace(' ','_')
+  c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(oid,k,f'{COPY955_REF}; Image {img}; {r["row"]}',url,'qualified','Certified copy entry; '+tr+' | '+r['notes']))
+ assert c.execute('SELECT count(*) FROM record WHERE page_id=?',(pg,)).fetchone()[0]==n
+ return n
 if __name__=='__main__':
  with sqlite3.connect(BASE/'voloshcha.sqlite') as c:
   c.execute('PRAGMA foreign_keys=ON')
   for img in IMAGES:print(img,ingest(c,BASE/'transcriptions'/f'tsdial-201-4a-953-marriages-img{img}.tsv',img))
   for pg in MUSEUM_PAGES:print('museum 2-19',pg,ingest(c,BASE/'transcriptions'/f'museum-2-19-marriages-p{pg:02}.tsv',pg,museum=True))
+  for img in COPY955_IMAGES:print('marriage copy955',img,ingest_copy955(c,img))
   museum_sid=c.execute('SELECT id FROM source WHERE archive_ref=?',(MUSEUM_REF,)).fetchone()[0]
   for img,sha,note in [
    (1,'3baf3448ef294f0e6378a00b9453a44902a2ecb7b7b8f067125f30e2220fb805','Front cover labelled Śluby Tom II, 1835–1862.'),
