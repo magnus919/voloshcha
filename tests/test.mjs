@@ -2551,7 +2551,7 @@ assert.equal(death148('1843-01-30','11').locality_normalized,'Mainych');
 console.log('Complete 1843 death copy: 32 entries, six independently matched births, distinct siblings, named mother only, locality-specific house observations preserved.');
 
 const births1844=d.events.filter(e=>e.event_type==='birth'&&e.date_normalized.startsWith('1844-')&&e.archive_ref==='TsDIAL 201/4a/955 — Voloshcha births 1843–1851');
-assert.equal(births1844.length,9);
+assert.equal(births1844.length,15);
 const lud=at145('1844-01-03','177');
 for(const side of ['paternal','maternal']){
  const grandma=role145(lud,`${side}_grandmother_reference`); assert(grandma);
@@ -2563,3 +2563,9 @@ for(const side of ['paternal','maternal']){
 assert.equal(role145(at145('1844-02-01','114'),'father'),undefined);
 assert(d.events.some(e=>e.source_record_id===lud.source_record_id&&e.event_type==='baptism'&&e.date_normalized==='1844-02-18'));
 console.log('1844 births: nine transcriptions, explicit great-grandparents linked to the correct grandmother, separate baptism date and no invented father.');
+const anna1844h119=at145('1844-03-30','119');
+assert.notEqual(role145(anna1844h119,'paternal_grandfather_reference'),role145(anna1844h119,'maternal_grandfather_reference'));
+assert.equal(role145(at145('1844-04-01','148'),'father'),role145(at145('1842-02-05','148'),'father'));
+assert.equal(role145(at145('1844-04-02','172'),'mother'),role145(at145('1840-12-19','172'),'mother'));
+assert.notEqual(role145(at145('1844-04-02','172'),'paternal_grandmother_reference'),role145(at145('1840-12-19','172'),'paternal_grandmother_reference'));
+console.log('Six spring 1844 births: matching earlier parents, two same-name grandfathers remain distinct and conflicting grandmother claims preserved.');
