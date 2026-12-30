@@ -2522,9 +2522,9 @@ assert.notEqual(role145(h147new,'mother'),role145(h147old,'mother'));
 console.log('Final 1843 births: seven records, Tanczyn siblings and all grandparents linked, same-name grandmothers and different spouses retained as separate identities.');
 
 const m955=d.records.filter(r=>r.archive_ref==='TsDIAL 201/4a/955 — Voloshcha marriages 1843–1851');
-assert.equal(m955.length,48);
+assert.equal(m955.length,63);
 assert(m955.every(r=>!d.events.some(e=>e.source_record_id===r.id)));
-assert.equal(new Set(d.record_equivalence.filter(x=>m955.some(r=>r.id===x.comparison_record_id)&&x.relationship==='certified_copy_of').map(x=>x.original_record_id)).size,48);
+assert.equal(new Set(d.record_equivalence.filter(x=>m955.some(r=>r.id===x.comparison_record_id)&&x.relationship==='certified_copy_of').map(x=>x.original_record_id)).size,63);
 const m955const=d.events.find(e=>e.event_type==='marriage'&&e.source_record_id==='41217d9d-119e-5414-b37e-4162bab3af2a');
 assert.equal(role145(m955const,'groom'),role145(h147new,'father'));
 assert.equal(role145(m955const,'bride'),role145(h147new,'mother'));
@@ -2534,8 +2534,8 @@ assert(ix.records.get(ix.records.get(m955const.source_record_id).comparison_reco
 console.log('Eight visually matched 1843 marriage copies cite existing events; h147 remarriage links proven, conflicting maternal-grandmother references kept distinct.');
 
 const death955=d.records.filter(r=>r.archive_ref==='TsDIAL 201/4a/955 — Voloshcha deaths 1843–1851');
-assert.equal(death955.length,321);
-assert.equal(d.events.filter(e=>e.event_type==='death'&&death955.some(r=>r.id===e.source_record_id)).length,321);
+assert.equal(death955.length,365);
+assert.equal(d.events.filter(e=>e.event_type==='death'&&death955.some(r=>r.id===e.source_record_id)).length,365);
 assert(death955.every(r=>r.citation.startsWith('https://archium.tsdial.archives.gov.ua/file-viewer/138214#file-')));
 const death148=(date,house)=>d.events.find(e=>e.event_type==='death'&&e.date_normalized===date&&e.house_number_original===house&&death955.some(r=>r.id===e.source_record_id));
 for(const [date,h,birth] of [['1843-03-25','108','1842-05-11'],['1843-08-25','60','1843-01-10'],['1843-10-10','118','1829-09-21'],['1843-10-18','118','1825-04-19'],['1843-10-30','155','1843-10-15'],['1843-01-05','20','1840-02-13']]){
@@ -2941,3 +2941,21 @@ const bornJune1849=[b1849(4664,'left row 3'),b1849(4664,'left row 4')];assert.no
 const newTwinSibling=b1849(4663,'left row 2');assert.notEqual(role145(newTwinSibling,'child'),role145(twins1848[0],'child'));assert.equal(role145(newTwinSibling,'father'),role145(twins1848[0],'father'));assert.equal(role145(newTwinSibling,'mother'),role145(twins1848[0],'mother'));
 const newBokato=b1849(4668,'right row 1');assert.equal(role145(newBokato,'father'),role145(b1847('Image 4639','left row 3'),'father'));assert.notEqual(role145(newBokato,'child'),role145(b1847('Image 4639','left row 3'),'child'));
 console.log('1849 births complete: all 78 entries, explicit serial/house distinction, acknowledged father, widow relationships and distinct children with reconciled parents.');
+const death1849=d.events.filter(e=>e.event_type==='death'&&e.date_normalized?.startsWith('1849-')&&e.archive_ref==='TsDIAL 201/4a/955 — Voloshcha deaths 1843–1851');
+assert.equal(death1849.length,44);
+const d1849=(image,row)=>death1849.find(e=>d.records.find(r=>r.id===e.source_record_id).page_locator==='Image '+image&&e.row_locator===row);
+for(const [image,n] of [[4672,14],[4674,23],[4675,7]])assert.equal(death1849.filter(e=>d.records.find(r=>r.id===e.source_record_id).page_locator==='Image '+image).length,n);
+const copy1849=m955.filter(r=>['Image 4669','Image 4671','Image 4672'].includes(r.page_locator));assert.equal(copy1849.length,15);
+assert(copy1849.every(r=>d.record_equivalence.some(x=>x.comparison_record_id===r.id)));
+for(const event of death1849)assert(d.fields.find(f=>f.record_id===event.source_record_id&&f.field_key==='burial_literal').value_normalized);
+for(const [bi,br,di,dr] of [[4661,'left row 1',4672,'right row 11'],[4661,'left row 2',4674,'left row 1'],[4663,'left row 4',4674,'left row 11'],[4660,'right row 2',4674,'right row 2'],[4662,'right row 3',4674,'right row 3'],[4663,'right row 4',4674,'right row 5'],[4663,'left row 1',4674,'right row 9'],[4665,'right row 3',4674,'right row 10'],[4666,'right row 5',4674,'right row 11'],[4667,'right row 2',4675,'left row 1'],[4666,'right row 1',4675,'left row 3'],[4663,'right row 2',4675,'left row 4'],[4668,'right row 3',4675,'left row 6'],[4662,'right row 1',4675,'left row 7']]){
+ const be=b1849(bi,br),de=d1849(di,dr);assert.equal(role145(be,'child'),role145(de,'deceased'));assert.equal(role145(be,'father'),role145(de,'father'));assert.equal(role145(be,'mother'),role145(de,'mother'));
+ if(bi<4668)assert(!be.house_number_original&&de.house_number_original);
+}
+assert.equal(b1849(4668,'right row 3').house_number_original,'123');assert.equal(d1849(4675,'left row 6').house_number_original,'182');
+const longinus1849=b1849(4664,'right row 4'),longDeath1849=d1849(4675,'left row 2');assert.equal(role145(longinus1849,'child'),role145(longDeath1849,'deceased'));assert.equal(role145(longinus1849,'mother'),role145(longDeath1849,'mother'));assert(!role145(longDeath1849,'father'));
+const reginaDeath1849=d1849(4674,'left row 6'),mariaDeath1849=d1849(4674,'right row 6'),maria1848=b1848('Image 4648','right row 4');assert.equal(role145(reginaDeath1849,'deceased'),role145(maria1848,'mother'));assert.equal(role145(mariaDeath1849,'deceased'),role145(maria1848,'child'));assert.equal(role145(mariaDeath1849,'mother'),role145(reginaDeath1849,'deceased'));
+const julianDeath1849=d1849(4674,'left row 7');assert.equal(role145(julianDeath1849,'deceased'),role145(at145('1844-10-21','99'),'child'));assert.equal(role145(julianDeath1849,'maternal_grandfather_reference'),role145(at145('1844-10-21','99'),'maternal_grandfather_reference'));
+const pinDeath1849=d1849(4674,'right row 7');assert.equal(role145(pinDeath1849,'father'),role145(pin1848,'father'));assert.equal(role145(pinDeath1849,'mother'),role145(pin1848,'mother'));assert.notEqual(role145(pinDeath1849,'deceased'),role145(pin1848,'child'));
+const h65s=[d1849(4672,'right row 10'),d1849(4672,'right row 14')];assert.equal(role145(h65s[0],'father'),role145(h65s[1],'father'));assert.notEqual(role145(h65s[0],'deceased'),role145(h65s[1],'deceased'));
+console.log('1849 death and marriage register complete: 44 deaths and 15 comparison records, explicit birth/death house history, distinct namesakes and parent-only relationships.');
