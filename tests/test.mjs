@@ -717,8 +717,8 @@ const petrusFedorBrother=volume3events.find(e=>e.event_type==='birth'&&e.date_no
 for(const role of ['father','mother'])assert.equal(ix.roleRows.get(petrusFedorBrother.id).find(o=>o.role===role).person_id,ix.roleRows.get(fedor.id).find(o=>o.role===role).person_id);
 const petrusBaptism=volume3events.find(e=>e.event_type==='baptism'&&e.source_record_id===petrusFedorBrother.source_record_id);
 assert.equal(ix.roleRows.get(petrusBaptism.id).find(o=>o.role==='godfather').person_id,ix.roleRows.get(kozmaBaptism.id).find(o=>o.role==='godfather').person_id);
-const explicitMidwives=d.relationships.filter(r=>r.predicate==='midwife_of'&&!ix.records.get(r.record_id).archive_ref.startsWith('TsDIAL 201/4a/955'));
-const contextualMidwives=d.relationships.filter(r=>r.predicate==='possible_midwife_of'&&!ix.records.get(r.record_id).archive_ref.startsWith('TsDIAL 201/4a/955'));
+const explicitMidwives=d.relationships.filter(r=>r.predicate==='midwife_of'&&!ix.records.get(r.record_id).archive_ref.startsWith('TsDIAL 201/4a/955')&&!ix.records.get(r.record_id).archive_ref.startsWith('TsDIAL 201/4a/956'));
+const contextualMidwives=d.relationships.filter(r=>r.predicate==='possible_midwife_of'&&!ix.records.get(r.record_id).archive_ref.startsWith('TsDIAL 201/4a/955')&&!ix.records.get(r.record_id).archive_ref.startsWith('TsDIAL 201/4a/956'));
 assert.equal(explicitMidwives.length,667);assert(explicitMidwives.every(r=>r.status==='observed'));
 assert.equal(contextualMidwives.length,110);assert(contextualMidwives.every(r=>r.status==='hypothesis'));
 assert.equal(new Set([...explicitMidwives,...contextualMidwives].map(r=>r.subject_person_id)).size,30);
@@ -3123,3 +3123,19 @@ const houseConflict1840=lateMarriageCopy(4546,'left row 4');assert(houseConflict
 const conflictingParent1839=lateMarriageCopy(4532,'right row 5');assert(conflictingParent1839.exact_transcription.includes('Cosmi Fedecka'));assert(ix.records.get(original954Late(conflictingParent1839).source_record_id).exact_transcription.includes('Nicodemi Fedeczka'));
 assert(comparison954Late.every(r=>ix.records.get(original954Late(r).source_record_id).comparison_record_ids.includes(r.id)));
 console.log('Complete 73 certified 1836–1842 marriage comparison entries: unique original links, literal parent/house conflicts, no duplicate events.');
+const births956=d.events.filter(e=>e.event_type==='birth'&&e.archive_ref==='TsDIAL 201/4a/956 — Voloshcha births 1888–1899');
+assert.equal(births956.length,61);
+const b956=(img,row)=>births956.find(e=>ix.records.get(e.source_record_id).page_locator==='Image '+img&&e.row_locator===row);
+for(const [img,n] of [[4701,7],[4702,15],[4703,15],[4704,18],[4705,6]])assert.equal(births956.filter(e=>ix.records.get(e.source_record_id).page_locator==='Image '+img).length,n);
+assert.deepEqual(births956.map(e=>Number(d.fields.find(f=>f.record_id===e.source_record_id&&f.field_key==='serial_number')?.value_as_written)).sort((a,b)=>a-b),Array.from({length:61},(_,i)=>i+1));
+assert(births956.every(e=>e.locality_normalized==='Voloshcha'&&e.house_number_original&&e.date_normalized.startsWith('1888-')));
+const baptism956=e=>d.events.find(x=>x.source_record_id===e.source_record_id&&x.event_type==='baptism');
+assert.equal(baptism956(b956(4703,'left row 1')).date_normalized,'1888-04-05');
+assert(!baptism956(b956(4705,'left row 1')).date_normalized);
+for(const row of ['left row 1','left row 3','left row 7']){const b=b956(4704,row);assert(!role145(b,'father'));assert(role145(b,'mother'));}
+assert.equal(role145(b956(4703,'left row 1'),'paternal_grandfather_reference'),'93049d40-714d-5cdf-b9c5-d2d614455b6c');
+assert.equal(role145(b956(4703,'left row 1'),'paternal_grandmother_reference'),'122a63b2-1364-51cb-8949-4caaed1b9f87');
+assert.equal(role145(b956(4703,'left row 3'),'father'),'267d0928-ce5f-5c2b-a771-2bf06c5c54df');
+assert.equal(role145(b956(4703,'left row 3'),'paternal_grandfather_reference'),'3338048b-3e15-52de-ab04-b738401c677e');
+assert.equal(role145(b956(4703,'left row 3'),'paternal_grandmother_reference'),'14e26953-de15-546c-aabb-137eb80343d3');
+console.log('All 61 Voloshcha births of 1888, distinct serials and house numbers; precise baptism dates, father-blank records, and Pinczak–Czayka and Lew pedigrees verified.');
