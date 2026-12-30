@@ -3397,7 +3397,7 @@ assert.equal(cmp7709eq.length,70);assert.equal(new Set(cmp7709eq.map(q=>q.origin
 assert(cmp7709eq.every(q=>q.relationship==='parallel_register_entry'&&births1896.some(e=>e.source_record_id===q.original_record_id)));
 assert(!d.events.some(e=>cmp7709ids.has(e.source_record_id))); // independent source, no invented births
 assert.equal(originalBirth7709.filter(e=>e.date_normalized.startsWith('1895-')).length,51);
-assert.deepEqual(originalBirth7709.filter(e=>e.date_normalized.startsWith('1897-')).map(e=>serial956ByRecord.get(e.source_record_id)).sort((a,b)=>a-b),[1,2,3,4,5,6,7]);
+assert.deepEqual(originalBirth7709.filter(e=>e.date_normalized.startsWith('1897-')).map(e=>serial956ByRecord.get(e.source_record_id)).sort((a,b)=>a-b),Array.from({length:69},(_,i)=>i+1));
 const originalCmpHouses=d.house_observations.filter(o=>cmp7709ids.has(o.record_id));assert.equal(originalCmpHouses.length,2);
 assert.deepEqual(originalCmpHouses.map(o=>o.number_literal).sort(),['121','185']);
 const cmpObs=d.observations.filter(o=>cmp7709ids.has(o.source_record_id));
@@ -3453,3 +3453,15 @@ const twins6360=[b6360(8839,'left row 3 Михаилъ'),b6360(8839,'left row 3 
 assert.equal(parent1893(e1875,'paternal_grandfather_reference'),parent1893(e1873,'paternal_grandfather_reference'));
 const eObs=d.observations.find(o=>o.source_record_id===e1875.source_record_id&&o.role==='child');assert.equal(eObs.name_as_written,'Емилианна');assert.equal(eObs.source_script,'Cyrl');
 console.log('Five original 1867–1875 spreads, exact Cyrillic and Latin records, distinct fathers and shared Maria, three source-supported direct anchors and godparent links, twin and alternate house observations preserved.');
+const original1897=originalBirth7709.filter(e=>e.date_normalized.startsWith('1897-'));
+const original1898=originalBirth7709.filter(e=>e.date_normalized.startsWith('1898-'));
+assert.equal(original1897.length,69);assert.deepEqual(original1898.map(e=>serial956ByRecord.get(e.source_record_id)).sort((a,b)=>a-b),Array.from({length:28},(_,i)=>i+1));
+const johnBrother=ob7709('1898',13)[0];assert.equal(johnBrother.date_normalized,'1898-03-10');assert.equal(johnBrother.house_number_original,'343');assert.notEqual(role145(johnBrother,'child'),role145(john1895,'child'));
+for(const r of ['father','mother'])assert.equal(role145(johnBrother,r),role145(john1895,r));
+for(const r of ['paternal_grandfather_reference','paternal_grandmother_reference','maternal_grandfather_reference','maternal_grandmother_reference','godmother','sponsor_spouse_reference'])assert.equal(parent1893(johnBrother,r),parent1893(john1895,r));
+const tedBrother=ob7709('1897',8)[0];assert.equal(tedBrother.house_number_original,'232');assert.notEqual(role145(tedBrother,'child'),role145(ted1893,'child'));for(const r of ['father','mother'])assert.equal(role145(tedBrother,r),role145(ted1893,r));
+const twin1897a=ob7709('1897',62)[0],twin1897b=ob7709('1897',63)[0];assert.notEqual(role145(twin1897a,'child'),role145(twin1897b,'child'));for(const r of ['father','mother'])assert.equal(role145(twin1897a,r),role145(twin1897b,r));
+const p1898=ob7709('1898',19)[0];assert.equal(role145(p1898,'child'),role145(d1899(2),'deceased'));assert.equal(role145(p1898,'father'),role145(d1899(2),'father'));
+const motherOnly1898=ob7709('1898',4)[0];assert(!role145(motherOnly1898,'father'));assert.equal(role145(motherOnly1898,'mother'),role145(b6360(8876,'left row 2'),'child'));
+const aAnna=ob7709('1897',59)[0];assert.notEqual(role145(aAnna,'mother'),role145(baran1893,'mother')); // remarriage not corroborated yet
+console.log('Complete original 1897 and first 28 original 1898 births, Baran and Necypor brothers, distinct twins and potential remarriage unmerged, 1899 death and 1875 mother linkage.');
