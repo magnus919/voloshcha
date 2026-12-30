@@ -1,0 +1,9 @@
+image	row	date_literal	date_normalized	house	name_phrase	deceased	deceased_surname	related_role	related_name	religion	sex	age	cause	locality_literal	notes	burial_literal	burial_normalized	mother_explicit	maternal_grandfather	maternal_grandmother
+4578	right row 1	2 Januarii	1841-01-02	176	Michael Wytrykus	Michael	Wytrykus			Catholica	M	56	Ordinaria							
+4578	right row 2	8 Januarii	1841-01-08	161	Joannes Hruszczak filius Joannis Hruszczak	Joannes	Hruszczak	father	Joannis Hruszczak	Catholica	M	3/4	Ordinaria							
+4578	right row 3	15 Januarii	1841-01-15	101	Maria Terszak filia Semioni Terszak	Maria	Terszak	father	Semioni Terszak	Catholica	F	27	Ordinaria							
+4578	right row 4	21 Januarii	1841-01-21	25	Joannes Hruszczak	Joannes	Hruszczak			Catholica	M	59	Ordinaria							
+4578	right row 5	28 Januarii	1841-01-28	85	Helena Pinczak	Helena	Pinczak			Catholica	F	28	Ordinaria							
+4578	right row 6	8 Februarii	1841-02-08	74	Dominica filia Francisci Stapnicki rustici Woloszczensis	Dominica	Stapnicki	father	Francisci Stapnicki	Catholica	F	4	Ordinaria	Woloszczensis						
+4578	right row 7	8 Februarii	1841-02-08	17	Anna uxor Joannes Stebelski rustici ex Maynicz	Anna	Stebelska	spouse	Joannes Stebelski	Catholica	F	66	Ordinaria	Maynicz						
+4578	right row 8	28 Februarii	1841-02-28	6	Demetrius Melko filius Stephani Melko rustici ex Maynicz	Demetrius	Melko	father	Stephani Melko	Catholica	M	40	Ordinaria	Maynicz						

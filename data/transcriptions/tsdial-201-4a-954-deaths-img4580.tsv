@@ -1,0 +1,17 @@
+image	row	date_literal	date_normalized	house	name_phrase	deceased	deceased_surname	related_role	related_name	religion	sex	age	cause	locality_literal	notes	burial_literal	burial_normalized	mother_explicit	maternal_grandfather	maternal_grandmother
+4580	left row 1	6 Augusti	1841-08-06	165	Athanazius Pawluch rusticus ex Woloszcza	Athanazius	Pawluch			Catholica	M	37	Ordinaria	ex Woloszcza	Sequence recorded as written; August 6 first, August 4 second, August 6 third.					
+4580	left row 2	4 Augusti	1841-08-04	63	Maria filia Joannes Pinczak ex Woloszcza	Maria	Pinczak	father	Joannes Pinczak	Catholica	F	3	Ordinaria	ex Woloszcza						
+4580	left row 3	6 Augusti	1841-08-06	79	Joannes filius Procopii Necypor rusticus Woloszczensis	Joannes	Necypor	father	Procopii Necypor	Catholica	M	1	Desinteria	Woloszczensis	Sequence recorded as written; August 6 first, August 4 second, August 6 third.					
+4580	left row 4	9 Augusti	1841-08-09	165	Cozmian filius Athanazii Pawluch	Cozmian	Pawluch	father	Athanazii Pawluch	Catholica	M	7	Desinteria							
+4580	left row 5	11 Augusti	1841-08-11	78	Stephanus Matik rusticus Woloszczensis	Stephanus	Matik			Catholica	M	37	Desinteria	Woloszczensis						
+4580	left row 6	19 Augusti	1841-08-19	5	Nicolaus filius Andrei Stebelski	Nicolaus	Stebelski	father	Andrei Stebelski	Catholica	M	3/4	Desinteria							
+4580	left row 7	19 Augusti	1841-08-19	66	Anna filia Joannes Woytow	Anna	Woytow	father	Joannes Woytow	Catholica	F	3/4	Desinteria		Male sex mark crossed out; female mark remains.					
+4580	left row 8	19 Augusti	1841-08-19	26	Anna filia Joannes Tanczyn	Anna	Tanczyn	father	Joannes Tanczyn	Catholica	F	1 mensis	Desinteria							
+4580	right row 1	28 Augusti	1841-08-28	72	Michael Pawluch rusticus Woloszczensis	Michael	Pawluch			Catholica	M	61	Desinteria	Woloszczensis						
+4580	right row 2	8 7bris	1841-09-08	14	Jacobus Terlecki rusticus ex Maynicz	Jacobus	Terlecki			Catholica	M	56	Ordinaria	Maynicz						
+4580	right row 3	13 7bris	1841-09-13	30	Josephus filius Nicetii Gwozdiak	Josephus	Gwozdiak	father	Nicetii Gwozdiak	Catholica	M	5	Ordinaria							
+4580	right row 4	14 7bris	1841-09-14	101	Catharina filia Gregorii Terszak	Catharina	Terszak	father	Gregorii Terszak	Catholica	F	1	Desinteria							
+4580	right row 5	14 7bris	1841-09-14	52	Eva uxor Theodori Kopacz	Eva	Kopacz	spouse	Theodori Kopacz	Catholica	F	76	Desinteria							
+4580	right row 6	14 7bris	1841-09-14	54	Anna filia Demian Matyk	Anna	Matyk	father	Demian Matyk	Catholica	F	1	Desinteria							
+4580	right row 7	22 7bris	1841-09-22	112	Petrus Terlecki rusticus Woloszczensis	Petrus	Terlecki			Catholica	M	38	Desinteria	Woloszczensis						
+4580	right row 8	23 7bris	1841-09-23	58	Joannes Sydoryk rusticus Woloszczensis	Joannes	Sydoryk			Catholica	M	50	Desinteria	Woloszczensis						

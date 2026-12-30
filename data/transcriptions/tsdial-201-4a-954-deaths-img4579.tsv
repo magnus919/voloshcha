@@ -1,0 +1,17 @@
+image	row	date_literal	date_normalized	house	name_phrase	deceased	deceased_surname	related_role	related_name	religion	sex	age	cause	locality_literal	notes	burial_literal	burial_normalized	mother_explicit	maternal_grandfather	maternal_grandmother
+4579	left row 1	1 Martii	1841-03-01	86	Anna uxor Gregorii Sydorowicz rustici Woloszczensis	Anna	Sydorowicz	spouse	Gregorii Sydorowicz	Catholica	F	71	Ordinaria	Woloszczensis						
+4579	left row 2	3 Martii	1841-03-03	17	Tatianna uxor Mathei Wytrykus rustica ex Maynicz	Tatianna	Wytrykus	spouse	Mathei Wytrykus	Catholica	F	43	Ordinaria	Maynicz						
+4579	left row 3	3 Martii	1841-03-03	63	Theodorus filius Joannis Pinczak rustici Woloszczensis	Theodorus	Pinczak	father	Joannis Pinczak	Catholica	M	7 dies	Ordinaria	Woloszczensis						
+4579	left row 4	7 Martii	1841-03-07	28	Eva uxor Gregorii Mekitiak rustica Woloszczensis	Eva	Mekitiak	spouse	Gregorii Mekitiak	Catholica	F	61	Ordinaria	Woloszczensis						
+4579	left row 5	7 Martii	1841-03-07	30	Joannes filius Nicetii Gwozdiak rustici Woloszczensis	Joannes	Gwozdiak	father	Nicetii Gwozdiak	Catholica	M	3/4	Ordinaria	Woloszczensis						
+4579	left row 6	10 Martii	1841-03-10	28	Tatianna filia Theodori Mikitiak rustici ex Maynicz	Tatianna	Mikitiak	father	Theodori Mikitiak	Catholica	F	26	Ordinaria	Maynicz						
+4579	left row 7	10 Martii	1841-03-10	140	Joannes filius Andrei Kowalik rusticus Woloszczensis	Joannes	Kowalik	father	Andrei Kowalik	Catholica	M	1 mensis	Ordinaria	Woloszczensis						
+4579	left row 8	11 Martii	1841-03-11	68	Joannes filius Bazylii Necypor rusticus Woloszczensis	Joannes	Necypor	father	Bazylii Necypor	Catholica	M	1 1/2	Ordinaria	Woloszczensis						
+4579	right row 1	16 Martii	1841-03-16	30	Nicetius Gwozdiak rusticus Woloszczensis	Nicetius	Gwozdiak			Catholica	M	31	Ordinaria	Woloszczensis						
+4579	right row 2	19 Martii	1841-03-19	116	Catharina uxor Theodori Necypor rustica ex Zady	Catharina	Necypor	spouse	Theodori Necypor	Catholica	F	48	Ordinaria	Zady						
+4579	right row 3	27 Martii	1841-03-27	72	Petrus filius Izydori Pawluch rusticus Woloszczensis	Petrus	Pawluch	father	Izydori Pawluch	Catholica	M	2	Ordinaria	Woloszczensis						
+4579	right row 4	16 Aprilis	1841-04-16	33	Eva filia Petri Kostyrka rustica ex Maynicz	Eva	Kostyrka	father	Petri Kostyrka	Catholica	F	10 dies	Ordinaria	Maynicz						
+4579	right row 5	26 Aprilis	1841-04-26	21	Joannes filius Joannis Bokato rusticus ex Maynicz	Joannes	Bokato	father	Joannis Bokato	Catholica	M	23	Ordinaria	Maynicz						
+4579	right row 6	7 Maji	1841-05-07	21	Hafia filia Theodori Bokato ex Woloszcza	Hafia	Bokato	father	Theodori Bokato	Catholica	F	8	Ordinaria	ex Woloszcza						
+4579	right row 7	25 Maji	1841-05-25	21	Melania filia Theodori Bokato ex Woloszcza	Melania	Bokato	father	Theodori Bokato	Catholica	F	1	Ordinaria	ex Woloszcza						
+4579	right row 8	14 Junii	1841-06-14	83	Joannes filius Michaelis Lanowy ex Woloszcza	Joannes	Lanowy	father	Michaelis Lanowy	Catholica	M	10 dies	Ordinaria	ex Woloszcza						
