@@ -717,8 +717,8 @@ const petrusFedorBrother=volume3events.find(e=>e.event_type==='birth'&&e.date_no
 for(const role of ['father','mother'])assert.equal(ix.roleRows.get(petrusFedorBrother.id).find(o=>o.role===role).person_id,ix.roleRows.get(fedor.id).find(o=>o.role===role).person_id);
 const petrusBaptism=volume3events.find(e=>e.event_type==='baptism'&&e.source_record_id===petrusFedorBrother.source_record_id);
 assert.equal(ix.roleRows.get(petrusBaptism.id).find(o=>o.role==='godfather').person_id,ix.roleRows.get(kozmaBaptism.id).find(o=>o.role==='godfather').person_id);
-const explicitMidwives=d.relationships.filter(r=>r.predicate==='midwife_of'&&!ix.records.get(r.record_id).archive_ref.startsWith('TsDIAL 201/4a/955')&&!ix.records.get(r.record_id).archive_ref.startsWith('TsDIAL 201/4a/956'));
-const contextualMidwives=d.relationships.filter(r=>r.predicate==='possible_midwife_of'&&!ix.records.get(r.record_id).archive_ref.startsWith('TsDIAL 201/4a/955')&&!ix.records.get(r.record_id).archive_ref.startsWith('TsDIAL 201/4a/956'));
+const explicitMidwives=d.relationships.filter(r=>r.predicate==='midwife_of'&&!ix.records.get(r.record_id).archive_ref.startsWith('TsDIAL 201/4a/955')&&!ix.records.get(r.record_id).archive_ref.startsWith('TsDIAL 201/4a/956')&&!ix.records.get(r.record_id).archive_ref.startsWith('TsDIAL 201/4a/7709'));
+const contextualMidwives=d.relationships.filter(r=>r.predicate==='possible_midwife_of'&&!ix.records.get(r.record_id).archive_ref.startsWith('TsDIAL 201/4a/955')&&!ix.records.get(r.record_id).archive_ref.startsWith('TsDIAL 201/4a/956')&&!ix.records.get(r.record_id).archive_ref.startsWith('TsDIAL 201/4a/7709'));
 assert.equal(explicitMidwives.length,667);assert(explicitMidwives.every(r=>r.status==='observed'));
 assert.equal(contextualMidwives.length,110);assert(contextualMidwives.every(r=>r.status==='hypothesis'));
 assert.equal(new Set([...explicitMidwives,...contextualMidwives].map(r=>r.subject_person_id)).size,30);
@@ -3343,3 +3343,14 @@ assert.equal(role145(m1899(23),'bride'),role145(b1899(61),'mother'));
 assert.notEqual(role145(m1899(14),'groom'),role145(m1899(17),'groom'));
 assert.notEqual(role145(m1899(7),'bride'),role145(b1899(16),'mother'));
 console.log('Complete 1899 marriages, two independently corroborated widow histories, exact December family and conflicting maternal claims preserved.');
+const original7709=d.events.filter(e=>e.archive_ref==='TsDIAL 201/4a/7709 — Voloshcha original births');
+const originalBirth7709=original7709.filter(e=>e.event_type==='birth');
+assert.equal(originalBirth7709.length,53);
+assert.equal(original7709.length,105);
+assert(original7709.every(e=>e.locality_normalized==='Voloshcha'));
+const ob7709=(year,serial)=>originalBirth7709.filter(e=>e.date_normalized.startsWith(year+'-')&&serial956ByRecord.get(e.source_record_id)===serial);
+assert.deepEqual([...new Set(originalBirth7709.filter(e=>e.date_normalized.startsWith('1892-')).map(e=>serial956ByRecord.get(e.source_record_id)))].sort((a,b)=>a-b),Array.from({length:42},(_,i)=>i+10));
+for(const n of [15,17,47]){const [a,b]=ob7709('1892',n);assert(a&&b);assert.notEqual(role145(a,'child'),role145(b,'child'));for(const r of ['father','mother'])assert.equal(role145(a,r),role145(b,r));}
+for(const r of ['father','mother'])assert.equal(role145(ob7709('1892',11)[0],r),role145(b1889(41),r));
+const still7709=ob7709('1892',44)[0];assert.equal(original7709.filter(e=>e.source_record_id===still7709.source_record_id).length,1);assert(!role145(still7709,'father'));
+console.log('Original 1892–93 image3–7: 53 births, three distinct twin pairs, shared family and unnamed stillbirth preserved.');
