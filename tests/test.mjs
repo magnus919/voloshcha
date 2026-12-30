@@ -2551,7 +2551,7 @@ assert.equal(death148('1843-01-30','11').locality_normalized,'Mainych');
 console.log('Complete 1843 death copy: 32 entries, six independently matched births, distinct siblings, named mother only, locality-specific house observations preserved.');
 
 const births1844=d.events.filter(e=>e.event_type==='birth'&&e.date_normalized.startsWith('1844-')&&e.archive_ref==='TsDIAL 201/4a/955 — Voloshcha births 1843–1851');
-assert.equal(births1844.length,21);
+assert.equal(births1844.length,27);
 const lud=at145('1844-01-03','177');
 for(const side of ['paternal','maternal']){
  const grandma=role145(lud,`${side}_grandmother_reference`); assert(grandma);
@@ -2579,3 +2579,11 @@ assert.notEqual(role145(catharina1844,'father'),role145(at145('1842-08-09','25')
 assert.equal(role145(catharina1844,'maternal_grandmother_father_reference'),undefined);
 assert.equal(d.records.filter(r=>r.citation?.includes('file-1007331')).length,0);
 console.log('Six April 1844 births: distinct parental localities and siblings, explicit ancestors, refilmed duplicate excluded.');
+const bas1844=at145('1844-07-29','60'), bas1843=at145('1843-01-10','60');
+assert.notEqual(role145(bas1844,'child'),role145(bas1843,'child'));
+assert.equal(role145(bas1844,'father'),role145(bas1843,'father'));
+assert.equal(role145(bas1843,'child'),role145(death148('1843-08-25','60'),'deceased'));
+assert.equal(role145(at145('1844-06-09','83'),'father'),undefined);
+assert.equal(at145('1844-09-01','102').date_original,'1 7bris');
+assert.equal(role145(at145('1844-09-01','102'),'father'),role145(at145('1841-05-07','102'),'father'));
+console.log('Six summer 1844 births: sibling name reuse after documented infant death, mother-only entry, September abbreviated month, and explicit cantor-related sponsors.');
