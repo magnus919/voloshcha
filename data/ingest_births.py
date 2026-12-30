@@ -377,6 +377,7 @@ GAP956_IMAGES={4701: ('1012614', '32dd12e2dc79030c27c17747b4431baf02d57c86b55489
 GAP956_IMAGES.update({4712: ('1012631', 'c00dec12da04d19df663d6a1748d11eb2395a9fa40caccc5d78684e0c930d2ba', 9, 9), 4714: ('1012600', '3f33aa5b76f92cb1749f1b69cfec2b411613612f4f419a8c68d0db80ab327417', 15, 15), 4715: ('1012629', '156b92261d6e1692b008760ccd37337a4289e22f344aee1e50c2d601a4bbbb4c', 15, 15), 4716: ('1012645', 'e747574d2f4d7d9fc6d93da5919bd29bccc0130ad870145852729227f8fe778d', 10, 10)})
 GAP956_IMAGES.update({4723: ('1012626', '558f4004070c58b405697f45954d0cb4c1d2ea6d706d9f293a744e3ae6e49e6c', 8, 8), 4724: ('1012598', '824e9ae7485bc5b96103bd1b3f583955f655d98c1b6692a81f0215c6da3b0be9', 16, 16), 4725: ('1012588', '6249505848909a3a3baec29d5e79f92e67b19c47fc2ea607570342e153300050', 16, 16), 4726: ('1012590', 'a7528a457f21a6723e7ad4bf98a6cde410cd53ce5bb26af23be1d44adcffee8b', 18, 18), 4727: ('1012630', '88ccc8a8f17d6364b6c0b09d6e44bfa6add97dfd18f88d3a276af7965357c861', 10, 10)})
 GAP956_IMAGES.update({4736: ('1012585', 'fe308df5e057ec43a3fa139b718d04e7709d8af5bb1602000f3b0f96e70975d2', 7, 7), 4737: ('1012639', '9dd7b8ce6826b5ed3da7baa9395dd80c4404c9ae1d3a240fb3c617bdc94c73f7', 17, 17), 4738: ('1012636', 'a401d429a41553dc140a1ac5aa1ddea9422d79559f870ee524559f9a13fa0468', 15, 15), 4739: ('1012632', '18cad65604b8e15c304c4bea316e157f24cfd59fdea0802bd0e91e95f5055827', 15, 15), 4740: ('1012624', '954f8128899011d10d8356c50cff0fd3979ea3409c3838cc9207a5ff5ec02616', 15, 15), 4741: ('1012634', '7c5e2e16eb67d50e49be4c853e5dc3edc20949ec0c17224054d62ac7b8df93bf', 1, 1)})
+GAP956_IMAGES.update({4747: ('1012625', '9496a486dcf617312e4380d7684c456a32d6a9db180470b250e2ed8b288b5e1e', 7, 7), 4748: ('1012641', 'f2347d6dedacdb49d6dff245a59320c40209baf9014bc7cf3d26c8b6f784bf37', 16, 16), 4749: ('1012606', 'ecd85dccae5e999d9c16c74ffe69411c9668a8b11402fcb33847e71e8ee5d396', 16, 16), 4750: ('1012612', '27a7dcac18513a160f1163037d542d9c0a784eac3cdb322beda6b07bf1a3b423', 18, 18), 4752: ('1012642', 'ccf826b8e8b886376b7b934d67a49334f65526221612560d7be1ac307850eb4c', 4, 4)})
 GAP956_URL='https://archium.tsdial.archives.gov.ua/file-viewer/138215'
 def ingest(c,path,img,museum=False,gap954=False,gap955=False,gap956=False):
  volume3=museum=='2-23'
@@ -425,7 +426,8 @@ def ingest(c,path,img,museum=False,gap954=False,gap955=False,gap956=False):
  if gap955 and img==4692:note+=' Two illegitimate twins carry separate annual serials and an explicit signed paternal acknowledgment.'
  if gap955 and img==4682:note+=' Eleven physical entries include one pair of twins, represented as separate people with shared row and separate sponsors.'
  if gap955 and img>=4660:note=f'1849 certified birth register; {expected} entries. Serial column denotes annual sequence, not house number; later replacement forms explicitly record house numbers. Source-locality statements and exact parentage preserved.'
- if gap956 and 4736<=img<=4741:note=f'1896 certified register of Voloshcha births; {expected} visible children, twin serials 9 and 54. House numbers distinct from serials, adjacent Mainych excluded.'
+ if gap956 and 4747<=img<=4752:note=f'1899 certified register of Voloshcha births; {expected} visible children, annual serial and house distinct; duplicate refilm 4751 excluded.'
+ elif gap956 and 4736<=img<=4741:note=f'1896 certified register of Voloshcha births; {expected} visible children, twin serials 9 and 54. House numbers distinct from serials, adjacent Mainych excluded.'
  elif gap956 and 4723<=img<=4727:note=f'1891 certified register of Voloshcha births; {expected} visible children. Annual serial separate from house; adjacent Mainych excluded. No independent baptism date where absent.'
  elif gap956 and 4712<=img<=4716:note=f'1889 certified register of Voloshcha births; {expected} visible children. Annual serial separate from house; two children share twin serial 4. Image4713 is duplicate refilm, not indexed. Adjacent Mainych excluded.'
  elif gap956:note=f'1888 certified register of Voloshcha births; {expected} visible entries for Voloshcha. Explicit village heading and annual serial numbers distinct from house numbers. On image4705 the adjacent Mainych births are outside village scope.'
@@ -448,7 +450,7 @@ def ingest(c,path,img,museum=False,gap954=False,gap955=False,gap956=False):
   if r.get('paternity_note'):transcript+=' | paternal_acknowledgement: '+r['paternity_note']
   if r.get('serial_number'):transcript+=' | numerus_serialis: '+r['serial_number']+' (annual entry number; not house)'
   if not gap956 and r.get('serial_number'):transcript+=' | numerus_serialis: '+r['serial_number']+' (annual entry number; not house)'
-  if stillborn:transcript+=' | birth_outcome: stillborn (explicit todgeboren)'
+  if stillborn:transcript+=' | birth_outcome: stillborn (explicit source wording: '+r['child']+')' if gap956 and img>=4747 else ' | birth_outcome: stillborn (explicit todgeboren)'
   if r.get('midwife'):transcript+=' | midwife_name: '+r['midwife']+' | midwife_role_evidence: '+r['midwife_role_evidence']
   if r.get('baptizing_priest'):transcript+=' | baptizing_priest: '+r['baptizing_priest']
   if r.get('midwife_approval_as_written'):transcript+=' | midwife_approval_as_written: '+r['midwife_approval_as_written']
