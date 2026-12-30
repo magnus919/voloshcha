@@ -3235,3 +3235,18 @@ assert.equal(role145(d1889(11),'spouse'),'3abb051b-89ae-50a4-97cb-f6d4114b9b33')
 assert.equal(role145(d1889(29),'deceased'),'2ced7221-d290-5de9-8130-ed80be9e1099');
 assert.equal(role145(d1889(29),'spouse'),'fe9b2c9b-7784-573b-8294-2d0f148c3126');
 console.log('Complete 1889 deaths: 33 exact serials, eight independently matched births, twins preserved, same-name unrelated children and fathers distinct, two spouse histories corroborated by original marriages.');
+const births1891=d.events.filter(e=>e.event_type==='birth'&&e.archive_ref==='TsDIAL 201/4a/956 — Voloshcha births 1888–1899'&&e.date_normalized.startsWith('1891-'));
+assert.equal(births1891.length,68);
+const b1891=n=>births1891.find(e=>serial956ByRecord.get(e.source_record_id)===n);
+assert.deepEqual(births1891.map(e=>serial956ByRecord.get(e.source_record_id)).sort((a,b)=>a-b),Array.from({length:68},(_,i)=>i+1));
+assert(births1891.every(e=>e.locality_normalized==='Voloshcha'&&e.house_number_original));
+for(const [n,m] of [[2,8],[7,3],[8,2],[9,17],[20,47],[24,6],[43,33],[66,42]]){
+ const prior=b1889(m); if(prior?.house_number_original===b1891(n).house_number_original){assert.equal(role145(prior,'father'),role145(b1891(n),'father'));assert.notEqual(role145(prior,'child'),role145(b1891(n),'child'));}
+}
+assert.equal(role145(b1891(39),'father'),role145(b956(4703,'left row 1'),'father'));
+assert.equal(role145(b1891(59),'father'),role145(b1889(1),'father'));
+assert.notEqual(role145(b1891(59),'mother'),role145(b1889(1),'mother'));
+assert.equal(role145(b1891(6),'paternal_grandfather_reference'),role145(b1891(11),'paternal_grandfather_reference'));
+assert.notEqual(role145(b1891(6),'father'),role145(b1891(11),'father'));
+assert(!role145(b1891(5),'father'));assert(!role145(b1891(57),'father'));
+console.log('Complete 1891 births: 68 unique serials, linked sibling families, two distinct Anna mothers at house 31, and parent-only entries preserved.');
