@@ -2889,3 +2889,18 @@ const conflictingEva1847=d1847('Image 4643','left row 13');assert.notEqual(role1
 const marriageCopy1847=d.records.filter(r=>r.archive_ref==='TsDIAL 201/4a/955 — Voloshcha marriages 1843–1851'&&r.page_locator==='Image 4640');assert.equal(marriageCopy1847.length,4);
 assert(marriageCopy1847.every(r=>d.record_equivalence.some(x=>x.comparison_record_id===r.id)));
 console.log('Complete 1847 death and marriage registers: 84 deaths, 4 corroborating marriage records, two twins distinct, name reuse, mother-only pedigree, simultaneous spouse epidemic deaths, conflicting death candidates retained.');
+const birth1848=d.events.filter(e=>e.event_type==='birth'&&e.date_normalized?.startsWith('1848-')&&e.archive_ref==='TsDIAL 201/4a/955 — Voloshcha births 1843–1851');
+assert.equal(birth1848.length,31);
+const b1848=(page,row)=>birth1848.find(e=>d.records.find(r=>r.id===e.source_record_id).page_locator===page&&e.row_locator===row);
+for(const [page,count] of [['Image 4648',4],['Image 4649',7],['Image 4650',7],['Image 4651',9],['Image 4652',4]])assert.equal(birth1848.filter(e=>d.records.find(r=>r.id===e.source_record_id).page_locator===page).length,count);
+const twins1848=[b1848('Image 4649','left row 3'),b1848('Image 4649','left row 4')];assert(twins1848.every(e=>e.date_normalized==='1848-03-17'&&e.house_number_original==='26'));assert.notEqual(role145(twins1848[0],'child'),role145(twins1848[1],'child'));
+for(const r of ['father','mother','paternal_grandfather_reference','paternal_grandmother_reference','maternal_grandfather_reference','maternal_grandmother_reference'])assert.equal(role145(twins1848[0],r),role145(twins1848[1],r));
+for(const x of [b1848('Image 4649','left row 1'),b1848('Image 4649','right row 2')]){assert(!role145(x,'father'));assert(role145(x,'mother'));}
+for(const x of [b1848('Image 4649','right row 2'),b1848('Image 4649','right row 3')])assert(x.date_original.includes('month unstated'));
+assert.equal(b1848('Image 4648','right row 2').locality_normalized,'Mainych');assert.equal(b1848('Image 4650','left row 2').locality_normalized,'Mainych');
+const julian1848=b1848('Image 4650','left row 1');const julianBap1848=d.events.find(e=>e.source_record_id===julian1848.source_record_id&&e.event_type==='baptism');
+assert.equal(role145(julian1848,'maternal_grandfather_reference'),role145(julianBap1848,'baptizing_priest'));assert(role145(julianBap1848,'godfather'));assert(role145(julianBap1848,'godmother'));assert(role145(julianBap1848,'sponsor_spouse_reference'));
+assert.equal(role145(julian1848,'father'),role145(podluski1847,'father'));assert.equal(role145(julian1848,'mother'),role145(podluski1847,'mother'));assert.notEqual(role145(julian1848,'child'),role145(podluski1847,'child'));
+const pin1848=b1848('Image 4648','right row 1'),nec1848=b1848('Image 4650','left row 3');assert.equal(role145(pin1848,'maternal_grandfather_reference'),role145(nec1848,'maternal_grandfather_reference'));assert.equal(role145(pin1848,'maternal_grandmother_reference'),role145(nec1848,'maternal_grandmother_reference'));assert.notEqual(role145(pin1848,'mother'),role145(nec1848,'mother'));
+assert.equal(role145(pin1848,'maternal_grandmother_father_reference'),role145(nec1848,'maternal_grandmother_father_reference'));
+console.log('1848 birth register complete: 31 rows, distinct twins and sponsor roles, mother-only births, stated and inferred dates, original clergy and Czayka relationships.');
