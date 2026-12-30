@@ -379,12 +379,15 @@ GAP956_IMAGES.update({4723: ('1012626', '558f4004070c58b405697f45954d0cb4c1d2ea6
 GAP956_IMAGES.update({4736: ('1012585', 'fe308df5e057ec43a3fa139b718d04e7709d8af5bb1602000f3b0f96e70975d2', 7, 7), 4737: ('1012639', '9dd7b8ce6826b5ed3da7baa9395dd80c4404c9ae1d3a240fb3c617bdc94c73f7', 17, 17), 4738: ('1012636', 'a401d429a41553dc140a1ac5aa1ddea9422d79559f870ee524559f9a13fa0468', 15, 15), 4739: ('1012632', '18cad65604b8e15c304c4bea316e157f24cfd59fdea0802bd0e91e95f5055827', 15, 15), 4740: ('1012624', '954f8128899011d10d8356c50cff0fd3979ea3409c3838cc9207a5ff5ec02616', 15, 15), 4741: ('1012634', '7c5e2e16eb67d50e49be4c853e5dc3edc20949ec0c17224054d62ac7b8df93bf', 1, 1)})
 GAP956_IMAGES.update({4747: ('1012625', '9496a486dcf617312e4380d7684c456a32d6a9db180470b250e2ed8b288b5e1e', 7, 7), 4748: ('1012641', 'f2347d6dedacdb49d6dff245a59320c40209baf9014bc7cf3d26c8b6f784bf37', 16, 16), 4749: ('1012606', 'ecd85dccae5e999d9c16c74ffe69411c9668a8b11402fcb33847e71e8ee5d396', 16, 16), 4750: ('1012612', '27a7dcac18513a160f1163037d542d9c0a784eac3cdb322beda6b07bf1a3b423', 18, 18), 4752: ('1012642', 'ccf826b8e8b886376b7b934d67a49334f65526221612560d7be1ac307850eb4c', 4, 4)})
 GAP956_URL='https://archium.tsdial.archives.gov.ua/file-viewer/138215'
-def ingest(c,path,img,museum=False,gap954=False,gap955=False,gap956=False):
+ORIGINAL7709_IMAGES={3: ('1796140', '5c3086223d522ba75f0eb8fef8f93d948ef65dc303725296331f42059e42a11c', 12, 12), 4: ('1796046', 'c2f5dc591ef23e730a9a78ea8558e199f5115a3a081bfe8e48cc6f2561f14aca', 10, 10), 5: ('1796094', '87b73e4c6730126ce25097bb40650c2564591ef62e12ca402c013fd3b3be8f3c', 10, 10), 6: ('1796124', '8fe9913e1f9ae33d69d4cffcd4fb8f2dbd26296b18dda17dd08ef4d9414ef3e0', 11, 11), 7: ('1796161', '4d36d8a236ea01834af5311a11682338ebbb13ca68daf5c6f212c52d47c50764', 10, 10)}
+ORIGINAL7709_URL='https://archium.tsdial.archives.gov.ua/file-viewer/144982'
+def ingest(c,path,img,museum=False,gap954=False,gap955=False,gap956=False,original7709=False):
  volume3=museum=='2-23'
  volume4=museum=='2-24'
  museum_prefix='museum-2-24' if volume4 else 'museum-2-23' if volume3 else 'museum-2-22'
  museum_url=MUSEUM24_URL if volume4 else MUSEUM23_URL if volume3 else MUSEUM_URL
- if gap956:fileid,sha,expected,total=GAP956_IMAGES[img]
+ if original7709:fileid,sha,expected,total=ORIGINAL7709_IMAGES[img]
+ elif gap956:fileid,sha,expected,total=GAP956_IMAGES[img]
  elif gap955:fileid,sha,expected,total=GAP955_IMAGES[img]
  elif gap954:fileid,sha,expected,total=GAP954_IMAGES[img]
  else:fileid,sha,expected=(MUSEUM24_PAGES if volume4 else MUSEUM23_PAGES if volume3 else MUSEUM_PAGES if museum else IMAGES)[img];total=17 if img==4454 and not museum else expected
@@ -409,9 +412,12 @@ def ingest(c,path,img,museum=False,gap954=False,gap955=False,gap956=False):
  if gap956:
   pg=uid('956:page:'+str(img));sid=uid('956:source:births');link=GAP956_URL+'#file-'+fileid
   ref='TsDIAL 201/4a/956 — Voloshcha births 1888–1899';title='Liber natorum, Voloshcha Greek Catholic parish, certified copies'
+ if original7709:
+  pg=uid('7709:page:'+str(img));sid=uid('7709:source:births');link=ORIGINAL7709_URL+'#file-'+fileid
+  ref='TsDIAL 201/4a/7709 — Voloshcha original births';title='Метрика рожденныхъ / Liber natorum, Voloshcha Greek Catholic parish, original register'
  rows=list(csv.DictReader(path.open(),delimiter='\t'))
  assert len(rows)==expected and len({r['row'] for r in rows})==expected
- c.execute('INSERT OR IGNORE INTO source VALUES(?,?,?,?,?,?,?,?)',(sid,ref,title,museum_url if museum else 'https://archium.tsdial.archives.gov.ua/file-viewer/138213' if gap954 else GAP956_URL if gap956 else GAP955_URL if gap955 else URL,None,'certified_copy' if gap955 or gap956 else 'original' if museum or img>=4365 else 'certified_copy','Latn','Historical parish copy; primary source of these uniquely surviving entries. No source scans hosted.' if gap955 or gap956 else 'Link only; archival parish register; no certification asserted.' if museum or img>=4365 else 'Link only; historical copy, not independent evidence of original event.'))
+ c.execute('INSERT OR IGNORE INTO source VALUES(?,?,?,?,?,?,?,?)',(sid,ref,title,museum_url if museum else 'https://archium.tsdial.archives.gov.ua/file-viewer/138213' if gap954 else GAP956_URL if gap956 else GAP955_URL if gap955 else ORIGINAL7709_URL if original7709 else URL,None,'original' if original7709 else 'certified_copy' if gap955 or gap956 else 'original' if museum or img>=4365 else 'certified_copy','Latn','Original parish register, link only; no scans hosted.' if original7709 else 'Historical parish copy; primary source of these uniquely surviving entries. No source scans hosted.' if gap955 or gap956 else 'Link only; archival parish register; no certification asserted.' if museum or img>=4365 else 'Link only; historical copy, not independent evidence of original event.'))
  note='All visible birth entries indexed; original Latin/Polish spelling retained; 1837 certification concludes image 4323.' if img<=4323 else 'All visible birth entries indexed; 1791–1800 birth series title image 4327; explicit village heading preserved; original certification concludes image 4338 (10 December 1837).'
  if img>=4365:note='Visible birth entries transcribed; dates and unclear marks retained. Register begins February 1803, not a complete series for 1801–1802.'
  if img==4454 and not museum:note='Six newly recovered births and eleven matching parallel entries; all 17 rows preserved.'
@@ -431,12 +437,13 @@ def ingest(c,path,img,museum=False,gap954=False,gap955=False,gap956=False):
  elif gap956 and 4723<=img<=4727:note=f'1891 certified register of Voloshcha births; {expected} visible children. Annual serial separate from house; adjacent Mainych excluded. No independent baptism date where absent.'
  elif gap956 and 4712<=img<=4716:note=f'1889 certified register of Voloshcha births; {expected} visible children. Annual serial separate from house; two children share twin serial 4. Image4713 is duplicate refilm, not indexed. Adjacent Mainych excluded.'
  elif gap956:note=f'1888 certified register of Voloshcha births; {expected} visible entries for Voloshcha. Explicit village heading and annual serial numbers distinct from house numbers. On image4705 the adjacent Mainych births are outside village scope.'
+ if original7709:note=f'Original parish birth register, printed pages {2*(img-1)}–{2*(img-1)+1}; {expected} visible children. One date recorded unless a second date explicitly written. Annual serial is distinct from house number.'
  if museum:note='Original birth register, distinct birth and baptism date columns; exact dates and parents’ condition retained.' if volume3 or volume4 else 'Original birth register; printed instructions specify birth date only. Baptism date not separately documented; retained as undated event with named godparents.'
  c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(pg,sid,f'PDF page {img}' if museum else f'Image {img}',link,sha,'transcribed',total,note))
- if img>=4328:c.execute('UPDATE page SET notes=? WHERE id=?',(note,pg))
+ if img>=4328 or original7709:c.execute('UPDATE page SET notes=? WHERE id=?',(note,pg))
  if volume4 and img==16:c.execute('UPDATE page SET notes=? WHERE id=?',('Explicit multi-generation parentage; left physical row5 is struck out as duplicate of Feodorus h46 February25, no extra birth. Right first row amended date/house; original literal and comparison retained.',pg))
  for r in rows:
-  rid=museum_birth_record_id('2-24' if volume4 else '2-23' if volume3 else '2-22',img,r['row']) if museum else parallel_uid(f'{img}:{r["row"]}') if gap954 else uid(f'955:{img}:{r["row"]}') if gap955 else uid(f'956:{img}:{r["row"]}') if gap956 else uid(f'{img}:{r["row"]}')
+  rid=museum_birth_record_id('2-24' if volume4 else '2-23' if volume3 else '2-22',img,r['row']) if museum else parallel_uid(f'{img}:{r["row"]}') if gap954 else uid(f'955:{img}:{r["row"]}') if gap955 else uid(f'956:{img}:{r["row"]}') if gap956 else uid(f'7709:{img}:{r["row"]}') if original7709 else uid(f'{img}:{r["row"]}')
   fedor=rid==FEDOR_RECORD; maria=rid==MARIA_RECORD
   events=FEDOR_EVENTS if fedor else {'birth':MARIA_BIRTH,'baptism':uid(rid+':baptism')} if maria else {k:uid(rid+':'+k) for k in ('birth','baptism')}
   stillborn=r.get('birth_outcome')=='stillborn'
@@ -449,13 +456,14 @@ def ingest(c,path,img,museum=False,gap954=False,gap955=False,gap956=False):
    if r.get(field):transcript+=' | '+field+': '+r[field]
   if r.get('paternity_note'):transcript+=' | paternal_acknowledgement: '+r['paternity_note']
   if r.get('serial_number'):transcript+=' | numerus_serialis: '+r['serial_number']+' (annual entry number; not house)'
-  if not gap956 and r.get('serial_number'):transcript+=' | numerus_serialis: '+r['serial_number']+' (annual entry number; not house)'
-  if stillborn:transcript+=' | birth_outcome: stillborn (explicit source wording: '+r['child']+')' if gap956 and img>=4747 else ' | birth_outcome: stillborn (explicit todgeboren)'
+  if not gap956 and not original7709 and r.get('serial_number'):transcript+=' | numerus_serialis: '+r['serial_number']+' (annual entry number; not house)'
+  if stillborn:transcript+=' | birth_outcome: stillborn (explicit source wording: '+r['child']+')' if original7709 or gap956 and img>=4747 else ' | birth_outcome: stillborn (explicit todgeboren)'
   if r.get('midwife'):transcript+=' | midwife_name: '+r['midwife']+' | midwife_role_evidence: '+r['midwife_role_evidence']
   if r.get('baptizing_priest'):transcript+=' | baptizing_priest: '+r['baptizing_priest']
   if r.get('midwife_approval_as_written'):transcript+=' | midwife_approval_as_written: '+r['midwife_approval_as_written']
   conf='qualified' if notes or '[' in transcript.replace('[blank]','') else 'clear'
   c.execute('INSERT OR IGNORE INTO record VALUES(?,?,?,?,?,?,?,?)',(rid,pg,r['row'],'stillbirth' if stillborn else 'birth_and_baptism',transcript,'Latn',conf,notes))
+  if original7709 and stillborn: c.execute('UPDATE record SET exact_transcription=? WHERE id=?',(transcript,rid))
   if fedor or maria:
    # Upgrade selected pilot transcription in place while retaining public record,
    # event, observation and person UUIDs. Correct sponsor roles to baptism only.
@@ -470,7 +478,7 @@ def ingest(c,path,img,museum=False,gap954=False,gap955=False,gap956=False):
   for k,eid in events.items():
    d=r[k+'_normalized'] or None;lit=r[k+'_literal'] or None
    # Parish heading, not necessarily exact village; names may say ex Mainicz.
-   c.execute('INSERT OR IGNORE INTO event VALUES(?,?,?,?,?,?,?,?,?,?)',(eid,k,lit,d,precision(d) if d else 'unknown','Gregorian (assumed)' if d else None,r['locality_literal'],('Mainych' if r['locality_literal']=='de Maynicz (explicit child locality)' else 'Voloshcha' if gap956 or r['locality_literal'].startswith('Ex Villa Woloszcza') else 'Voloshcha parish (individual village not established)'),house if (not museum and not gap954 and not gap955 and not gap956) or k=='birth' else None,rid))
+   c.execute('INSERT OR IGNORE INTO event VALUES(?,?,?,?,?,?,?,?,?,?)',(eid,k,lit,d,precision(d) if d else 'unknown','Gregorian (assumed)' if d else None,r['locality_literal'],('Mainych' if r['locality_literal']=='de Maynicz (explicit child locality)' else 'Voloshcha' if gap956 or original7709 or r['locality_literal'].startswith('Ex Villa Woloszcza') else 'Voloshcha parish (individual village not established)'),house if (not museum and not gap954 and not gap955 and not gap956 and not original7709) or k=='birth' else None,rid))
    if fedor or maria:c.execute('UPDATE event SET date_original=?,date_normalized=?,date_precision=? WHERE id=?',(lit,d,precision(d),eid))
   if img>=4365:
    # The 955 birth register explicitly writes Mainych in the child's house column on some entries.
@@ -515,8 +523,9 @@ def ingest(c,path,img,museum=False,gap954=False,gap955=False,gap956=False):
    alt=re.fullmatch(r"([A-Za-zÀ-ž]+) ([A-Za-zÀ-ž]+) (?:vel|vulgo|recte) ([A-Za-zÀ-ž]+)",raw,re.I)
    given_alt=re.fullmatch(r"([A-Za-zÀ-ž]+) vel ([A-Za-zÀ-ž]+)",raw,re.I) if role=='child' else None
    normalized=None if stillborn and role=='child' else person_name(raw,surname)
-   if gap956 and role.endswith('_reference'):
+   if (gap956 or original7709) and role.endswith('_reference'):
     genitives={'pantelimonis':'Pantelemon','herasimi':'Harasimus','harasimi':'Harasimus','joachimi':'Joachimus','justini':'Justinus','isidori':'Isidorus','cyrilli':'Cyrillus','constantini':'Constantinus','eustachii':'Eustachius','bartholomei':'Bartholomeus','alexii':'Alexius','theodosiae':'Theodosia','feuroniae':'Feuronia','justinae':'Justina','irinae':'Irina','helenae':'Helena','helene':'Helena','parasceviae':'Parascevia'}
+    if original7709:genitives.update({'benedicti':'Benedictus','panteleimonis':'Pantelemon','pantaleimonis':'Pantelemon','blasii':'Blasius','mathiae':'Mathias','gregorii':'Gregorius','michaelis':'Michael','joannis':'Joannes','nicolai':'Nicolaus'})
     form=genitives.get(raw.split()[0].casefold().rstrip('.,:'))
     if form:normalized=person_name(form,surname) or normalized
 
@@ -554,12 +563,12 @@ def ingest(c,path,img,museum=False,gap954=False,gap955=False,gap956=False):
   def grand_surname(raw):
    if not raw:return None
    parts=raw.split()
-   if gap956 and len(parts)>=4 and parts[1].casefold()=='de' and parts[2].casefold()=='progenie':return parts[3] if raw_surname(parts[3]) else None
+   if (gap956 or original7709) and len(parts)>=4 and parts[1].casefold()=='de' and parts[2].casefold()=='progenie':return parts[3] if raw_surname(parts[3]) else None
    if len(parts)>=3 and parts[1].casefold() in {'a','ex','de','z'} and raw_surname(parts[2]):return parts[2]
    return surname_token(raw)
 
   f_surname=(surname_token(r['father']) or grand_surname(dad_of_dad)) if explicit_pedigree else surname_token(dad_of_dad or r['father'])
-  if gap956 and not r['father'] and re.match(r'^\S+ \S+ filia',r['mother'],re.I):
+  if (gap956 or original7709) and not r['father'] and re.match(r'^\S+ \S+ filia',r['mother'],re.I):
    f_surname=surname_token(r['mother']) # Explicit maternal surname used as normalized search form, not a paternal assertion.
   child=add('child','child',r['child'] or '[name not recorded]',events,f_surname, None if r['child'] else 'The child name cell is blank; editorial placeholder, not a literal name.')
   dad=add('father','father',r['father'],events,f_surname,'Explicit acknowledgment in the source note. '+r['paternity_note'] if r.get('paternity_note') else None)
@@ -571,7 +580,7 @@ def ingest(c,path,img,museum=False,gap954=False,gap955=False,gap956=False):
    if len(parts)>=3 and parts[1].casefold() in {'a','ex','de','z'} and raw_surname(parts[-1]):m_surname=parts[-1]
   mom=add('mother','mother',r['mother'],events,m_surname)
   rel(dad,'father_of',child,'birth',r.get('paternity_note') or None);rel(mom,'mother_of',child,'birth')
-  if (gap956 and img>=4712 or gap955 and img>=4660) and mom and (widow:=re.search(r'\bvidua post (?:p\.d\. )?([^ ]+ [^ ]+)' if gap956 else r'\bvidua post ([^ ]+ [^ ]+)',r['mother'],re.I)):
+  if (original7709 or gap956 and img>=4712 or gap955 and img>=4660) and mom and (widow:=re.search(r'\bvidua post (?:p\.d\. )?([^ ]+ [^ ]+)' if gap956 or original7709 else r'\bvidua post ([^ ]+ [^ ]+)',r['mother'],re.I)):
    previous=add('mother_former_spouse_reference','mother-former-spouse',widow.group(1),['birth'],surname_token(widow.group(1)),'Named deceased spouse, not identified as father of child.')
    rel(previous,'former_spouse_of',mom,'birth','Source explicitly describes mother as widow of this man; no paternity inferred.')
   if r.get('midwife'):
@@ -620,7 +629,8 @@ def ingest(c,path,img,museum=False,gap954=False,gap955=False,gap956=False):
   for i,raw in enumerate([s.strip() for field in ('sponsor_1','sponsor_2') for s in r[field].split(';') if s.strip()],1):
    g=norm_g(raw.split()[0]); role='godfather' if g and g[2]=='M' else 'godmother' if g and g[2]=='F' else 'sponsor'
    mentioned=referenced_name(raw,'spouse')
-   if (gap956 or (gap955 and img>=4689)) and re.search(r'\b(?:uxor|vidua|filia)\b',raw,re.I):role='godmother'
+   if original7709 and not mentioned and (explicit_spouse:=re.search(r'\buxor (Benedicti|Panteleimonis|Joachimi|Herasimi|Harasimi) ([A-Za-zÀ-ž]+)',raw,re.I)) and '[?]' not in raw:mentioned=explicit_spouse.group(1)+' '+explicit_spouse.group(2)
+   if (original7709 or gap956 or (gap955 and img>=4689)) and re.search(r'\b(?:uxor|vidua|filia)\b',raw,re.I):role='godmother'
    if gap955 and img==4693 and r['row']=='left row 5' and i==2:role='godmother';mentioned='Thomae Czajka'
    if gap955 and img==4636 and r['row']=='right row 5':
     role='godfather' if i==1 else 'godmother'
@@ -639,7 +649,7 @@ def ingest(c,path,img,museum=False,gap954=False,gap955=False,gap956=False):
    if mentioned:
     spouse=add('sponsor_spouse_reference',f'sponsor-{i}-spouse',mentioned,['baptism'],surname_token(mentioned),'Named as spouse of sponsor; presence or residence not asserted.')
     rel(spouse,'spouse_of',sponsor,'baptism','Explicit spouse phrase.')
-   elif (gap956 or (gap955 and img>=4660)) and (widow:=re.search(r'\bvidua post ([^ ]+ [^ ]+)',raw,re.I)):
+   elif (original7709 or gap956 or (gap955 and img>=4660)) and (widow:=re.search(r'\bvidua post ([^ ]+ [^ ]+)',raw,re.I)):
     previous=add('sponsor_former_spouse_reference',f'sponsor-{i}-former-spouse',widow.group(1),['baptism'],surname_token(widow.group(1)),'Explicit widow reference; no presence asserted.')
     rel(previous,'former_spouse_of',sponsor,'baptism','Source explicitly names deceased spouse of sponsor.')
    elif (parent:=referenced_name(raw,'father')):
@@ -654,7 +664,7 @@ def ingest(c,path,img,museum=False,gap954=False,gap955=False,gap956=False):
    officer=add('supplemental_ceremony_officiant','supplemental-ceremony-officiant','Josephus Podluski Parochus r.g.c. in Popiele',['supplemental_baptism_confirmation'],'Podluski','Explicit signed supplemental ceremonies 18 June, not the initial March baptism.')
    rel(officer,'officiated_supplemental_ceremony',child,'supplemental_baptism_confirmation','Signed note records supplemental ceremonies of baptism and confirmation in presence of the named sponsors.')
    c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(rid,'supplemental_ceremony_date','18 Junii 850','1850-06-18','clear','Signed note; separate from recorded 11 March baptism.'))
- if gap956 or gap955 or gap954 or (img==4454 and not museum):
+ if original7709 or gap956 or gap955 or gap954 or (img==4454 and not museum):
   assert c.execute("SELECT count(*) FROM record WHERE page_id=? AND record_type IN ('birth_and_baptism','stillbirth')",(pg,)).fetchone()[0]==expected
  else:assert c.execute('SELECT count(*) FROM record WHERE page_id=?',(pg,)).fetchone()[0]==expected
  return expected
@@ -666,6 +676,7 @@ if __name__=='__main__':
   for page in sorted(MUSEUM23_PAGES):print('museum-2-23',page,ingest(c,BASE/'transcriptions'/f'museum-2-23-births-p{page:02}.tsv',page,'2-23'))
   for page in sorted(MUSEUM24_PAGES):print('museum-2-24',page,ingest(c,BASE/'transcriptions'/f'museum-2-24-births-p{page:02}.tsv',page,'2-24'))
   for img in sorted(GAP954_IMAGES):print('gap954',img,ingest(c,BASE/'transcriptions'/f'tsdial-201-4a-954-births-gap-img{img}.tsv',img,gap954=True))
+  for img in sorted(ORIGINAL7709_IMAGES):print('original7709',img,ingest(c,BASE/'transcriptions'/f'tsdial-201-4a-7709-births-img{img:04}.tsv',img,original7709=True))
   for img in sorted(GAP956_IMAGES):print('gap956',img,ingest(c,BASE/'transcriptions'/f'tsdial-201-4a-956-births-img{img}.tsv',img,gap956=True))
   for img in sorted(GAP955_IMAGES):print('gap955',img,ingest(c,BASE/'transcriptions'/f'tsdial-201-4a-955-births-img{img}.tsv',img,gap955=True))
   for img,anchor,sha,note in [(4626,'1007285','27c747f11e0607b9aab98a52c75aab775ab176eafc23c7e993b3a0ff9ffed96e','Blank death table and 1846 birth title page; no birth entries.'),(4617,'1007291','6f845e15041eaa171f8d27f0535b00cc1c172b5206d0638358e0a29ac56b29d7','Intentionally refilmed duplicate of image 4616; all six rows identical, no additional births.'),(4603,'1007331','d77fe13eb15032c86b1c5181976bafaab83bc61216f671727296fe5f5e23ad55','Intentionally refilmed duplicate of image 4602; no additional births.'),(4585,'1007281','f2adfd13372abe5e162d86cd6b374f2f3118dcff05bcccd2a039a155636232b4','Archive label: metric book, Voloshcha, 1843–1851, 98 folios.'),(4586,'1007273','02000ef3dee926d96cee2da2f95fb4a83b3f5113b9b140acb86a6a5347ef54e0','Archival foliation note; no vital records.'),(4594,'1007320','275c033bda6c09c09aaa0fce7cc295329d1ac6a27468fc58ddce3841ba1fcdf4','Both birth-register pages blank after final 1843 birth entries.')]:
