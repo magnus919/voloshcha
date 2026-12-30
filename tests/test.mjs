@@ -2534,8 +2534,8 @@ assert(ix.records.get(ix.records.get(m955const.source_record_id).comparison_reco
 console.log('Eight visually matched 1843 marriage copies cite existing events; h147 remarriage links proven, conflicting maternal-grandmother references kept distinct.');
 
 const death955=d.records.filter(r=>r.archive_ref==='TsDIAL 201/4a/955 — Voloshcha deaths 1843–1851');
-assert.equal(death955.length,32);
-assert.equal(d.events.filter(e=>e.event_type==='death'&&death955.some(r=>r.id===e.source_record_id)).length,32);
+assert.equal(death955.length,53);
+assert.equal(d.events.filter(e=>e.event_type==='death'&&death955.some(r=>r.id===e.source_record_id)).length,53);
 assert(death955.every(r=>r.citation.startsWith('https://archium.tsdial.archives.gov.ua/file-viewer/138214#file-')));
 const death148=(date,house)=>d.events.find(e=>e.event_type==='death'&&e.date_normalized===date&&e.house_number_original===house&&death955.some(r=>r.id===e.source_record_id));
 for(const [date,h,birth] of [['1843-03-25','108','1842-05-11'],['1843-08-25','60','1843-01-10'],['1843-10-10','118','1829-09-21'],['1843-10-18','118','1825-04-19'],['1843-10-30','155','1843-10-15'],['1843-01-05','20','1840-02-13']]){
@@ -2705,3 +2705,32 @@ assert(lanowy1844.exact_transcription.includes('Romani Lanowy'));
 assert(lanowy1844.exact_transcription.includes('house_literal: 162'));
 assert.equal(d.events.find(e=>e.source_record_id===d.record_equivalence.find(x=>x.comparison_record_id===lanowy1844.id).original_record_id).house_number_original,'153');
 console.log('Complete 1844 marriage copy: 8 records linked to original events, new surname reading and conflicting house designation retained.');
+const deaths1844copy=death955.filter(r=>r.page_locator==='Image 4613');assert.equal(deaths1844copy.length,10);
+for(const r of deaths1844copy){const f=d.fields.find(f=>f.record_id===r.id&&f.field_key==='burial_literal');assert(f&&f.value_normalized.startsWith('1844-'));}
+for(const [date,h,birth] of [['1844-01-04','102','1810-01-22'],['1844-01-14','147','1843-12-23'],['1844-02-04','6','1840-03-23'],['1844-04-04','63','1821-08-31']]){
+ const de=death148(date,h),be=at145(birth,h);assert.equal(role145(de,'deceased'),role145(be,'child'));assert.equal(role145(de,'father'),role145(be,'father'));assert.notEqual(role145(de,'deceased'),role145(de,'father'));
+}
+assert.equal(death148('1844-02-04','6').locality_normalized,'Mainych');
+assert.equal(death148('1844-04-09','11').locality_normalized,'Mainych');
+console.log('Ten 1844 death records: distinct burial dates retained, four birth-to-death identifications, same-name father and son separate, Mainych locality explicit.');
+const death1844last=death955.filter(r=>r.page_locator==='Image 4614');assert.equal(death1844last.length,11);
+for(const r of death1844last){const f=d.fields.find(f=>f.record_id===r.id&&f.field_key==='burial_literal');assert(f&&f.value_normalized.startsWith('1844-'));}
+for(const [date,h,birth] of [['1844-06-10','118','1839-10-25'],['1844-09-20','172','1844-04-02'],['1844-10-17','13','1819-05-23'],['1844-11-25','116','1833-02-07']]){
+ const de=death148(date,h),be=at145(birth,h);assert.equal(role145(de,'deceased'),role145(be,'child'));assert.equal(role145(de,'father'),role145(be,'father'));
+}
+const xeniaTwin=twins1844.find(e=>d.observations.some(o=>o.source_record_id===e.source_record_id&&o.role==='child'&&o.name_as_written==='Xenia'));
+assert.equal(role145(death148('1844-11-13','8'),'deceased'),role145(xeniaTwin,'child'));
+assert.notEqual(role145(death148('1844-11-13','8'),'deceased'),role145(twins1844.find(e=>e!==xeniaTwin),'child'));
+console.log('Complete 1844 certified death copy: 21 deaths, separate burial dates, evidence-linked birth-to-death identities, one twin dies without merging sibling.');
+const birth1845start=d.events.filter(e=>e.event_type==='birth'&&e.date_normalized.startsWith('1845-')&&e.archive_ref==='TsDIAL 201/4a/955 — Voloshcha births 1843–1851');
+assert.equal(birth1845start.length,3);
+const eva1845=at145('1845-01-07','41'),julianna1845=at145('1845-01-24','101'),longin1845=at145('1845-01-25','31');
+for(const e of [eva1845,julianna1845,longin1845])assert(e.citation.endsWith('#file-1007293'));
+assert.equal(role145(longin1845,'father'),undefined);
+assert(role145(longin1845,'maternal_grandmother_father_reference'));
+assert(role145(longin1845,'maternal_grandmother_mother_reference'));
+const wedding1843=d.events.find(e=>e.event_type==='marriage'&&e.date_normalized==='1843-11-07'&&e.house_number_original==='29'&&e.archive_ref==='Voloshcha museum 2-19');
+assert.equal(role145(eva1845,'father'),role145(wedding1843,'groom'));
+assert.equal(role145(eva1845,'mother'),role145(wedding1843,'bride'));
+assert.notEqual(role145(eva1845,'paternal_grandmother_father_reference'),role145(wedding1843,'groom_maternal_grandfather_reference'));
+console.log('1845 register begins: two marriages corroborate new parents, conflicting great-grandparent names remain separate; no invented father for Longin.');
