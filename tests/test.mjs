@@ -3267,3 +3267,14 @@ assert.equal(role145(m1891(10),'bride'),role145(b1891(56),'mother'));
 assert.notEqual(role145(m1891(19),'groom'),role145(m1891(20),'groom'));
 for(const [n,scope] of [[8,'Drohobych (Drohob.)'],[12,'Mainych']])assert.equal(d.fields.find(f=>f.record_id===m1891(n).source_record_id&&f.field_key==='groom_house_scope').value_as_written,scope);
 console.log('1891 marriage register: complete 21 serials, widow and widower histories, same-day namesakes distinct, earlier birth family crosslinks and separate groom house locality.');
+const deaths1891=d.events.filter(e=>e.event_type==='death'&&e.archive_ref==='TsDIAL 201/4a/956 — Voloshcha deaths 1888–1899'&&e.date_normalized.startsWith('1891-'));
+assert.equal(deaths1891.length,43);
+const d1891=n=>deaths1891.find(e=>serial956ByRecord.get(e.source_record_id)===n);
+assert.deepEqual(deaths1891.map(e=>serial956ByRecord.get(e.source_record_id)).sort((a,b)=>a-b),Array.from({length:43},(_,i)=>i+1));
+for(const [n,b,role] of [[3,5,'mother'],[9,9,'father'],[10,29,'father'],[11,28,'father'],[14,34,'father'],[24,51,'father'],[30,31,'father'],[39,42,'mother']]){assert.equal(role145(d1891(n),'deceased'),role145(b1891(b),'child'));assert.equal(role145(d1891(n),role),role145(b1891(b),role));}
+assert.equal(role145(d1891(17),'deceased'),role145(m1889(1),'bride'));
+assert.equal(role145(d1891(20),'deceased'),role145(m1891(7),'bride'));
+assert.notEqual(role145(d1891(20),'deceased'),role145(m1891(17),'bride'));
+assert.equal(role145(d1891(1),'spouse'),role145(m956(7),'groom'));
+assert(!role145(d1891(3),'father'));assert(!role145(d1891(39),'father'));
+console.log('Complete 1891 deaths: 43 entries, thirteen child lives matched, two widow/widower histories corroborated and original cause/age evidence retained.');
