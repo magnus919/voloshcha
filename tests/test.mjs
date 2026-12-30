@@ -2524,9 +2524,9 @@ assert.notEqual(role145(h147new,'mother'),role145(h147old,'mother'));
 console.log('Final 1843 births: seven records, Tanczyn siblings and all grandparents linked, same-name grandmothers and different spouses retained as separate identities.');
 
 const m955=d.records.filter(r=>r.archive_ref==='TsDIAL 201/4a/955 — Voloshcha marriages 1843–1851');
-assert.equal(m955.length,63);
+assert.equal(m955.length,70);
 assert(m955.every(r=>!d.events.some(e=>e.source_record_id===r.id)));
-assert.equal(new Set(d.record_equivalence.filter(x=>m955.some(r=>r.id===x.comparison_record_id)&&x.relationship==='certified_copy_of').map(x=>x.original_record_id)).size,63);
+assert.equal(new Set(d.record_equivalence.filter(x=>m955.some(r=>r.id===x.comparison_record_id)&&x.relationship==='certified_copy_of').map(x=>x.original_record_id)).size,70);
 const m955const=d.events.find(e=>e.event_type==='marriage'&&e.source_record_id==='41217d9d-119e-5414-b37e-4162bab3af2a');
 assert.equal(role145(m955const,'groom'),role145(h147new,'father'));
 assert.equal(role145(m955const,'bride'),role145(h147new,'mother'));
@@ -2536,8 +2536,8 @@ assert(ix.records.get(ix.records.get(m955const.source_record_id).comparison_reco
 console.log('Eight visually matched 1843 marriage copies cite existing events; h147 remarriage links proven, conflicting maternal-grandmother references kept distinct.');
 
 const death955=d.records.filter(r=>r.archive_ref==='TsDIAL 201/4a/955 — Voloshcha deaths 1843–1851');
-assert.equal(death955.length,365);
-assert.equal(d.events.filter(e=>e.event_type==='death'&&death955.some(r=>r.id===e.source_record_id)).length,365);
+assert.equal(death955.length,399);
+assert.equal(d.events.filter(e=>e.event_type==='death'&&death955.some(r=>r.id===e.source_record_id)).length,399);
 assert(death955.every(r=>r.citation.startsWith('https://archium.tsdial.archives.gov.ua/file-viewer/138214#file-')));
 const death148=(date,house)=>d.events.find(e=>e.event_type==='death'&&e.date_normalized===date&&e.house_number_original===house&&death955.some(r=>r.id===e.source_record_id));
 for(const [date,h,birth] of [['1843-03-25','108','1842-05-11'],['1843-08-25','60','1843-01-10'],['1843-10-10','118','1829-09-21'],['1843-10-18','118','1825-04-19'],['1843-10-30','155','1843-10-15'],['1843-01-05','20','1840-02-13']]){
@@ -2974,3 +2974,17 @@ const maria1850=b1850(4678,'left row 2'),maria1848b=b1848('Image 4649','right ro
 assert.equal(b1850(4683,'left row 4').house_number_original,'188');
 const elias1850=b1850(4681,'left row 5'),ben1850=b1850(4680,'left row 3');assert.equal(role145(elias1850,'paternal_grandfather_reference'),role145(ben1850,'maternal_grandfather_reference'));assert.equal(role145(elias1850,'paternal_grandmother_reference'),role145(ben1850,'maternal_grandmother_reference'));
 console.log('Complete 1850 births: 65 entries, 65 baptisms and separately dated supplementary rite, distinct twins, named acknowledged father and source-backed family ties.');
+const d1850s=d.events.filter(e=>e.event_type==='death'&&e.date_normalized?.startsWith('1850-')&&e.archive_ref==='TsDIAL 201/4a/955 — Voloshcha deaths 1843–1851');
+assert.equal(d1850s.length,34);
+const d1850=(image,row)=>d1850s.find(e=>d.records.find(r=>r.id===e.source_record_id).page_locator==='Image '+image&&e.row_locator===row);
+for(const [image,n] of [[4685,8],[4686,18],[4687,8]])assert.equal(d1850s.filter(e=>d.records.find(r=>r.id===e.source_record_id).page_locator==='Image '+image).length,n);
+assert(d1850s.every(e=>d.fields.find(f=>f.record_id===e.source_record_id&&f.field_key==='burial_literal')?.value_normalized));
+const copy1850=m955.filter(r=>['Image 4683','Image 4684'].includes(r.page_locator));assert.equal(copy1850.length,7);
+assert(copy1850.every(r=>d.record_equivalence.some(x=>x.comparison_record_id===r.id)));
+const directOstap=d1850(4686,'right row 9');assert.equal(role145(directOstap,'deceased'),'33e8c00c-bba4-525b-b3e2-ff9499d4ea0c');assert.equal(directOstap.date_normalized,'1850-07-03');assert.equal(directOstap.house_number_original,'99');assert.notEqual(role145(directOstap,'deceased'),'e4e4bdc0-97b6-59fa-b2e0-9c1cdb36ef08');
+for(const [bi,br,di,dr] of [[4678,'right row 3',4686,'left row 7'],[4679,'left row 3',4686,'right row 4'],[4680,'left row 4',4686,'right row 5'],[4680,'right row 2',4686,'right row 6'],[4678,'left row 6',4686,'right row 8'],[4681,'left row 5',4687,'left row 2'],[4681,'right row 5',4687,'left row 3'],[4677,'right row 2',4687,'left row 4'],[4682,'right row 1',4687,'left row 5'],[4682,'right row 3 twin 1',4687,'left row 6']])assert.equal(role145(b1850(bi,br),'child'),role145(d1850(di,dr),'deceased'));
+assert.notEqual(role145(d1850(4687,'left row 6'),'deceased'),role145(twins1850[1],'child'));
+assert.notEqual(role145(d1850(4685,'right row 2'),'deceased'),role145(b1850(4677,'right row 5'),'child'));
+assert.equal(role145(d1850(4686,'right row 10'),'deceased'),role145(d1850(4687,'left row 1'),'mother'));
+const nicolausFirstMarriage=d.events.find(e=>e.event_type==='marriage'&&e.archive_ref==='Voloshcha museum 2-19'&&e.row_locator==='right row 1'&&d.records.find(r=>r.id===e.source_record_id).page_locator==='PDF page 13');assert.equal(role145(d1850(4686,'right row 7'),'deceased'),role145(nicolausFirstMarriage,'bride'));assert.equal(role145(d1850(4686,'right row 7'),'spouse'),role145(nicolausFirstMarriage,'groom'));
+console.log('Complete 1850 death register, seven certified marriage copies, Eustachius Terszak lifespan and separate namesake, linked children including deceased twin and mother/child deaths.');
