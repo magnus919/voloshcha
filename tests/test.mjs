@@ -3034,3 +3034,15 @@ assert.equal(role145(d1831(4492,'left row 4'),'mother'),role145(d1831(4491,'left
 const regina1831=birthAtlas('Voloshcha school museum 2-23','PDF page 39','right row 4');assert.equal(role145(regina1831,'child'),role145(d1831(4490,'left row 4'),'deceased'));assert.equal(role145(regina1831,'mother'),role145(d1831(4490,'left row 2'),'deceased'));
 assert(d1831s.every(e=>d.records.find(r=>r.id===e.source_record_id).citation.startsWith('https://archium.tsdial.archives.gov.ua/file-viewer/138213#file-')));
 console.log('Complete 1831 certified death register: 96 deaths, 49 explicit or ditto cholera, verified twins and sibling deaths, documented spouses, mother-only birth, no fabricated burials or locality.');
+const d1832s=deaths954.filter(e=>e.date_normalized?.startsWith('1832-'));assert.equal(d1832s.length,39);
+const d1832=(img,row)=>deaths954.find(e=>e.row_locator===row&&d.records.find(r=>r.id===e.source_record_id).page_locator==='Image '+img);
+assert.equal(deaths954.filter(e=>d.records.find(r=>r.id===e.source_record_id).page_locator==='Image 4493').length,18);
+assert.equal(deaths954.filter(e=>d.records.find(r=>r.id===e.source_record_id).page_locator==='Image 4494').length,22);
+assert.equal(d1832(4494,'right row 12').date_normalized,'1833-01-02');
+const anna1832=d1832(4493,'left row 6');assert.equal(anna1832.date_normalized,'1832-02-06');assert.equal(anna1832.house_number_original,'65');assert.equal(role145(anna1832,'deceased'),'dbcf9684-2d85-5c98-853a-1b116556ec80');assert.equal(role145(anna1832,'spouse'),'76720c0b-806b-5217-ab35-22e909251177');
+const fedor1824=birthAtlas('Voloshcha school museum 2-23','PDF page 16','left row 3');assert.equal(role145(fedor1824,'mother'),role145(anna1832,'deceased'));assert.notEqual(role145(birthAtlas('Voloshcha school museum 2-23','PDF page 41','right row 1'),'mother'),role145(anna1832,'deceased'));
+const joannes1826=birthAtlas('Voloshcha school museum 2-23','PDF page 25','right row 3'),joannes1825=birthAtlas('Voloshcha school museum 2-23','PDF page 21','left row 6');
+assert.equal(role145(d1832(4493,'right row 4'),'deceased'),role145(joannes1826,'child'));assert.notEqual(role145(d1832(4493,'right row 4'),'deceased'),role145(joannes1825,'child'));
+for(const [p,row,img,dr] of [[41,'left row 4',4494,'left row 3'],[21,'left row 7',4494,'left row 10'],[39,'right row 5',4494,'right row 1'],[40,'left row 1',4494,'right row 2'],[41,'right row 1',4494,'right row 3'],[41,'right row 2',4494,'right row 8']])assert.equal(role145(birthAtlas('Voloshcha school museum 2-23','PDF page '+p,row),'child'),role145(d1832(img,dr),'deceased'));
+assert.equal(role145(d1832(4494,'left row 10'),'father'),role145(d1832(4494,'right row 1'),'father'));assert.notEqual(role145(d1832(4494,'left row 10'),'deceased'),role145(d1832(4494,'right row 1'),'deceased'));
+console.log('Complete 1832 death register and first 1833 entry: Anna Kalamon ancestor, distinct same-name children and source-supported sibling life histories.');
