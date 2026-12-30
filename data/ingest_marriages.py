@@ -214,7 +214,7 @@ def ingest(c,path,img,museum=False):
 # It is a separately citable source, never another wedding or duplicate person.
 COPY955_URL='https://archium.tsdial.archives.gov.ua/file-viewer/138214'
 COPY955_REF='TsDIAL 201/4a/955 — Voloshcha marriages 1843–1851'
-COPY955_IMAGES={4612:('1007287','54ac78450d2a40227e603b6a61051fe33e0e52e3fb9a4cf0420cb3b3506e0d1a',5),4611:('1007348','b01765fe771dd9be5faaf46680e356aa2c50b953cc3def2fd756bc381291efcf',3),4595:('1007312','eba478d182dc592c33463126b6c8fb74136b88ac83ee0084523333ab0d4ee4a5',3),
+COPY955_IMAGES={4631:('1007266','642fb1de31b866821793e48fd86d00dfe2554c45bdbceb88068dc4efe8c7b279',5),4632:('1007366','b0dafa923f6c1e6ada8d546635524ac504e68041fbd75506cfafb45d21074f56',3),4612:('1007287','54ac78450d2a40227e603b6a61051fe33e0e52e3fb9a4cf0420cb3b3506e0d1a',5),4611:('1007348','b01765fe771dd9be5faaf46680e356aa2c50b953cc3def2fd756bc381291efcf',3),4595:('1007312','eba478d182dc592c33463126b6c8fb74136b88ac83ee0084523333ab0d4ee4a5',3),
 4596:('1007344','57844f979c2fe2cd939bf2fb86537277ed904fde855e1fec4a64111101399384',5),
 4597:('1007361','0462ff3517b35ce6ee36edbaf9a18103bf78cb40a24735a0910c73494d4c6693',4)}
 def ingest_copy955(c,img):
@@ -227,9 +227,9 @@ def ingest_copy955(c,img):
  for r in rows:
   oid=uid(f'museum-2-19:{r["original_page"]}:{r["original_row"]}')
   e=c.execute("SELECT date_normalized FROM event WHERE source_record_id=? AND event_type='marriage'",(oid,)).fetchone()
-  assert e and e[0]==r['date_normalized'],(r,e)
+  assert e and e[0]==(r.get('original_date_normalized') or r['date_normalized']),(r,e)
   rid=uid(f'955:copy:{img}:{r["row"]}')
-  fields=[k for k in r if k not in ('image','row','original_page','original_row','date_normalized','notes')]
+  fields=[k for k in r if k not in ('image','row','original_page','original_row','date_normalized','original_date_normalized','notes')]
   tr=' | '.join(f'{k}: {r[k] or "[blank]"}' for k in fields)
   c.execute('INSERT OR IGNORE INTO record VALUES(?,?,?,?,?,?,?,?)',(rid,pg,r['row'],'marriage_parallel',tr,'Latn','qualified',r['notes']))
   for k in fields:
