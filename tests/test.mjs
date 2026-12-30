@@ -2801,3 +2801,21 @@ assert.equal(death148('1845-09-11','5').locality_normalized,'Mainych');
 assert.equal(death148('1845-11-30','10').locality_normalized,'Mainych');
 assert.equal(role145(death148('1845-11-23','161'),'deceased'),role145(at145('1845-10-05','161'),'paternal_grandmother_reference'));
 console.log('Complete 1845 death register: 46 deaths, burial rollover, 18 life-history matches, Mainych explicit, distinct namesakes.');
+const birth1846=d.events.filter(e=>e.event_type==='birth'&&e.date_normalized.startsWith('1846-')&&e.archive_ref==='TsDIAL 201/4a/955 — Voloshcha births 1843–1851');
+assert.equal(birth1846.length,60);
+for(const e of birth1846)assert(d.events.some(b=>b.event_type==='baptism'&&b.source_record_id===e.source_record_id));
+for(const [h,n] of [['1007319',7],['1007321',14],['1007284',16],['1007300',15],['1007266',8]])assert.equal(birth1846.filter(e=>e.citation.endsWith('#file-'+h)).length,n);
+const twins1846=(date,house)=>birth1846.filter(e=>e.date_normalized===date&&e.house_number_original===house);
+for(const [date,house] of [['1846-04-11','85'],['1846-12-08','145']]){
+ const t=twins1846(date,house);assert.equal(t.length,2);assert.notEqual(role145(t[0],'child'),role145(t[1],'child'));for(const r of ['father','mother','paternal_grandfather_reference','paternal_grandmother_reference','maternal_grandfather_reference','maternal_grandmother_reference'])assert.equal(role145(t[0],r),role145(t[1],r));
+}
+assert.equal(role145(at145('1846-06-27','63'),'father'),role145(at145('1820-01-02','68'),'child'));
+assert.equal(role145(at145('1846-06-21','26'),'father'),role145(at145('1816-11-06','25'),'child'));
+assert.equal(role145(at145('1846-12-10','165'),'father'),role145(at145('1828-05-24','165'),'child'));
+assert.equal(role145(at145('1846-07-17','6'),'maternal_grandfather_reference'),role145(at145('1846-06-23','170'),'paternal_grandfather_reference'));
+assert.equal(role145(at145('1846-07-17','6'),'maternal_grandmother_reference'),role145(at145('1846-06-23','170'),'paternal_grandmother_reference'));
+assert.equal(role145(at145('1846-04-01','114'),'father'),undefined);
+assert.equal(role145(at145('1846-11-29','175'),'father'),undefined);
+assert.equal(at145('1846-03-10','34').locality_normalized,'Mainych');assert.equal(at145('1846-06-18','5').locality_normalized,'Mainych');assert.equal(at145('1846-10-02','1').locality_normalized,'Mainych');
+assert.equal(d.fields.find(f=>f.record_id===at145('1846-12-16','73').source_record_id&&f.field_key==='sex').value_as_written,'M');
+console.log('1846 certified births complete: 60 events, both twin pairs distinct, birth-to-parent identities, sibling links, Mainych and contradictory source sex mark preserved.');
