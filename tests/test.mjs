@@ -3012,3 +3012,25 @@ const priest1851=d1851(4697,'left row 5'),julianDeath1851=d1851(4697,'left row 3
 assert.equal(d1851(4697,'left row 8').date_normalized,b1851(4693,'left row 6').date_normalized);assert.equal(d.fields.find(f=>f.record_id===d1851(4697,'left row 8').source_record_id&&f.field_key==='age').value_as_written,'1/4 hora');
 assert.notEqual(role145(b1851(4690,'left row 3'),'father'),role145(d1851(4696,'left row 3'),'father'));
 console.log('Complete 1851 deaths and certified marriage copies: 46 deaths, 10 independent citations, separate deceased twins, explicit acknowledged father, priest and grandson deaths, and conflicting father claims preserved.');
+const deaths954=d.events.filter(e=>e.event_type==='death'&&e.archive_ref==='TsDIAL 201/4a/954 — Voloshcha deaths 1831–1842');
+const d1831s=deaths954.filter(e=>e.date_normalized?.startsWith('1831-'));
+assert.equal(d1831s.length,96);
+const d1831=(img,row)=>d1831s.find(e=>e.row_locator===row&&d.records.find(r=>r.id===e.source_record_id).page_locator==='Image '+img);
+for(const [page,n] of [[4488,10],[4489,21],[4490,23],[4491,22],[4492,20]])assert.equal(d1831s.filter(e=>d.records.find(r=>r.id===e.source_record_id).page_locator==='Image '+page).length,n);
+const cause1831=e=>d.fields.find(f=>f.record_id===e.source_record_id&&f.field_key==='cause').value_as_written;
+assert.equal(d1831s.filter(e=>['Cholera','Cholera morbus','dto. Cholera'].includes(cause1831(e))).length,49);
+assert.equal(d1831s.filter(e=>cause1831(e).includes('Epidemia')).length,4);
+assert.equal(cause1831(d1831(4489,'left row 5')),'a fame mortuus');
+assert(d1831s.every(e=>!d.fields.some(f=>f.record_id===e.source_record_id&&f.field_key==='burial_literal')));
+assert.equal(d1831(4489,'left row 6').locality_normalized,'Mainych');assert.equal(d1831(4490,'right row 9 twin 1').locality_normalized,'Voloshcha parish (individual village not established)');
+const birthAtlas=(archive,page,row)=>d.events.find(e=>e.event_type==='birth'&&e.archive_ref===archive&&e.row_locator===row&&d.records.find(r=>r.id===e.source_record_id).page_locator===page);
+const twins1831=[d1831(4490,'right row 9 twin 1'),d1831(4490,'right row 9 twin 2')];
+const twinBirths1818=[birthAtlas('Voloshcha school museum 2-22','PDF page 40','left row 3'),birthAtlas('Voloshcha school museum 2-22','PDF page 40','left row 4')];
+for(let i=0;i<2;i++){assert.equal(role145(twins1831[i],'deceased'),role145(twinBirths1818[i],'child'));assert.equal(twins1831[i].date_normalized,'1831-08-07');assert.equal(cause1831(twins1831[i]),'dto. Cholera');}
+assert.notEqual(role145(twins1831[0],'deceased'),role145(twins1831[1],'deceased'));assert.equal(role145(twins1831[0],'father'),role145(twins1831[1],'father'));
+const petrus1831=d1831(4490,'right row 10'),petrus1821=birthAtlas('Voloshcha school museum 2-23','PDF page 6','left row 4');assert.equal(role145(petrus1831,'deceased'),role145(petrus1821,'child'));assert.equal(role145(petrus1831,'father'),role145(twins1831[0],'father'));assert.equal(petrus1831.date_normalized,'1831-08-09');assert.notEqual(role145(petrus1831,'deceased'),role145(twins1831[0],'deceased'));
+assert.equal(role145(d1831(4491,'right row 3'),'deceased'),role145(d1831(4491,'right row 4'),'spouse'));assert.equal(role145(d1831(4491,'right row 3'),'deceased'),role145(d1831(4491,'right row 7'),'father'));
+assert.equal(role145(d1831(4492,'left row 4'),'mother'),role145(d1831(4491,'left row 7'),'deceased'));assert(!role145(d1831(4492,'left row 4'),'father'));
+const regina1831=birthAtlas('Voloshcha school museum 2-23','PDF page 39','right row 4');assert.equal(role145(regina1831,'child'),role145(d1831(4490,'left row 4'),'deceased'));assert.equal(role145(regina1831,'mother'),role145(d1831(4490,'left row 2'),'deceased'));
+assert(d1831s.every(e=>d.records.find(r=>r.id===e.source_record_id).citation.startsWith('https://archium.tsdial.archives.gov.ua/file-viewer/138213#file-')));
+console.log('Complete 1831 certified death register: 96 deaths, 49 explicit or ditto cholera, verified twins and sibling deaths, documented spouses, mother-only birth, no fabricated burials or locality.');
