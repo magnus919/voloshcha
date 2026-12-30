@@ -2723,7 +2723,7 @@ assert.equal(role145(death148('1844-11-13','8'),'deceased'),role145(xeniaTwin,'c
 assert.notEqual(role145(death148('1844-11-13','8'),'deceased'),role145(twins1844.find(e=>e!==xeniaTwin),'child'));
 console.log('Complete 1844 certified death copy: 21 deaths, separate burial dates, evidence-linked birth-to-death identities, one twin dies without merging sibling.');
 const birth1845start=d.events.filter(e=>e.event_type==='birth'&&e.date_normalized.startsWith('1845-')&&e.archive_ref==='TsDIAL 201/4a/955 — Voloshcha births 1843–1851');
-assert.equal(birth1845start.length,15);
+assert.equal(birth1845start.length,21);
 const eva1845=at145('1845-01-07','41'),julianna1845=at145('1845-01-24','101'),longin1845=at145('1845-01-25','31');
 for(const e of [eva1845,julianna1845,longin1845])assert(e.citation.endsWith('#file-1007293'));
 assert.equal(role145(longin1845,'father'),undefined);
@@ -2752,3 +2752,10 @@ for(const r of ['father','mother','paternal_grandfather_reference','paternal_gra
 const evaMarch1845=at145('1845-03-15','32');
 assert.equal(role145(evaMarch1845,'father'),undefined);assert(role145(evaMarch1845,'maternal_grandmother_father_reference'));
 console.log('Six February–March births: 1842 and 1841 siblings exactly corroborated, father unnamed where not stated.');
+assert.equal(birth1845start.filter(e=>e.citation.endsWith('#file-1007334')).length,6);
+const eva86=at145('1845-03-29','86'),jul86=at145('1842-12-14','86');
+for(const r of ['father','mother','paternal_grandfather_reference','maternal_grandfather_reference','sponsor','godmother'])assert.equal(role145(eva86,r),role145(jul86,r));
+const pet148=at145('1845-06-03','148'),dem148=at145('1841-11-08','148');
+for(const r of ['father','mother','paternal_grandfather_reference','paternal_grandmother_reference','maternal_grandfather_reference','maternal_grandmother_reference'])assert.equal(role145(pet148,r),role145(dem148,r));
+assert.notEqual(role145(pet148,'father'),role145(at145('1844-04-01','148'),'father'));
+console.log('Six March–August births: exact siblings and named sponsors, distinct Czerewko households.');
