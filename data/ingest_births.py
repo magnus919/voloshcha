@@ -590,7 +590,7 @@ if __name__=='__main__':
   for page in sorted(MUSEUM24_PAGES):print('museum-2-24',page,ingest(c,BASE/'transcriptions'/f'museum-2-24-births-p{page:02}.tsv',page,'2-24'))
   for img in sorted(GAP954_IMAGES):print('gap954',img,ingest(c,BASE/'transcriptions'/f'tsdial-201-4a-954-births-gap-img{img}.tsv',img,gap954=True))
   for img in sorted(GAP955_IMAGES):print('gap955',img,ingest(c,BASE/'transcriptions'/f'tsdial-201-4a-955-births-img{img}.tsv',img,gap955=True))
-  for img,anchor,sha,note in [(4585,'1007281','f2adfd13372abe5e162d86cd6b374f2f3118dcff05bcccd2a039a155636232b4','Archive label: metric book, Voloshcha, 1843–1851, 98 folios.'),(4586,'1007273','02000ef3dee926d96cee2da2f95fb4a83b3f5113b9b140acb86a6a5347ef54e0','Archival foliation note; no vital records.')]:
+  for img,anchor,sha,note in [(4585,'1007281','f2adfd13372abe5e162d86cd6b374f2f3118dcff05bcccd2a039a155636232b4','Archive label: metric book, Voloshcha, 1843–1851, 98 folios.'),(4586,'1007273','02000ef3dee926d96cee2da2f95fb4a83b3f5113b9b140acb86a6a5347ef54e0','Archival foliation note; no vital records.'),(4594,'1007320','275c033bda6c09c09aaa0fce7cc295329d1ac6a27468fc58ddce3841ba1fcdf4','Both birth-register pages blank after final 1843 birth entries.')]:
    c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(uid('955:page:'+str(img)),uid('955:source:births'),f'Image {img}',GAP955_URL+'#file-'+anchor,sha,'non_record',0,note))
   migrate_partial_kozma(c)
   c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(uid('museum-2-23:page:51'),uid('museum-2-23:source'),'PDF page 51',MUSEUM23_URL+'#page=51','3084b71701b12e218d00f39e87845f22f39cd5b7eaf95566ed6ed34e83c3737b','non_record',0,'Back cover; volume III complete, last birth 9 May 1834.'))
