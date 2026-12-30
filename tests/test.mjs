@@ -3155,3 +3155,18 @@ assert.equal(role145(m956(2),'groom'),role145(b956(4705,'left row 4'),'father'))
 const local1888=d.house_observations.filter(h=>h.event_id===m956(16).id).map(h=>[h.role,h.number_literal,ix.houses.get(h.designation_id).locality_scope]);
 assert(local1888.some(h=>h[0]==='groom'&&h[1]==='27'&&h[2]==='Myn [?], locality unresolved'));assert(local1888.some(h=>h[0]==='bride'&&h[1]==='140'&&h[2]==='Voloshcha'));
 console.log('Complete 17 marriages in Voloshcha in 1888, ancestral Baran–Necypor wedding, separate bride/groom houses, documented widow remarriage, sibling weddings and newborn Barbara corroborated.');
+const deaths956=d.events.filter(e=>e.event_type==='death'&&e.archive_ref==='TsDIAL 201/4a/956 — Voloshcha deaths 1888–1899');
+assert.equal(deaths956.length,27);
+const serial956ByRecord=new Map(d.fields.filter(f=>f.field_key==='serial_number').map(f=>[f.record_id,Number(f.value_as_written)]));
+const d956=n=>deaths956.find(e=>serial956ByRecord.get(e.source_record_id)===n);
+assert.deepEqual(deaths956.map(e=>serial956ByRecord.get(e.source_record_id)).sort((a,b)=>a-b),Array.from({length:27},(_,i)=>i+1));
+assert(deaths956.every(e=>e.date_normalized.startsWith('1888-')&&e.locality_normalized==='Voloshcha'&&e.house_number_original));
+assert.equal(d.fields.find(f=>f.record_id===d956(27).source_record_id&&f.field_key==='burial_literal').value_normalized,'1889-01-02');
+for(const [n,img,row,role] of [[2,4701,'right row 5','father'],[6,4702,'left row 4','father'],[13,4704,'left row 4','father'],[15,4704,'left row 6','father'],[17,4703,'right row 2','father'],[19,4704,'left row 3','mother'],[20,4704,'right row 7','father']]){
+ assert.equal(role145(d956(n),'deceased'),role145(b956(img,row),'child'));
+ assert.equal(role145(d956(n),role),role145(b956(img,row),role));
+}
+assert(!role145(d956(19),'father'));assert.notEqual(role145(d956(6),'deceased'),role145(d956(11),'deceased'));assert.equal(role145(d956(6),'father'),role145(d956(11),'father'));
+assert.equal(d956(5).date_normalized,'1888-03-20');assert.equal(role145(d956(5),'deceased'),role145(m956(4),'groom'));assert.equal(role145(d956(5),'deceased'),role145(m956(17),'bride_prior_spouse'));assert.equal(d.fields.find(f=>f.record_id===d956(5).source_record_id&&f.field_key==='cause').value_as_written,'Ordinario pneumonia');
+assert.notEqual(role145(d956(4),'deceased'),role145(m956(14),'bride_father')); // competing Theodorus, no named spouse in death
+console.log('Complete 1888 death register: 27 entries, seven birth–death matches, mother-only child, explicit age and burial dates, distinct siblings, March marriage and death corroborated by November widow remarriage.');
