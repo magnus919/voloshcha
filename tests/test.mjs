@@ -3371,3 +3371,10 @@ assert.equal(parent1893(ted1893,'maternal_grandfather_reference'),parent1893(ob7
 assert.equal(parent1893(ted1893,'maternal_grandmother_reference'),parent1893(ob7709('1893',47)[0],'paternal_grandmother_reference'));
 assert.equal(role145(ob7709('1893',16)[0],'child'),'55d46f6e-b3f0-52be-96e9-4c4095b35307');
 console.log('Complete original 1893 births: exact Baran marriage, Ted’s shared grandparents, Stupnicki siblings and independent Udiak death.');
+const births1894original=originalBirth7709.filter(e=>e.date_normalized.startsWith('1894-'));
+assert.equal(births1894original.length,50);
+assert.deepEqual([...new Set(births1894original.map(e=>serial956ByRecord.get(e.source_record_id)))].sort((a,b)=>a-b),Array.from({length:49},(_,i)=>i+1));
+const [twin1894a,twin1894b]=ob7709('1894',47);assert(twin1894a&&twin1894b);assert.notEqual(role145(twin1894a,'child'),role145(twin1894b,'child'));for(const r of ['father','mother'])assert.equal(role145(twin1894a,r),role145(twin1894b,r));
+const barnaba1894=ob7709('1894',30)[0];assert.equal(role145(barnaba1894,'mother'),role145(m1899(7),'bride'));assert(!role145(barnaba1894,'father'));assert.notEqual(role145(barnaba1894,'mother'),role145(b1899(16),'mother'));
+const joannes1894=ob7709('1894',18)[0];assert.equal(role145(joannes1894,'father'),'81d0ed9d-882b-5fd9-8a19-45a12981ff3b');
+console.log('Complete original 1894 birth register: 50 children including distinct twins, mother-only Barnaba independently corroborated by 1899 marriage with competing maternal pedigree preserved.');
