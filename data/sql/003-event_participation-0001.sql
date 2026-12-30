@@ -31650,3 +31650,12 @@ INSERT INTO "event_participation" VALUES('66d73d53-6de3-5f60-ac58-49ef16f60652',
 INSERT INTO "event_participation" VALUES('66d73d53-6de3-5f60-ac58-49ef16f60652','68875dbc-13f0-530b-9f4c-acaa62b8d634','maternal_grandmother_mother_reference');
 INSERT INTO "event_participation" VALUES('799d3265-4ae5-5d50-a4d8-e216a7a6cab8','2582b44b-cd40-5291-99d6-348ab8772a50','sponsor');
 INSERT INTO "event_participation" VALUES('799d3265-4ae5-5d50-a4d8-e216a7a6cab8','0377271f-f23b-5965-9085-02ba813da219','sponsor');
+INSERT INTO "event_participation" VALUES('35be52bd-5a7b-5b47-90cc-03dff180957c','e524b298-e52f-5c02-aa3e-54faeb1ab5d2','plaintiff');
+INSERT INTO "event_participation" VALUES('35be52bd-5a7b-5b47-90cc-03dff180957c','4b401023-ca75-5d64-940e-ced920829b05','court_party');
+INSERT INTO "event_participation" VALUES('35be52bd-5a7b-5b47-90cc-03dff180957c','3c71728e-e4fd-5d55-a7d0-fe4776dee696','court_party');
+INSERT INTO "event_participation" VALUES('35be52bd-5a7b-5b47-90cc-03dff180957c','cab79ece-bbb7-5c22-8fcb-4d62bc5c3567','court_party');
+INSERT INTO "event_participation" VALUES('35be52bd-5a7b-5b47-90cc-03dff180957c','95b9ac37-38da-569b-a25f-1c409976e0d2','court_party');
+INSERT INTO "event_participation" VALUES('0fd6e1ae-fde5-5b1d-bd2f-45741c36a909','7bc6b0e9-40b6-53dc-95af-ac21974c8565','petitioner');
+INSERT INTO "event_participation" VALUES('0fd6e1ae-fde5-5b1d-bd2f-45741c36a909','401f7c2d-4989-54c9-875d-af0a52fedcb0','court_officer');
+INSERT INTO "event_participation" VALUES('0fd6e1ae-fde5-5b1d-bd2f-45741c36a909','5c2fc1d6-2ded-53ff-b098-ccf706014db7','witness');
+INSERT INTO "event_participation" VALUES('0fd6e1ae-fde5-5b1d-bd2f-45741c36a909','1da18444-0a54-5d85-85f0-fe4ce5c43bca','witness');

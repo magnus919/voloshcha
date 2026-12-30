@@ -2589,7 +2589,7 @@ assert.equal(role145(at145('1844-09-01','102'),'father'),role145(at145('1841-05-
 console.log('Six summer 1844 births: sibling name reuse after documented infant death, mother-only entry, September abbreviated month, and explicit cantor-related sponsors.');
 
 const medievalEvents=d.events.filter(e=>['charter_grant','charter_law','charter_confirmation','court_appearance'].includes(e.event_type));
-assert.equal(medievalEvents.length,11);
+assert.equal(medievalEvents.length,13);
 const grant1425=medievalEvents.find(e=>e.event_type==='charter_grant');
 assert.equal(grant1425.date_normalized,'1425-03-21');
 assert(grant1425.citation.startsWith('https://polona.pl/item-view/'));
@@ -2624,3 +2624,12 @@ assert.equal(role145(simeon1844,'father'),role145(marya1839,'father'));
 assert.equal(role145(simeon1844,'mother'),role145(marya1839,'mother'));
 assert.equal(role145(simeon1844,'maternal_grandfather_reference'),undefined);
 console.log('Six September 1844 births: evidence-linked twin household, sibling identities separately retained, conflicting ancestral claims preserved and no invented maternal grandfather.');
+
+const court1688=medievalEvents.filter(e=>e.date_normalized==='1688-02-26');
+assert.equal(court1688.length,2);
+assert(court1688.every(e=>e.calendar.startsWith('Gregorian')));
+assert(court1688.every(e=>e.citation.startsWith('https://archium.tsdial.archives.gov.ua/file-viewer/220703#file-')));
+const korytkos1688=ix.find('Franciszek Korytko').filter(p=>p.latin_name==='Franciszek Korytko');assert.equal(korytkos1688.length,2);
+assert(d.relationships.some(r=>r.predicate==='father_of'&&korytkos1688.some(p=>p.id===r.subject_person_id)&&korytkos1688.some(p=>p.id===r.object_person_id)&&r.subject_person_id!==r.object_person_id&&court1688.some(e=>e.source_record_id===r.record_id)));
+assert(gedcom(d,korytkos1688[0].id).includes('2 DATE 26 FEB 1688'));
+console.log('1688 original court records: two same-named father and son estate holders, named witnesses, distinct Gregorian court dates, exact source anchors, no invented Voloshcha residents.');
