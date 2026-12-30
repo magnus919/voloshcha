@@ -371,7 +371,7 @@ def migrate_partial_kozma(c):
   c.execute('DELETE FROM relationship_assertion WHERE event_id=?',(eid,))
   c.execute('DELETE FROM event WHERE id=?',(eid,))
 # Unique births in the historical 1843–1851 copy; stable page/row IDs.
-GAP955_IMAGES={4593:('1007356','910d32e2edaf06b5655e522326965c73817d938c4fd609b0f9bcbc0926e18641',7,7),4592:('1007267','13912ccf711f567f128b2f166ef646ad70b95612ecbd823c28dc2488dcea5e34',9,9),4591:('1007315','d7ee9e5236ebeec861f661ae6cf2acce1d1ec130f38687f4209f1feabbbcbe74',9,9),4590:('1007367','4c4ee10dc45887a14e5427c8804e48ca07a8126482605b959fdb96d5bca74b5f',9,9),4589:('1007335','151665fb5504b16880c43cf123cafbdf58033bd98a52f1de3daa23e5228ee43a',10,10),4588:('1007369','e44fa81e82da57d662b54bcdd112b0bed04d3b34ee26c59ada9dad4898b03ee4',13,13),4587:('1007318','bfcb502e8df21f9b46ea8c4f9fbe1f2b6158a3b9565687a9f57d8fbfc27099b1',6,6)}
+GAP955_IMAGES={4600:('1007279','c0c40c4ad90b124c79c05c7641a82a5d89d50b84ecb3087439d9091df38f7eff',3,3),4601:('1007268','19f16f86f10058b906e94f90dd9ce834e59871be0db7ebbc4d4c8081dded4844',6,6),4593:('1007356','910d32e2edaf06b5655e522326965c73817d938c4fd609b0f9bcbc0926e18641',7,7),4592:('1007267','13912ccf711f567f128b2f166ef646ad70b95612ecbd823c28dc2488dcea5e34',9,9),4591:('1007315','d7ee9e5236ebeec861f661ae6cf2acce1d1ec130f38687f4209f1feabbbcbe74',9,9),4590:('1007367','4c4ee10dc45887a14e5427c8804e48ca07a8126482605b959fdb96d5bca74b5f',9,9),4589:('1007335','151665fb5504b16880c43cf123cafbdf58033bd98a52f1de3daa23e5228ee43a',10,10),4588:('1007369','e44fa81e82da57d662b54bcdd112b0bed04d3b34ee26c59ada9dad4898b03ee4',13,13),4587:('1007318','bfcb502e8df21f9b46ea8c4f9fbe1f2b6158a3b9565687a9f57d8fbfc27099b1',6,6)}
 GAP955_URL='https://archium.tsdial.archives.gov.ua/file-viewer/138214'
 def ingest(c,path,img,museum=False,gap954=False,gap955=False):
  volume3=museum=='2-23'
@@ -409,6 +409,7 @@ def ingest(c,path,img,museum=False,gap954=False,gap955=False):
  if gap954 and img>=4541:note='Mixed evidence: six November 1840 births absent from surviving original leaves are indexed from the parallel copy; remaining rows match original births. No duplicate events.'
  if gap954 and img>=4562:note='Surviving archival parallel register after original volume IV ends 29 March 1842; later entries indexed directly. No duplicate events.'
  if gap955:note='Historical copy of the Greek Catholic birth register. All visible birth entries transcribed, each distinct dated birth and baptism; exact names, condition and pedigrees retained. Printed page 1 starts January 1843.' if img==4587 else f'Historical copy, {"January–March" if img==4588 else "March–May" if img==4589 else "May–June" if img==4590 else "June–August"} 1843; {expected} visible birth rows, separate baptism dates, explicit pedigrees, named godparents and role qualifications. Footer names Michael Janowski as Voloshcha parish priest; no row-level officiant assumption.'
+ if gap955 and img>=4600:note=f'1844 historical birth register copy; {expected} visible rows; named grandmothers’ parents preserved as separate sourced relationships where stated.'
  if museum:note='Original birth register, distinct birth and baptism date columns; exact dates and parents’ condition retained.' if volume3 or volume4 else 'Original birth register; printed instructions specify birth date only. Baptism date not separately documented; retained as undated event with named godparents.'
  c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(pg,sid,f'PDF page {img}' if museum else f'Image {img}',link,sha,'transcribed',total,note))
  if img>=4328:c.execute('UPDATE page SET notes=? WHERE id=?',(note,pg))
@@ -419,7 +420,7 @@ def ingest(c,path,img,museum=False,gap954=False,gap955=False):
   events=FEDOR_EVENTS if fedor else {'birth':MARIA_BIRTH,'baptism':uid(rid+':baptism')} if maria else {k:uid(rid+':'+k) for k in ('birth','baptism')}
   notes=r['notes'] or None
   transcript=' | '.join(f'{k}: {r[k] or "[blank]"}' for k in ('birth_literal','baptism_literal','house','child','sex','religion','legitimacy','father','mother','parents_condition','sponsor_1','sponsor_2','sponsor_condition','locality_literal'))
-  for field in ('paternal_grandfather','paternal_grandmother','maternal_grandfather','maternal_grandmother'):
+  for field in ('paternal_grandfather','paternal_grandmother','maternal_grandfather','maternal_grandmother','paternal_grandmother_father','paternal_grandmother_mother','maternal_grandmother_father','maternal_grandmother_mother'):
    if r.get(field):transcript+=' | '+field+': '+r[field]
   if r.get('midwife'):transcript+=' | midwife_name: '+r['midwife']+' | midwife_role_evidence: '+r['midwife_role_evidence']
   if r.get('baptizing_priest'):transcript+=' | baptizing_priest: '+r['baptizing_priest']
@@ -562,6 +563,15 @@ def ingest(c,path,img,museum=False,gap954=False,gap955=False):
     if raw and parent:
      grandmother=add(role,field.replace('_','-'),raw,['birth'],grand_surname(raw),'Explicit mother-of-parent phrase; presence, residence and family-name continuity not inferred.')
      rel(grandmother,'mother_of',parent,'birth','Explicit maternal parentage in multigeneration birth entry.')
+     # 1844 register explicitly states each grandmother's parents. Link each
+     # to that grandmother, never directly to the child's parents or child.
+     for suffix,predicate in [('father','father_of'),('mother','mother_of')]:
+      great_field=field+'_'+suffix
+      great_raw=r.get(great_field)
+      if great_raw:
+       great=add(great_field+'_reference',great_field.replace('_','-'),great_raw,['birth'],grand_surname(great_raw),'Explicit parent of the child’s named grandmother; presence or residence not asserted.')
+       rel(great,predicate,grandmother,'birth','Explicit great-grandparent lineage through named grandmother.')
+
 
   for i,raw in enumerate([s.strip() for field in ('sponsor_1','sponsor_2') for s in r[field].split(';') if s.strip()],1):
    g=norm_g(raw.split()[0]); role='godfather' if g and g[2]=='M' else 'godmother' if g and g[2]=='F' else 'sponsor'

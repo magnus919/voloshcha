@@ -2549,3 +2549,17 @@ assert.notEqual(role145(death148('1843-10-10','118'),'deceased'),role145(death14
 assert.equal(death148('1843-10-10','118').locality_normalized,'Zady');
 assert.equal(death148('1843-01-30','11').locality_normalized,'Mainych');
 console.log('Complete 1843 death copy: 32 entries, six independently matched births, distinct siblings, named mother only, locality-specific house observations preserved.');
+
+const births1844=d.events.filter(e=>e.event_type==='birth'&&e.date_normalized.startsWith('1844-')&&e.archive_ref==='TsDIAL 201/4a/955 — Voloshcha births 1843–1851');
+assert.equal(births1844.length,9);
+const lud=at145('1844-01-03','177');
+for(const side of ['paternal','maternal']){
+ const grandma=role145(lud,`${side}_grandmother_reference`); assert(grandma);
+ for(const parent of ['father','mother']){
+  const gp=role145(lud,`${side}_grandmother_${parent}_reference`); assert(gp);
+  assert(d.relationships.some(r=>r.record_id===lud.source_record_id&&r.subject_person_id===gp&&r.predicate===`${parent}_of`&&r.object_person_id===grandma));
+ }
+}
+assert.equal(role145(at145('1844-02-01','114'),'father'),undefined);
+assert(d.events.some(e=>e.source_record_id===lud.source_record_id&&e.event_type==='baptism'&&e.date_normalized==='1844-02-18'));
+console.log('1844 births: nine transcriptions, explicit great-grandparents linked to the correct grandmother, separate baptism date and no invented father.');
