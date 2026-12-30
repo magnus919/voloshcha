@@ -50,3 +50,10 @@ for(const [l,labels] of Object.entries({
 for(const [l,labels] of Object.entries({en:{debtor:"Debtor",creditor:"Creditor"},uk:{debtor:"Боржник",creditor:"Кредитор"},pl:{debtor:"Dłużnik",creditor:"Wierzyciel"},ru:{debtor:"Должник",creditor:"Кредитор"}}))Object.assign(translations[l],labels);
 
 for(const [l,label] of Object.entries({en:"Court officer",uk:"Судовий урядник",pl:"Woźny sądowy",ru:"Судебный служитель"}))translations[l].court_officer=label;
+
+for(const [l,labels] of Object.entries({
+en:{birth_witness:'Birth witness',witness_to_birth_of:'Witness to birth of',paternity_acknowledgment:'Acknowledgment of paternity',paternity_acknowledgment_witness:'Paternity acknowledgment witness',witness_to_parentage_acknowledgment_of:'Witness to acknowledgment of parentage of'},
+uk:{birth_witness:'Свідок народження',witness_to_birth_of:'Свідок народження особи',paternity_acknowledgment:'Визнання батьківства',paternity_acknowledgment_witness:'Свідок визнання батьківства',witness_to_parentage_acknowledgment_of:'Свідок визнання батьківства особи'},
+pl:{birth_witness:'Świadek urodzenia',witness_to_birth_of:'Świadek urodzenia osoby',paternity_acknowledgment:'Uznanie ojcostwa',paternity_acknowledgment_witness:'Świadek uznania ojcostwa',witness_to_parentage_acknowledgment_of:'Świadek uznania ojcostwa osoby'},
+ru:{birth_witness:'Свидетель рождения',witness_to_birth_of:'Свидетель рождения человека',paternity_acknowledgment:'Признание отцовства',paternity_acknowledgment_witness:'Свидетель признания отцовства',witness_to_parentage_acknowledgment_of:'Свидетель признания отцовства человека'}
+})) Object.assign(translations[l],labels);

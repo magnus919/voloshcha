@@ -3413,13 +3413,13 @@ assert.equal(role145(ob7709('1897',5)[0],'child'),role145(d1899(15),'deceased'))
 console.log('Original 1896 register: 70 independent comparisons with no duplicate events, two divergent house claims preserved, nine omitted midwives, corrected maternal pedigree and matched deaths.');
 const source6360='TsDIAL 201/4a/6360 — Voloshcha original births';
 const rows6360=d.records.filter(r=>r.archive_ref===source6360);
-assert.equal(rows6360.length,71);
-assert.deepEqual([...new Set(rows6360.map(r=>r.page_locator))].sort(),['Image 8833','Image 8839','Image 8853','Image 8865','Image 8876']);
-assert.equal(rows6360.filter(r=>r.source_script==='Latn').length,15);
-assert.equal(rows6360.filter(r=>r.source_script==='Cyrl').length,56);
+const earlier6360=rows6360.filter(r=>Number(r.page_locator.split(' ')[1])>=8833);assert.equal(earlier6360.length,71);assert.equal(rows6360.length,252);
+assert.deepEqual([...new Set(earlier6360.map(r=>r.page_locator))].sort(),['Image 8833','Image 8839','Image 8853','Image 8865','Image 8876']);
+assert.equal(earlier6360.filter(r=>r.source_script==='Latn').length,15);
+assert.equal(earlier6360.filter(r=>r.source_script==='Cyrl').length,56);
 const events6360=d.events.filter(e=>e.archive_ref===source6360);
-assert.equal(events6360.length,142);
-assert.equal(events6360.filter(e=>e.event_type==='birth').length,71);
+const oldEvents6360=events6360.filter(e=>earlier6360.some(r=>r.id===e.source_record_id));assert.equal(oldEvents6360.length,142);
+assert.equal(oldEvents6360.filter(e=>e.event_type==='birth').length,71);assert.equal(events6360.filter(e=>e.event_type==='birth').length,252);
 const b6360=(img,row)=>{const record=rows6360.find(r=>r.page_locator==='Image '+img&&r.row_locator===row);assert(record);const e=events6360.find(e=>e.source_record_id===record.id&&e.event_type==='birth');assert(e);return e;};
 const j1867=b6360(8833,'left row 4'),cal1868=b6360(8839,'left row 4'),p1871=b6360(8853,'left row 5'),e1873=b6360(8865,'right row 4'),e1875=b6360(8876,'right row 5');
 for(const [e,date,house] of [[j1867,'1867-02-04','101'],[cal1868,'1868-10-08','59'],[p1871,'1871-07-08','232'],[e1873,'1873-10-14','232'],[e1875,'1875-10-14','232']]){
@@ -3523,3 +3523,12 @@ const alexius1906=ob7709('1906',58)[0];assert.equal(alexius1906.house_number_ori
 const tim1906=ob7709('1906',63)[0],tim1905=ob7709('1905',59)[0];assert.equal(role145(tim1906,'father'),role145(tim1905,'father'));assert.notEqual(role145(tim1906,'mother'),role145(tim1905,'mother'));
 const end1906=ob7709('1906',93)[0];assert.equal(end1906.date_normalized,'1906-12-30');assert.equal(end1906.house_number_original,'225');assert.equal(parent1893(end1906,'maternal_grandmother_reference'),parent1893(originalBirth7709.find(e=>d.records.some(r=>r.id===e.source_record_id&&r.page_locator==='Image 14'&&r.row_locator==='right row 4')),'maternal_grandmother_reference'));
 console.log('Complete 1906 birth register: 93 annual serials plus separately attested Cyrillic notice, exact cousin and godmother links, distinct wife identities, and final annual entry verified.');
+
+const new6360=rows6360.filter(r=>Number(r.page_locator.split(' ')[1])<=8824);assert.equal(new6360.length,181);
+assert(!new6360.some(r=>['Image 8804','Image 8805','Image 8815','Image 8817'].includes(r.page_locator)));
+const newEvents6360=events6360.filter(e=>new6360.some(r=>r.id===e.source_record_id));assert.equal(newEvents6360.filter(e=>e.event_type==='birth').length,181);assert.equal(newEvents6360.filter(e=>e.event_type==='baptism').length,178);assert.equal(newEvents6360.filter(e=>e.event_type==='paternity_acknowledgment').length,2);
+const jewishBirth=b6360(8812,'right row 1');assert.equal(jewishBirth.date_normalized,'1862-10-21');assert.equal(jewishBirth.house_number_original,'118');assert(!newEvents6360.some(e=>e.source_record_id===jewishBirth.source_record_id&&e.event_type==='baptism'));const jWitness=ix.roleRows.get(jewishBirth.id).filter(o=>o.role==='birth_witness');assert.equal(jWitness.length,2);
+for(const [im,row,precision] of [[8806,'right row 1','month'],[8807,'left row 1','year']]){const e=b6360(im,row);assert.equal(e.date_precision,precision);assert(!newEvents6360.some(x=>x.source_record_id===e.source_record_id&&x.event_type==='baptism'));}
+const ackTwins6360=[b6360(8821,'right row 4 twin 1'),b6360(8821,'right row 4 twin 2')];assert.notEqual(role145(ackTwins6360[0],'child'),role145(ackTwins6360[1],'child'));const ack6360=newEvents6360.find(e=>e.event_type==='paternity_acknowledgment'&&e.date_normalized==='1864-06-26');assert(ack6360);const ackRoles=ix.roleRows.get(ack6360.id);assert.equal(new Set(ackRoles.filter(o=>o.role==='child').map(o=>o.person_id)).size,2);assert.equal(new Set(ackRoles.filter(o=>o.role==='father').map(o=>o.person_id)).size,1);assert.equal(new Set(ackRoles.filter(o=>o.role==='paternity_acknowledgment_witness').map(o=>o.person_id)).size,2);
+const auntAnna=b6360(8819,'right row 5');assert.equal(auntAnna.date_normalized,'1863-12-17');assert.equal(auntAnna.house_number_original,'59');assert.equal(role145(auntAnna,'father'),parent1893(john1895,'paternal_grandfather_reference'));assert.equal(role145(auntAnna,'mother'),parent1893(john1895,'paternal_grandmother_reference'));const helenna=b6360(8822,'left row 5');const hbapt=events6360.find(e=>e.source_record_id===helenna.source_record_id&&e.event_type==='baptism');assert.equal(role145(hbapt,'godmother'),role145(auntAnna,'mother'));
+console.log('Original 6360 historical birth index: 181 local children/attestations, duplicate refilms omitted, damaged partial dates, Jewish birth witnesses and one shared twin paternity acknowledgment, Baran ancestry and spiritual role verified.');

@@ -17,6 +17,9 @@ PAGES={
 8865:('1552983','381689c95aa802d65d6507f9194580f9ab1b1a32742d3792a240b40301c1636e',12,'106–107','Cyrl'),
 8876:('1552957','cf0f75a534d2555c647e9a8fcc877d7380b0b7c000f42e823e7e47c07308b9d5',12,'124–125','Cyrl')
 }
+PAGES.update({8806: ('1552950', '3d16a4dba7486b1c954273c8b5a4f145ba5e2d2ec1250490a0490d79819a3745', 5, 'first surviving damaged leaf', 'Latn'), 8807: ('1552892', '1cbd5dcb2451a4f555ce816b7c85f356ff4589d6aaf06d4aee7597628bb43787', 7, '2–3', 'Latn'), 8808: ('1552976', '04399cbae2734fafc0f04800972a64c71b9d057591c235c1756088cb9dee2438', 9, '4–5', 'Latn'), 8809: ('1552884', 'c30dce9fadcc4d7ee05b68171224250498f33c8aa9135bbcdf75d0e31222084a', 9, '6–7', 'Latn'), 8810: ('1552912', 'ca3ea8163bd9ec6f523c1a249b6f7ea0705a6cb832b9f7c7f505629b4173bc57', 11, '8–9', 'Latn'), 8811: ('1552999', '47c51948bdb57b9b4d729f6bc8fcf4d82dd7ae9f6add3b88aa36410c5596d8da', 12, '10–11', 'Latn'), 8812: ('1553038', 'abb5ac99207880bed64f6211f77538ce00fee5e00c6e1acbe66440e554bed4cc', 9, '12–13', 'Latn'), 8813: ('1553009', 'eeacfbfc30795143dcb75aaadae1078d1b6e6f73ea8c0d0dfbd278edb435f805', 14, '14–15', 'Latn'), 8814: ('1553026', 'e08823ca9513e2b0488ed63a8dbf2607edfbb4102845ca7253bf9b0c74579bf1', 10, '16–17', 'Latn'), 8816: ('1553036', '849608612d39d62da1e2ec97f0e035d9961f6a8cb76343ead0994695aa880054', 12, '18–19', 'Latn'), 8818: ('1552933', 'd625a649ca540bf91b4ec5f3f0dbf23542ecab530a0b543dd2a5ec006c0e4370', 11, '20–21', 'Latn'), 8819: ('1553010', 'ba59f4b241f834a5a9e1f98dc987c001064d29e61fae1c8bccb81049fac60c0e', 13, '22–23', 'Latn'), 8820: ('1552894', '5afcfeb9be44d98f96fb7258b0e3c566a743b1bdd910a074c876d395446eab72', 14, '24–25', 'Latn'), 8821: ('1552905', '538601e59bc40bad47c17c78a9bb7cf8ce28a85edc38d54099be3537bbc84fcf', 14, '26–27', 'Latn'), 8822: ('1552886', 'e1842fc9ae1b72c3b206285361ba770ebaa1200ef14fa5a5856af3ca30e0f77d', 9, '28–29', 'Latn'), 8823: ('1553040', '26e3fc064e405bbe7841886ce535d689d4aa127cffed22ab135b6323191937b1', 11, '30–31', 'Latn'), 8824: ('1553008', '43c360f4c3baa4cec4362d02cbe48500d8a07a798bf0c5344f360b0b2160b3ac', 11, '32–33', 'Latn')})
+PAGE_NOTES={8806: 'Partial first surviving leaf; 5 records/fragments, no claim of coverage before May 1861.', 8807: 'Damaged pages; 10 physical rows, 7 local records/fragments, Maynicz left row4 and right rows3–4 excluded.', 8808: '10 physical rows; 9 local entries and 1 explicit Maynicz row excluded.', 8809: '13 physical rows; 9 local entries and 4 explicit Maynicz rows excluded.', 8810: '14 physical rows; 11 local entries and three explicit Maynicz rows excluded (left1,2,7).', 8811: '15 physical rows; 12 local entries, Maynicz left3,5,7 excluded.', 8812: '13 physical rows; 9 local entries, including one Israelite birth with two witnesses and no baptism; Maynicz left4,6 right5,6 excluded.', 8813: '14 local birth entries.', 8814: '14 physical rows; 10 local entries, Maynicz left2,7 right5,7 excluded.', 8816: '14 physical rows; 12 local entries, Maynicz left3,5 excluded; paternal acknowledgment on right2.', 8818: '14 physical rows; 11 local entries, Maynicz left4,5 right5 excluded.', 8819: '14 physical rows; 13 local children in 12 local rows, including one twin pair; Maynicz left2 and right1 (twin girls) excluded.', 8820: '14 local birth entries.', 8821: '14 physical rows; 14 local children in 13 rows including twin pair; right3 explicitly birth at imperial prison Łąka excluded.', 8822: '14 physical rows; 9 local entries; Maynicz left1,6 right2,3,5 excluded.', 8823: '14 physical rows; 11 local entries; Maynicz left3,6 right4 excluded.', 8824: '13 physical rows; 11 local children in 9 local rows, including two twin pairs; Maynicz left2,4 right3,4 excluded.'}
+NON_RECORDS={8804: ('1552996', '49118cfd6a79699f2fe5a6396851b1f0ed30a30616e0e9339b568c10869d119a', 'Archival cover; no birth entries.'), 8805: ('1552962', 'aa425d749ba3d6350e13cd37f7bf8238eff462e21ab7bdddd1cf61b9a1c3b8cd', 'Administrative/title leaf; no birth entries.'), 8815: ('1552878', '1d6cb2e72e2133968247b6d4a07d25aa83982e046a1cc632db11f3a810925d16', 'Archive explicitly marks documents intentionally repeated; duplicate pp16–17, indexed as image8814.'), 8817: ('1552956', 'd3f31b4dea3cf64132f8a0178a234f3a0bc82dffd03b4386bc5a363f5693fbaa', 'Archive explicitly marks documents intentionally repeated; duplicate pp18–19, indexed as image8816.')}
 def uid(x):return str(uuid.uuid5(uuid.NAMESPACE_URL,'voloshcha-original-6360:'+x))
 # Explicitly known historical forms, not a translation of verbless kin assertions.
 GIVEN={}
@@ -56,13 +59,18 @@ def field(r,key,script):return r.get(key+('_literal' if script=='Cyrl' else ''),
 def ingest():
  c=sqlite3.connect(BASE/'voloshcha.sqlite');c.execute('pragma foreign_keys=on')
  sid=uid('source')
- c.execute('INSERT OR IGNORE INTO source VALUES(?,?,?,?,?,?,?,?)',(sid,REF,'Original Greek Catholic birth and baptism register, selected complete Voloshcha parish spreads (1867–1875)',URL,None,'original','Zyyy','Transcriptions and source URLs only; original scans not republished.'))
+ c.execute('INSERT OR IGNORE INTO source VALUES(?,?,?,?,?,?,?,?)',(sid,REF,'Original Greek Catholic parish birth register, Voloshcha, catalog 1861–1891; partial index',URL,None,'original','Zyyy','Transcriptions and source URLs only; original scans not republished.'))
+ c.execute("UPDATE source SET title=? WHERE id=?",('Original Greek Catholic parish birth register, Voloshcha, catalog 1861–1891; partial index',sid))
+ for img,(anchor,sha,note) in NON_RECORDS.items():
+  c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(uid(f'page:{img}'),sid,f'Image {img}',URL+'#file-'+anchor,sha,'non_record',0,note))
  for img,(anchor,sha,n,pages,script) in PAGES.items():
   path=BASE/'transcriptions'/f'tsdial-201-4a-6360-births-img{img}.tsv'
   if not path.exists():continue
   rows=list(csv.DictReader(path.open(),delimiter='\t'));assert len(rows)==n
   page=uid(f'page:{img}');link=URL+'#file-'+anchor
   c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(page,sid,f'Image {img}',link,sha,'transcribed',n,f'Selected complete original spread, printed pages {pages}; {n} children, twins separate. Exact source script {script}.'))
+  if img in PAGE_NOTES:
+   c.execute('UPDATE page SET expected_rows=?,notes=?,status=? WHERE id=?',(n,'Printed pages '+pages+'; '+PAGE_NOTES[img], 'partial' if img in (8806,8807) else 'transcribed',page))
   for r in rows:
    rid=uid(f'{img}:{r["row"]}');note=r.get('notes','');local='Mainych' if 'Mainych' in note or 'Майнчъ' in note else 'Voloshcha'
    # 1871 h3/h28 etc are explicitly Mainych; register otherwise Voloshcha.
@@ -73,9 +81,17 @@ def ingest():
     value_norm=r['birth_normalized'] if k=='birth_literal' else r['baptism_normalized'] if k=='baptism_literal' else None
     c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(rid,k,v or None,value_norm,'blank' if not v else 'qualified' if '[?' in v else 'clear',None))
    events={k:uid(rid+':'+k) for k in ('birth','baptism')}
+   new=img in PAGE_NOTES
+   is_jewish=new and r.get('religion')=='Israelita'
+   no_rite=new and (is_jewish or (img==8806 and r['row']=='right row 1') or (img==8807 and r['row']=='left row 1'))
+   if no_rite:events.pop('baptism',None)
+   ack=new and bool(r.get('acknowledgment_literal'))
+   if ack:events['paternity_acknowledgment']=uid(uid(f'{img}:right row 4 twin 1')+':paternity_acknowledgment') if img==8821 else uid(rid+':paternity_acknowledgment')
+   if no_rite:c.execute('UPDATE record SET record_type=? WHERE id=?',('birth' if is_jewish else 'birth_attestation',rid))
+   if new and ('qualified' in note or '[' in transcript or 'damaged' in note):c.execute("UPDATE record SET confidence='qualified' WHERE id=?",(rid,))
    for k,eid in events.items():
-    d=r[k+'_normalized'] or None;literal=r[k+'_literal'] or None
-    c.execute('INSERT OR IGNORE INTO event VALUES(?,?,?,?,?,?,?,?,?,?)',(eid,k,literal,d,'day' if d else 'unknown','Gregorian (assumed)' if d else None,r.get('locality_literal') or local+' (register locality)',local,r['house'] if k=='birth' else None,rid))
+    d=(r.get('acknowledgment_normalized') if k=='paternity_acknowledgment' else r[k+'_normalized']) or None;literal=(r.get('acknowledgment_literal') if k=='paternity_acknowledgment' else r[k+'_literal']) or None
+    c.execute('INSERT OR IGNORE INTO event VALUES(?,?,?,?,?,?,?,?,?,?)',(eid,k,literal,d,{4:'year',7:'month',10:'day'}.get(len(d),'unknown') if d else 'unknown','Gregorian (assumed)' if d else None,r.get('locality_literal') or local+' (register locality)',local,(r['house'] or None) if k=='birth' else None,rid))
    # Explicitly annotate later pencil/parenthesized designations as separate
    # source observations, never silently replace original conscription number.
    alternate={(8833,'left row 4'):'232',(8876,'right row 4'):'298'}.get((img,r['row']))
@@ -96,7 +112,10 @@ def ingest():
     c.execute('INSERT OR IGNORE INTO person VALUES(?,?,?,NULL)',(pid,'2026-12-30T00:00:00Z','provisional'))
     c.execute('INSERT OR IGNORE INTO observation VALUES(?,?,?,?,?,?,?,?)',(oid,rid,pid,role,raw,script,None,'Explicit original register phrase; reference roles do not imply presence.'))
     actual=c.execute('select person_id from observation where id=?',(oid,)).fetchone()[0];original_pids[actual]=pid
-    for k in eventtypes:c.execute('INSERT OR IGNORE INTO event_participation VALUES(?,?,?)',(events[k],oid,role))
+    for k in eventtypes:
+     if k not in events:continue
+     c.execute('INSERT OR IGNORE INTO event_participation VALUES(?,?,?)',(events[k],oid,role))
+    if new and raw.startswith('['):return actual
     c.execute('INSERT OR IGNORE INTO name_form VALUES(?,?,?,?,?,?,?,?,?)',(uid(oid+':as_written'),actual,oid,raw,script,None,'as_written','observed',None))
     if sn and '[?' in sn:sn=None
     if names:=norm(raw,sn):
@@ -108,12 +127,19 @@ def ingest():
    father=field(r,'father',script);mother=field(r,'mother',script);mg=field(r,'maternal_grandfather',script)
    fs=pair_surname(father) if father else (pair_surname(mother) if not father else None)
    ms=surname(mg) if mg else None
-   ch=add('child',field(r,'child',script),fs,['birth','baptism']);dad=add('father',father,fs,['birth','baptism']);mom=add('mother',mother,ms,['birth','baptism'])
-   rel(dad,'father_of',ch,'birth');rel(mom,'mother_of',ch,'birth')
+   ch=add('child',field(r,'child',script),fs,['birth','baptism','paternity_acknowledgment']);dad=add('father',father,fs,['paternity_acknowledgment'] if ack else ['birth','baptism']);mom=add('mother',mother,ms,['birth','baptism'])
+   rel(dad,'father_of',ch,'paternity_acknowledgment' if ack else 'birth');rel(mom,'mother_of',ch,'birth')
+   if new and is_jewish:
+    for key in ('witness_1','witness_2'):
+     v=r.get(key,'');w=add('birth_witness',v,pair_surname(v),['birth'],key=key);rel(w,'witness_to_birth_of',ch,'birth')
+   if ack:
+    for key in ('acknowledgment_witness_1','acknowledgment_witness_2'):
+     v=r.get(key,'');w=add('paternity_acknowledgment_witness',v,pair_surname(v),['paternity_acknowledgment'],key=key);rel(w,'witness_to_parentage_acknowledgment_of',ch,'paternity_acknowledgment')
    for fld,role,kind,parent in [('paternal_grandfather','paternal_grandfather_reference','father_of',dad),('paternal_grandmother','paternal_grandmother_reference','mother_of',dad),('maternal_grandfather','maternal_grandfather_reference','father_of',mom),('maternal_grandmother','maternal_grandmother_reference','mother_of',mom)]:
     raw=field(r,fld,script);pid=add(role,raw,surname(raw),['birth']);rel(pid,kind,parent,'birth')
    for fld,role in [('sponsor_1','godfather'),('sponsor_2','godmother')]:
     raw=field(r,fld,script)
+    if no_rite:continue
     ss=pair_surname(raw)
     if ss and ss.casefold() in ('жена','дочка','uxor','filia'):ss=None
     sponsor=add(role,raw,ss,['baptism']);rel(sponsor,role+'_of',ch,'baptism')
@@ -128,6 +154,10 @@ def ingest():
      raw=wid.group(1).strip()
      former=add('mother_former_spouse_reference',raw,surname(raw),['birth']);rel(former,'former_spouse_of',mom,'birth')
    mid=field(r,'midwife',script);m=add('midwife',mid,pair_surname(mid),['birth']);rel(m,'midwife_of',ch,'birth')
+   if new and not no_rite and r.get('baptizing_priest'):
+    raw=r['baptizing_priest'];priest=add('baptizing_priest',raw,pair_surname(raw),['baptism']);rel(priest,'baptized_child',ch,'baptism')
+   if new and script=='Latn' and (wid:=re.search(r'vidua post p\.d\. (.+?) et filia',mother,re.I)):
+    raw=wid.group(1);former=add('mother_former_spouse_reference',raw,surname(raw),['birth']);rel(former,'former_spouse_of',mom,'birth')
   print(img,n,script)
  assert not c.execute('pragma foreign_key_check').fetchall();c.commit()
 if __name__=='__main__':ingest()
