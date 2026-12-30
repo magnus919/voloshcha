@@ -2522,9 +2522,9 @@ assert.notEqual(role145(h147new,'mother'),role145(h147old,'mother'));
 console.log('Final 1843 births: seven records, Tanczyn siblings and all grandparents linked, same-name grandmothers and different spouses retained as separate identities.');
 
 const m955=d.records.filter(r=>r.archive_ref==='TsDIAL 201/4a/955 — Voloshcha marriages 1843–1851');
-assert.equal(m955.length,20);
+assert.equal(m955.length,28);
 assert(m955.every(r=>!d.events.some(e=>e.source_record_id===r.id)));
-assert.equal(new Set(d.record_equivalence.filter(x=>m955.some(r=>r.id===x.comparison_record_id)&&x.relationship==='certified_copy_of').map(x=>x.original_record_id)).size,20);
+assert.equal(new Set(d.record_equivalence.filter(x=>m955.some(r=>r.id===x.comparison_record_id)&&x.relationship==='certified_copy_of').map(x=>x.original_record_id)).size,28);
 const m955const=d.events.find(e=>e.event_type==='marriage'&&e.source_record_id==='41217d9d-119e-5414-b37e-4162bab3af2a');
 assert.equal(role145(m955const,'groom'),role145(h147new,'father'));
 assert.equal(role145(m955const,'bride'),role145(h147new,'mother'));
@@ -2819,3 +2819,13 @@ assert.equal(role145(at145('1846-11-29','175'),'father'),undefined);
 assert.equal(at145('1846-03-10','34').locality_normalized,'Mainych');assert.equal(at145('1846-06-18','5').locality_normalized,'Mainych');assert.equal(at145('1846-10-02','1').locality_normalized,'Mainych');
 assert.equal(d.fields.find(f=>f.record_id===at145('1846-12-16','73').source_record_id&&f.field_key==='sex').value_as_written,'M');
 console.log('1846 certified births complete: 60 events, both twin pairs distinct, birth-to-parent identities, sibling links, Mainych and contradictory source sex mark preserved.');
+const copy1846=m955.filter(r=>['Image 4631','Image 4632'].includes(r.page_locator));
+assert.equal(copy1846.length,8);
+const orig1846=r=>d.events.find(e=>e.event_type==='marriage'&&e.source_record_id===d.record_equivalence.find(q=>q.comparison_record_id===r.id).original_record_id);
+const copyFeuronia=copy1846.find(r=>r.page_locator==='Image 4631'&&r.row_locator==='right row 2');
+assert(copyFeuronia.exact_transcription.includes('Feuronia Baran'));assert(copyFeuronia.exact_transcription.includes('Joanne Hruszczak'));assert.equal(orig1846(copyFeuronia).date_normalized,'1846-02-16');
+for(const [page,loc,copyDate,origDate] of [['Image 4631','right row 5','1846-06-11','1846-06-14'],['Image 4632','left row 1','1846-10-18','1846-10-15']]){
+ const r=copy1846.find(r=>r.page_locator===page&&r.row_locator===loc);assert.equal(orig1846(r).date_normalized,origDate);assert.equal(d.fields.find(f=>f.record_id===r.id&&f.field_key==='date_literal').value_normalized,copyDate);
+}
+assert(copy1846.find(r=>r.page_locator==='Image 4632'&&r.row_locator==='left row 3').exact_transcription.includes('Danielis Stebelski'));
+console.log('1846 marriages: eight certified comparison records, Feuronia Baran corroborated, source date and parent conflicts retained with no duplicate weddings.');
