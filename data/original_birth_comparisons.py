@@ -81,4 +81,21 @@ def compare(c,r,img,pg,rid,link,uid,person_name,mapping):
             c.execute('INSERT OR IGNORE INTO event_participation VALUES(?,?,?)',(eid,oid,role))
             c.execute('INSERT OR IGNORE INTO name_form VALUES(?,?,?,?,?,?,?,?,?)',(uid(oid+'as_written'),actual,oid,raw,'Latn',None,'as_written','observed',None))
             c.execute('INSERT OR IGNORE INTO relationship_assertion VALUES(?,?,?,?,?,?,?,?)',(uid(rid+':'+predicate+':'+role),actual,predicate,mom,eid,rid,'observed',msg))
+    if (img,r['row'])==(43,'right row 3'):
+        # The original corrects Joannis to Michaelis. The 1894 mother-only
+        # birth and the February 1899 wedding independently corroborate it.
+        # Keep the certified claim as separate evidence, not a merged father.
+        prior=uid('7709:16:left row 5')
+        mom=c.execute("SELECT person_id FROM observation WHERE source_record_id=? AND role='mother'",(target,)).fetchone()[0]
+        for field,role,predicate in [('maternal_grandfather','maternal_grandfather_reference','father_of'),('maternal_grandmother','maternal_grandmother_reference','mother_of')]:
+            raw=r[field]
+            pid,prior_raw=c.execute('SELECT person_id,name_as_written FROM observation WHERE source_record_id=? AND role=?',(prior,role)).fetchone()
+            assert raw.replace(' [Joannis crossed out]','')==prior_raw,(raw,prior_raw)
+            oid=uid(rid+':'+role)
+            msg='Original handwritten correction to Michaelis agrees with 1894 Barnaba birth h85 and 1899 marriage of Benedictus and Maria h85; certified copy Joannis retained as conflicting independent source evidence.'
+            c.execute('INSERT OR IGNORE INTO observation VALUES(?,?,?,?,?,?,?,?)',(oid,rid,pid,role,raw,'Latn',None,msg))
+            actual=c.execute('SELECT person_id FROM observation WHERE id=?',(oid,)).fetchone()[0]
+            c.execute('INSERT OR IGNORE INTO event_participation VALUES(?,?,?)',(eid,oid,role))
+            c.execute('INSERT OR IGNORE INTO name_form VALUES(?,?,?,?,?,?,?,?,?)',(uid(oid+'as_written'),actual,oid,raw,'Latn',None,'as_written','observed',None))
+            c.execute('INSERT OR IGNORE INTO relationship_assertion VALUES(?,?,?,?,?,?,?,?)',(uid(rid+':'+predicate+':'+role),actual,predicate,mom,eid,rid,'observed',msg))
     return target
