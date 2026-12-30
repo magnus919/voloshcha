@@ -2534,8 +2534,8 @@ assert(ix.records.get(ix.records.get(m955const.source_record_id).comparison_reco
 console.log('Eight visually matched 1843 marriage copies cite existing events; h147 remarriage links proven, conflicting maternal-grandmother references kept distinct.');
 
 const death955=d.records.filter(r=>r.archive_ref==='TsDIAL 201/4a/955 — Voloshcha deaths 1843–1851');
-assert.equal(death955.length,99);
-assert.equal(d.events.filter(e=>e.event_type==='death'&&death955.some(r=>r.id===e.source_record_id)).length,99);
+assert.equal(death955.length,153);
+assert.equal(d.events.filter(e=>e.event_type==='death'&&death955.some(r=>r.id===e.source_record_id)).length,153);
 assert(death955.every(r=>r.citation.startsWith('https://archium.tsdial.archives.gov.ua/file-viewer/138214#file-')));
 const death148=(date,house)=>d.events.find(e=>e.event_type==='death'&&e.date_normalized===date&&e.house_number_original===house&&death955.some(r=>r.id===e.source_record_id));
 for(const [date,h,birth] of [['1843-03-25','108','1842-05-11'],['1843-08-25','60','1843-01-10'],['1843-10-10','118','1829-09-21'],['1843-10-18','118','1825-04-19'],['1843-10-30','155','1843-10-15'],['1843-01-05','20','1840-02-13']]){
@@ -2829,3 +2829,23 @@ for(const [page,loc,copyDate,origDate] of [['Image 4631','right row 5','1846-06-
 }
 assert(copy1846.find(r=>r.page_locator==='Image 4632'&&r.row_locator==='left row 3').exact_transcription.includes('Danielis Stebelski'));
 console.log('1846 marriages: eight certified comparison records, Feuronia Baran corroborated, source date and parent conflicts retained with no duplicate weddings.');
+const death1846=d.events.filter(e=>e.event_type==='death'&&e.date_normalized.startsWith('1846-')&&e.archive_ref==='TsDIAL 201/4a/955 — Voloshcha deaths 1843–1851');
+assert.equal(death1846.length,54);
+assert.equal(death1846.filter(e=>e.citation.endsWith('#file-1007366')).length,34);
+assert.equal(death1846.filter(e=>e.citation.endsWith('#file-1007314')).length,20);
+assert.equal(d.records.filter(r=>r.page_locator==='Image 4633').length,0);
+for(const e of death1846)assert(d.fields.find(f=>f.record_id===e.source_record_id&&f.field_key==='burial_literal').value_normalized);
+const at1846death=(dd,h)=>death1846.find(e=>e.date_normalized===dd&&e.house_number_original===h);
+for(const [dd,h,bd,bh,rloc] of [['1846-01-05','6','1845-12-18','6'],['1846-01-10','21','1844-04-10','21'],['1846-02-02','182','1830-08-18','182'],['1846-02-11','120','1840-11-18','120'],['1846-03-12','85','1845-02-23','85'],['1846-04-15','85','1846-04-11','85','left row 5, twin 2'],['1846-09-12','167','1844-07-26','167'],['1846-10-09','49','1846-10-03','49'],['1846-10-17','59','1846-09-26','59'],['1846-10-25','150','1846-01-08','150'],['1846-11-30','26','1846-11-25','26'],['1846-12-08','145','1846-12-08','145','left row 2, twin 2'],['1846-12-11','72','1846-07-07','72'],['1846-12-16','187','1846-07-14','187']]){
+ const de=at1846death(dd,h),be=rloc?birth1846.find(e=>e.date_normalized===bd&&e.house_number_original===bh&&e.row_locator===rloc):at145(bd,bh);
+ assert.equal(role145(de,'deceased'),role145(be,'child'));assert.equal(role145(de,'father'),role145(be,'father'));
+ if(dd>='1846-10-09') {
+ assert.equal(role145(de,'mother'),role145(be,'mother'));assert.equal(role145(de,'maternal_grandmother_reference'),role145(be,'maternal_grandmother_reference'));
+ if(dd==='1846-12-08')assert.notEqual(role145(de,'maternal_grandfather_reference'),role145(be,'maternal_grandfather_reference'));else assert.equal(role145(de,'maternal_grandfather_reference'),role145(be,'maternal_grandfather_reference'));
+ }
+}
+assert.equal(at1846death('1846-01-10','21').locality_normalized,'Mainych');
+const uncertainNicolaus=at1846death('1846-12-11','17');
+assert.notEqual(role145(uncertainNicolaus,'deceased'),role145(at145('1829-05-19','17'),'child'));
+assert.notEqual(role145(uncertainNicolaus,'deceased'),role145(at145('1829-11-19','17'),'child'));
+console.log('1846 death register complete: 54 deaths with burial dates; twins distinguished; multigeneration death pedigrees linked and conflicting grandparents retained.');

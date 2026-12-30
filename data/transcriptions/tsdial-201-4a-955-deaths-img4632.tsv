@@ -1,0 +1,35 @@
+image	row	date_literal	date_normalized	house	name_phrase	deceased	deceased_surname	related_role	related_name	religion	sex	age	cause	locality_literal	notes	burial_literal	burial_normalized
+4632	right row 1	5 Januarii	1846-01-05	6	Nicolaus filius Isidori Hruszczak	Nicolaus	Hruszczak	father	Isidori Hruszczak	Catholica	M	3 hebdomad.	Ordinaria		1845 December18 birth h6 exactly same child name and father; 18 days old vs 3 weeks, consistent approximately.	7 Januarii	1846-01-07
+4632	right row 2	10 Januarii	1846-01-10	21	Maria filia Theodori Bokato	Maria	Bokato	father	Theodori Bokato	Catholica	F	1 3/4 annorum	Consumptio	in Majnicz		12 Januarii	1846-01-12
+4632	right row 3	15 Januarii	1846-01-15	18	Nicita Mowlienka [?]	Nicita	Mowlienka [?]			Catholica	M	1/2 annorum	Ordinaria	in Majnicz	Surname reading qualified.	17 Januarii	1846-01-17
+4632	right row 4	26 Januarii	1846-01-26	119	Helena uxor Petri Nasiak [?]	Helena		spouse	Petri Nasiak [?]	Catholica	F	50 annorum	Ordinaria		Surname of husband qualified; maiden surname not recorded.	28 Januarii	1846-01-28
+4632	right row 5	2 Februarii	1846-02-02	182	Elias filius Cosmae Stecyszyn	Elias	Stecyszyn	father	Cosmae Stecyszyn	Catholica	M	15 annorum	Ordinaria			4 Februarii	1846-02-04
+4632	right row 6	11 Februarii	1846-02-11	120	Catharina filia Demetrii Necypor	Catharina	Necypor	father	Demetrii Necypor	Catholica	F	5 annorum	Ordinaria			13 Februarii	1846-02-13
+4632	right row 7	22 Februarii	1846-02-22	73	Anna uxor Michaelis Pawluch	Anna		spouse	Michaelis Pawluch	Catholica	F	47 annorum	Ordinaria		Maiden surname unstated.	24 Februarii	1846-02-24
+4632	right row 8	22 Februarii	1846-02-22	66	Cosmas filius Joannis Woytow	Cosmas	Woytow	father	Joannis Woytow	Catholica	M	3 annorum	Ordinaria			24 Februarii	1846-02-24
+4632	right row 9	26 Februarii	1846-02-26	9	Leontius Kalamon	Leontius	Kalamon			Catholica	M	63 annorum	Ordinaria			28 Februarii	1846-02-28
+4632	right row 10	26 Februarii	1846-02-26	65	Martha filia Joannis Necypor	Martha	Necypor	father	Joannis Necypor	Catholica	F	45 annorum	Ordinaria			28 Februarii	1846-02-28
+4632	right row 11	2 Martii	1846-03-02	84	Anna uxor p.d. Eustachii Necypor	Anna		spouse	p.d. Eustachii Necypor	Catholica	F	55 annorum	Ordinaria		Widow of Eustachius; maiden surname not recorded.	4 Martii	1846-03-04
+4632	right row 12	4 Martii	1846-03-04	18	Pelagia uxor p.d. Romani Tersczyn [?]	Pelagia		spouse	p.d. Romani Tersczyn [?]	Catholica	F	55 annorum	Ordinaria		Widow; surname of former husband qualified.	6 Martii	1846-03-06
+4632	right row 13	5 Martii	1846-03-05	31	Michael filius p.d. Gregorii Lew	Michael	Lew	father	p.d. Gregorii Lew	Catholica	M	28 annorum	Ordinaria		Father explicitly deceased.	7 Martii	1846-03-07
+4632	right row 14	12 Martii	1846-03-12	85	Andreas filius Joannis Pinczak	Andreas	Pinczak	father	Joannis Pinczak	Catholica	M	1 annorum	Ordinaria		1845 February23 Andreas birth h85 same name/father and age.	14 Martii	1846-03-14
+4632	right row 15	13 Martii	1846-03-13	65	Cyrillus filius Marthae Necypor	Cyrillus	Necypor	mother	Marthae Necypor	Catholica	M	8 annorum	Desenteria		Only mother named; no father invented.	15 Martii	1846-03-15
+4632	right row 16	14 Martii	1846-03-14	27	Eva Mekitiak	Eva	Mekitiak			Catholica	F	52 annorum	Desenteria		Cause marked ditto after dysentery.	16 Martii	1846-03-16
+4632	right row 17	20 Martii	1846-03-20	29	Joannes filius Andreae Lew	Joannes	Lew	father	Andreae Lew	Catholica	M	26 annorum	Ordinaria			22 Martii	1846-03-22
+4632	right row 18	21 Martii	1846-03-21	111	Isidorus filius Petri Bereza	Isidorus	Bereza	father	Petri Bereza	Catholica	M	10 annorum	Ordinaria			23 Martii	1846-03-23
+4632	right row 19	24 Martii	1846-03-24	58	Basilius Necypor	Basilius	Necypor			Catholica	M	53 annorum	Ordinaria			26 Martii	1846-03-26
+4632	right row 20	1 Aprilis	1846-04-01	63	Andreas Pinczak	Andreas	Pinczak			Catholica	M	65 annorum	Ordinaria			3 Aprilis	1846-04-03
+4632	right row 21	3 Aprilis	1846-04-03	13	Pantolemon filius Cyrilli Hruszczak	Pantolemon	Hruszczak	father	Cyrilli Hruszczak	Catholica	M	5 annorum	Ordinaria	in Majnicz		5 Aprilis	1846-04-05
+4632	right row 22	9 Aprilis	1846-04-09	29	Maria uxor p.d. Stephani Lew	Maria		spouse	p.d. Stephani Lew	Catholica	F	80 annorum	Senectute		Widow; maiden surname not recorded.	11 Aprilis	1846-04-11
+4632	right row 23	9 Aprilis	1846-04-09	17	Catharina filia p.d. Petri Stebelski	Catharina	Stebelski	father	p.d. Petri Stebelski	Catholica	F	17 annorum	Ordinaria	in Majnicz		11 Aprilis	1846-04-11
+4632	right row 24	10 Aprilis	1846-04-10	155	Isidorus Czajka	Isidorus	Czajka			Catholica	M	70 annorum	Ordinaria		Footer preceding following row records burial officiant Dionysius Kuczynski, coadjutor; no individual officiant inferred.	12 Aprilis	1846-04-12
+4632	right row 25	15 Aprilis	1846-04-15	85	Gregorius filius Joannis Pinczak	Gregorius	Pinczak	father	Joannis Pinczak	Catholica	M	5 dies	Ordinaria		1846 April11 Gregorius twin birth h85 same father, recorded age five days (four elapsed), distinct from twin Simeon.	17 Aprilis	1846-04-17
+4632	right row 26	23 Aprilis	1846-04-23	44	Maria uxor p.d. Alexii Lew	Maria		spouse	p.d. Alexii Lew	Catholica	F	65 annorum	Senectute		Widow, maiden surname not recorded.	25 Aprilis	1846-04-25
+4632	right row 27	29 Aprilis	1846-04-29	131	Catharina p.d. Pauli Rygel	Catharina		spouse	p.d. Pauli Rygel	Catholica	F	56 annorum	Senectute		Genitive former husband, wife term omitted; marital-role reading qualified.	1 Maii	1846-05-01
+4632	right row 28	6 Maii	1846-05-06	29	Martha uxor Eliae Terlecki	Martha		spouse	Eliae Terlecki	Catholica	F	56 annorum	Senectute	in Majnicz		8 Maii	1846-05-08
+4632	right row 29	31 Maii	1846-05-31	32	Daniel Stebelski	Daniel	Stebelski			Catholica	M	50 annorum	Ordinaria	in Majnicz	1846 November marriage certified copy names Daniel as Joannes Stebelski’s father at h32 Mainych; original indexed Pauli, preserve discrepancy, possible contextual link pending.	2 Junii	1846-06-02
+4632	right row 30	15 Junii	1846-06-15	97	Anna filia Stanislai Terszak	Anna	Terszak	father	Stanislai Terszak	Catholica	F	3 annorum	In aquis suffocata			17 Junii	1846-06-17
+4632	right row 31	27 Junii	1846-06-27	99	Josephus filius Onuphrii Czajka	Josephus	Czajka	father	Onuphrii Czajka	Catholica	M	4 annorum	Naturalis			29 Junii	1846-06-29
+4632	right row 32	1 Julii	1846-07-01	182	Marya filia Mathii Kalamon	Marya	Kalamon	father	Mathii Kalamon	Catholica	F	10 annorum	Naturalis			3 Julii	1846-07-03
+4632	right row 33	9 Julii	1846-07-09	31	Anastasia filia Simeonis Lew	Anastasia	Lew	father	Simeonis Lew	Catholica	F	2 hebdomad.	Naturalis			11 Julii	1846-07-11
+4632	right row 34	10 Julii	1846-07-10	87	Praxeda filia Basilii Necypor	Praxeda	Necypor	father	Basilii Necypor	Catholica	F	2 annorum	Naturalis			12 Julii	1846-07-12
