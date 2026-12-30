@@ -36,8 +36,8 @@ def main():
  assert c.execute("PRAGMA integrity_check").fetchone()[0]=='ok'
  assert not c.execute("PRAGMA foreign_key_check").fetchall()
  def rows(q):return [dict(r) for r in c.execute(q)]
- # Only curated historical source material 1903 and earlier (curated historical records at least 123 years old at this release). Do not ship the working DB.
- events=rows("SELECT e.*,r.page_id,r.row_locator,r.confidence,r.notes record_notes,p.canonical_url citation,s.archive_ref,s.title source_title FROM event e JOIN record r ON r.id=e.source_record_id JOIN page p ON p.id=r.page_id JOIN source s ON s.id=p.source_id WHERE substr(e.date_normalized,1,4) BETWEEN '1400' AND '1903' OR (e.date_normalized IS NULL AND EXISTS (SELECT 1 FROM event dated WHERE dated.source_record_id=e.source_record_id AND substr(dated.date_normalized,1,4) BETWEEN '1400' AND '1903'))")
+ # Only curated historical source material 1905 and earlier (curated historical records at least 121 years old at this release). Do not ship the working DB.
+ events=rows("SELECT e.*,r.page_id,r.row_locator,r.confidence,r.notes record_notes,p.canonical_url citation,s.archive_ref,s.title source_title FROM event e JOIN record r ON r.id=e.source_record_id JOIN page p ON p.id=r.page_id JOIN source s ON s.id=p.source_id WHERE substr(e.date_normalized,1,4) BETWEEN '1400' AND '1905' OR (e.date_normalized IS NULL AND EXISTS (SELECT 1 FROM event dated WHERE dated.source_record_id=e.source_record_id AND substr(dated.date_normalized,1,4) BETWEEN '1400' AND '1905'))")
  dated_by_record={e['source_record_id']:e['date_normalized'] for e in events if e['event_type']=='birth' and e['date_normalized']}
  for e in events:e['sort_date']=e['date_normalized'] or dated_by_record.get(e['source_record_id'],'')
  eid={e['id'] for e in events}; primary_rids={e['source_record_id'] for e in events}; rids=set(primary_rids)
@@ -46,7 +46,7 @@ def main():
  if c.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='record_equivalence'").fetchone():
   comparisons=[r for r in rows('SELECT * FROM record_equivalence') if r['original_record_id'] in primary_rids]
   rids.update(r['comparison_record_id'] for r in comparisons)
-  rids.update(r['id'] for r in rows("SELECT r.id FROM record r JOIN page p ON p.id=r.page_id JOIN source s ON s.id=p.source_id WHERE (r.record_type='death_copy' AND s.archive_ref='TsDIAL 201/4a/953 — Voloshcha deaths 1791–1800') OR (r.record_type='marriage_cancelled' AND s.archive_ref='Voloshcha museum 2-19' AND EXISTS (SELECT 1 FROM record_field f WHERE f.record_id=r.id AND f.field_key='date_literal' AND substr(f.value_normalized,1,4) BETWEEN '1400' AND '1903')) OR (r.record_type='birth_parallel' AND EXISTS (SELECT 1 FROM record_field f WHERE f.record_id=r.id AND f.field_key='comparison_status' AND f.verification='uncertain'))"))
+  rids.update(r['id'] for r in rows("SELECT r.id FROM record r JOIN page p ON p.id=r.page_id JOIN source s ON s.id=p.source_id WHERE (r.record_type='death_copy' AND s.archive_ref='TsDIAL 201/4a/953 — Voloshcha deaths 1791–1800') OR (r.record_type='marriage_cancelled' AND s.archive_ref='Voloshcha museum 2-19' AND EXISTS (SELECT 1 FROM record_field f WHERE f.record_id=r.id AND f.field_key='date_literal' AND substr(f.value_normalized,1,4) BETWEEN '1400' AND '1905')) OR (r.record_type='birth_parallel' AND EXISTS (SELECT 1 FROM record_field f WHERE f.record_id=r.id AND f.field_key='comparison_status' AND f.verification='uncertain'))"))
  
  obs=[o for o in rows("SELECT o.id,o.source_record_id,o.person_id,ep.role,o.name_as_written,o.source_script,o.age_literal,o.notes,ep.event_id FROM observation o JOIN event_participation ep ON ep.observation_id=o.id") if o['event_id'] in eid]
  pids={o['person_id'] for o in obs}
