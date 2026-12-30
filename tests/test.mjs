@@ -2589,7 +2589,7 @@ assert.equal(role145(at145('1844-09-01','102'),'father'),role145(at145('1841-05-
 console.log('Six summer 1844 births: sibling name reuse after documented infant death, mother-only entry, September abbreviated month, and explicit cantor-related sponsors.');
 
 const medievalEvents=d.events.filter(e=>['charter_grant','charter_law','charter_confirmation','court_appearance'].includes(e.event_type));
-assert.equal(medievalEvents.length,13);
+assert.equal(medievalEvents.length,14);
 const grant1425=medievalEvents.find(e=>e.event_type==='charter_grant');
 assert.equal(grant1425.date_normalized,'1425-03-21');
 assert(grant1425.citation.startsWith('https://polona.pl/item-view/'));
@@ -2648,3 +2648,10 @@ assert.notEqual(sponsorIds(baptism103).find(o=>o.name_as_written==='Harasym Hrus
 assert.equal(role145(at145('1844-10-20','96'),'father'),role145(at145('1842-08-20','96'),'father'));
 assert.notEqual(role145(at145('1844-10-20','96'),'child'),role145(at145('1839-08-29','96'),'child'));
 console.log('September–October 1844: exact-name reciprocal godparent links to Fevronia Szych family, three separate names, and cantor’s children distinct across births.');
+
+const town1637=medievalEvents.find(e=>e.date_normalized==='1637-12-10');assert(town1637);
+assert(town1637.calendar.startsWith('Gregorian'));
+assert(town1637.citation.includes('18dc2fb339a0337e8d0272f61dbc8ddb4fc756de073483815e906960b979b7ae'));
+const townSource=d.records.find(r=>r.id===town1637.source_record_id);assert(townSource.exact_transcription.includes('Navim rubri coloris in campo ceruleo'));
+assert(d.relationships.some(r=>r.record_id===town1637.source_record_id&&r.predicate==='spouse_of'));
+console.log('1637 original town charter: explicit spouses, original folios, civic emblem, Gregorian date and quoted legal grant distinct from implementation.');

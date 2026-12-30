@@ -31,6 +31,14 @@
       "edition": "original",
       "sha": null,
       "rights": "Public archival manuscript; original scans linked, not hosted. Selected relevant excerpts only; legal allegations are not findings of guilt."
+    },
+    "agad-mk182": {
+      "archive_ref": "AGAD 1/4/0/1/MK 182, Crown Register 1635–1638",
+      "title": "Royal consent to found Luszcza, 10 December 1637, folios 345v–347; regest 386/1843",
+      "url": "https://www.szukajwarchiwach.gov.pl/jednostka/-/jednostka/17710489",
+      "edition": "original",
+      "sha": null,
+      "rights": "Historical public-domain Crown Register manuscript, selected original excerpts only. Original scans linked and not hosted."
     }
   },
   "people": {
@@ -113,6 +121,18 @@
     "casimir-kopa-1688": [
       "Казімєж Копа",
       "Kazimierz Kopa"
+    ],
+    "wladyslaw4": [
+      "Владислав IV Ваза",
+      "Władysław IV Vasa"
+    ],
+    "jan-koritko-1637": [
+      "Ян Коритко",
+      "Jan Korytko"
+    ],
+    "ursula-koritko-1637": [
+      "Урсула Коритко",
+      "Urszula Korytko"
     ]
   },
   "records": [
@@ -485,6 +505,46 @@
           "casimir-kopa-1688",
           "witness",
           "Casimiro Kopa[cki?]"
+        ]
+      ]
+    },
+    {
+      "source": "agad-mk182",
+      "page": "Folio 346r (scan 686); charter spans ff. 345v–347, scans 685–688",
+      "url": "https://www.szukajwarchiwach.gov.pl/skan/-/skan/18dc2fb339a0337e8d0272f61dbc8ddb4fc756de073483815e906960b979b7ae",
+      "page_sha": "3d1cdd77c96f95f7f3112641b35632ba9319518f6d904182c567d53de5ae896f",
+      "row": "Regest 386/1843: Consensus ... Ioanni Koritko et Orszula Coniugibus",
+      "id": "1637-luszcza-town-consent",
+      "type": "charter_law",
+      "date": "1637-12-10",
+      "calendar": "Gregorian (historical Polish royal register)",
+      "date_literal": "Datum Varsaviae die X Mensis Decembris Anno Dni MDCXXXVII",
+      "locality": "Warsaw; Oppidum Luszcza (identified with Voloshcha by historical study)",
+      "notes": "Original official Crown Register entry, all four leaf sides visually inspected; scans 686–688 also downloaded directly. The settlement named Luszcza was authorized to become a town on the site of the former village, on Jan and Urszula Korytko’s inherited land under Magdeburg law, with a civic emblem (red boat on a blue field), two yearly fairs (St Stanislaus and St Andrew), markets Saturdays and Tuesdays, and ten years’ exemptions for settlers. This is a grant of rights, not proof that an urban settlement or emblem actually came into use. Bohdan Smereka identifies Luszcza with Voloshcha and cites this precise folio (https://dspace.wunu.edu.ua/bitstream/316497/37717/1/30_Zbirnuk_pdf.pdf#page=13). Official regest 386/1843: https://www.agad.gov.pl/inwentarze/4SumariuszMK182.pdf. Adjacent original folios: 345v https://www.szukajwarchiwach.gov.pl/skan/-/skan/52d9c0bba55c96788fad489a736e1790dc58723c8b8ea2f4308e33401db2b69b ; 346v https://www.szukajwarchiwach.gov.pl/skan/-/skan/86d7f54984eec0f4c031ce8fe180348e511b05d70d3763dd49bfc08863311426 ; 347r https://www.szukajwarchiwach.gov.pl/skan/-/skan/e9796883b35222e00e9291ce6e25ba7be3b68cf99b0b3382e82463c2198e4591 . No unproven ancestry between this couple and the 1688 Korytkos asserted. Urszula’s maiden surname is not given here.",
+      "text": "[Selected original excerpts from ff. 345v–347] Consensus G[sis] Ioanni Koritko et Orszula Coniugibus erigen[di] Oppidi Luscca dicti in fundo hereditario … G[enero]si Ioannes Koritko et Ursula Coniuges Oppidum Luszcza in fundo suo hered[itario] ubi Villa antea sita erat fundare atque erigere … Ius Theutonicum quod Madeburgense dicitur damus … [346v] pro Festo Sancti Stanislai Episcopi et Martyris … pro Festo Sancti Andreae Apostoli … pro die Sabbathi, et Feria Tertia … Publicum autem eius Oppidi insigne … Navim rubri coloris in campo ceruleo positam … [347r] libertatem hinc ad annorum decem … Datum Varsaviae die X Mensis Decembris Anno Dni MDCXXXVII.",
+      "people": [
+        [
+          "wladyslaw4",
+          "charter_issuer",
+          "Wladislaus IV (identified by dated Crown Register and regest)"
+        ],
+        [
+          "jan-koritko-1637",
+          "grantee",
+          "Ioannes Koritko"
+        ],
+        [
+          "ursula-koritko-1637",
+          "grantee",
+          "Ursula Coniuges"
+        ]
+      ],
+      "relationships": [
+        [
+          "jan-koritko-1637",
+          "spouse_of",
+          "ursula-koritko-1637",
+          "Explicitly described as coniuges in the original royal consent. Maiden surname not given."
         ]
       ]
     }
