@@ -2722,3 +2722,15 @@ const xeniaTwin=twins1844.find(e=>d.observations.some(o=>o.source_record_id===e.
 assert.equal(role145(death148('1844-11-13','8'),'deceased'),role145(xeniaTwin,'child'));
 assert.notEqual(role145(death148('1844-11-13','8'),'deceased'),role145(twins1844.find(e=>e!==xeniaTwin),'child'));
 console.log('Complete 1844 certified death copy: 21 deaths, separate burial dates, evidence-linked birth-to-death identities, one twin dies without merging sibling.');
+const birth1845start=d.events.filter(e=>e.event_type==='birth'&&e.date_normalized.startsWith('1845-')&&e.archive_ref==='TsDIAL 201/4a/955 — Voloshcha births 1843–1851');
+assert.equal(birth1845start.length,3);
+const eva1845=at145('1845-01-07','41'),julianna1845=at145('1845-01-24','101'),longin1845=at145('1845-01-25','31');
+for(const e of [eva1845,julianna1845,longin1845])assert(e.citation.endsWith('#file-1007293'));
+assert.equal(role145(longin1845,'father'),undefined);
+assert(role145(longin1845,'maternal_grandmother_father_reference'));
+assert(role145(longin1845,'maternal_grandmother_mother_reference'));
+const wedding1843=d.events.find(e=>e.event_type==='marriage'&&e.date_normalized==='1843-11-07'&&e.house_number_original==='29'&&e.archive_ref==='Voloshcha museum 2-19');
+assert.equal(role145(eva1845,'father'),role145(wedding1843,'groom'));
+assert.equal(role145(eva1845,'mother'),role145(wedding1843,'bride'));
+assert.notEqual(role145(eva1845,'paternal_grandmother_father_reference'),role145(wedding1843,'groom_maternal_grandfather_reference'));
+console.log('1845 register begins: two marriages corroborate new parents, conflicting great-grandparent names remain separate; no invented father for Longin.');
