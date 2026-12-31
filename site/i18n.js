@@ -104,3 +104,5 @@ for(const [l,labels] of Object.entries({
  pl:{historical_newspaper_report:'Historyczne doniesienie prasowe',reported_person:'Osoba wymieniona w doniesieniu'},
  ru:{historical_newspaper_report:'Историческое газетное сообщение',reported_person:'Лицо, упомянутое в сообщении'}
 })) Object.assign(translations[l],labels);
+
+for(const [l,label] of Object.entries({en:'Land registry notice',uk:'Оголошення земельного реєстру',pl:'Ogłoszenie księgi gruntowej',ru:'Объявление земельного реестра'})) translations[l].land_registry_notice=label;
