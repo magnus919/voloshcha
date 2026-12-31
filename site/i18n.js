@@ -64,3 +64,5 @@ for(const [l,labels] of Object.entries({
  pl:{probableFireAssociation:'Prawdopodobny związek z pożarem (wniosek)',fireHouse45Explanation:'Ksiądz wymienił Andrzeja Lwa, syna Harasyma, wśród poszkodowanych. Metryki urodzeń wskazują jego i żonę Zofię w domu nr 45 w 1861, 1868, marcu 1870 i listopadzie 1871 roku. Dom nr 45 prawdopodobnie ucierpiał, lecz spis nie podaje numeru domu; późniejszy zapis nie rozstrzyga, czy budynek naprawiono, czy zastąpiono.'},
  ru:{probableFireAssociation:'Вероятная связь с пожаром (вывод)',fireHouse45Explanation:'Священник назвал Андруся Льва, сына Гарасима, среди пострадавших. Записи о рождении указывают на него и его жену Софию в доме №45 в 1861, 1868, марте 1870 и ноябре 1871 года. Вероятно, дом №45 пострадал. В перечне нет номера дома; поздняя запись не устанавливает, был ли дом восстановлен или заменён.'}
 }))Object.assign(translations[l],labels);
+
+for(const [l,v] of Object.entries({en:'Parish administrative circular',uk:'Парафіяльний адміністративний циркуляр',pl:'Parafialny okólnik administracyjny',ru:'Приходской административный циркуляр'}))translations[l].parish_administrative_circular=v;
