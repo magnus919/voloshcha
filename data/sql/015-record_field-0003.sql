@@ -3380,7 +3380,7 @@ INSERT INTO "record_field" VALUES('ae91debd-6495-5899-80c3-592b2fadacbf','birth_
 INSERT INTO "record_field" VALUES('ae91debd-6495-5899-80c3-592b2fadacbf','baptism_literal','15 Novembris 1891','1891-11-15','clear',NULL);
 INSERT INTO "record_field" VALUES('ae91debd-6495-5899-80c3-592b2fadacbf','house','31',NULL,'clear',NULL);
 INSERT INTO "record_field" VALUES('ae91debd-6495-5899-80c3-592b2fadacbf','child','Pelagia',NULL,'clear',NULL);
-INSERT INTO "record_field" VALUES('ae91debd-6495-5899-80c3-592b2fadacbf','sex','M','male','clear',NULL);
+INSERT INTO "record_field" VALUES('ae91debd-6495-5899-80c3-592b2fadacbf','sex','M','male','qualified','Original p285 serial 59 marks puella (F), certified copy p285 marks puer (M). Same name, dates, house 31 and named parents; original preferred but both literal claims retained.');
 INSERT INTO "record_field" VALUES('ae91debd-6495-5899-80c3-592b2fadacbf','religion','Catholica',NULL,'clear',NULL);
 INSERT INTO "record_field" VALUES('ae91debd-6495-5899-80c3-592b2fadacbf','legitimacy','Legitimi',NULL,'clear',NULL);
 INSERT INTO "record_field" VALUES('ae91debd-6495-5899-80c3-592b2fadacbf','father','Joannes Terlecki agricola filius Theodori Terlecki et Mariae de progenie Sztokalo',NULL,'clear',NULL);
@@ -61951,5 +61951,3 @@ INSERT INTO "record_field" VALUES('135ae59d-7b35-506f-ab3d-125324a4d16b','religi
 INSERT INTO "record_field" VALUES('135ae59d-7b35-506f-ab3d-125324a4d16b','legitimacy','Legitimi',NULL,'clear',NULL);
 INSERT INTO "record_field" VALUES('135ae59d-7b35-506f-ab3d-125324a4d16b','father','Laurentius Dudycz agricola filius Andreae Dudycz et Mariae de progenie Lew',NULL,'clear',NULL);
 INSERT INTO "record_field" VALUES('135ae59d-7b35-506f-ab3d-125324a4d16b','mother','Xenia filia Ignatii Hruszczak et Magdalenae de progenie Necypor',NULL,'clear',NULL);
-INSERT INTO "record_field" VALUES('135ae59d-7b35-506f-ab3d-125324a4d16b','parents_condition','Agricola',NULL,'clear',NULL);
-INSERT INTO "record_field" VALUES('135ae59d-7b35-506f-ab3d-125324a4d16b','sponsor_1','Ambrosius Hruszczak +',NULL,'clear',NULL);

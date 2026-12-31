@@ -20,7 +20,8 @@ def compare(c,r,img,pg,rid,link,uid,person_name,mapping,*,copy_uid=None,source_a
     target=copy_uid(f'956:{m["copy_image"]}:{m["copy_row"]}')
     old=c.execute('''SELECT r.id FROM record r JOIN page p ON p.id=r.page_id JOIN source s ON s.id=p.source_id WHERE r.id=? AND s.archive_ref=?''',(target,REF)).fetchone();assert old,(img,r['row'],target)
     fields=dict(c.execute('SELECT field_key,value_as_written FROM record_field WHERE record_id=?',(target,)))
-    assert fields['serial_number']==r['serial_number'] and fields['child']==m.get('copy_child',r['child']) and (source_archive!='TsDIAL 201/4a/6360' or fields['sex']==r['sex'])
+    sex_exception=(source_archive=='TsDIAL 201/4a/6360' and (img,r['row'],r['serial_number'],r['child'],fields['sex'],r['sex'])==(8968,'right row 4','59','Pelagia','M','F'))
+    assert fields['serial_number']==r['serial_number'] and fields['child']==m.get('copy_child',r['child']) and (source_archive!='TsDIAL 201/4a/6360' or fields['sex']==r['sex'] or sex_exception)
     event=c.execute("SELECT id,date_normalized,house_number_original FROM event WHERE source_record_id=? AND event_type='birth'",(target,)).fetchone();assert event
     eid,copydate,copyhouse=event
     assert copydate[:4]==m['year']
@@ -42,6 +43,10 @@ def compare(c,r,img,pg,rid,link,uid,person_name,mapping,*,copy_uid=None,source_a
     for field,original,copy in [('birth_date',r['birth_normalized'],copydate),('house',r['house'],copyhouse or '')]:
         if original!=copy:
             c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(target,'original_'+field,original,original,'qualified',f'Original register records {original}; certified copy records {copy}. Both source claims retained. {link}'))
+    if sex_exception:
+        msg='Original p285 serial 59 marks puella (F), certified copy p285 marks puer (M). Same name, dates, house 31 and named parents; original preferred but both literal claims retained.'
+        c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(target,'original_sex','F','F','qualified',msg+' '+link))
+        c.execute('UPDATE record_field SET verification=?,notes=? WHERE record_id=? AND field_key=?',('qualified',msg,target,'sex'))
     if r['house'] and r['house']!=copyhouse:
         # Preserve independent house-number claim without overwriting copy/event or pretending building continuity.
         from ingest_houses import uid as huid
@@ -53,7 +58,7 @@ def compare(c,r,img,pg,rid,link,uid,person_name,mapping,*,copy_uid=None,source_a
         # Preserve later conscription-number annotations without asserting a move or building identity.
         c.execute('UPDATE record SET notes=? WHERE id=?',(note,rid))
         c.execute('UPDATE record_field SET notes=? WHERE record_id=? AND field_key=?',(note+' | '+tr,target,k))
-        alternate={(8949,'right row 5'):'10',(8950,'left row 1'):'380',(8951,'right row 4'):'315'}.get((img,r['row']))
+        alternate={(8949,'right row 5'):'10',(8950,'left row 1'):'380',(8951,'right row 4'):'315',(8968,'left row 3'):'163'}.get((img,r['row']))
         if alternate:
             from ingest_houses import uid as huid
             scope='Voloshcha';era='Numbering era unresolved';did=huid('designation:'+scope+'|'+era+'|'+alternate)
@@ -111,4 +116,27 @@ def compare(c,r,img,pg,rid,link,uid,person_name,mapping,*,copy_uid=None,source_a
             c.execute('INSERT OR IGNORE INTO event_participation VALUES(?,?,?)',(eid,oid,role))
             c.execute('INSERT OR IGNORE INTO name_form VALUES(?,?,?,?,?,?,?,?,?)',(uid(oid+'as_written'),actual,oid,raw,'Latn',None,'as_written','observed',None))
             c.execute('INSERT OR IGNORE INTO relationship_assertion VALUES(?,?,?,?,?,?,?,?)',(uid(rid+':'+predicate+':'+role),actual,predicate,mom,eid,rid,'observed',msg))
+    if source_archive=='TsDIAL 201/4a/6360' and (img,r['row'])==(8965,'left row 2'):
+        assert r['child']=='Cosma' and not r['father'] and r['birth_normalized']=='1891-02-20'
+        kid=c.execute("SELECT id,person_id FROM observation WHERE source_record_id=? AND role='child'",(target,)).fetchall();assert len(kid)==1
+        childobs,child=kid[0]
+        assert not c.execute("SELECT 1 FROM observation WHERE source_record_id=? AND role='father'",(target,)).fetchone()
+        date_lit='legitimatus per subsequens matrimonium d. 31 Maji 1892';ack_lit='Федь Маликъ заявивъ при свѣдкахъ, що єсть отцемъ сеи дѣтини [qualified reading]'
+        assert date_lit in r['paternity_note'] and ack_lit in r['paternity_note']
+        annotation=uid(rid+':later-legitimation-annotation')
+        leg=uid(rid+':legitimation');ack=uid(rid+':paternity_acknowledgment')
+        c.execute('INSERT OR IGNORE INTO record VALUES(?,?,?,?,?,?,?,?)',(annotation,pg,r['row']+' later legitimation and paternity annotation','legitimation_annotation',date_lit+' | '+ack_lit,'Zyyy','qualified','Distinct later marginal annotations; father field in original birth remains blank.'))
+        c.execute('INSERT OR IGNORE INTO event VALUES(?,?,?,?,?,?,?,?,?,?)',(leg,'legitimation',date_lit,'1892-05-31','day','Gregorian (assumed)',None,None,None,annotation))
+        c.execute('INSERT OR IGNORE INTO event VALUES(?,?,?,?,?,?,?,?,?,?)',(ack,'paternity_acknowledgment',ack_lit,None,'unknown',None,None,None,None,annotation))
+        msg='Undated declaration of paternity in a marginal note; the separate legitimation reports a subsequent marriage dated 31 May 1892, without an independently verified marriage entry or location. Birth father field remains blank.'
+        pid=uid(rid+':acknowledging-father');oid=uid(rid+':acknowledging-father-observation');raw='Федь Маликъ'
+        c.execute('INSERT OR IGNORE INTO person VALUES(?,?,?,NULL)',(pid,'2026-12-31T00:00:00Z','provisional'))
+        c.execute('INSERT OR IGNORE INTO observation VALUES(?,?,?,?,?,?,?,?)',(oid,annotation,pid,'father',raw,'Cyrl',None,msg))
+        actual=c.execute('SELECT person_id FROM observation WHERE id=?',(oid,)).fetchone()[0]
+        for value,script,kind,verification in [(raw,'Cyrl','as_written','observed'),('Федір Малик','Cyrl','canonical_ukrainian','proposed'),('Fedir Malyk','Latn','latin_alias','proposed')]:
+            c.execute('INSERT OR IGNORE INTO name_form VALUES(?,?,?,?,?,?,?,?,?)',(uid(oid+':'+kind),actual,oid,value,script,'uk' if kind!='as_written' else None,kind,verification,msg))
+        for e,o,role in [(leg,childobs,'child'),(ack,childobs,'child'),(ack,oid,'father')]:c.execute('INSERT OR IGNORE INTO event_participation VALUES(?,?,?)',(e,o,role))
+        c.execute('INSERT OR IGNORE INTO relationship_assertion VALUES(?,?,?,?,?,?,?,?)',(uid(rid+':acknowledged-father-of'),actual,'father_of',child,ack,annotation,'observed',msg))
+        for k,v,n in [('legitimation_date',date_lit,'1892-05-31'),('paternity_acknowledgment_literal',ack_lit,None)]:c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(annotation,k,v,n,'qualified',msg))
+        c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(annotation,'birth_record_reference',r['row'],rid,'clear','Same original physical birth entry, distinct later evidence.'))
     return target
