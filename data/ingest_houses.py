@@ -40,6 +40,24 @@ def ingest(c):
             did=c.execute('SELECT id FROM house_designation WHERE number_literal=? AND locality_scope=? AND numbering_era=?',(number,number_scope,era)).fetchone()[0]
             oid=uid('observation:'+eid+'|'+number)
             c.execute('INSERT INTO house_number_observation VALUES(?,?,?,?,?,?,?)',(oid,did,eid,rid,number,original,role))
+    # A parallel source can supply a distinct original house number for a
+    # single event. Preserve the alternative as a source-specific observation.
+    # Never overwrite the primary event number or imply buildings are identical.
+    parallel=c.execute("""SELECT e.id, r.id, f.value_as_written,e.locality_normalized,e.locality_original
+      FROM record_equivalence q JOIN record r ON r.id=q.comparison_record_id
+      JOIN page p ON p.id=r.page_id JOIN source s ON s.id=p.source_id
+      JOIN record_field f ON f.record_id=r.id AND f.field_key='house'
+      JOIN event e ON e.source_record_id=q.original_record_id AND e.event_type='birth'
+      WHERE q.relationship='parallel_register_entry' AND s.archive_ref='TsDIAL 201/4a/7873 — Voloshcha Roman Catholic births' AND f.value_as_written IS NOT NULL AND f.value_as_written<>'' AND f.value_as_written<>coalesce(e.house_number_original,'')""").fetchall()
+    for eid,rid,number,locality,original in parallel:
+        if not re.fullmatch(r'\d+',number):continue
+        scope=locality or original or 'Parish; locality not stated';era='Numbering era unresolved'
+        if c.execute('SELECT 1 FROM house_number_observation WHERE event_id=? AND number_literal=?',(eid,number)).fetchone():continue
+        did=uid('designation:'+scope+'|'+era+'|'+number)
+        c.execute('INSERT OR IGNORE INTO house_designation VALUES(?,?,?,?,?)',(did,number,scope,era,'provisional'))
+        did=c.execute('SELECT id FROM house_designation WHERE number_literal=? AND locality_scope=? AND numbering_era=?',(number,scope,era)).fetchone()[0]
+        oid=uid('observation:'+eid+'|'+number)
+        c.execute('INSERT INTO house_number_observation VALUES(?,?,?,?,?,?,?)',(oid,did,eid,rid,number,original,'parallel_register_house'))
     assert not c.execute('PRAGMA foreign_key_check').fetchall()
 if __name__=='__main__':
     with sqlite3.connect(BASE/'voloshcha.sqlite') as c:

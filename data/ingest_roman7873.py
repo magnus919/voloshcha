@@ -95,33 +95,37 @@ def ingest(c):
    if 'supplemental_baptismal_ceremony' in events and 'supplemental_ceremony_officiant' in people:
     c.execute('INSERT OR IGNORE INTO relationship_assertion VALUES(?,?,?,?,?,?,?,?)',(uid(rid+':supplemental-officiant'),people['supplemental_ceremony_officiant'],'officiated_supplemental_ceremony',people['child'],events['supplemental_baptismal_ceremony'],rid,'observed','Supplemental ceremony separately dated and named in original entry.'))
   for r in chronicles:
-   rid=uid(img+':'+r['row'])
-   c.execute('INSERT OR IGNORE INTO record VALUES(?,?,?,?,?,?,?,?)',(rid,pg,r['row'],'parish_commentary',r['exact_transcription'],'Latn','qualified',r['notes']))
+   rid=uid(img+':'+r['row']);admission=any(e['key']=='religious_admission' for e in r['events'])
+   c.execute('INSERT OR IGNORE INTO record VALUES(?,?,?,?,?,?,?,?)',(rid,pg,r['row'],'religious_admission' if admission else 'parish_commentary',r['exact_transcription'],'Latn','qualified',r['notes']))
    field(rid,'date_original',r['date_original'],r['date_normalized']);field(rid,'denomination','Roman Catholic community register')
    people={}
-   for key,role in [('author','chronicle_author'),('benefactor','chronicle_benefactor')]:
+   for key,role in [('author','religious_admission_officiant' if admission else 'chronicle_author'),('benefactor','chronicle_benefactor'),('subject','religious_admission_subject'),('witness_1','religious_admission_witness'),('witness_2','religious_admission_witness')]:
     name=r.get(key)
     if not name:continue
     pid=uid(rid+':person:'+key);oid=uid(rid+':observation:'+key)
     c.execute('INSERT OR IGNORE INTO person VALUES(?,?,?,NULL)',(pid,'2026-12-31T00:00:00Z','provisional'))
     c.execute('INSERT OR IGNORE INTO observation VALUES(?,?,?,?,?,?,?,?)',(oid,rid,pid,role,name,'Latn',None,'Role stated in signed account; no personal participation in each earlier event inferred.'))
     actual=c.execute('SELECT person_id FROM observation WHERE id=?',(oid,)).fetchone()[0]
-    people[key]=oid
+    people[key]=(oid,role)
     c.execute('INSERT OR IGNORE INTO name_form VALUES(?,?,?,?,?,?,?,?,?)',(uid(oid+':as-written'),actual,oid,name,'Latn',None,'as_written','observed',None))
     if key=='author':
      for val,scr,k in [('Іван Кісілевич','Cyrl','canonical_ukrainian'),('Joannes Kisielewicz','Latn','latin_alias')]:c.execute('INSERT OR IGNORE INTO name_form VALUES(?,?,?,?,?,?,?,?,?)',(uid(oid+':'+k),actual,oid,val,scr,'uk' if scr=='Cyrl' else None,k,'proposed','Search alias; original signed name preserved.'))
     elif key=='benefactor':
      for val,scr,k in [('Артур Брюкман','Cyrl','canonical_ukrainian'),('Arthur Brückmann','Latn','latin_alias')]:c.execute('INSERT OR IGNORE INTO name_form VALUES(?,?,?,?,?,?,?,?,?)',(uid(oid+':'+k),actual,oid,val,scr,'uk' if scr=='Cyrl' else None,k,'proposed','Search alias; original uncertain noble title preserved.'))
+    elif key in ('subject','witness_2'):
+     norm=person_name(name,surname_token(name))
+     if norm:
+      for val,scr,k in [(norm[0],'Cyrl','canonical_ukrainian'),(norm[1],'Latn','latin_alias')]:c.execute('INSERT OR IGNORE INTO name_form VALUES(?,?,?,?,?,?,?,?,?)',(uid(oid+':'+k),actual,oid,val,scr,'uk' if scr=='Cyrl' else None,k,'proposed','Qualified search alias; original name retained.'))
     field(rid,key,name)
    for e in r['events']:
     date=e['date'];assert date[:4]<='1906' and e['precision'] in ('day','year')
     eid=uid(rid+':event:'+e['key'])
-    c.execute('INSERT OR IGNORE INTO event VALUES(?,?,?,?,?,?,?,?,?,?)',(eid,'parish_commentary',e['literal'],date,e['precision'],'Gregorian (assumed)','Wołoszcza','Voloshcha',None,rid))
+    c.execute('INSERT OR IGNORE INTO event VALUES(?,?,?,?,?,?,?,?,?,?)',(eid,'religious_admission' if admission else 'parish_commentary',e['literal'],date,e['precision'],'Gregorian (assumed)','Wołoszcza','Voloshcha',None,rid))
     field(rid,e['key'],e['literal'],date,e['description'])
     if e.get('cost_florins') is not None:field(rid,e['key']+'_cost_florins',str(e['cost_florins']),str(e['cost_florins']))
     if e.get('area_literal'):field(rid,e['key']+'_area',e['area_literal'],None,e.get('direction'))
-    if e['key']=='signed_chronicle':
-     for key,oid in people.items():c.execute('INSERT OR IGNORE INTO event_participation VALUES(?,?,?)',(eid,oid,'chronicle_'+key))
+    if e['key'] in ('signed_chronicle','religious_admission'):
+     for key,(oid,role) in people.items():c.execute('INSERT OR IGNORE INTO event_participation VALUES(?,?,?)',(eid,oid,role))
  assert not c.execute('pragma foreign_key_check').fetchall()
 if __name__=='__main__':
  with sqlite3.connect(BASE/'voloshcha.sqlite') as c:c.execute('pragma foreign_keys=ON');ingest(c)
