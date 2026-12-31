@@ -19,3 +19,5 @@ For a recorded house number, search houses.csv or search_house_numbers; get_hous
 ## Citation and interpretation
 
 Cite holding institution or book, page/row, event date, original source URL, and qualified words exactly as recorded. Review the original archival page when a conclusion depends on uncertain handwriting. Preserve contradictory claims; do not fill missing names, dates, places or relationships from inference without labeling the claim. No archival scans are hosted here. The contributed data are CC BY 4.0; original documents remain at their respective institutions.
+
+Use get_village_history with optional year_from, year_to, type, offset and limit to retrieve source-linked community events and aggregate population statistics without fabricating people or house identities. Parish counts and gmina census counts have distinct scopes. The same chronological community history is available at /#history.
