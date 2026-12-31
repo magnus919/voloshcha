@@ -301,7 +301,7 @@ assert(!undatedBlock.includes('1 BAPM\n2 DATE'));
 assert(museumBirthEvents.filter(e=>e.event_type==='baptism').every(e=>!e.house_number_original));
 console.log('Museum births with undated baptisms: complete source roles and no fabricated date or house in GEDCOM.');
 
-const historicalBirthParallelRows=birthParallelRows.filter(r=>!['TsDIAL 201/4a/7709 — Voloshcha original births','TsDIAL 201/4a/6360 — Voloshcha original births'].includes(r.archive_ref));
+const historicalBirthParallelRows=birthParallelRows.filter(r=>!['TsDIAL 201/4a/7709 — Voloshcha original births','TsDIAL 201/4a/6360 — Voloshcha original births','TsDIAL 201/4a/7873 — Voloshcha Roman Catholic births'].includes(r.archive_ref));
 assert.equal(historicalBirthParallelRows.length,1121);
 assert.equal(new Set(d.record_equivalence.filter(x=>historicalBirthParallelRows.some(r=>r.id===x.comparison_record_id)).map(x=>x.original_record_id)).size,1120);
 const eufimia1808=ix.profile('71645e22-565c-5312-ab21-9d7fc72533cd');
@@ -3840,3 +3840,14 @@ for(const e of suppl265){assert(ix.roleRows.get(e.id).some(o=>o.role==='suppleme
 const emergency265=evt265.find(e=>e.source_record_id===cross264(roman264Ref,139,'right row 3').id&&e.event_type==='baptism');assert(ix.roleRows.get(emergency265.id).some(o=>o.role==='baptizing_midwife'));assert(!ix.roleRows.get(emergency265.id).some(o=>o.role==='baptizing_priest'));
 assert(evt265.filter(e=>e.event_type==='baptism').every(e=>!e.house_number_original));
 console.log('40 new Roman birth entries, two supplemental ceremonies, emergency baptism by the midwife, original separate ceremony dates preserved.');
+
+const rom266=d.records.filter(r=>r.archive_ref===roman264Ref&&Number(r.page_locator.split(' ').at(-1))>=141&&Number(r.page_locator.split(' ').at(-1))<=147);
+assert.equal(rom266.length,50);const evt266=d.events.filter(e=>rom266.some(r=>r.id===e.source_record_id));assert.equal(evt266.length,95);assert.equal(evt266.filter(e=>e.event_type==='birth').length,47);
+assert.deepEqual(evt266.filter(e=>e.event_type==='legitimation').map(e=>e.date_normalized).sort(),['1889-10-17']);
+assert(evt266.filter(e=>e.event_type==='legitimation').every(e=>ix.roleRows.get(e.id).some(o=>o.role==='child')));
+assert.equal(rom266.filter(r=>r.page_locator==='Image 144').length,4);assert.equal(rom266.filter(r=>r.page_locator==='Image 145').length,6);assert.equal(rom266.filter(r=>r.page_locator==='Image 146').length,5);assert.equal(rom266.filter(r=>r.page_locator==='Image 147').length,6);
+console.log('50 original source entries, 47 unique births, one separately dated new legitimation, and three parallel register attestations.');
+
+for(const [page,row,target] of [[142,'left row 3','6e6de53c-147a-5cd6-85ae-65544efde656'],[143,'right row 2','274bd965-abaa-54ad-aaff-af99c44be87f'],[145,'rotated loose leaf row 1','2e82d357-83fb-5961-a4fd-97584439cd62']]){const r=cross264(roman264Ref,page,row);assert.equal(r.record_type,'birth_parallel');assert(d.record_equivalence.some(e=>e.comparison_record_id===r.id&&e.original_record_id===target&&e.relationship==='parallel_register_entry'));assert(!d.events.some(e=>e.source_record_id===r.id));}
+assert.equal(d.events.find(e=>e.source_record_id==='6e6de53c-147a-5cd6-85ae-65544efde656'&&e.event_type==='baptism').date_normalized,'1885-12-14');
+console.log('Three parallel Roman/Greek source records preserve original evidence without duplicate events or children.');
