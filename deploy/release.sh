@@ -12,3 +12,6 @@ remote="${DEPLOY_DIR:-docker-compose/voloshcha}"
 ssh "$host" "mkdir -p ~/$remote/web/releases/$rev"
 COPYFILE_DISABLE=1 tar --no-xattrs -C dist -cf - . | ssh "$host" "tar -xf - -C ~/$remote/web/releases/$rev"
 ssh "$host" "cd ~/$remote/web && test -s releases/$rev/index.html && test -s releases/$rev/data.json && ln -sfn releases/$rev current.next && mv -Tf current.next current"
+# Retain ten recent reproducible static builds plus the active target.
+# Bounded cleanup is only performed after the current symlink has switched.
+ssh "$host" "python3 - --web-root ~/$remote/web --keep 10 --limit 40 --apply" < deploy/prune_releases.py
