@@ -112,3 +112,6 @@ for(const [l,label] of Object.entries({en:'School funding report',uk:'Звіт �
 for(const [l,label] of Object.entries({en:'Livestock disease report',uk:'Звіт про хвороби худоби',pl:'Raport o chorobach zwierząt gospodarskich',ru:'Отчёт о болезнях скота'})) translations[l].livestock_disease_report=label;
 
 for(const [l,label] of Object.entries({en:'Agricultural association directory',uk:'Довідник сільськогосподарських товариств',pl:'Wykaz kółek rolniczych',ru:'Список сельскохозяйственных обществ'})) translations[l].agricultural_association_directory=label;
+
+for(const [l,label] of Object.entries({en:'Fiscal auction notice',uk:'Оголошення податкового аукціону',pl:'Ogłoszenie licytacji podatkowej',ru:'Объявление налогового аукциона'})) translations[l].fiscal_auction_notice=label;
+for(const [l,label] of Object.entries({en:'Medical district notice',uk:'Оголошення лікарського округу',pl:'Ogłoszenie okręgu sanitarnego',ru:'Объявление врачебного округа'})) translations[l].medical_district_notice=label;
