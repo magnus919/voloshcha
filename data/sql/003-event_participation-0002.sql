@@ -17435,3 +17435,8 @@ INSERT INTO "event_participation" VALUES('5be66a44-ca7f-5246-9ae5-a9671b22d2a7',
 INSERT INTO "event_participation" VALUES('cf9868d8-fc48-5c3e-ab4c-5b896b6f08eb','272cb4ce-2ef9-5d66-a8b0-5af5ff4f55f5','school_age_parent');
 INSERT INTO "event_participation" VALUES('cf9868d8-fc48-5c3e-ab4c-5b896b6f08eb','941c6429-b1e5-5daa-87fb-c25045b5ddec','child_named');
 INSERT INTO "event_participation" VALUES('cf9868d8-fc48-5c3e-ab4c-5b896b6f08eb','d4f63dce-fa0c-512b-b085-1ce102c4c1e4','child_named');
+INSERT INTO "event_participation" VALUES('78d17307-d8a6-50c6-ae69-883b684dbd0b','407f5455-ee74-5bbd-8548-1b8a4280a426','parent_fined');
+INSERT INTO "event_participation" VALUES('c9b3a04b-5500-5555-bc56-e0a899dcc64b','710e8842-7e6b-5294-bf0b-9ae9e8384bf5','parent_fined');
+INSERT INTO "event_participation" VALUES('c9b3a04b-5500-5555-bc56-e0a899dcc64b','2b19e4f2-958b-5787-ad00-e0f973a433d0','son_named');
+INSERT INTO "event_participation" VALUES('6641a08a-80fc-5cec-b834-7b74c40e4b31','2503416b-8bfc-58a1-9f11-b7f78a9cb9a8','parent_fined');
+INSERT INTO "event_participation" VALUES('4a5ed60d-b1bb-5517-a6a6-fad99941eada','460fccbe-4dba-5d61-8bc2-b5e22ea725be','teacher');
