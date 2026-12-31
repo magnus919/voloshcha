@@ -230,8 +230,8 @@ assert(andriiGED.includes('https://archium.tsdial.archives.gov.ua/file-viewer/13
 assert.equal(d.events.filter(e=>e.event_type==='death'&&e.date_normalized.startsWith('1810')&&e.source_record_id&&ix.records.get(e.source_record_id).archive_ref==='Voloshcha school museum 2-18').length,17);
 console.log('1810 final original page and multiple GEDCOM citations for one death verified.');
 
-assert.equal(parallelRows.length,525);
-assert.equal(new Set(d.record_equivalence.filter(x=>x.relationship==='parallel_register_entry'&&parallelRows.some(r=>r.id===x.comparison_record_id)).map(x=>x.original_record_id )).size,525);
+assert.equal(parallelRows.length,526);
+assert.equal(new Set(d.record_equivalence.filter(x=>x.relationship==='parallel_register_entry'&&parallelRows.some(r=>r.id===x.comparison_record_id)).map(x=>x.original_record_id )).size,526);
 const death1810Decade=d.events.filter(e=>e.event_type==='death'&&e.date_normalized.slice(0,4)>='1801'&&e.date_normalized.slice(0,4)<='1810');
 assert.equal(death1810Decade.length,251);
 assert(death1810Decade.every(e=>d.record_equivalence.some(x=>x.original_record_id===e.source_record_id&&x.relationship==='parallel_register_entry')));
@@ -3798,7 +3798,7 @@ console.log('All 10 surviving 1893 school exhibits; separate building accounts a
 
 const ex262=(y,n)=>sch247.find(r=>r.row_locator===`${y}, exhibit ${n}`);assert(ex262(1895,5));assert(ex262(1895,6));for(let n=1;n<=12;n++)assert(ex262(1896,n));assert(ex262(1897,1));assert(!sch247.filter(r=>r.row_locator.startsWith('1895,')).some(r=>Number(r.row_locator.split(' ').at(-1))<5));assert(ex262(1896,8).notes.includes('June 3'));assert(ex262(1896,12).notes.includes('too cold'));assert(ex262(1897,1).notes.includes('Final written exhibit'));
 console.log('All 488 surviving school protocol exhibits indexed from all 44 scans, plus two loose records; absent leaf sequence explicitly retained.');
-const rom263=d.records.filter(r=>r.archive_ref==='TsDIAL 201/4a/7873 — Voloshcha Roman Catholic births'&&Number(r.page_locator.split(' ').at(-1))<=123);
+const rom263=d.records.filter(r=>!['death_annotation','death_parallel'].includes(r.record_type)&&r.archive_ref==='TsDIAL 201/4a/7873 — Voloshcha Roman Catholic births'&&Number(r.page_locator.split(' ').at(-1))<=123);
 assert.equal(rom263.length,36);const rev263=d.events.filter(e=>rom263.some(r=>r.id===e.source_record_id));assert.equal(rev263.length,72);
 assert(rev263.every(e=>e.date_normalized.slice(0,4)<='1906'&&e.locality_normalized==='Voloshcha'));
 assert.equal(rev263.filter(e=>e.event_type==='birth').length,36);assert(rev263.filter(e=>e.event_type==='baptism').every(e=>e.house_number_original===null));
@@ -3814,7 +3814,7 @@ assert.equal(role145(rb263(120,'right row 1'),'midwife'), '7551d66a-7fa3-5ddb-8e
 assert(ix.records.get(re263(122,'left row 6').id).fields.some(f=>f.field_key==='denomination'&&f.value_as_written==='Roman Catholic community register'));
 console.log('Roman Catholic original 1872–1876 pilot: 36 births and baptisms, distinct same-day children, sibling parent reconciliation, disputed grandfather stays separate, no later annotations.');
 
-const rom264=d.records.filter(r=>r.archive_ref==='TsDIAL 201/4a/7873 — Voloshcha Roman Catholic births'&&Number(r.page_locator.split(' ').at(-1))>=124&&Number(r.page_locator.split(' ').at(-1))<=134);
+const rom264=d.records.filter(r=>!['death_annotation','death_parallel'].includes(r.record_type)&&r.archive_ref==='TsDIAL 201/4a/7873 — Voloshcha Roman Catholic births'&&Number(r.page_locator.split(' ').at(-1))>=124&&Number(r.page_locator.split(' ').at(-1))<=134);
 assert.equal(rom264.length,37);const rev264=d.events.filter(e=>rom264.some(r=>r.id===e.source_record_id));assert.equal(rev264.length,75);
 assert.equal(rev264.filter(e=>e.event_type==='birth').length,37);assert.equal(rev264.filter(e=>e.event_type==='baptism').length,37);
 assert(rev264.every(e=>e.date_normalized.slice(0,4)<='1906'&&e.locality_normalized==='Voloshcha'));
@@ -3833,7 +3833,7 @@ for(const [rpage,rrow,gpage,grow] of [[124,'left row 1',8888,'right row 6'],[133
 for(const role of ['maternal_grandfather_reference','maternal_grandmother_reference'])assert.equal(role145(birth264(cross264(roman264Ref,124,'left row 1')),role),role145(birth264(cross264(roman264Ref,124,'left row 2')),role));
 console.log('Cross-denomination sibling networks: two families share six named parent/grandparent identities across original registers, separate child UUIDs retained.');
 
-const rom265=d.records.filter(r=>r.archive_ref===roman264Ref&&Number(r.page_locator.split(' ').at(-1))>=135&&Number(r.page_locator.split(' ').at(-1))<=140);
+const rom265=d.records.filter(r=>!['death_annotation','death_parallel'].includes(r.record_type)&&r.archive_ref===roman264Ref&&Number(r.page_locator.split(' ').at(-1))>=135&&Number(r.page_locator.split(' ').at(-1))<=140);
 assert.equal(rom265.length,40);const evt265=d.events.filter(e=>rom265.some(r=>r.id===e.source_record_id));assert.equal(evt265.length,82);assert.equal(evt265.filter(e=>e.event_type==='birth').length,40);
 const suppl265=evt265.filter(e=>e.event_type==='supplemental_baptismal_ceremony');assert.deepEqual(suppl265.map(e=>e.date_normalized).sort(),['1881-10-23','1882-03-13']);
 for(const e of suppl265){assert(ix.roleRows.get(e.id).some(o=>o.role==='supplemental_ceremony_officiant'));assert(ix.roleRows.get(e.id).some(o=>o.role==='child'));const bap=evt265.find(x=>x.source_record_id===e.source_record_id&&x.event_type==='baptism');assert(bap.date_normalized<e.date_normalized);assert.notEqual(role145(bap,'baptizing_priest'),role145(e,'supplemental_ceremony_officiant'));}
@@ -3841,7 +3841,7 @@ const emergency265=evt265.find(e=>e.source_record_id===cross264(roman264Ref,139,
 assert(evt265.filter(e=>e.event_type==='baptism').every(e=>!e.house_number_original));
 console.log('40 new Roman birth entries, two supplemental ceremonies, emergency baptism by the midwife, original separate ceremony dates preserved.');
 
-const rom266=d.records.filter(r=>r.archive_ref===roman264Ref&&Number(r.page_locator.split(' ').at(-1))>=141&&Number(r.page_locator.split(' ').at(-1))<=147);
+const rom266=d.records.filter(r=>!['death_annotation','death_parallel'].includes(r.record_type)&&r.archive_ref===roman264Ref&&Number(r.page_locator.split(' ').at(-1))>=141&&Number(r.page_locator.split(' ').at(-1))<=147);
 assert.equal(rom266.length,50);const evt266=d.events.filter(e=>rom266.some(r=>r.id===e.source_record_id));assert.equal(evt266.length,95);assert.equal(evt266.filter(e=>e.event_type==='birth').length,47);
 assert.deepEqual(evt266.filter(e=>e.event_type==='legitimation').map(e=>e.date_normalized).sort(),['1889-10-17']);
 assert(evt266.filter(e=>e.event_type==='legitimation').every(e=>ix.roleRows.get(e.id).some(o=>o.role==='child')));
@@ -3852,7 +3852,7 @@ for(const [page,row,target] of [[142,'left row 3','6e6de53c-147a-5cd6-85ae-65544
 assert.equal(d.events.find(e=>e.source_record_id==='6e6de53c-147a-5cd6-85ae-65544efde656'&&e.event_type==='baptism').date_normalized,'1885-12-14');
 console.log('Three parallel Roman/Greek source records preserve original evidence without duplicate events or children.');
 
-const rom267=d.records.filter(r=>r.archive_ref===roman264Ref&&Number(r.page_locator.split(' ').at(-1))>=148&&Number(r.page_locator.split(' ').at(-1))<=154);
+const rom267=d.records.filter(r=>!['death_annotation','death_parallel'].includes(r.record_type)&&r.archive_ref===roman264Ref&&Number(r.page_locator.split(' ').at(-1))>=148&&Number(r.page_locator.split(' ').at(-1))<=154);
 assert.equal(rom267.length,80);const evt267=d.events.filter(e=>rom267.some(r=>r.id===e.source_record_id));
 assert.equal(evt267.length,161);assert.equal(evt267.filter(e=>e.event_type==='birth').length,77);assert.equal(evt267.filter(e=>e.event_type==='baptism').length,76);assert.equal(evt267.filter(e=>e.event_type==='parish_commentary').length,8);
 assert(!rom267.some(r=>r.page_locator==='Image 150'));assert(rom267.every(r=>r.citation.startsWith('https://archium.tsdial.archives.gov.ua/file-viewer/145146#file-')));
@@ -3873,7 +3873,7 @@ const greekJulia267=d.events.find(e=>e.source_record_id==='2e82d357-83fb-5961-a4
 const maria267=birth264(cross264('TsDIAL 201/4a/956 — Voloshcha births 1888–1899',4726,'left row 4'));assert.equal(role145(maria267,'maternal_grandfather_reference'),role145(julia267,'maternal_grandfather_reference'));assert.equal(role145(maria267,'maternal_grandmother_reference'),role145(julia267,'maternal_grandmother_reference'));
 assert.equal(role145(evt267.find(e=>e.source_record_id===magda267.source_record_id&&e.event_type==='baptism'),'godmother'),role145(julia267,'mother'));
 console.log('77 Roman births, unnamed stillbirth, eight original chronicle events and five documented Wozniak sibling lines; Greek and Roman source conflicts preserved.');
-const rom268=d.records.filter(r=>r.archive_ref===roman264Ref&&Number(r.page_locator.split(' ').at(-1))>=155&&Number(r.page_locator.split(' ').at(-1))<=163&&!r.row_locator.startsWith('underlying leaf numbered entry'));
+const rom268=d.records.filter(r=>!['death_annotation','death_parallel'].includes(r.record_type)&&r.archive_ref===roman264Ref&&Number(r.page_locator.split(' ').at(-1))>=155&&Number(r.page_locator.split(' ').at(-1))<=163&&!r.row_locator.startsWith('underlying leaf numbered entry'));
 const evt268=d.events.filter(e=>rom268.some(r=>r.id===e.source_record_id));
 assert.equal(rom268.length,89);assert.equal(evt268.length,178);assert.equal(evt268.filter(e=>e.event_type==='birth').length,88);assert.equal(evt268.filter(e=>e.event_type==='baptism').length,88);
 const ah268=cross264(roman264Ref,163,'right row 6');assert.equal(ah268.record_type,'birth_parallel');assert(d.record_equivalence.some(e=>e.comparison_record_id===ah268.id&&e.original_record_id==='a1529fbd-b2ac-5d97-921c-f7d4b7b70cae'&&e.relationship==='parallel_register_entry'));assert(!evt268.some(e=>e.source_record_id===ah268.id));
@@ -3883,7 +3883,7 @@ assert.equal(rb267(158,'rotated loose leaf row 2').date_precision,'year');assert
 const teach268a=rb267(157,'right row 7'),teach268b=rb267(163,'left row 5');assert.equal(role145(teach268a,'father'),role145(teach268b,'father'));assert.equal(role145(teach268a,'mother'),role145(teach268b,'mother'));assert(!teach268a.house_number_original);assert(!teach268b.house_number_original);
 const anna268=rb267(133,'left row 1'),jul268=rb267(157,'right row 5');assert.equal(role145(anna268,'child'),role145(jul268,'mother'));assert.equal(role145(anna268,'father'),role145(jul268,'maternal_grandfather_reference'));assert.equal(role145(anna268,'mother'),role145(jul268,'maternal_grandmother_reference'));
 console.log('89 Roman records, 88 distinct births, parallel Greek baptism, twin identities, dated legitimations, partial dates and teacher family without a fabricated house.');
-const rom269=d.records.filter(r=>r.archive_ref===roman264Ref&&(Number(r.page_locator.split(' ').at(-1))>=164||r.row_locator.startsWith('underlying leaf numbered entry')));
+const rom269=d.records.filter(r=>!['death_annotation','death_parallel'].includes(r.record_type)&&r.archive_ref===roman264Ref&&(Number(r.page_locator.split(' ').at(-1))>=164||r.row_locator.startsWith('underlying leaf numbered entry')));
 const evt269=d.events.filter(e=>rom269.some(r=>r.id===e.source_record_id));
 assert.equal(rom269.length,115);assert.equal(evt269.length,223);assert.equal(evt269.filter(e=>e.event_type==='birth').length,112);assert.equal(evt269.filter(e=>e.event_type==='baptism').length,110);
 const ad269=cross264(roman264Ref,170,'left page interlinear 1902 admission to Catholic church'),adm269=evt269.find(e=>e.source_record_id===ad269.id);assert.equal(adm269.event_type,'religious_admission');assert.equal(adm269.date_normalized,'1902-09-27');assert.deepEqual(ix.roleRows.get(adm269.id).map(o=>o.role).sort(),['religious_admission_officiant','religious_admission_subject','religious_admission_witness','religious_admission_witness']);assert(ix.roleRows.get(adm269.id).some(o=>o.role==='religious_admission_subject'&&o.name_as_written==='Sophia Gross'));assert.equal(role145(adm269,'religious_admission_officiant'),role145(author267,'chronicle_author'));
@@ -3897,3 +3897,9 @@ for(const [p,r] of [[164,'right row 1'],[165,'right row 4'],[166,'right row 5']]
 const wid269=rb267(170,'left row 2');assert.equal(role145(wid269,'mother'),role145(rb267(161,'rotated loose leaf row 5'),'mother'));assert(!role145(wid269,'father'));
 assert(evt269.every(e=>e.date_normalized.slice(0,4)<='1906'));assert.equal(rom269.filter(r=>r.page_locator==='Image 173').length,5);assert(!rom269.some(r=>r.page_locator==='Image 168'));
 console.log('114 birth records, 112 distinct births, two stillbirths, two emergency midwife baptisms, two Greek parallels, alternative house observation, recovered qualified entries, religious admission and 1906 publication limit.');
+const da270=d.records.filter(r=>r.archive_ref===roman264Ref&&r.record_type==='death_annotation'),dp270=d.records.filter(r=>r.archive_ref===roman264Ref&&r.record_type==='death_parallel');
+assert.equal(da270.length,48);assert.equal(dp270.length,1);
+for(const r of da270){const death=d.events.find(e=>e.source_record_id===r.id&&e.event_type==='death'),birthRow=cross264(roman264Ref,Number(r.page_locator.split(' ').at(-1)),r.row_locator.replace(/ death annotation$/,'')),birth=d.events.find(e=>e.source_record_id===birthRow.id&&e.event_type==='birth');assert(death&&birth);assert.equal(role145(death,'deceased'),role145(birth,'child'));assert(death.date_normalized>=birth.date_normalized&&death.date_normalized<='1906-12-31');assert(!death.house_number_original&&!death.locality_normalized);assert(ix.records.get(r.id).fields.some(f=>f.field_key==='date_literal'&&f.value_as_written.startsWith('+')));}
+const daDay270=da270.find(r=>r.page_locator==='Image 139'&&r.row_locator==='right row 3 death annotation');assert.equal(d.events.find(e=>e.source_record_id===daDay270.id).date_normalized,'1884-01-22');
+const mariaDeath270=d.events.find(e=>e.id==='9c62a0b6-6e79-57e1-ba82-74b55ce25477');assert.equal(mariaDeath270.date_normalized,'1888-11-09');assert(d.record_equivalence.some(q=>q.comparison_record_id===dp270[0].id&&q.original_record_id===mariaDeath270.source_record_id));assert(ix.records.get(dp270[0].id).fields.some(f=>f.field_key==='date_literal'&&f.value_normalized==='1888-11-08'));assert(!d.events.some(e=>e.source_record_id===dp270[0].id));assert.equal(d.events.filter(e=>e.event_type==='death'&&role145(e,'deceased')===role145(mariaDeath270,'deceased')).length,1);
+console.log('49 independently cited Roman death annotations: 48 new events, distinct conflicting Roman/Greek death dates retained, no inferred death house or duplicate death.');
