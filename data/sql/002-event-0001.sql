@@ -16725,3 +16725,5 @@ INSERT INTO "event" VALUES('86626ecb-de02-50f5-99fb-6aecb3df0ee0','livestock_dis
 INSERT INTO "event" VALUES('98d48254-ace4-5d1e-b66c-0fd89fd03a6d','livestock_disease_report','1897-10-10','1897-10-10','day','Gregorian','Wołoszcza','Voloshcha',NULL,'65ef980b-87f7-5ef5-83cc-f92ccf478888');
 INSERT INTO "event" VALUES('99b98859-9783-589f-b295-d56c22a51e1b','livestock_disease_report','1897-11-17','1897-11-17','day','Gregorian','Wołoszcza','Voloshcha',NULL,'1c6d7ce9-765a-5d5c-8d4e-b0b45da4724e');
 INSERT INTO "event" VALUES('153c4509-db73-5953-b301-7067a64310d3','livestock_disease_report','1909-07-17','1909-07-17','day','Gregorian','Wołoszcza (8 zagr.)','Voloshcha',NULL,'b25c395b-a16a-5633-ac41-0cb3e1fcd719');
+INSERT INTO "event" VALUES('23ca27e3-32b8-560c-84dc-8eb2d82cc692','agricultural_association_directory','1921-12-31','1921-12-31','day','Gregorian','Wołoszcza','Voloshcha',NULL,'1f3670e2-724e-5f38-a76a-101b76d4c5be');
+INSERT INTO "event" VALUES('63cc0719-03ba-51c5-aef8-3f1ba56ae205','agricultural_association_directory','1921-12-31','1921-12-31','day','Gregorian','Zady','Zady',NULL,'700df151-0ea6-53ec-9d22-488837e8d0f9');
