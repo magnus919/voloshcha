@@ -25294,3 +25294,9 @@ INSERT INTO "event_participation" VALUES('d88319aa-f581-5264-b4df-c0a1a7f5418d',
 INSERT INTO "event_participation" VALUES('8f65070b-8dee-5868-8343-fd207a6f329f','c0d84662-e687-51ad-b91b-7b6af743473a','estate_holder');
 INSERT INTO "event_participation" VALUES('5803ed8c-3c26-554f-bdb1-beeaf84eb778','cdf71912-606a-5f8e-b97f-368abdc56b92','estate_holder');
 INSERT INTO "event_participation" VALUES('431b4054-60af-59d2-962b-e2343c342ab1','5d4a8d56-9e73-52e0-a4d7-d02bb7fb7d93','estate_holder');
+INSERT INTO "event_participation" VALUES('35193582-064c-563f-972e-87890c0b3834','680d8999-1df8-53c3-af61-352456e66f0d','landholding_voter');
+INSERT INTO "event_participation" VALUES('ebf8ca1e-de73-53f0-b381-6028552f5784','3c7f5578-2d5c-5811-b15d-235c81e196bc','landholding_voter');
+INSERT INTO "event_participation" VALUES('ebf8ca1e-de73-53f0-b381-6028552f5784','b397401d-0775-5e95-b829-f9a696b31c7a','landholding_voter');
+INSERT INTO "event_participation" VALUES('ebf8ca1e-de73-53f0-b381-6028552f5784','66c01eb6-6abf-57a5-9dbf-1bfc7ca0cd64','landholding_voter');
+INSERT INTO "event_participation" VALUES('ebf8ca1e-de73-53f0-b381-6028552f5784','be2dcc59-928a-5195-b1df-b20dc3bb7fcf','landholding_voter');
+INSERT INTO "event_participation" VALUES('ebf8ca1e-de73-53f0-b381-6028552f5784','45bfce9e-081b-5904-87a2-c9a74a556ac3','landholding_voter');

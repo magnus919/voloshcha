@@ -67112,3 +67112,7 @@ INSERT INTO "person" VALUES('d30c2ee4-1467-5235-9b4f-95b34459ceb1','2026-12-31T0
 INSERT INTO "person" VALUES('7b3c2f82-5ea1-547b-9ec1-b668bb799db1','2026-12-31T00:00:00Z','provisional',NULL);
 INSERT INTO "person" VALUES('3d7651bc-a44b-501f-9efa-408ccb7aa745','2026-12-31T00:00:00Z','provisional',NULL);
 INSERT INTO "person" VALUES('1ba255dd-c71d-51b1-b54d-0afc5fc0ac06','2026-12-31T00:00:00Z','provisional',NULL);
+INSERT INTO "person" VALUES('87463467-6ce8-581e-b00f-855c97de3d5f','1878-11-02','provisional',NULL);
+INSERT INTO "person" VALUES('66e3bab4-7a9c-58c1-974b-b7530b2ab0f8','1878-11-02','provisional',NULL);
+INSERT INTO "person" VALUES('f8cf2755-9062-5358-8aa9-d239750fe68e','1878-11-02','provisional',NULL);
+INSERT INTO "person" VALUES('44db8b11-df59-5352-9585-ba821a9d5cb9','1878-11-02','provisional',NULL);
