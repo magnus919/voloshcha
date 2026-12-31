@@ -69,9 +69,27 @@
     },
     "12": {
       "sha256": "e7ddd857bda09727af1e5acfac9311f64cb37b9d3d969284ca31485f23e1db31",
+      "status": "transcribed",
+      "expected_rows": 12,
+      "note": "Final 1880 exhibit 61 and first eleven 1881 exhibits."
+    },
+    "13": {
+      "sha256": "752f45d36d64825641fca396f9e192f8cd47f5c74191ed6e0047051dc59e2714",
+      "status": "transcribed",
+      "expected_rows": 12,
+      "note": "1881 exhibits 12–23."
+    },
+    "14": {
+      "sha256": "70a6e8d255cefe7c17cb431bf5fdda3ef34d8f709911ba92fa7b2c6719aa2baa",
+      "status": "transcribed",
+      "expected_rows": 10,
+      "note": "1881 exhibits 24–33."
+    },
+    "15": {
+      "sha256": "6a3ba17c0c8a2b1881cd215e6b65314d76b85ad9079de539362e895199dd2639",
       "status": "partial",
-      "expected_rows": 1,
-      "note": "Final 1880 exhibit 61, exact date unstated. 1881 exhibits 1–11 visible, reserved for next batch."
+      "expected_rows": 3,
+      "note": "Final 1881 exhibits 34–36; 1882 exhibits 1–7 visible, reserved for next batch."
     }
   },
   "entries": [
@@ -1216,6 +1234,441 @@
       "script": "Cyrl",
       "literal_excerpt": "ц. к. Радѣ шк. окружной донесено, що обшаръ дворскій ... незложивъ до тыхъ часъ належитости на потребы школьныи за 4 кварталъ въ квотѣ 3 зр. 93½ – и прошено о средства принудовіи.",
       "summary": "Reports to district council that estate still had not remitted its fourth-quarter contribution of 3 gulden 93½ kreuzer despite oral and written demands. Requests compulsory measures. Exact date unstated, following December entries under 1880 heading."
+    },
+    {
+      "page": 12,
+      "serial": 1,
+      "date": "1881-01-10",
+      "date_basis": "receipt",
+      "document_date": "1881-01-09",
+      "reference": "ч. 103",
+      "dispatch_date": "1881-02-10",
+      "script": "Cyrl",
+      "literal_excerpt": "предкладає Выказъ дѣтей, котріи въ I. II. и III. тыждни мѣсяця Студня 1880 науку школьну опустили.",
+      "summary": "School submits list of children absent during three weeks of December 1880. A response is recorded 10 February 1881, exact disposition qualified."
+    },
+    {
+      "page": 12,
+      "serial": 2,
+      "date": "1881-01-22",
+      "date_basis": "receipt",
+      "document_date": "1881-01-18",
+      "reference": "ч. 49",
+      "dispatch_date": "1881-01-25",
+      "script": "Cyrl",
+      "literal_excerpt": "присылає той Рекурсъ, якій внесла Хаимъ Бадіанъ [qualified] ... за непосыланіє дѣтей ... на грошеву кару въ квотѣ 5 зр. засужденый зосталъ – и требує донесенія ... справы.",
+      "summary": "District council sends Chaim Badian's appeal against the local school council's five-gulden penalty for not sending children to school, and requests a report. Report submitted 25 January. No final appeal outcome recorded here; this is distinct from the earlier 50-kreuzer receipt.",
+      "people": [
+        {
+          "name": "Хаимъ Бадіанъ",
+          "normalized": "Chaim Badian",
+          "ukrainian": "Хаїм Бадіан",
+          "role": "parent_fined"
+        }
+      ]
+    },
+    {
+      "page": 12,
+      "serial": 3,
+      "date": "1881-01-22",
+      "date_basis": "dispatch",
+      "script": "Cyrl",
+      "literal_excerpt": "рахунокъ зъ выдатковъ на потребы школьныи въ року 1880 ц. к. Радѣ школно-окружной предложено.",
+      "summary": "1880 school expenditure account submitted to district school council."
+    },
+    {
+      "page": 12,
+      "serial": 4,
+      "date": "1881-01-24",
+      "date_basis": "receipt",
+      "document_date": "1881-01-24",
+      "reference": "ч. 2",
+      "script": "Cyrl",
+      "literal_excerpt": "предкладає Выказъ дѣтей, котріи въ II и III тыждни мѣсяця Сѣчня 1881 науку школьну опустили.",
+      "summary": "Second- and third-week January absence lists; cross-reference exhibit 1."
+    },
+    {
+      "page": 12,
+      "serial": 5,
+      "date": "1881-01-30",
+      "date_basis": "receipt",
+      "document_date": "1881-01-30",
+      "reference": "ч. 3",
+      "script": "Cyrl",
+      "literal_excerpt": "предкладає Выказъ дѣтей, котріи въ 4. тыждни мѣсяця Сѣчня 1881 науку школьну опустили.",
+      "summary": "Fourth-week January absence list; cross-reference exhibit 1."
+    },
+    {
+      "page": 12,
+      "serial": 6,
+      "date": "1881-01-30",
+      "date_basis": "receipt",
+      "document_date": "1881-01-18",
+      "reference": "ч. 44",
+      "script": "Zyyy",
+      "literal_excerpt": "завѣдомляє, що ц. к. Рада шк. краєва позволила на закупно книжочки подъ заглавіємъ [Polish title uncertain].",
+      "summary": "District council advises provincial permission to purchase a Polish-language booklet. Exact title not securely legible. Acknowledged; purchase not established."
+    },
+    {
+      "page": 12,
+      "serial": 7,
+      "date": "1881-02-06",
+      "date_basis": "receipt",
+      "document_date": "1881-01-30",
+      "reference": "ч. 99",
+      "script": "Cyrl",
+      "literal_excerpt": "затверджує рахунокъ выдатковъ школьныхъ за минувшій годъ 1880 ... будынокъ школьный асекуровати въ Краковскомъ товариществѣ.",
+      "summary": "District council approves 1880 school expenditure account; directs inventory registration of new items (reading qualified), accounting of balances and amounts owed by municipality, and insurance of the school building in a Krakow insurance society. No actual policy or building number shown."
+    },
+    {
+      "page": 12,
+      "serial": 8,
+      "date": "1881-02-28",
+      "date_basis": "receipt",
+      "document_date": "1881-02-20",
+      "reference": "ч. 4",
+      "script": "Cyrl",
+      "literal_excerpt": "предкладає Выказъ дѣтей ... въ 1мъ 2мъ и 3мъ тыждни мѣсяця Лютого 1881 науку школьну занехали.",
+      "summary": "February first three weeks' school absences; cross-reference exhibit 1."
+    },
+    {
+      "page": 12,
+      "serial": 9,
+      "date": "1881-05-10",
+      "date_basis": "receipt",
+      "document_date": "1881-05-09",
+      "reference": "ч. 6",
+      "script": "Cyrl",
+      "literal_excerpt": "предкладає Выказъ дѣтей, котріи въ мѣсяцяхъ Лютомъ, Марцѣ и Цвѣтни 1881 науку школьну опустили.",
+      "summary": "School submits February, March and April absence lists; cross-reference exhibit 1."
+    },
+    {
+      "page": 12,
+      "serial": 10,
+      "date": "1881-05-30",
+      "date_basis": "receipt",
+      "document_date": "1881-05-29",
+      "reference": "ч. 10",
+      "script": "Cyrl",
+      "literal_excerpt": "предкладає Выказъ дѣтей котріи въ мѣсяцю Маю 1881 науку школьну опустили.",
+      "summary": "May school absence list; cross-reference exhibit 1."
+    },
+    {
+      "page": 12,
+      "serial": 11,
+      "date": "1881-06-11",
+      "date_basis": "receipt",
+      "document_date": "1881-06-11",
+      "reference": "ч. 11",
+      "script": "Cyrl",
+      "literal_excerpt": "предкладає Выказъ дѣтей ... мѣсяцю Червня 1881 науку школьну опустили ... Г. инспекторъ прибуде дня 15. Червня 1881 на люстрацію школы ... Г. инспектора однако небыло.",
+      "summary": "School submits June absence list and reports inspector expected on June 15 to inspect school. The response explicitly says inspector did not come."
+    },
+    {
+      "page": 13,
+      "serial": 12,
+      "date": "1881-06-22",
+      "date_basis": "receipt",
+      "document_date": "1881-06-21",
+      "reference": "ч. 12",
+      "script": "Cyrl",
+      "literal_excerpt": "предкладає Выказъ тыхъ дѣтей, котріи въ 3мъ тыждни мѣсяця Червня 1881 науку школьну опустили.",
+      "summary": "Third-week June school absences; cross-reference exhibit 1."
+    },
+    {
+      "page": 13,
+      "serial": 13,
+      "date": "1881-06-27",
+      "date_basis": "receipt",
+      "document_date": "1881-06-26",
+      "reference": "ч. 14",
+      "dispatch_date": "1881-06-28",
+      "script": "Cyrl",
+      "literal_excerpt": "предкладає Выказъ дѣтей, котріи въ 4омъ тыждни Червня 1881 науку школьну опустили.",
+      "summary": "Fourth-week June school absences. Local response dated 28 June concerning attendance; exact disposition qualified."
+    },
+    {
+      "page": 13,
+      "serial": 14,
+      "date": "1881-07-12",
+      "date_basis": "receipt",
+      "document_date": "1881-07-01",
+      "reference": "ч. 699",
+      "script": "Cyrl",
+      "literal_excerpt": "завѣдомляє, що въ здѣшной школѣ отбудеся испитъ дня 15 Липця 1881 передъ полуднемъ подъ проводомъ ксендза [name uncertain].",
+      "summary": "District council informs local school that an examination will take place before noon on 15 July under a priest's supervision. Priest's name uncertain and examination not confirmed as completed."
+    },
+    {
+      "page": 13,
+      "serial": 15,
+      "date": "1881-07-19",
+      "date_basis": "receipt",
+      "document_date": "1881-07-14",
+      "reference": "ч. 722",
+      "dispatch_date": "1881-07-25",
+      "script": "Cyrl",
+      "literal_excerpt": "присылає тую скаргу, яку внеслъ Кирило Цуракъ [surname reading qualified] противъ засудови Рады шк. мѣст. – дотычно его сына Ивана за непосещеніє ... кары 1 зр. – и требує изъясненія.",
+      "summary": "District council forwards appeal by Kyrylo, surname apparently Tsurak, against a one-gulden penalty concerning his son Ivan's nonattendance, and requests an explanation. Explanation sent 25 July; no judgment on appeal stated. Name reading qualified.",
+      "people": [
+        {
+          "name": "Кирило Цуракъ [qualified]",
+          "normalized": "Kyrylo Tsurak",
+          "ukrainian": "Кирило Цурак",
+          "role": "parent_fined"
+        },
+        {
+          "name": "Ивана",
+          "normalized": "Ivan Tsurak",
+          "ukrainian": "Іван Цурак",
+          "role": "son_named",
+          "father_index": 0
+        }
+      ]
+    },
+    {
+      "page": 13,
+      "serial": 16,
+      "date": "1881-07-19",
+      "date_basis": "receipt",
+      "document_date": "1881-07-14",
+      "reference": "ч. 723",
+      "dispatch_date": "1881-07-25",
+      "script": "Cyrl",
+      "literal_excerpt": "присылає тую скаргу, яку внеслъ Левъ Панько противъ засудови Рады шк. м. – дотычно заплаты кары 4 зр. за непосыланіє своихъ дѣтей – и сиротъ по Возняку [qualified] – до школы.",
+      "summary": "District council forwards Lev Panko's appeal against a four-gulden penalty for not sending his children and orphans described as associated with a deceased Wozniak (reading qualified) to school; requests explanation, sent 25 July. No individual children identified or appeal outcome stated.",
+      "people": [
+        {
+          "name": "Левъ Панько",
+          "normalized": "Lev Panko",
+          "ukrainian": "Лев Панько",
+          "role": "parent_fined"
+        }
+      ]
+    },
+    {
+      "page": 13,
+      "serial": 17,
+      "date": "1881-08-16",
+      "date_basis": "receipt",
+      "document_date": "1881-08-16",
+      "reference": "ч. 16",
+      "script": "Cyrl",
+      "literal_excerpt": "проситъ, дабы означити той день, въ которій родичи и опѣкуны дѣтей своихъ отъ науки до школы на подставѣ арт. 40 уст. школь ... дня 9° (21°) Вересня оголошено ... дня 11° (23°) Вересня 1881 у Г. учителя.",
+      "summary": "School asks for a day when parents and guardians may apply regarding exemption from compulsory schooling under Article 40. Notice on 9/21 September called them to the teacher on 11/23 September; dual dates as stated, no names."
+    },
+    {
+      "page": 13,
+      "serial": 18,
+      "date": "1881-08-16",
+      "date_basis": "dispatch",
+      "script": "Cyrl",
+      "literal_excerpt": "Предложительство обшару дворского добръ Волощи ... завѣзвано ... на потребѣ тутешней школы квоту 8 зр. 28 ц. ... за 3 кварталы ... а остане еще за 4 кварталъ 2 зр. 76 ц. [amounts qualified].",
+      "summary": "Voloshcha estate administration called on for first three quarters' school contribution, apparently 8 gulden 28 kreuzer, with 2 gulden 76 kreuzer remaining for fourth quarter. No payment established."
+    },
+    {
+      "page": 13,
+      "serial": 19,
+      "date": "1881-09-16",
+      "date_basis": "receipt",
+      "document_date": "1881-09-16",
+      "reference": "ч. 16",
+      "script": "Cyrl",
+      "literal_excerpt": "предкладає Выказъ тыхъ родичей, котріи своихъ дѣтей на тек. школьный годъ до школы незаписали.",
+      "summary": "School submits list of parents who have not enrolled children for this school year. Cross-references exhibit 26 of 1881 and exhibit 1 of 1882."
+    },
+    {
+      "page": 13,
+      "serial": 20,
+      "date": "1881-09-24",
+      "date_basis": "receipt",
+      "document_date": "1881-09-24",
+      "reference": "ч. 18",
+      "script": "Cyrl",
+      "literal_excerpt": "предкладає Выказъ тыхъ дѣтей, котріи науку школьну въ мѣсяцю Вересню 1881 занехали.",
+      "summary": "September school absences; cross-reference exhibit 1 of 1882."
+    },
+    {
+      "page": 13,
+      "serial": 21,
+      "date": "1881-10-06",
+      "date_basis": "receipt",
+      "document_date": "1881-10-03",
+      "reference": "ч. 967",
+      "script": "Cyrl",
+      "literal_excerpt": "одсылає два свѣдительства тутешного учителя Г. Іосифа Палошиневича [surname qualified], – который убогалъ ся о посаду учителя въ Калиновѣ, – и припоручає тии ему доручити.",
+      "summary": "District council returns two certificates of local teacher Iosif, surname apparently Paloshynevych, who applied for a teaching post in Kalyniv (place reading qualified), with instruction to deliver them. Receipt/delivery note appears dated 20 October. Application not proof of appointment.",
+      "people": [
+        {
+          "name": "Іосифа Палошиневича [qualified]",
+          "normalized": "Iosif Paloshynevych",
+          "ukrainian": "Йосип Палошиневич",
+          "role": "teacher"
+        }
+      ]
+    },
+    {
+      "page": 13,
+      "serial": 22,
+      "date": "1881-10-17",
+      "date_basis": "receipt",
+      "document_date": "1881-10-09",
+      "reference": "ч. 19",
+      "script": "Cyrl",
+      "literal_excerpt": "предкладає Выказъ дѣтей, котріи науку школьну въ первомъ тыждни мѣсяця Жовтня занехали.",
+      "summary": "First-week October school absences; cross-reference exhibit 1 of 1882."
+    },
+    {
+      "page": 13,
+      "serial": 23,
+      "date": "1881-10-16",
+      "date_basis": "receipt",
+      "document_date": "1881-10-16",
+      "reference": "ч. 20",
+      "script": "Cyrl",
+      "literal_excerpt": "предкладає Выказъ тыхъ дѣтей, котріи въ другомъ тыждни мѣсяця Жовтня науку школьну занехали.",
+      "summary": "Second-week October school absences; cross-reference exhibit 1 of 1882. Receipt date as written despite prior exhibit apparently dated 17 October."
+    },
+    {
+      "page": 14,
+      "serial": 24,
+      "date": "1881-10-20",
+      "date_basis": "dispatch",
+      "script": "Cyrl",
+      "literal_excerpt": "ц. к. Радѣ шк. окружной донесено, що обшаръ дворскій на потреби школьныи сего года ани одного цента не далъ, а має дати 11 зр. 2 ц. [qualified] на подставѣ ухвалы затвердженой п. д. 30 Сѣчня 1881 ч. 90.",
+      "summary": "Reports to district council that estate has not given a single kreuzer for school expenses this year, despite assessment apparently 11 gulden 2 kreuzer under decision approved 30 January, reference 90; amount qualified."
+    },
+    {
+      "page": 14,
+      "serial": 25,
+      "date": "1881-10-23",
+      "date_basis": "receipt",
+      "document_date": "1881-10-23",
+      "reference": "ч. 21",
+      "script": "Cyrl",
+      "literal_excerpt": "предкладає Выказъ тыхъ дѣтей котріи въ 3. тыждни мѣсяця Жовтня 1881 науку школьну занехали.",
+      "summary": "Third-week October school absences; cross-reference exhibit 1 of 1882."
+    },
+    {
+      "page": 14,
+      "serial": 26,
+      "date": "1881-11-01",
+      "date_basis": "meeting",
+      "meeting_date": "1881-11-01",
+      "dispatch_date": "1881-10-27",
+      "script": "Cyrl",
+      "literal_excerpt": "на день 1 лат. Листопада 1881 отбудеся засѣданіє Рады школьной мѣстцевой – на годину 2 по полудни ... кары грошевои на тыхъ родичей, котріи своихъ дѣтей до школы незаписали ... Прелиминаря на годъ 1882 ... засѣданіє отбылося.",
+      "summary": "2 p.m. council meeting set for 1 November (Latin date) to consider fines on parents who failed to enroll children and the 1882 preliminary budget. Members invited 27 October; meeting held."
+    },
+    {
+      "page": 14,
+      "serial": 27,
+      "date": "1881-10-31",
+      "date_basis": "receipt",
+      "document_date": "1881-10-22",
+      "reference": "ч. 1123",
+      "dispatch_date": "1881-11-08",
+      "script": "Cyrl",
+      "literal_excerpt": "припоручає, дабы предложити Прелиминаръ школьный на г. 1882 – и таковый до 10. Листопада 1881 предложити.",
+      "summary": "District council requests 1882 preliminary school budget by 10 November; budget submitted 8 November."
+    },
+    {
+      "page": 14,
+      "serial": 28,
+      "date": "1881-11-09",
+      "date_basis": "receipt",
+      "document_date": "1881-11-07",
+      "reference": "ч. 22 и 23",
+      "script": "Cyrl",
+      "literal_excerpt": "предкладає Выказъ тыхъ дѣтей, котріи въ 4мъ тыждни мѣсяця Жовтня – и 1мъ тыждни мѣсяця Листопада 1881 науку школьну опустили.",
+      "summary": "Fourth-week October and first-week November absence lists; cross-reference exhibit 1 of 1882."
+    },
+    {
+      "page": 14,
+      "serial": 29,
+      "date": "1881-11-09",
+      "date_basis": "receipt",
+      "document_date": "1881-10-22",
+      "reference": "ч. 833 [qualified]",
+      "script": "Zyyy",
+      "literal_excerpt": "присылає для ужитку тутешнои школы ... wzory rysunkowe ... wzory do pisania ... Handbuch ... II Theil [titles qualified] ... въ школьномъ инвентари занотовати.",
+      "summary": "District council sends four Polish/German educational publications or sets (one copy each), apparently including drawing and handwriting models and a German handbook, part II. Orders inventory registration; marked entered. Exact titles qualified."
+    },
+    {
+      "page": 14,
+      "serial": 30,
+      "date": "1881-11-13",
+      "date_basis": "receipt",
+      "document_date": "1881-11-13",
+      "reference": "ч. 24",
+      "script": "Cyrl",
+      "literal_excerpt": "предкладає Выказъ тыхъ дѣтей, котріи въ II. тыждни мѣсяця Листопада 1881 науку школьну занехали.",
+      "summary": "Second-week November school absences; cross-reference exhibit 1 of 1882."
+    },
+    {
+      "page": 14,
+      "serial": 31,
+      "date": "1881-11-21",
+      "date_basis": "receipt",
+      "document_date": "1881-11-21",
+      "reference": "ч. 31 [qualified]",
+      "script": "Cyrl",
+      "literal_excerpt": "предкладає Выказъ тыхъ дѣтей, котріи въ III. тыждни мѣсяця Листопада 1881 науку школьну опустили.",
+      "summary": "Third-week November absence list; reference number qualified; cross-reference exhibit 1 of 1882."
+    },
+    {
+      "page": 14,
+      "serial": 32,
+      "date": "1881-12-01",
+      "date_basis": "receipt",
+      "document_date": "1881-11-17",
+      "reference": "ч. 1300",
+      "script": "Cyrl",
+      "literal_excerpt": "завѣдомляє, же для ужитку молодежи школьной слѣдующи книжочки заказуютъ ся ... читанка для селянъ и мѣщанъ ... изданіє Общества М. Качковского, книжочка за Липець 1879 [title qualified].",
+      "summary": "District council advises that a publication for school youth is prohibited, apparently a reader for peasants and townspeople issued by the M. Kachkovsky society in July 1879. Exact title qualified; acknowledged."
+    },
+    {
+      "page": 14,
+      "serial": 33,
+      "date": "1881-12-04",
+      "date_basis": "receipt",
+      "document_date": "1881-11-25",
+      "reference": "ч. 1256",
+      "script": "Cyrl",
+      "literal_excerpt": "затверджуючи Прелиминаръ школьный на г. 1882 – завѣдомляє ... буде выдано зъ ц. к. уряду податкового 42 зр. 50 ц., котріи гроши походять зъ каръ за непосыланіє дѣтей до школы – а то: отъ громады 35 зр. – а отъ обшару дворского 7 зр. 50 ц.",
+      "summary": "District council approves school budget for 1882 and advises the tax office will release 42 gulden 50 kreuzer collected in nonattendance penalties (35 from the municipality and 7.50 from the estate). Actual disbursement not recorded here."
+    },
+    {
+      "page": 15,
+      "serial": 34,
+      "date": "1881-12-04",
+      "date_basis": "receipt",
+      "document_date": "1881-11-28",
+      "reference": "ч. 27 и 28",
+      "script": "Cyrl",
+      "literal_excerpt": "предкладає Выказъ тыхъ дѣтей котріи въ IV тыждни мѣсяця Листопада 1881 науку школьну занехали.",
+      "summary": "Fourth-week November school absences; cross-reference exhibit 1 of 1882."
+    },
+    {
+      "page": 15,
+      "serial": 35,
+      "date": "1881-12-17",
+      "date_basis": "receipt",
+      "document_date": "1881-12-17",
+      "reference": "ч. 29 и 30",
+      "script": "Cyrl",
+      "literal_excerpt": "предкладає Выказъ тыхъ дѣтей, котріи въ I и II тыждни мѣсяця Студня 1881 науку школьну занехали.",
+      "summary": "First- and second-week December school absences; cross-reference exhibit 1 of 1882."
+    },
+    {
+      "page": 15,
+      "serial": 36,
+      "date": "1881-12-19",
+      "date_basis": "receipt",
+      "document_date": "1881-12-05",
+      "reference": "ч. 1570",
+      "script": "Cyrl",
+      "literal_excerpt": "завѣдомляє, що ... додатокъ отъ громады на удержаніє учителя и на потреби школьныи въ будучности не былъ побираный при податкахъ – но особо ... гроши отдавати до ц. к. кассы.",
+      "summary": "County council notifies local council of provincial school council and governor's order: municipal teacher-maintenance and school-expense contributions are to be collected separately rather than alongside taxes; monies passed to local school council chair and then imperial-royal treasury (exact procedure qualified). Acknowledged."
     }
   ],
   "banns_certificate": {
