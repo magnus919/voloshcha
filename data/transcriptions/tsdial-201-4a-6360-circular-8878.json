@@ -1,0 +1,17 @@
+{
+  "image": 8878,
+  "printed_page": "129",
+  "source_uri": "https://archium.tsdial.archives.gov.ua/file-viewer/143633#file-1552897",
+  "record_type": "parish_administrative_circular",
+  "event_date_literal": "25. Вересня 1875; [German text] 16. September 1875",
+  "date_normalized": "1875-09-25",
+  "date_precision": "day",
+  "note": "A copied administrative circular in the Voloshcha parish birth book, not a personal vital record. The introductory Cyrillic identifies an imperial-royal ministry decision dated 25 September 1875, citing another ministerial decree of 16 September 1875, no. 1767; the German text distinguishes extract copies of vital registers from certificates attesting entries. It instructs that true extracts must agree exactly with the original register entry; requested certificates may be issued in the specified language, and if a particular language is not requested the certificate is to be issued in Latin. Selected legible portions only; a full diplomatic transcription still needs review. No individual house or biological relationship is inferred.",
+  "excerpts": [
+    "Z. 3477. Высоке ц. к. Намѣстничество рѣшеніемъ зъ дня 25. Вересня 1875 [reading qualified]",
+    "Nachdem die Matrikenscheine (die eigentlichen Extrakte aus den Büchern) ... Auszüge aus öffentlichen Büchern sind, müssen dieselben ... mit der betreffenden Eintragung in der Matrikel übereinstimmen, woran sich somit bei Ausfertigung solcher Auszüge genau zu halten sein wird.",
+    "Wenn es sich jedoch nicht um eigentliche Auszüge, sondern um Zeugnisse über bestimmte in den Registern verzeichnete Thatsachen handelt ... die Ausfertigung solcher Zeugnisse in einer der obenerwähnten Sprachen ...",
+    "Wird eine dieser Sprachen ausdrücklich nicht verlangt, so ist das Zeugniß in der lateinischen Sprache auszustellen."
+  ],
+  "review": "Verify date references and language wording using enlarged image before ingesting as parish correspondence; distinguish the date of ministry order, later transmittal date and date copied into register."
+}

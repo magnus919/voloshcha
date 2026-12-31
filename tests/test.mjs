@@ -3413,13 +3413,13 @@ assert.equal(role145(ob7709('1897',5)[0],'child'),role145(d1899(15),'deceased'))
 console.log('Original 1896 register: 70 independent comparisons with no duplicate events, two divergent house claims preserved, nine omitted midwives, corrected maternal pedigree and matched deaths.');
 const source6360='TsDIAL 201/4a/6360 — Voloshcha original births';
 const rows6360=d.records.filter(r=>r.archive_ref===source6360);
-const earlier6360=rows6360.filter(r=>[8833,8839,8853,8865,8876].includes(Number(r.page_locator.split(' ')[1])));assert.equal(earlier6360.length,71);assert.equal(rows6360.length,701);
+const earlier6360=rows6360.filter(r=>[8833,8839,8853,8865,8876].includes(Number(r.page_locator.split(' ')[1])));assert.equal(earlier6360.length,71);assert.equal(rows6360.length,781);
 assert.deepEqual([...new Set(earlier6360.map(r=>r.page_locator))].sort(),['Image 8833','Image 8839','Image 8853','Image 8865','Image 8876']);
 assert.equal(earlier6360.filter(r=>r.source_script==='Latn').length,15);
 assert.equal(earlier6360.filter(r=>r.source_script==='Cyrl').length,56);
 const events6360=d.events.filter(e=>e.archive_ref===source6360);
 const oldEvents6360=events6360.filter(e=>earlier6360.some(r=>r.id===e.source_record_id));assert.equal(oldEvents6360.length,142);
-assert.equal(oldEvents6360.filter(e=>e.event_type==='birth').length,71);assert.equal(events6360.filter(e=>e.event_type==='birth').length,697);
+assert.equal(oldEvents6360.filter(e=>e.event_type==='birth').length,71);assert.equal(events6360.filter(e=>e.event_type==='birth').length,776);
 const b6360=(img,row)=>{const record=rows6360.find(r=>r.page_locator==='Image '+img&&r.row_locator===row);assert(record);const e=events6360.find(e=>e.source_record_id===record.id&&e.event_type==='birth');assert(e);return e;};
 const j1867=b6360(8833,'left row 4'),cal1868=b6360(8839,'left row 4'),p1871=b6360(8853,'left row 5'),e1873=b6360(8865,'right row 4'),e1875=b6360(8876,'right row 5');
 for(const [e,date,house] of [[j1867,'1867-02-04','101'],[cal1868,'1868-10-08','59'],[p1871,'1871-07-08','232'],[e1873,'1873-10-14','232'],[e1875,'1875-10-14','232']]){
@@ -3597,3 +3597,10 @@ const h46Kateryna=b6360(8866,'right row 2');assert.equal(h46Kateryna.house_numbe
 const melaniaWidow=b6360(8867,'left row 2');assert.equal(melaniaWidow.date_normalized,'1874-01-15');assert(!ix.roleRows.get(melaniaWidow.id).some(o=>o.role==='father'));assert(ix.records.get(melaniaWidow.source_record_id).notes.includes('four months after'));
 const newYear=b6360(8867,'left row 1');assert.equal(newYear.date_normalized,'1874-01-01');assert(ix.records.get(newYear.source_record_id).fields.some(f=>f.field_key==='birth_literal'&&f.value_as_written.includes('1873')&&f.verification==='qualified'));
 console.log('1873–1874: 60 births, second fire memorial with 12 distinct named householders and no fabricated numbered properties; house 45 and 46 families verified, date discrepancy and widow note preserved.');
+
+const v235Rows=rows6360.filter(r=>[8869,8871,8872,8873,8874,8875,8877,8878].includes(Number(r.page_locator.split(' ')[1])));assert.equal(v235Rows.length,80);
+const v235Events=events6360.filter(e=>v235Rows.some(r=>r.id===e.source_record_id));assert.equal(v235Events.filter(e=>e.event_type==='birth').length,79);assert.equal(v235Events.filter(e=>e.event_type==='baptism').length,79);assert.equal(v235Events.filter(e=>e.event_type==='death').length,16);assert.equal(v235Events.filter(e=>e.event_type==='parish_administrative_circular').length,1);
+assert(!rows6360.some(r=>r.page_locator==='Image 8870'));const circ=v235Events.find(e=>e.event_type==='parish_administrative_circular');assert.equal(circ.date_normalized,'1875-09-25');assert.equal(circ.house_number_original,null);assert(!ix.roleRows.has(circ.id));const cr=ix.records.get(circ.source_record_id);assert(cr.citation.includes('file-1552897'));assert(cr.notes.includes('Latin'));assert(cr.exact_transcription.includes('Matrikenscheine'));
+const m1875=b6360(8877,'left row 3');assert.equal(m1875.date_normalized,'1875-10-29');assert.equal(m1875.house_number_original,'140');const m1899v235=d.events.find(e=>e.event_type==='marriage'&&e.date_normalized==='1899-06-20'&&e.row_locator==='right row 1'&&e.citation.includes('file-1012621'));assert(m1899v235);assert.equal(role145(m1875,'child'),role145(m1899v235,'bride'));
+const marthaChild=b6360(8869,'right row 4');assert.equal(marthaChild.house_number_original,'153');const marthaEarlier=b6360(8820,'right row 3');assert.equal(role145(marthaChild,'mother'),role145(marthaEarlier,'mother'));assert(!ix.roleRows.get(marthaEarlier.id).some(o=>o.role==='father'));
+console.log('1874–1875: 79 local births, 16 death annotations, source-cited language circular, marriage/life-event continuity and separate unacknowledged father contexts.');
