@@ -120,6 +120,30 @@
       "status": "transcribed",
       "expected_rows": 11,
       "note": "1883 exhibits 29–39."
+    },
+    "21": {
+      "sha256": "81217df1e60b08c57327f0eb2d9fa82934a39348a88fcd3170f743ccf00de257",
+      "status": "transcribed",
+      "expected_rows": 14,
+      "note": "1884 exhibits 1–14."
+    },
+    "22": {
+      "sha256": "94728f73c16296f8ee9a8a2610754662980732e4c171bd75e40a40d4d8586e61",
+      "status": "transcribed",
+      "expected_rows": 12,
+      "note": "1884 exhibits 15–26."
+    },
+    "23": {
+      "sha256": "938dce261d811b73092790f58069490cdb9f8116aac8aa085e6e1d5cd3019301",
+      "status": "transcribed",
+      "expected_rows": 9,
+      "note": "1884 exhibits 27–35."
+    },
+    "24": {
+      "sha256": "51755b6869b742a705e142cd2e0b6ce1abe07f10d6eeb85885ad42c752426ac7",
+      "status": "partial",
+      "expected_rows": 11,
+      "note": "Final 1884 exhibits 36–46; 1885 exhibits 1–2 visible, reserved for next batch."
     }
   },
   "entries": [
@@ -2515,6 +2539,745 @@
       "script": "Cyrl",
       "literal_excerpt": "предкладає Выказъ дѣтей науку школьну въ мѣсяцю Листопада 1883 занехавшихъ.",
       "summary": "November school absences."
+    },
+    {
+      "page": 21,
+      "serial": 1,
+      "date": "1884-01-08",
+      "date_basis": "receipt",
+      "document_date": "1884-01-01",
+      "reference": "without number",
+      "script": "Cyrl",
+      "literal_excerpt": "предкладає Выказъ тыхъ дѣтей, котріи въ мѣсяцю Студню 1883 науку школьну занехали.",
+      "summary": "December 1883 school absence list; cross-reference exhibit 7."
+    },
+    {
+      "page": 21,
+      "serial": 2,
+      "date": "1884-01-16",
+      "date_basis": "dispatch",
+      "script": "Cyrl",
+      "literal_excerpt": "Рахунокъ приходовъ и выдатковъ за г. 1883 ц. к. Радѣ шк. окружной предложено.",
+      "summary": "School income and expenditure accounts for 1883 submitted to district school council."
+    },
+    {
+      "page": 21,
+      "serial": 3,
+      "date": "1884-01-27",
+      "date_basis": "receipt",
+      "document_date": "1884-01-23",
+      "reference": "ч. 95",
+      "script": "Cyrl",
+      "literal_excerpt": "затверджує предложенный рахунокъ приходовъ и выдатковъ за г. 1883 – и удѣляє абсолюторію.",
+      "summary": "District council approves 1883 accounts and grants discharge. Acknowledged."
+    },
+    {
+      "page": 21,
+      "serial": 4,
+      "date": "1884-02-06",
+      "date_basis": "receipt",
+      "document_date": "1884-02-01",
+      "reference": "ч. 3",
+      "script": "Cyrl",
+      "literal_excerpt": "предкладає Выказъ дѣтей, котріи въ мѣсяцю Сѣчню 1884 науку школьну занехали.",
+      "summary": "January school absences; cross-reference exhibit 7."
+    },
+    {
+      "page": 21,
+      "serial": 5,
+      "date": "1884-02-28",
+      "date_basis": "receipt",
+      "dispatch_date": "1884-02-28",
+      "script": "Cyrl",
+      "literal_excerpt": "Учитель – просить о ... квитовъ ... на жалованіє за мѣсяць Мартъ 1884 и на выдатки канцелярійныи за IIое полугодіє 1884 ... квиты ...",
+      "summary": "Teacher requests signing or processing receipts for March 1884 salary and office expenses for the second indicated period of 1884 (payment terminology/period qualified). Receipts processed same day, no amount or name."
+    },
+    {
+      "page": 21,
+      "serial": 6,
+      "date": "1884-03-31",
+      "date_basis": "receipt",
+      "document_date": "1884-03-31",
+      "reference": "ч. 16",
+      "script": "Cyrl",
+      "literal_excerpt": "предкладає Выказъ дѣтей котріи въ мѣсяцю Марта 1884 науку школьну занехали.",
+      "summary": "March school absences; cross-reference exhibit 7."
+    },
+    {
+      "page": 21,
+      "serial": 7,
+      "date": "1884-04-02",
+      "date_basis": "dispatch",
+      "meeting_date": "1884-04-01",
+      "script": "Cyrl",
+      "literal_excerpt": "опредѣлено засѣданіє рады шк. мѣстцевой на день 1. Цвѣтня 1884 о 11ой часѣ передъ полуднемъ ... засѣданіє отбылося, на которомъ засуждено 14. особъ – за непосыланіє дѣтей до школы на кару грошеву въ квотѣ 8 зр. 50 кр.",
+      "summary": "School council schedules 1 April meeting at 11 a.m., held; 14 persons fined a total 8 gulden 50 kreuzer for not sending children to school. List submitted 2 April; no names copied."
+    },
+    {
+      "page": 21,
+      "serial": 8,
+      "date": "1884-04-30",
+      "date_basis": "receipt",
+      "dispatch_date": "1884-04-30",
+      "script": "Cyrl",
+      "literal_excerpt": "Учительскій заступникъ ... присылає ... квитъ на его жалованіє, – дабы той подписанъ ... квитъ ...",
+      "summary": "Substitute teacher submits salary receipt for required signature/processing. Receipt addressed same day; no name or amount."
+    },
+    {
+      "page": 21,
+      "serial": 9,
+      "date": "1884-04-30",
+      "date_basis": "receipt",
+      "document_date": "1884-04-30",
+      "reference": "ч. 18",
+      "script": "Cyrl",
+      "literal_excerpt": "Учительскій заступникъ ... напоминає, щобы выдача грошей школьной ...",
+      "summary": "Substitute teacher reminds local council concerning release of money for school purposes. Exact expense/payment request qualified; no amount or outcome stated."
+    },
+    {
+      "page": 21,
+      "serial": 10,
+      "date": "1884-05-01",
+      "date_basis": "receipt",
+      "reference": "ч. 19",
+      "script": "Cyrl",
+      "literal_excerpt": "Учительскій заступникъ – безъ даты ... завѣдомляє, що о 9. часѣ уволнитъ дѣти зъ школы, бо удаєся до Самбора ...",
+      "summary": "Substitute teacher reports he will dismiss children at nine o'clock as he is going to Sambir for an administrative matter (exact purpose qualified). Acknowledged; document itself undated."
+    },
+    {
+      "page": 21,
+      "serial": 11,
+      "date": "1884-05-09",
+      "date_basis": "receipt",
+      "document_date": "1884-05-09",
+      "reference": "ч. 25",
+      "script": "Cyrl",
+      "literal_excerpt": "предкладає Выказъ дѣтей занехавшихъ науку школьну въ первомъ тыждни мѣсяця Мая 1884.",
+      "summary": "First-week May school absences."
+    },
+    {
+      "page": 21,
+      "serial": 12,
+      "date": "1884-05-17",
+      "date_basis": "receipt",
+      "document_date": "1884-05-17",
+      "reference": "ч. 26",
+      "script": "Cyrl",
+      "literal_excerpt": "предкладає Выказъ дѣтей занехавшихъ науку школьну въ другомъ тыждни мѣсяця Мая 1884.",
+      "summary": "Second-week May school absences."
+    },
+    {
+      "page": 21,
+      "serial": 13,
+      "date": "1884-05-17",
+      "date_basis": "receipt",
+      "document_date": "1884-05-11",
+      "reference": "ч. 601",
+      "dispatch_date": "1884-05-20",
+      "script": "Cyrl",
+      "literal_excerpt": "присылає прошеніє, якое Анна Вознякъ вдова по пок. Людвику Возняку внесла, а то, щобы ей дочку Єфросію [given name qualified] на кару незасуджовати, по той причинѣ, що ей мужъ а взглядно отецъ хоровалъ – и она отца въ слабости дозирала; – и требує изъясненія.",
+      "summary": "District council forwards widow Anna Wozniak's petition not to fine her daughter Yefrosiia (name reading qualified), explaining that Anna's husband and the girl's father, the late Ludwik Wozniak, had been ill and the daughter had looked after her father during his illness. Requests local explanation; response given May 20. Explicit family relationships and reported late husband, but no death date, house, Maiden surname or decision on exemption stated.",
+      "people": [
+        {
+          "name": "Анна Вознякъ",
+          "normalized": "Anna Wozniak",
+          "ukrainian": "Анна Возняк",
+          "role": "petitioning_widow"
+        },
+        {
+          "name": "пок. Людвику Возняку",
+          "normalized": "Liudvik Wozniak",
+          "ukrainian": "Людвік Возняк",
+          "role": "deceased_spouse",
+          "former_spouse_index": 0
+        },
+        {
+          "name": "Єфросію [qualified]",
+          "normalized": "Yefrosiia Wozniak",
+          "ukrainian": "Єфросія Возняк",
+          "role": "daughter_named",
+          "mother_index": 0,
+          "father_index": 1
+        }
+      ]
+    },
+    {
+      "page": 21,
+      "serial": 14,
+      "date": "1884-05-20",
+      "date_basis": "receipt",
+      "document_date": "1884-05-11",
+      "reference": "ч. 609",
+      "dispatch_date": "1884-06-18",
+      "script": "Cyrl",
+      "literal_excerpt": "въ слѣдствіе жалобы внесеной О. Якубомъ Фишеромъ взыває, дабы въ будучности засѣданія рады школьной мѣстцевой або въ будынку школьномъ або избѣ радной отбывалъ.",
+      "summary": "District council, following Father Jakub Fisher's complaint, directs future local school council meetings to be held either in the school building or the council chamber. Report submitted June 18. Full name and same council complaint context as 1882 priest Fisher; no house number stated.",
+      "people": [
+        {
+          "name": "О. Якубомъ Фишеромъ",
+          "normalized": "Jakub Fisher",
+          "ukrainian": "Якуб Фішер",
+          "role": "school_council_member"
+        }
+      ]
+    },
+    {
+      "page": 22,
+      "serial": 15,
+      "date": "1884-05-22",
+      "date_basis": "dispatch",
+      "script": "Cyrl",
+      "literal_excerpt": "ц. к. Радѣ шк. ок. предложено доносъ, що Г. учитель Винтинъ дуже покаралъ Миколая Нечипора – сына Василія Нечипора и Евку Стебельску дочку вдовы Феськи Стебельской и прошено о скору защиту дѣтей школьныхъ передъ звирскимъ поступованіємъ учителя.",
+      "summary": "Local report to district school council alleges teacher Vintyn severely punished two pupils, Mykola Nechypor, son of Vasyl Nechypor, and Yevka Stebelska, daughter of widow Feska Stebelska. Requests prompt protection of pupils against what the report calls brutal treatment. The record explicitly identifies both parent-child links; names qualified, no house or injuries specified. See exhibit 17 for the district's recorded reprimand.",
+      "people": [
+        {
+          "name": "Г. учитель Винтинъ [qualified]",
+          "normalized": "Vintyn (teacher)",
+          "ukrainian": "Винтин",
+          "role": "teacher"
+        },
+        {
+          "name": "Василія Нечипора",
+          "normalized": "Vasyl Nechypor",
+          "ukrainian": "Василь Нечипор",
+          "role": "parent_named"
+        },
+        {
+          "name": "Миколая Нечипора",
+          "normalized": "Mykola Nechypor",
+          "ukrainian": "Микола Нечипор",
+          "role": "son_named",
+          "father_index": 1
+        },
+        {
+          "name": "вдовы Феськи Стебельской",
+          "normalized": "Feska Stebelska",
+          "ukrainian": "Феська Стебельська",
+          "role": "widowed_parent"
+        },
+        {
+          "name": "Евку Стебельску",
+          "normalized": "Yevka Stebelska",
+          "ukrainian": "Євка Стебельська",
+          "role": "daughter_named",
+          "mother_index": 3
+        }
+      ]
+    },
+    {
+      "page": 22,
+      "serial": 16,
+      "date": "1884-05-31",
+      "date_basis": "receipt",
+      "script": "Cyrl",
+      "literal_excerpt": "Заступникъ учительскій присылає ... квитъ на свое жалованіє за мѣсяць Юнїй 1884 – и проситъ ... подписанія ... квитъ подписано.",
+      "summary": "Substitute teacher sends June 1884 salary receipt for signature. Signed; no name or amount."
+    },
+    {
+      "page": 22,
+      "serial": 17,
+      "date": "1884-06-12",
+      "date_basis": "receipt",
+      "document_date": "1884-06-07",
+      "reference": "ч. 671",
+      "script": "Cyrl",
+      "literal_excerpt": "завѣдомляє, що дала заступникови учительскому Винтинови нагану за тоє, що дѣти дуже бє.",
+      "summary": "District school council reports issuing substitute teacher Vintyn a reprimand for beating children severely. This is a documented administrative action following the complaint in exhibit 15, not an independent injury assessment. Acknowledged.",
+      "people": [
+        {
+          "name": "Винтинови [qualified]",
+          "normalized": "Vintyn (teacher)",
+          "ukrainian": "Винтин",
+          "role": "teacher"
+        }
+      ]
+    },
+    {
+      "page": 22,
+      "serial": 18,
+      "date": "1884-06-24",
+      "date_basis": "receipt",
+      "document_date": "1884-06-18",
+      "reference": "ч. 790",
+      "script": "Cyrl",
+      "literal_excerpt": "завѣдомляє, що опредѣлила въ здѣшной школѣ испитъ на день 14. Липця 1884, который передъ полуднемъ подъ предводительствомъ О. Іоанна Дримлика [qualified] отбутися має.",
+      "summary": "District council schedules 14 July school examination before noon under Father Ioann Drymlyk (surname qualified), as in the 1883 examination appointment. Acknowledged; no completion stated.",
+      "people": [
+        {
+          "name": "О. Іоанна Дримлика [qualified]",
+          "normalized": "Ioann Drymlyk",
+          "ukrainian": "Іван Дримлик",
+          "role": "exam_presider"
+        }
+      ]
+    },
+    {
+      "page": 22,
+      "serial": 19,
+      "date": "1884-09-08",
+      "date_basis": "dispatch",
+      "meeting_date": "1884-09-11",
+      "script": "Cyrl",
+      "literal_excerpt": "засѣданіє Рады шк. мѣстцевой опредѣлено на день 11. Вересня 1884 о 3. часѣ по полудни – и запрошено на тое всѣхъ членовъ – а такожъ учителя.",
+      "summary": "School council meeting scheduled 11 September at 3 p.m.; members and teacher invited 8 September."
+    },
+    {
+      "page": 22,
+      "serial": 20,
+      "date": "1884-09-13",
+      "date_basis": "dispatch",
+      "script": "Cyrl",
+      "literal_excerpt": "ц. к. Радѣ шк. окружной предложено доносъ, що засѣданіє Рады мѣстцевой въ дню 11. Вересня 1884 неотбылося и подано причины.",
+      "summary": "Report to district council that 11 September local meeting did not take place, with reasons supplied; protocol does not reproduce the reasons."
+    },
+    {
+      "page": 22,
+      "serial": 21,
+      "date": "1884-09-13",
+      "date_basis": "dispatch",
+      "script": "Cyrl",
+      "literal_excerpt": "Члены Рады шк. мѣст. а то: Иванъ Дримликъ [qualified] – Константинъ Нечипоръ и Гринь Шеваловъ [qualified] внесли до ц. к. Рады шк. окружной протестъ противъ зарядженія ц. к. окружного инспектора ... учителеви припоручилъ, самому дѣти до посѣщенія школы вызначити.",
+      "summary": "Local council members Ivan Drymlyk (surname qualified), Konstantyn Nechypor and Hryn Shevalov (surname reading uncertain) submit protest to district school council against district inspector directing teacher himself to designate which children attend school. No outcome stated.",
+      "people": [
+        {
+          "name": "Иванъ Дримликъ [qualified]",
+          "normalized": "Ivan Drymlyk",
+          "ukrainian": "Іван Дримлик",
+          "role": "school_council_member"
+        },
+        {
+          "name": "Константинъ Нечипоръ",
+          "normalized": "Konstantyn Nechypor",
+          "ukrainian": "Константин Нечипор",
+          "role": "school_council_member"
+        },
+        {
+          "name": "Гринь Шеваловъ [qualified]",
+          "normalized": "Hryn Shevalov",
+          "ukrainian": "Гринь Шевалов",
+          "role": "school_council_member"
+        }
+      ]
+    },
+    {
+      "page": 22,
+      "serial": 22,
+      "date": "1884-09-24",
+      "date_basis": "dispatch",
+      "script": "Cyrl",
+      "literal_excerpt": "ц. к. Радѣ шк. окр. предложено доносъ о тыхъ зло-учинкахъ и проступкахъ, якихъ ся здѣшній учитель допускає, – и прошено о его устраненіє.",
+      "summary": "Local report to district council alleges misconduct and offenses by the local teacher and requests his removal. No names in this entry or decision stated."
+    },
+    {
+      "page": 22,
+      "serial": 23,
+      "date": "1884-09-19",
+      "date_basis": "receipt",
+      "document_date": "1884-09-19",
+      "reference": "ч. 49",
+      "script": "Cyrl",
+      "literal_excerpt": "предкладає Выказъ дѣтей до школы обовязанныхъ – а до школы незаписаныхъ.",
+      "summary": "List of children subject to compulsory school attendance but not enrolled."
+    },
+    {
+      "page": 22,
+      "serial": 24,
+      "date": "1884-09-25",
+      "date_basis": "receipt",
+      "document_date": "1884-09-23",
+      "dispatch_date": "1884-09-26",
+      "script": "Zyyy",
+      "literal_excerpt": "Израилите – обитающіи въ Волощи ... завѣдомляютъ, що учитель Г. Винтинъ ихъ дѣтей нечеловѣчно побиваетъ [qualified] – и що о ихъ вѣрѣ ... выражаєся – видячи въ немъ своего и своеи вѣры ворога, – объявляютъ, що своихъ дѣтей до школы посылати небудутъ ... Iz. Weinfeld – Chaim Badian – Samson Herz – Hersch Schwalbendorf [qualified] – Jakob Herz – Wigdor Keller – Hersch [surname uncertain] – Osias Bauer [qualified].",
+      "summary": "Jewish residents of Voloshcha submit written complaint that teacher Vintyn beats their children, speaks disparagingly of their faith, and is perceived by them as an enemy of their religion. They declare that they will not send their children to school. Petition forwarded to district council on 26 September with information. Signatories include Izrael Weinfeld (abbreviated), Chaim Badian, Samson Herz, Hersch Schwalbendorf (qualified), Jakob Herz, Wigdor Keller, another Hersch with uncertain surname, and Osias Bauer (qualified). Names are reported signatories, not independently established familial relationships. Complaint is as alleged in original, not adjudicated finding.",
+      "people": [
+        {
+          "name": "Г. Винтинъ [qualified]",
+          "normalized": "Vintyn (teacher)",
+          "ukrainian": "Винтин",
+          "role": "teacher",
+          "script": "Cyrl"
+        },
+        {
+          "name": "Iz. Weinfeld",
+          "normalized": "Izrael Weinfeld",
+          "ukrainian": "Ізраель Вайнфельд",
+          "role": "petition_signatory",
+          "script": "Latn"
+        },
+        {
+          "name": "Chaim Badian",
+          "normalized": "Chaim Badian",
+          "ukrainian": "Хаїм Бадіан",
+          "role": "petition_signatory",
+          "script": "Latn"
+        },
+        {
+          "name": "Samson Herz",
+          "normalized": "Samson Herz",
+          "ukrainian": "Самсон Герц",
+          "role": "petition_signatory",
+          "script": "Latn"
+        },
+        {
+          "name": "Hersch Schwalbendorf [qualified]",
+          "normalized": "Hersch Schwalbendorf",
+          "ukrainian": "Герш Швальбендорф",
+          "role": "petition_signatory",
+          "script": "Latn"
+        },
+        {
+          "name": "Jakob Herz",
+          "normalized": "Jakob Herz",
+          "ukrainian": "Якуб Герц",
+          "role": "petition_signatory",
+          "script": "Latn"
+        },
+        {
+          "name": "Wigdor Keller",
+          "normalized": "Wigdor Keller",
+          "ukrainian": "Віґдор Келлер",
+          "role": "petition_signatory",
+          "script": "Latn"
+        },
+        {
+          "name": "Hersch [surname uncertain]",
+          "normalized": "Hersch [surname uncertain]",
+          "role": "petition_signatory",
+          "script": "Latn"
+        },
+        {
+          "name": "Osias Bauer [qualified]",
+          "normalized": "Osias Bauer",
+          "ukrainian": "Осіас Бауер",
+          "role": "petition_signatory",
+          "script": "Latn"
+        }
+      ]
+    },
+    {
+      "page": 22,
+      "serial": 25,
+      "date": "1884-10-01",
+      "date_basis": "receipt",
+      "dispatch_date": "1884-10-02",
+      "script": "Cyrl",
+      "literal_excerpt": "Олекса Конякъ [qualified] – житель зъ Волощи явивъ ся лично ... жалуєся, що учитель Г. Винтинъ его сына Ивана – дня вчерашнего т. е. 30. Вересня 1884 линією такъ сильно покаралъ, що дитина слабує.",
+      "summary": "Oleksa Koniak (surname qualified), Voloshcha resident, appears personally and complains that on 30 September teacher Vintyn punished his son Ivan with a ruler so severely the child is unwell. Protocol taken and forwarded to district school council 2 October. Parent-child link explicitly stated; complaint is recorded allegation.",
+      "people": [
+        {
+          "name": "Олекса Конякъ [qualified]",
+          "normalized": "Oleksa Koniak",
+          "ukrainian": "Олекса Коняк",
+          "role": "parent_named"
+        },
+        {
+          "name": "Ивана",
+          "normalized": "Ivan Koniak",
+          "ukrainian": "Іван Коняк",
+          "role": "son_named",
+          "father_index": 0
+        },
+        {
+          "name": "Г. Винтинъ [qualified]",
+          "normalized": "Vintyn (teacher)",
+          "ukrainian": "Винтин",
+          "role": "teacher"
+        }
+      ]
+    },
+    {
+      "page": 22,
+      "serial": 26,
+      "date": "1884-10-06",
+      "date_basis": "dispatch",
+      "script": "Cyrl",
+      "literal_excerpt": "ц. к. Радѣ шк. окр. предложено доносъ, що уже чотыри дни школы нема – и прошено ...",
+      "summary": "Reports to district council that there has been no school for four days; wording of request incomplete. No individual name."
+    },
+    {
+      "page": 23,
+      "serial": 27,
+      "date": "1884-10-21",
+      "date_basis": "receipt",
+      "document_date": "1884-10-21",
+      "reference": "ч. 57",
+      "script": "Cyrl",
+      "literal_excerpt": "жадає – и то урядовно жадає – абы ся наказало Фесьцѣ Павлюхъ [qualified] – Фесьцѣ Стебельской и Аннѣ Малыкъ, щобы свои дѣти до школы посылали.",
+      "summary": "School formally requests that Feska Pavliukh (surname qualified), Feska Stebelska and Anna Malyk be ordered to send their children to school. No named children or penalty decision here. Distinct Feska Pavliukh and Feska Stebelska; latter may be the widow named in May complaint. Anna Malyk not automatically equated with Anna Wozniak.",
+      "people": [
+        {
+          "name": "Фесьцѣ Павлюхъ [qualified]",
+          "normalized": "Feska Pavliukh",
+          "ukrainian": "Феська Павлюх",
+          "role": "school_age_parent"
+        },
+        {
+          "name": "Фесьцѣ Стебельской",
+          "normalized": "Feska Stebelska",
+          "ukrainian": "Феська Стебельська",
+          "role": "school_age_parent"
+        },
+        {
+          "name": "Аннѣ Малыкъ",
+          "normalized": "Anna Malyk",
+          "ukrainian": "Анна Малик",
+          "role": "school_age_parent"
+        }
+      ]
+    },
+    {
+      "page": 23,
+      "serial": 28,
+      "date": "1884-10-23",
+      "date_basis": "receipt",
+      "document_date": "1884-10-23",
+      "reference": "ч. 58",
+      "dispatch_date": "1884-10-23",
+      "script": "Cyrl",
+      "literal_excerpt": "завѣдомляючи, що въ дняхъ 25 и 26 Жовтня ... отбудеся конференція учительска ... просить о отпускъ на тии 2 дни ... учитель має въ Самборѣ терминъ дня 28 Жовтня 1884 – проситъ о отпускъ и на той день ... желаемую отпуску учителеви удѣлено.",
+      "summary": "Teacher requests leave to attend teachers' conference on October 25–26 and for an appointment in Sambir on October 28. Requested leave granted; actual attendance not established."
+    },
+    {
+      "page": 23,
+      "serial": 29,
+      "date": "1884-10-30",
+      "date_basis": "receipt",
+      "document_date": "1884-10-21",
+      "reference": "ч. 1291",
+      "dispatch_date": "1884-11-08",
+      "script": "Cyrl",
+      "literal_excerpt": "приймаючи до вѣдомости донесеніє ... о выборѣ 3охъ членовъ и 2охъ заступниковъ до Рады шк. мѣст. въ дню 17 Жовтня 1884 ... при участію ... обохъ душпастырей и учителя перевести выборъ предсѣдателя ... На засѣданіє запрошено ... О. Фишера и Г. Винтина.",
+      "summary": "District council acknowledges municipal election of three members and two substitutes to local school council, held 17 October. Orders election of chair with the three members, both clergy and teacher represented, and asks for report. Father Fisher and teacher Vintyn invited November 4; report sent November 8. No chair identity stated.",
+      "people": [
+        {
+          "name": "О. Фишера",
+          "normalized": "Fisher (priest)",
+          "ukrainian": "Фішер",
+          "role": "school_council_member"
+        },
+        {
+          "name": "Г. Винтина [qualified]",
+          "normalized": "Vintyn (teacher)",
+          "ukrainian": "Винтин",
+          "role": "teacher"
+        }
+      ]
+    },
+    {
+      "page": 23,
+      "serial": 30,
+      "date": "1884-10-30",
+      "date_basis": "dispatch",
+      "script": "Cyrl",
+      "literal_excerpt": "завѣзвано Г. Іосифа Діамантштейна властителя Волощи, дабы якъ найскорше зложилъ до рукъ предсѣдателя Рады шк. мѣст. ... датокъ за годъ 1884 – въ квотѣ 9 зр. 45 кр. а. в.",
+      "summary": "Following 1883 budget approval, calls on Iosif Diamantshtein, explicitly owner of Voloshcha, to remit 1884 school contribution of 9 gulden 45 kreuzer to council chair promptly. No payment shown.",
+      "people": [
+        {
+          "name": "Іосифа Діамантштейна",
+          "normalized": "Iosif Diamantshtein",
+          "ukrainian": "Йосип Діамантштейн",
+          "role": "estate_owner"
+        }
+      ]
+    },
+    {
+      "page": 23,
+      "serial": 31,
+      "date": "1884-11-01",
+      "date_basis": "dispatch",
+      "script": "Cyrl",
+      "literal_excerpt": "ц. к. Радѣ шк. окр. донесено, що здѣшній учитель Г. Винтинъ дня 27. Жовтня 1884 опустилъ школу ... котра стоить 4 кр. – кажетъ себѣ 24 кр. платити, а если дѣтина тыхъ грошей непринесе, высылає дѣти до школы [qualified] ...",
+      "summary": "Local council reports teacher Vintyn left school on 27 October and alleges additional improper demands for money from pupils, apparently 24 kreuzer for something costing four (item and exact sanction unclear). No adjudication stated; do not infer precise object or sum beyond qualified reading.",
+      "people": [
+        {
+          "name": "Г. Винтинъ [qualified]",
+          "normalized": "Vintyn (teacher)",
+          "ukrainian": "Винтин",
+          "role": "teacher"
+        }
+      ]
+    },
+    {
+      "page": 23,
+      "serial": 32,
+      "date": "1884-11-06",
+      "date_basis": "receipt",
+      "document_date": "1884-11-05",
+      "reference": "ч. 59",
+      "script": "Cyrl",
+      "literal_excerpt": "Учитель Г. Винтинъ ... просить о уволненіє отъ школы ... дня 6. Падолиста 1884 ... Школяръ Иванъ Рыбакъ [qualified] принесъ ... о 8. часѣ, и сказавъ, що учитель уже отъехалъ, – такъ желаемого уволненія ему небыло потребы, бо самъ собѣ далъ позволеніє.",
+      "summary": "Teacher requests half-day leave on Thursday 6 November. Pupil Ivan Rybak (surname qualified) brings request at eight o'clock and reports teacher already departed. Council notes the teacher had granted himself leave, so requested permission was unnecessary in its view. This is the recorded account, not independently verified.",
+      "people": [
+        {
+          "name": "Г. Винтинъ [qualified]",
+          "normalized": "Vintyn (teacher)",
+          "ukrainian": "Винтин",
+          "role": "teacher"
+        },
+        {
+          "name": "Иванъ Рыбакъ [qualified]",
+          "normalized": "Ivan Rybak",
+          "ukrainian": "Іван Рибак",
+          "role": "pupil_named"
+        }
+      ]
+    },
+    {
+      "page": 23,
+      "serial": 33,
+      "date": "1884-11-12",
+      "date_basis": "dispatch",
+      "script": "Cyrl",
+      "literal_excerpt": "Зарядъ школьный завѣзвано, дабы предложилъ выказъ тыхъ потребъ, въ какихъ школа въ году 1885 ... будетъ.",
+      "summary": "School asked to submit a list of anticipated school needs for 1885."
+    },
+    {
+      "page": 23,
+      "serial": 34,
+      "date": "1884-11-13",
+      "date_basis": "receipt",
+      "document_date": "1884-11-13",
+      "reference": "ч. 62",
+      "script": "Cyrl",
+      "literal_excerpt": "въ отвѣтѣ на тутешнее завѣзваніє зъ дня 12. Листопада 1884 ч. 33 ... не предложить Выказу потребъ на выдатки школьныи на годъ 1885 ... Просить такожъ о уволненіє на день 15. Листопада 1884 бо має стати на терминѣ въ ц. к. Судѣ.",
+      "summary": "School replies to exhibit 33 that its needs list will not be submitted in advance, but will be expressed personally at local council meeting (wording qualified). Teacher also asks leave 15 November for a court appointment. Reply notes needs list acknowledged and leave not granted because teacher was accustomed to leaving without permission (reading qualified)."
+    },
+    {
+      "page": 23,
+      "serial": 35,
+      "date": "1884-11-15",
+      "date_basis": "receipt",
+      "document_date": "1884-11-09",
+      "reference": "ч. 1435",
+      "dispatch_date": "1884-11-21",
+      "script": "Cyrl",
+      "literal_excerpt": "изъясняючи – що фреквенція молодежи здѣшной школы въ мѣсяцю Жовтню небыла удолна ... припоручає, дабы противъ недбалыхъ родичей поступити ведля Арт. 43 уставы шк. кр. – и выказъ родичей засужденыхъ предложити.",
+      "summary": "District council complains that October school attendance was inadequate and directs action against negligent parents under Article 43 of provincial school law and submission of list of parents penalized. Local reply forwarded November 21; no names or decisions copied."
+    },
+    {
+      "page": 24,
+      "serial": 36,
+      "date": "1884-11-19",
+      "date_basis": "receipt",
+      "document_date": "1884-11-19",
+      "reference": "ч. 64",
+      "script": "Cyrl",
+      "literal_excerpt": "доносить, що есть 2. шибы въ избѣ школьной выбиты, – и що окна и двери, не суть належито на зиму заосмотрены ... абы шибы были вставлены – а такожъ окна и двери до належитого порядку приведены ... шибы вставлено д. 21/11 1884 – и заплачено 2 зр.",
+      "summary": "School reports two broken classroom windowpanes and windows and doors inadequately secured for winter. Requests repair. Response explicitly records replacement of panes 21 November, cost two gulden; no explicit confirmation other repairs finished, no building number."
+    },
+    {
+      "page": 24,
+      "serial": 37,
+      "date": "1884-11-21",
+      "date_basis": "receipt",
+      "document_date": "1884-11-13",
+      "reference": "ч. 1438",
+      "dispatch_date": "1884-11-26",
+      "script": "Cyrl",
+      "literal_excerpt": "затверджує уконституованіє ся Рады шк. м. – и припоручає о томъ Раду громадску завѣдомити ... Раду громадску завѣдомлено.",
+      "summary": "District council approves constitution of local school council and orders municipal council notified. Notification sent 26 November."
+    },
+    {
+      "page": 24,
+      "serial": 38,
+      "date": "1884-11-21",
+      "date_basis": "dispatch",
+      "meeting_date": "1884-11-25",
+      "script": "Cyrl",
+      "literal_excerpt": "въ цѣли уложенія Прелиминаря школьного на г. 1885 – призначено засѣданіє Рады шк. м. на день 25 Листопада 1884 о 2 часа зъ полудня ... засѣданіє отбылося, и прелиминаръ уложено ... ч. 41.",
+      "summary": "Meeting to prepare 1885 school budget set 25 November at 2 p.m.; council members and estate administrator invited. Meeting held and preliminary budget prepared, cross-reference exhibit 41."
+    },
+    {
+      "page": 24,
+      "serial": 39,
+      "date": "1884-11-22",
+      "date_basis": "receipt",
+      "document_date": "1884-11-22",
+      "reference": "ч. 67",
+      "script": "Cyrl",
+      "literal_excerpt": "завѣдомляє, що имѣє на день 24 Листопада въ ц. к. Судѣ ... терминъ, и просить о уволненіє отъ школы.",
+      "summary": "School reports teacher has court appointment 24 November and requests leave from school. Place reading uncertain, no grant or outcome stated."
+    },
+    {
+      "page": 24,
+      "serial": 40,
+      "date": "1884-11-23",
+      "date_basis": "receipt",
+      "document_date": "1884-11-23",
+      "reference": "ч. 68",
+      "script": "Cyrl",
+      "literal_excerpt": "завѣдомляє, же заболжає на зубы, зъ которои причины нужно ему ихати до дентисты – и просить о уволненіє отъ науки недѣльнои.",
+      "summary": "Teacher reports toothache, needs to travel to a dentist, requests exemption from Sunday instruction. No grant or name stated."
+    },
+    {
+      "page": 24,
+      "serial": 41,
+      "date": "1884-11-26",
+      "date_basis": "dispatch",
+      "script": "Cyrl",
+      "literal_excerpt": "прелиминаръ выдатковъ школьныхъ на г. 1885 предложено ц. к. Радѣ шк. окружной.",
+      "summary": "1885 school expenditure budget submitted to district school council."
+    },
+    {
+      "page": 24,
+      "serial": 42,
+      "date": "1884-12-01",
+      "date_basis": "receipt",
+      "document_date": "1884-12-01",
+      "dispatch_date": "1884-12-01",
+      "script": "Cyrl",
+      "literal_excerpt": "Учитель присылає квитъ – датованый п. д. 1. Студня 1884 ... на побраніє его жалованія за мѣсяць Студень 1884 ... квитъ стверджено датою 1. Студня 1884.",
+      "summary": "Teacher requests validation of December 1884 salary receipt. Receipt validated on December 1; no teacher named or amount."
+    },
+    {
+      "page": 24,
+      "serial": 43,
+      "date": "1884-12-02",
+      "date_basis": "receipt",
+      "document_date": "1884-11-20",
+      "reference": "ч. 239",
+      "script": "Zyyy",
+      "literal_excerpt": "требує, дабы для учителя предплатити часописъ «Szkoła» – и закупити для школы портрета Г. Намѣстника и Г. Маршалка Краевого ... нѣтъ фундушу на тое всѣ.",
+      "summary": "District council requests subscription to educational journal Szkoła for teacher and school portraits of the provincial governor and provincial marshal. Local reply says no funds for all of that."
+    },
+    {
+      "page": 24,
+      "serial": 44,
+      "date": "1884-12-02",
+      "date_basis": "receipt",
+      "document_date": "1884-11-20",
+      "reference": "ч. 1456",
+      "script": "Cyrl",
+      "literal_excerpt": "припоручає, постаратися о учительку роботъ женскихъ, и обмыслити для неи жалованіє ... нѣтъ такого лица – и нѣтъ на тое фонда.",
+      "summary": "District council recommends procuring a female teacher of women's handiwork and arranging her pay. Local reply says no such person is available and there are no funds."
+    },
+    {
+      "page": 24,
+      "serial": 45,
+      "date": "1884-12-20",
+      "date_basis": "receipt",
+      "document_date": "1884-12-20",
+      "reference": "ч. 77",
+      "script": "Cyrl",
+      "literal_excerpt": "завѣдомляє, що по припорученію ц. к. повѣтового лѣкаря затворено школу, по причинѣ господствуючои межи дѣтьми – оспы.",
+      "summary": "School reports it was closed on instructions of imperial-royal county physician because smallpox was prevalent among children. Acknowledged. No number of cases or named patients reported.",
+      "public_health_cause": "smallpox",
+      "disease_literal": "оспы"
+    },
+    {
+      "page": 24,
+      "serial": 46,
+      "date": "1884-12-24",
+      "date_basis": "receipt",
+      "document_date": "1884-12-21",
+      "reference": "ч. 1691",
+      "dispatch_date": "1884-12-31",
+      "script": "Cyrl",
+      "literal_excerpt": "завѣдомляє, щобы до 1. сѣчня 1885 перервати науку въ здѣшной школѣ, по причинѣ – оспы ... принято до вѣдомости и зарядъ шк. о томъ завѣдомлено.",
+      "summary": "District school council orders suspension of instruction in Voloshcha school until 1 January 1885 due to smallpox. Local school administration notified 31 December. This corroborates the closure recorded in exhibit 45; actual reopening not stated.",
+      "public_health_cause": "smallpox",
+      "disease_literal": "оспы",
+      "closure_until": "1885-01-01"
     }
   ],
   "banns_certificate": {

@@ -27,14 +27,18 @@ def ingest(c):
    if isinstance(val,(str,int)):field(rid,key,str(val),val if key.endswith('date') or key=='date' else None)
   people=[]
   for i,m in enumerate(r.get('people',[])):
-   pid=uid(rid+f':person:{i}');oid=uid(rid+f':observation:{i}');role=m['role'];raw=m['name'];note='As named in local administrative protocol. Name reading qualified; role is a source claim, not an independently verified outcome.'
+   pid=uid(rid+f':person:{i}');oid=uid(rid+f':observation:{i}');role=m['role'];raw=m['name'];person_script=m.get('script',script);note='As named in local administrative protocol. Name reading qualified; role is a source claim, not an independently verified outcome.'
    c.execute('INSERT OR IGNORE INTO person VALUES(?,?,?,NULL)',(pid,'2026-12-31T00:00:00Z','provisional'))
-   c.execute('INSERT OR IGNORE INTO observation VALUES(?,?,?,?,?,?,?,?)',(oid,rid,pid,role,raw,script,None,note));actual=c.execute('SELECT person_id FROM observation WHERE id=?',(oid,)).fetchone()[0];people.append(actual)
-   for n,sc,kind,lang,ver in [(raw,script,'as_written',None,'observed'),(m['normalized'],'Latn','latin_alias',None,'proposed')]+([(m['ukrainian'],'Cyrl','canonical_ukrainian','uk','proposed')] if 'ukrainian' in m else []):
+   c.execute('INSERT OR IGNORE INTO observation VALUES(?,?,?,?,?,?,?,?)',(oid,rid,pid,role,raw,person_script,None,note));actual=c.execute('SELECT person_id FROM observation WHERE id=?',(oid,)).fetchone()[0];people.append(actual)
+   for n,sc,kind,lang,ver in [(raw,person_script,'as_written',None,'observed'),(m['normalized'],'Latn','latin_alias',None,'proposed')]+([(m['ukrainian'],'Cyrl','canonical_ukrainian','uk','proposed')] if 'ukrainian' in m else []):
     c.execute('INSERT OR IGNORE INTO name_form VALUES(?,?,?,?,?,?,?,?,?)',(uid(oid+':'+kind),actual,oid,n,sc,lang,kind,ver,note))
    c.execute('INSERT OR IGNORE INTO event_participation VALUES(?,?,?)',(eid,oid,role))
    if 'father_index' in m:
     father=people[m['father_index']];c.execute('INSERT OR IGNORE INTO relationship_assertion VALUES(?,?,?,?,?,?,?,?)',(uid(rid+f':father-of:{i}'),father,'father_of',actual,eid,rid,'observed','The protocol explicitly describes the named children as his children; surname is inferred only for the normalized search alias.'))
+   if 'mother_index' in m:
+    mother=people[m['mother_index']];c.execute('INSERT OR IGNORE INTO relationship_assertion VALUES(?,?,?,?,?,?,?,?)',(uid(rid+f':mother-of:{i}'),mother,'mother_of',actual,eid,rid,'observed','The protocol explicitly describes the named child as her child. Name readings qualified; no independent birth event is asserted.'))
+   if 'former_spouse_index' in m:
+    spouse=people[m['former_spouse_index']];c.execute('INSERT OR IGNORE INTO relationship_assertion VALUES(?,?,?,?,?,?,?,?)',(uid(rid+f':former-spouse:{i}'),spouse,'former_spouse_of',actual,eid,rid,'observed','The protocol explicitly describes the petitioner as widow of the named deceased husband. No marriage or death date is asserted.'))
  # The loose certificate is part of the village-held original collection, not an independent record of birth in the other village.
  if cert:=d.get('banns_certificate'):
   pg=uid('page:'+str(cert['page']));rid=uid('loose:1845-banns');kind='banns_attestation'
