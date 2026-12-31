@@ -4050,10 +4050,10 @@ assert([p59,s59].every(e=>e.date_precision==='year'&&!e.house_number_original));
 
 // Roman Catholic marriage leaves 1871–76, census locality qualified.
 const roman3592=d.records.filter(r=>r.archive_ref==='TsDIAL 618/2/3592 — Voloshcha Roman Catholic marriages and deaths');
-assert.equal(roman3592.length,44);
-for(const [anchor,n] of [["1654815",3],["1654828",6],["1654784",6],["1654806",6],["1654820",6],["1654838",4],["1654816",4],["1654777",4],["1654848",5]])assert.equal(roman3592.filter(r=>r.citation.includes('file-'+anchor)).length,n);
+assert.equal(roman3592.length,63);
+for(const [anchor,n] of [["1654815",3],["1654828",6],["1654784",6],["1654806",6],["1654820",6],["1654838",4],["1654816",4],["1654777",4],["1654848",5],["1654780",5],["1654822",6],["1654833",8]])assert.equal(roman3592.filter(r=>r.citation.includes('file-'+anchor)).length,n);
 const roman3592Events=d.events.filter(e=>roman3592.some(r=>r.id===e.source_record_id));
-assert.equal(roman3592Events.filter(e=>e.event_type==='marriage').length,44);
+assert.equal(roman3592Events.filter(e=>e.event_type==='marriage').length,63);
 assert(roman3592Events.every(e=>!e.house_number_original&&e.date_normalized.slice(0,4)<='1906'));
 const r3592third=roman3592Events.find(e=>e.date_normalized==='1871-10-31');
 assert(d.observations.some(o=>o.source_record_id===r3592third.source_record_id&&o.role==='bride_prior_spouse'&&o.name_as_written.includes('Onuphrium Spadar')));
@@ -4066,7 +4066,7 @@ assert.equal(curate3592.length,43);assert.equal(new Set(curate3592.map(o=>o.pers
 assert(d.observations.some(o=>o.source_record_id===cert3592[0].source_record_id&&o.role==='marriage_officiant_reference'&&o.person_id==='a3d6c440-e7cf-5e91-bd0a-35d5e20d246d'));
 const brideAlias3592=d.observations.find(o=>roman3592.some(r=>r.id===o.source_record_id)&&o.role==='bride'&&o.name_as_written.includes('alias Pinczak'));assert(brideAlias3592);
 assert(!d.house_observations.some(h=>roman3592.some(r=>r.id===h.record_id)));
-console.log('Roman Catholic 3592: 44 marriages, separate banns certificate, explicit alias, exact citations, clergy identities and qualified house labels.');
+console.log('Roman Catholic 3592: 63 marriages, separate banns certificate, explicit alias, exact citations, clergy identities and qualified house labels.');
 const match3592=(date,role,pid)=>assert(d.observations.some(o=>o.role===role&&o.person_id===pid&&roman3592Events.some(e=>e.source_record_id===o.source_record_id&&e.event_type==='marriage'&&e.date_normalized===date)));
 match3592('1875-11-21','groom','824c796b-6037-5416-8ee5-10bf88c3aac3');
 match3592('1875-11-21','bride','40aca058-d61d-57f3-b51a-97f59344c59f');
@@ -4092,3 +4092,26 @@ const caecilia3592=d.records.find(r=>r.archive_ref==='TsDIAL 201/4a/7873 — Vol
 assert(caecilia3592);
 assert(d.observations.some(o=>o.source_record_id===caecilia3592.id&&o.role==='mother'&&o.name_as_written.includes('Makarewicz')&&o.person_id==='60a4c8c8-37ab-51e4-9d8f-73b514d19af2'));
 assert(d.observations.some(o=>o.source_record_id===caecilia3592.id&&o.role==='maternal_grandmother_reference'&&o.name_as_written==='Rosaliae Herzyk'));
+
+const v291obs=(id,role)=>d.observations.filter(o=>o.source_record_id===id&&o.role===role);
+const v291event=(id)=>roman3592Events.find(e=>e.source_record_id===id&&e.event_type==='marriage');
+const mk1777='39357b71-32f8-50f5-bb15-51e8e72134c6',mk1887='37a642e2-591b-5f6c-a027-6d2340f724e4';
+assert.equal(v291obs(mk1777,'bride_mother')[0].name_as_written,'Rosaliae Herzyk');
+assert.equal(v291obs(mk1777,'bride_mother')[0].person_id,v291obs(mk1887,'bride_mother')[0].person_id);
+assert.equal(v291obs(mk1777,'bride_father')[0].person_id,v291obs(mk1887,'bride_father')[0].person_id);
+assert.notEqual(v291obs(mk1777,'bride')[0].person_id,v291obs(mk1887,'bride')[0].person_id);
+assert(d.fields.some(f=>f.record_id===mk1777&&f.field_key==='bride_mother'&&f.value_as_written==='Rosaliae Herzyk'));
+const nov291=v291event('317c3a36-0708-5a43-bdf2-5ba6777cf6a1');
+assert.equal(nov291.date_normalized,'1889-11');assert.equal(nov291.date_precision,'month');assert(nov291.date_original.includes('possibly 15a'));
+const c291=d.observations.filter(o=>roman3592.some(r=>r.id===o.source_record_id)&&o.role==='marriage_officiant_reference');
+for(const [nm,n,id] of [['Fulgentius Michalewicz',5,'c3634a9c-44c1-5384-b011-9bb97c9b6221'],['Joannes Kisielewicz',14,'9f1cec30-f7b0-5eb3-b9d5-771956caaac5']]) {
+ const obs=c291.filter(o=>o.name_as_written===nm);assert.equal(obs.length,n);assert(obs.every(o=>o.person_id===id));
+}
+const gabA=roman3592Events.find(e=>e.date_normalized==='1889-06-11'),gabB=roman3592Events.find(e=>e.date_normalized==='1889-07-14');
+assert.equal(v291obs(gabA.source_record_id,'bride')[0].name_as_written,'Catharina Gabryn');
+assert.equal(v291obs(gabB.source_record_id,'groom')[0].name_as_written,'Joannes Gabrysz');
+assert.equal(v291obs(gabA.source_record_id,'bride_father')[0].person_id,v291obs(gabB.source_record_id,'groom_father')[0].person_id);
+assert.equal(v291obs(gabA.source_record_id,'bride_mother')[0].person_id,v291obs(gabB.source_record_id,'groom_mother')[0].person_id);
+assert.notEqual(v291obs(gabA.source_record_id,'bride')[0].person_id,v291obs(gabB.source_record_id,'groom')[0].person_id);
+const blood291=roman3592Events.find(e=>e.date_normalized==='1890-07-13');assert(blood291);assert(d.relationships.some(r=>r.record_id===blood291.source_record_id&&r.predicate==='documented_consanguinity_with'));assert(d.fields.some(f=>f.record_id===blood291.source_record_id&&f.field_key==='dispensation_literal'&&f.value_as_written.includes('IV°')));
+console.log('Roman Catholic 3592 1886–90: original corrected readings, two shared-parent groups, month-only uncertainty, fourth-degree dispensation, exact clergy.');
