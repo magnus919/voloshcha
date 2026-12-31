@@ -16736,3 +16736,7 @@ INSERT INTO "event" VALUES('ee22eb35-5c18-5f6e-854c-89435d50c57c','fiscal_auctio
 INSERT INTO "event" VALUES('ebf8ca1e-de73-53f0-b381-6028552f5784','landholding_voter_roll','1878-11-02','1878-11-02','day','Gregorian','Majnicz i Zady','Zady (shared listed property group)',NULL,'58664fa1-2522-5cf9-a1b6-acf2e9cb3a19');
 INSERT INTO "event" VALUES('35193582-064c-563f-972e-87890c0b3834','landholding_voter_roll','1878-11-02','1878-11-02','day','Gregorian','Wołoszcza','Voloshcha (listed qualifying estate)',NULL,'7ee1d587-9e9d-5d8f-976e-60488627c31c');
 INSERT INTO "event" VALUES('57232c80-8f76-55b2-a033-56905d00f471','parish_directory','1868','1868','year','Gregorian (assumed)','Волоща (Woloszcza)','Voloshcha',NULL,'697669d9-0039-534e-bc71-3fb0950033a2');
+INSERT INTO "event" VALUES('e96108cd-72f8-549a-8f7f-4b1a8486fa6b','parish_directory','1856','1856','year','Gregorian (assumed)','Woloszcza (Волоща)','Voloshcha',NULL,'ff93787f-808c-5e20-a015-b3cfbc1b8843');
+INSERT INTO "event" VALUES('958111e9-020a-587b-ace0-274e9deee97a','school_directory','1856','1856','year','Gregorian (assumed)','Волоща','Voloshcha',NULL,'176fef8f-804c-5223-b82d-129360ed6667');
+INSERT INTO "event" VALUES('f47f8461-1145-5cbf-bd78-3131dd221948','parish_directory','1862','1862','year','Gregorian (assumed)','Woloszcza (Волоща)','Voloshcha',NULL,'38d5828c-d35d-5fd2-aca5-d71fee4185cd');
+INSERT INTO "event" VALUES('4c5e0ff4-40d3-50d9-a481-5d489aed52d6','school_directory','1862','1862','year','Gregorian (assumed)','Волоща','Voloshcha',NULL,'b7c7ae93-5b26-5a64-816f-c87718dcb09c');

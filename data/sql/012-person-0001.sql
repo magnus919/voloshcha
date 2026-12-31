@@ -67117,3 +67117,5 @@ INSERT INTO "person" VALUES('66e3bab4-7a9c-58c1-974b-b7530b2ab0f8','1878-11-02',
 INSERT INTO "person" VALUES('f8cf2755-9062-5358-8aa9-d239750fe68e','1878-11-02','provisional',NULL);
 INSERT INTO "person" VALUES('44db8b11-df59-5352-9585-ba821a9d5cb9','1878-11-02','provisional',NULL);
 INSERT INTO "person" VALUES('5cd99d0b-e2c5-5184-831b-8f31ba7cb1e4','1868','provisional',NULL);
+INSERT INTO "person" VALUES('6ee38dde-3bd8-5fcf-8daa-43cc367a4b50','1856','provisional',NULL);
+INSERT INTO "person" VALUES('4d398285-26cc-5072-b829-fc1fdeede8e7','1862','provisional',NULL);
