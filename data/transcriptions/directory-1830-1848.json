@@ -1,0 +1,612 @@
+[
+  {
+    "year": "1830",
+    "printed_page": "93–94",
+    "pdf_page": "97–98",
+    "exact_text": "2. WOŁOSZCZA Parochia. Eccl. ad S. Michaël. Arch. Patronus Titl. D. Xaverius L. B. Brückmann. Parochus Michaël Janowski nat. 1772, ord. 1802. In Matre Numerus Animarum Gr. Cath. 915. Filiali Majnicz c. Zady 282. Schola Parochialis. Summa 1197.",
+    "interpretation": "915 mother parish (Voloshcha); 282 Majnicz and Zady combined; 1197 total, parochial school unnamed adjunct. St Michael dedication in this edition (not automatically physical church change).",
+    "series": "greek",
+    "kind": "parish_directory",
+    "url": "https://jbc.bj.uj.edu.pl/Content/1008797/NDIGCZAS103480_1830_001.pdf",
+    "artifact_sha256": "444fc0288b3b6c31c5c31a46a13b4c6ea85504ca03ac41ea0d3849d108345b68",
+    "page_sha256": "28f2089878fd869e2252570209d117e8947feb293b119a3efeb84eff3e1abeb9",
+    "people": [
+      {
+        "key": "Xaver von Brückmann",
+        "role": "parish_patron",
+        "raw": "Xaverius L. B. Brückmann",
+        "latin": "Xaver von Brückmann",
+        "ukrainian": "Ксаверій фон Брюкман"
+      },
+      {
+        "key": "Michael Janowski",
+        "role": "parish_priest",
+        "raw": "Michaël Janowski",
+        "latin": "Michael Janowski",
+        "ukrainian": "Михайло Яновський"
+      }
+    ],
+    "fields": {
+      "mother_parish_greek_catholic_population": 915,
+      "combined_Majnicz_Zady_population": 282,
+      "total_parish_greek_catholic_population": 1197,
+      "priest_reported_birth_year": 1772,
+      "priest_reported_ordination_year": 1802,
+      "church_dedication_as_listed": "St Michael Archangel",
+      "parochial_school_listed": "yes",
+      "continuation_page": "https://jbc.bj.uj.edu.pl/Content/1008797/NDIGCZAS103480_1830_001.pdf#page=98",
+      "continuation_page_render_sha256": "e2986744d57d1b0a17613875b0da57ef94b9d01bf3550cf82fb355020f322982"
+    },
+    "title": "Schematismus Universi Venerabilis Cleri Dioeceseos Graeco Catholicae Premisliensis pro Anno Domini M.D.CCC.XXX. Conscriptus per A. R. Josephum Lewicki, Capellanum Episcopalem. Premisliae."
+  },
+  {
+    "year": "1833",
+    "printed_page": "115",
+    "pdf_page": "115",
+    "exact_text": "2. WOŁOSZCZA Parochia. Ecclesia ad S. Joannem Bap. Patronus Titl. D. Xaverius L. B. Brückmann. Parochus Michaël Janowski nat. 1772, ord. 1802. In Matre Numerus Animar. Gr. Cath. 879. Filiali Majnicz et Zady 233. Schola Parochial. Adj. Onuphrius Czajka. Summa 1112.",
+    "interpretation": "879 mother parish, 233 Majnicz and Zady combined; 1112 total. Adjunct Onuphrius Czajka.",
+    "series": "greek",
+    "kind": "parish_directory",
+    "url": "https://jbc.bj.uj.edu.pl/Content/1008798/NDIGCZAS103480_1833_001.pdf",
+    "artifact_sha256": "7e739f99fe8d27fc7a6a57a4e894e130cd6dcb3f8201c0f2a261a9ebb242e223",
+    "page_sha256": "8f818eda60f3d06a72bb1edc51efca7034cde28de1c82c352c0768de44fefab0",
+    "people": [
+      {
+        "key": "Xaver von Brückmann",
+        "role": "parish_patron",
+        "raw": "Xaverius L. B. Brückmann",
+        "latin": "Xaver von Brückmann",
+        "ukrainian": "Ксаверій фон Брюкман"
+      },
+      {
+        "key": "Michael Janowski",
+        "role": "parish_priest",
+        "raw": "Michaël Janowski",
+        "latin": "Michael Janowski",
+        "ukrainian": "Михайло Яновський"
+      },
+      {
+        "key": "Onuphrius Czajka",
+        "role": "school_adjunct",
+        "raw": "Onuphrius Czajka",
+        "latin": "Onuphrius Czajka",
+        "ukrainian": "Онуфрій Чайка"
+      }
+    ],
+    "fields": {
+      "mother_parish_greek_catholic_population": 879,
+      "combined_Majnicz_Zady_population": 233,
+      "total_parish_greek_catholic_population": 1112,
+      "priest_reported_birth_year": 1772,
+      "priest_reported_ordination_year": 1802,
+      "church_dedication_as_listed": "St John the Baptist",
+      "parochial_school_listed": "yes"
+    },
+    "title": "Schematismus Universi Venerabilis Cleri Dioeceseos Graeco-Catholicae Premisliensis pro Anno Domini 1833"
+  },
+  {
+    "year": "1835",
+    "printed_page": "91",
+    "pdf_page": "95",
+    "exact_text": "2. WOŁOSZCZA Parochia. Eccl. ad S. Joannem Bap. Patronus Titl. D. Xaverius L. B. Brückmann. Parochus Michaël Janowski nat. 1772, ord. 1802. In Matre cum Fil. Majnicz et Zady. N An. Gr. Cath. 1121. Schola Paroch. Adj. Onuphrius Czajka.",
+    "interpretation": "1121 combined (all three localities); not village population. Adjunct Onuphrius Czajka.",
+    "series": "greek",
+    "kind": "parish_directory",
+    "url": "https://jbc.bj.uj.edu.pl/Content/1008799/NDIGCZAS103480_1835_001.pdf",
+    "artifact_sha256": "cdeadad667ce424b7f99d787082abda13b671bfe6af6f98c3a9009a9a8589833",
+    "page_sha256": "5077c57af4e1a2f95e75cce464f515dcc17a55cf06eb258fde7b777753031590",
+    "people": [
+      {
+        "key": "Xaver von Brückmann",
+        "role": "parish_patron",
+        "raw": "Xaverius L. B. Brückmann",
+        "latin": "Xaver von Brückmann",
+        "ukrainian": "Ксаверій фон Брюкман"
+      },
+      {
+        "key": "Michael Janowski",
+        "role": "parish_priest",
+        "raw": "Michaël Janowski",
+        "latin": "Michael Janowski",
+        "ukrainian": "Михайло Яновський"
+      },
+      {
+        "key": "Onuphrius Czajka",
+        "role": "school_adjunct",
+        "raw": "Onuphrius Czajka",
+        "latin": "Onuphrius Czajka",
+        "ukrainian": "Онуфрій Чайка"
+      }
+    ],
+    "fields": {
+      "total_parish_greek_catholic_population": 1121,
+      "priest_reported_birth_year": 1772,
+      "priest_reported_ordination_year": 1802,
+      "church_dedication_as_listed": "St John the Baptist",
+      "parochial_school_listed": "yes"
+    },
+    "title": "Schematismus Universi Venerabilis Cleri Dioeceseos Graeco-Catholicae Premisliensis pro Anno Domini 1835"
+  },
+  {
+    "year": "1837",
+    "printed_page": "96",
+    "pdf_page": "98",
+    "exact_text": "2. WOŁOSZCZA Parochia. Eccl. ad S. Joann. Bapt. Patronus Titl. D. Vilhelmus L. B. Brückmann. Parochus Michaël Janowski nat. 1772, ord. 1802. In Matre c. fil. Zady Numer. Animar. Gr. Cath. 988. In Filiali Maynicz 257. Summa 1245.",
+    "interpretation": "988 mother parish and Zady combined; 257 Maynicz; total 1245; no village-only count.",
+    "series": "greek",
+    "kind": "parish_directory",
+    "url": "https://jbc.bj.uj.edu.pl/Content/1008801/NDIGCZAS103480_1837_001.pdf",
+    "artifact_sha256": "013247bfa252af44d8f73abc36f59e7240be3028c28e09de6c7c4f155cf65f25",
+    "page_sha256": "a59abd05e53fcfbb9bc392c30da4e6dbc355c668e73b1b262947b56eab5ce57f",
+    "people": [
+      {
+        "key": "Wilhelm von Brückmann",
+        "role": "parish_patron",
+        "raw": "Vilhelmus L. B. Brückmann",
+        "latin": "Wilhelm von Brückmann",
+        "ukrainian": "Вільгельм фон Брюкман"
+      },
+      {
+        "key": "Michael Janowski",
+        "role": "parish_priest",
+        "raw": "Michaël Janowski",
+        "latin": "Michael Janowski",
+        "ukrainian": "Михайло Яновський"
+      }
+    ],
+    "fields": {
+      "combined_mother_parish_Zady_population": 988,
+      "Maynicz_population": 257,
+      "total_parish_greek_catholic_population": 1245,
+      "priest_reported_birth_year": 1772,
+      "priest_reported_ordination_year": 1802,
+      "church_dedication_as_listed": "St John the Baptist"
+    },
+    "title": "Schematismus Universi Venerabilis Cleri Dioeceseos Graeco-Catholicae Premisliensis pro Anno Domini 1837; et Status Scholarum Nationalium (cover); Premisliae, 1836"
+  },
+  {
+    "year": "1837",
+    "printed_page": "24",
+    "pdf_page": "238",
+    "exact_text": "42 WOŁOSZCZA Adj. Onuphr. Czayka. 64 8",
+    "interpretation": "42 school youths; income 64 fl 8 xr in W.W.; adjunct.",
+    "series": "greek",
+    "kind": "school_directory",
+    "url": "https://jbc.bj.uj.edu.pl/Content/1008801/NDIGCZAS103480_1837_001.pdf",
+    "artifact_sha256": "013247bfa252af44d8f73abc36f59e7240be3028c28e09de6c7c4f155cf65f25",
+    "page_sha256": "8dffcd2e86bc2dec443a3d21afcd85349e4f4b0951d14e87f96497b184970f77",
+    "people": [
+      {
+        "key": "Onuphrius Czajka",
+        "role": "school_adjunct",
+        "raw": "Onuphr. Czayka",
+        "latin": "Onuphrius Czajka",
+        "ukrainian": "Онуфрій Чайка"
+      }
+    ],
+    "fields": {
+      "school_youths_reported": 42,
+      "school_income_WW_florins": 64,
+      "school_income_WW_krajcar": 8
+    },
+    "title": "Schematismus Universi Venerabilis Cleri Dioeceseos Graeco-Catholicae Premisliensis pro Anno Domini 1837; et Status Scholarum Nationalium (cover); Premisliae, 1836"
+  },
+  {
+    "year": "1838",
+    "printed_page": "85",
+    "pdf_page": "87",
+    "exact_text": "2. WOŁOSZCZA Parochia. Eccl. ad S. Joannem Bapt. Patronus Titl. D. Vilhelmus L. B. Brückmann. Parochus Michael Janowski nat. 1772. ord. 1802. In Matre c. fil. Zady Num. Anim. Gr. Cath. 987. In Filiali Maynicz 261. Summa 1248.",
+    "interpretation": "987 mother parish and Zady combined; 261 Maynicz; total 1248.",
+    "series": "greek",
+    "kind": "parish_directory",
+    "url": "https://jbc.bj.uj.edu.pl/Content/1008802/NDIGCZAS103480_1838_001.pdf",
+    "artifact_sha256": "aff79836f550de1e914201698b7ff51d03650a4afa8d5a8234400f58ab8edd5f",
+    "page_sha256": "075446e6141727ec80d9ade57c7afda186bf74e9d25e70c1cb5a6cc7c5347a9d",
+    "people": [
+      {
+        "key": "Wilhelm von Brückmann",
+        "role": "parish_patron",
+        "raw": "Vilhelmus L. B. Brückmann",
+        "latin": "Wilhelm von Brückmann",
+        "ukrainian": "Вільгельм фон Брюкман"
+      },
+      {
+        "key": "Michael Janowski",
+        "role": "parish_priest",
+        "raw": "Michael Janowski",
+        "latin": "Michael Janowski",
+        "ukrainian": "Михайло Яновський"
+      }
+    ],
+    "fields": {
+      "combined_mother_parish_Zady_population": 987,
+      "Maynicz_population": 261,
+      "total_parish_greek_catholic_population": 1248,
+      "priest_reported_birth_year": 1772,
+      "priest_reported_ordination_year": 1802,
+      "church_dedication_as_listed": "St John the Baptist"
+    },
+    "title": "Schematismus Universi Venerabilis Cleri Dioeceseos Graeco-Catholicae Premisliensis pro Anno Domini 1838"
+  },
+  {
+    "year": "1842",
+    "printed_page": "88",
+    "pdf_page": "92",
+    "exact_text": "2. WOŁOSZCZA. Parochia Eccl. ad S. Joannem. B. Patronus Titl. D. Vilhelmus L. B. de Brückmann. Parochus Michaël Janowski n. 1772. o. 1802. In Matre c. Zady Num. Anim. Gr Cath. 1016. In Local. Majnicz 212. Summa 1228.",
+    "interpretation": "1016 combined mother parish and Zady; 212 Majnicz; total 1228.",
+    "series": "greek",
+    "kind": "parish_directory",
+    "url": "https://jbc.bj.uj.edu.pl/Content/1008805/NDIGCZAS103480_1842_001.pdf",
+    "artifact_sha256": "9129b4c09aa111acc4072ece83e7601f80e369c923ca82d4d3cb44f6f0cb6558",
+    "page_sha256": "a07b67d219d18489c508751d3bb96d0aaa65848a6bcd17426bd0880f3262f5c3",
+    "people": [
+      {
+        "key": "Wilhelm von Brückmann",
+        "role": "parish_patron",
+        "raw": "Vilhelmus L. B. de Brückmann",
+        "latin": "Wilhelm von Brückmann",
+        "ukrainian": "Вільгельм фон Брюкман"
+      },
+      {
+        "key": "Michael Janowski",
+        "role": "parish_priest",
+        "raw": "Michaël Janowski",
+        "latin": "Michael Janowski",
+        "ukrainian": "Михайло Яновський"
+      }
+    ],
+    "fields": {
+      "combined_mother_parish_Zady_population": 1016,
+      "Majnicz_population": 212,
+      "total_parish_greek_catholic_population": 1228,
+      "priest_reported_birth_year": 1772,
+      "priest_reported_ordination_year": 1802,
+      "church_dedication_as_listed": "St John the Baptist"
+    },
+    "title": "Schematismus Universi Venerabilis Cleri Dioeceseos Graeco-Catholicae Premisliensis in Annum 1842"
+  },
+  {
+    "year": "1843",
+    "printed_page": "88",
+    "pdf_page": "82",
+    "exact_text": "2. WOŁOSZCZA. Parochia. Eccl. ad S. Joann. B. Patronus Tit. D. Vilhelmus L. B. de Brückmann. Parochus Michaël Iwanowski n. 1772. o. 1802. In Matre. c. Zady Num. Anim. Gr. Cath. 1029. In Local. Majnicz 217. Summa 1246.",
+    "interpretation": "Iwanowski surname printed, unlike prior Janowski with identical birth and ordination years; preserve as source observation pending corroboration. 1029 combined mother parish and Zady; 217 Majnicz; total 1246.",
+    "series": "greek",
+    "kind": "parish_directory",
+    "url": "https://jbc.bj.uj.edu.pl/Content/1008806/NDIGCZAS103480_1843_001.pdf",
+    "artifact_sha256": "2e761c79c8c3df665cee614673203ad60089a90709a2c7c73d5a50daca2043da",
+    "page_sha256": "586b5f298e1f937725fdf7734ac302539635dcfe97a06eb496da33bb9e5270b3",
+    "people": [
+      {
+        "key": "Wilhelm von Brückmann",
+        "role": "parish_patron",
+        "raw": "Vilhelmus L. B. de Brückmann",
+        "latin": "Wilhelm von Brückmann",
+        "ukrainian": "Вільгельм фон Брюкман"
+      },
+      {
+        "key": "Michael Iwanowski",
+        "role": "parish_priest",
+        "raw": "Michaël Iwanowski",
+        "latin": "Michael Iwanowski",
+        "ukrainian": "Михайло Івановський"
+      }
+    ],
+    "fields": {
+      "combined_mother_parish_Zady_population": 1029,
+      "Majnicz_population": 217,
+      "total_parish_greek_catholic_population": 1246,
+      "priest_reported_birth_year": 1772,
+      "priest_reported_ordination_year": 1802,
+      "church_dedication_as_listed": "St John the Baptist",
+      "conflicting_priest_name": "Iwanowski differs from Janowski in prior directories and 1847–48 primary vital records; birth and ordination years agree. Keep separate pending confirmation."
+    },
+    "title": "Schematismus Universi Venerabilis Cleri Dioeceseos Graeco-Catholicae Premisliensis in Annum 1843"
+  },
+  {
+    "year": "1832",
+    "printed_page": "296",
+    "pdf_page": "152",
+    "exact_text": "Wołoszcza. Sr. K. Bes. Xav. Fhr. v. Brückmann. Just. Nikolaus von Sopotnicki.",
+    "note": "Estate holder Xaver Freiherr von Brückmann; judicial official Nikolaus von Sopotnicki. Printed Sr. K. retained.",
+    "series": "provincial",
+    "kind": "estate_directory",
+    "url": "https://www.mtg-malopolska.org.pl/images/skany/schematyzmy/schematismus_1832.pdf",
+    "artifact_sha256": "5c8890472038d1bc64f5d2968bd6e8934202eaafe4d2765640ea0ead0a5a2b1d",
+    "page_sha256": "f03dd55e3eee1d302855a9827d4f751c46ce32d6b93647f6948969ad63618604",
+    "people": [
+      {
+        "key": "Xaver von Brückmann",
+        "role": "estate_holder",
+        "raw": "Xav. Fhr. v. Brückmann",
+        "latin": "Xaver von Brückmann",
+        "ukrainian": "Ксаверій фон Брюкман"
+      },
+      {
+        "key": "Nikolaus von Sopotnicki",
+        "role": "judicial_official",
+        "raw": "Nikolaus von Sopotnicki",
+        "latin": "Nikolaus von Sopotnicki",
+        "ukrainian": "Миколай фон Сопотницький"
+      }
+    ],
+    "fields": {
+      "district_literal": "Sr. K."
+    },
+    "title": "Schematismus der Königreiche Galizien und Lodomerien für das Jahr 1832. Lemberg."
+  },
+  {
+    "year": "1833",
+    "printed_page": "504",
+    "pdf_page": "158",
+    "exact_text": "Wołoszcza. Sr. K. Bes. Xaver Fhr. von Brückmann. Just. Nikolaus von Sopotnicki.",
+    "note": "Same estate holder and judicial official confirmed.",
+    "series": "provincial",
+    "kind": "estate_directory",
+    "url": "https://www.mtg-malopolska.org.pl/images/skany/schematyzmy/szematyzm_1833.pdf",
+    "artifact_sha256": "0667e3cdc85a6e3aaf5510880826b0b5ab8c0fc0afe6d08f8b41654d6bf81029",
+    "page_sha256": "2610651b81aa9e2f01e633f77611c0a4089c64012a93c666451fa19d2e35b2c4",
+    "people": [
+      {
+        "key": "Xaver von Brückmann",
+        "role": "estate_holder",
+        "raw": "Xaver Fhr. von Brückmann",
+        "latin": "Xaver von Brückmann",
+        "ukrainian": "Ксаверій фон Брюкман"
+      },
+      {
+        "key": "Nikolaus von Sopotnicki",
+        "role": "judicial_official",
+        "raw": "Nikolaus von Sopotnicki",
+        "latin": "Nikolaus von Sopotnicki",
+        "ukrainian": "Миколай фон Сопотницький"
+      }
+    ],
+    "fields": {
+      "district_literal": "Sr. K."
+    },
+    "title": "Schematismus der Königreiche Galizien und Lodomerien für das Jahr 1833. Lemberg."
+  },
+  {
+    "year": "1835",
+    "printed_page": "317",
+    "pdf_page": "161",
+    "exact_text": "Wołoszcza. Sr. K. Bes. Xaver Fhr. von Brückmann. Just. Nikolaus von Sopotnicki.",
+    "note": "Fhr. clear, OCR Ehr. wrong. Same estate holder and judicial official confirmed.",
+    "series": "provincial",
+    "kind": "estate_directory",
+    "url": "https://www.mtg-malopolska.org.pl/images/skany/schematyzmy/schematismus_1835.pdf",
+    "artifact_sha256": "e29c8e468439415b0bbb675bf5041c22fd5f8ffde262738e3bb8a665847acd43",
+    "page_sha256": "b47c64e263dcc2196ab9b30fba22fb3a4e3b847898e5b336c0e72286e0c8733f",
+    "people": [
+      {
+        "key": "Xaver von Brückmann",
+        "role": "estate_holder",
+        "raw": "Xaver Fhr. von Brückmann",
+        "latin": "Xaver von Brückmann",
+        "ukrainian": "Ксаверій фон Брюкман"
+      },
+      {
+        "key": "Nikolaus von Sopotnicki",
+        "role": "judicial_official",
+        "raw": "Nikolaus von Sopotnicki",
+        "latin": "Nikolaus von Sopotnicki",
+        "ukrainian": "Миколай фон Сопотницький"
+      }
+    ],
+    "fields": {
+      "district_literal": "Sr. K."
+    },
+    "title": "Schematismus der Königreiche Galizien und Lodomerien für das Jahr 1835. Lemberg."
+  },
+  {
+    "year": "1837",
+    "printed_page": "326",
+    "pdf_page": "165",
+    "exact_text": "Wołoszcza. Sr. K. Bes. Brückmann'sche Erben. Just. Nikolaus von Sopotnicki.",
+    "note": "Unnamed Brückmann heirs (no individuals inferred); judicial official unchanged. Greek Catholic directory independently lists Vilhelmus as patron, not proof of title transfer.",
+    "series": "provincial",
+    "kind": "estate_directory",
+    "url": "https://www.mtg-malopolska.org.pl/images/skany/schematyzmy/schematismus_1837.pdf",
+    "artifact_sha256": "98a0ba4b2d28a176b19a9ea7e0bdb1a644e0923a0700cb6fafbd0a7dccbad7cb",
+    "page_sha256": "e7651936d3c20a2b2e6497170b7ed64169bf8235f6b6fb2373462ca10459a316",
+    "people": [
+      {
+        "key": "Nikolaus von Sopotnicki",
+        "role": "judicial_official",
+        "raw": "Nikolaus von Sopotnicki",
+        "latin": "Nikolaus von Sopotnicki",
+        "ukrainian": "Миколай фон Сопотницький"
+      }
+    ],
+    "fields": {
+      "estate_holder_group_as_written": "Brückmann'sche Erben",
+      "district_literal": "Sr. K."
+    },
+    "title": "Schematismus der Königreiche Galizien und Lodomerien für das Jahr 1837. Lemberg."
+  },
+  {
+    "year": "1839",
+    "printed_page": "349",
+    "pdf_page": "178",
+    "exact_text": "Wołoszcza. Sr. K. Bes. Wilhelm Fhr. von Brückmann und 1 Antheilsbesitzer. Just. Andreas Ikierat.",
+    "note": "Wilhelm Freiherr von Brückmann and one unnamed share-holder; distinct judicial official Andreas Ikierat. No inferred legal succession.",
+    "series": "provincial",
+    "kind": "estate_directory",
+    "url": "https://www.mtg-malopolska.org.pl/images/skany/schematyzmy/schematismus_1839.pdf",
+    "artifact_sha256": "72fe43c993ae444b6b1a0e469fd5ab0557e821e02611a6b95f470d4f11abf685",
+    "page_sha256": "e94cac17621338c970eaeb495505b2e20170691a1961a1b5a2cceec2faa66937",
+    "people": [
+      {
+        "key": "Wilhelm von Brückmann",
+        "role": "estate_holder",
+        "raw": "Wilhelm Fhr. von Brückmann",
+        "latin": "Wilhelm von Brückmann",
+        "ukrainian": "Вільгельм фон Брюкман"
+      },
+      {
+        "key": "Andreas Ikierat",
+        "role": "judicial_official",
+        "raw": "Andreas Ikierat",
+        "latin": "Andreas Ikierat",
+        "ukrainian": "Андрій Ікерат"
+      }
+    ],
+    "fields": {
+      "unnamed_shareholders_count": 1,
+      "district_literal": "Sr. K."
+    },
+    "title": "Schematismus der Königreiche Galizien und Lodomerien für das Jahr 1839. Lemberg."
+  },
+  {
+    "year": "1831",
+    "printed_page": "305",
+    "pdf_page": "155",
+    "exact_text": "Wołoszcza. Sr. K. Bes. Xav. Fhr. v. Brückmann. Just. Nikolaus v. Sopotnicki.",
+    "note": "Estate holder Xaver and judicial official Nikolaus; same roles in 1832–35.",
+    "series": "provincial",
+    "kind": "estate_directory",
+    "url": "https://www.mtg-malopolska.org.pl/images/skany/schematyzmy/szematyzm_1831_w.pdf",
+    "artifact_sha256": "9b226a14572e2ec3ab04bf77235e5f4b7f267568d920324eeccf3ddc7deff5eb",
+    "page_sha256": "149005553638e567a2025ff95bb7ee98ae739762475311537f4fd5d1b4ed2307",
+    "people": [
+      {
+        "key": "Xaver von Brückmann",
+        "role": "estate_holder",
+        "raw": "Xav. Fhr. v. Brückmann",
+        "latin": "Xaver von Brückmann",
+        "ukrainian": "Ксаверій фон Брюкман"
+      },
+      {
+        "key": "Nikolaus von Sopotnicki",
+        "role": "judicial_official",
+        "raw": "Nikolaus v. Sopotnicki",
+        "latin": "Nikolaus von Sopotnicki",
+        "ukrainian": "Миколай фон Сопотницький"
+      }
+    ],
+    "fields": {
+      "district_literal": "Sr. K."
+    },
+    "title": "Schematismus der Königreiche Galizien und Lodomerien für das Jahr 1831. Lemberg."
+  },
+  {
+    "year": "1838",
+    "printed_page": "330",
+    "pdf_page": "167",
+    "exact_text": "Wołoszcza. Sr. K. Bes. Brückmann'sche Erben. Just. Andreas Ikierat.",
+    "note": "Unnamed heirs; Andreas Ikierat now judicial official, independently verified 1839. No identity attributed to unnamed heirs.",
+    "series": "provincial",
+    "kind": "estate_directory",
+    "url": "https://www.mtg-malopolska.org.pl/images/skany/schematyzmy/szematyzm_1838.pdf",
+    "artifact_sha256": "5055b5d07f19db49c4e353b33aad3088bca98d9d6dc9af11694b7683896aabb1",
+    "page_sha256": "33720c5093817579aa103edbfaf9bd607f378978fb72522fe3b00aaebdaef190",
+    "people": [
+      {
+        "key": "Andreas Ikierat",
+        "role": "judicial_official",
+        "raw": "Andreas Ikierat",
+        "latin": "Andreas Ikierat",
+        "ukrainian": "Андрій Ікерат"
+      }
+    ],
+    "fields": {
+      "district_literal": "Sr. K.",
+      "estate_holder_group_as_written": "Brückmann'sche Erben"
+    },
+    "title": "Schematismus der Königreiche Galizien und Lodomerien für das Jahr 1838. Lemberg."
+  },
+  {
+    "year": "1844",
+    "printed_page": "369",
+    "pdf_page": "188",
+    "exact_text": "Wołoszcza. Sbr. K. Bes. Wilhelm Fhr. von Brückmann und 1 Antheilsbesitzer. Just. Andreas Ikierat.",
+    "note": "Wilhelm and unnamed share-holder; judicial official Andreas. Provincial handbook, Verzeichniss der Dominien.",
+    "series": "provincial",
+    "kind": "estate_directory",
+    "url": "https://www.mtg-malopolska.org.pl/images/skany/schematyzmy/handbuch_1844.pdf",
+    "artifact_sha256": "ad974b5c0c162441e990dc684cd3e0f1296d5dbdda98a70cc2861b977f61b74a",
+    "page_sha256": "420076fe0c5292e218ddcd3a19b2bdc565e566093c5259620003b07f7b8aa520",
+    "people": [
+      {
+        "key": "Wilhelm von Brückmann",
+        "role": "estate_holder",
+        "raw": "Wilhelm Fhr. von Brückmann",
+        "latin": "Wilhelm von Brückmann",
+        "ukrainian": "Вільгельм фон Брюкман"
+      },
+      {
+        "key": "Andreas Ikierat",
+        "role": "judicial_official",
+        "raw": "Andreas Ikierat",
+        "latin": "Andreas Ikierat",
+        "ukrainian": "Андрій Ікерат"
+      }
+    ],
+    "fields": {
+      "district_literal": "Sbr. K.",
+      "unnamed_shareholders_count": 1
+    },
+    "title": "Provinzial-Handbuch der Königreiche Galizien und Lodomerien für das Jahr 1844. Lemberg."
+  },
+  {
+    "year": "1845",
+    "printed_page": "385",
+    "pdf_page": "196",
+    "exact_text": "Wołoszcza. Sbr. K. Bes. Wilhelm Fhr. von Brückmann und 1 Antheilsbesitzer. Just. Andreas Ikierat.",
+    "note": "Wilhelm and unnamed share-holder; judicial official Andreas. Provincial handbook, Verzeichniss der Dominien.",
+    "series": "provincial",
+    "kind": "estate_directory",
+    "url": "https://www.mtg-malopolska.org.pl/images/skany/schematyzmy/handbuch_1845.pdf",
+    "artifact_sha256": "6b5baeae823f42f501f7895aa0524c89543f9916314f63407e070004b5c9c25b",
+    "page_sha256": "7d72d9bc8d8b795309e7273b5e51e71eff52fdbaf876bf52b751909956f8b82a",
+    "people": [
+      {
+        "key": "Wilhelm von Brückmann",
+        "role": "estate_holder",
+        "raw": "Wilhelm Fhr. von Brückmann",
+        "latin": "Wilhelm von Brückmann",
+        "ukrainian": "Вільгельм фон Брюкман"
+      },
+      {
+        "key": "Andreas Ikierat",
+        "role": "judicial_official",
+        "raw": "Andreas Ikierat",
+        "latin": "Andreas Ikierat",
+        "ukrainian": "Андрій Ікерат"
+      }
+    ],
+    "fields": {
+      "district_literal": "Sbr. K.",
+      "unnamed_shareholders_count": 1
+    },
+    "title": "Provinzial-Handbuch der Königreiche Galizien und Lodomerien für das Jahr 1845. Lemberg."
+  },
+  {
+    "year": "1848",
+    "printed_page": "460",
+    "pdf_page": "232",
+    "exact_text": "Wołoszcza. Sbr. K. Bes. Wilhelm Fhr. v. Brückmann'sche Erben und 1 Antheilsbesitzer. Just. Herr Andreas Ikierat.",
+    "note": "Specifically Wilhelm's heirs plus one unnamed share-holder; no dated death or actual title transfer established. Judicial official same. Verzeichniss der Dominien.",
+    "series": "provincial",
+    "kind": "estate_directory",
+    "url": "https://www.mtg-malopolska.org.pl/images/skany/schematyzmy/szematyzm_1848.pdf",
+    "artifact_sha256": "af5295aac7a8b6de91a9a49593a5fd87a218390001a73c94c95e4f251be46736",
+    "page_sha256": "83838a6b1fa4ddb57d3ff45b4972d11afcd8fd584df3c5857a205db7ee04a0af",
+    "people": [
+      {
+        "key": "Andreas Ikierat",
+        "role": "judicial_official",
+        "raw": "Herr Andreas Ikierat",
+        "latin": "Andreas Ikierat",
+        "ukrainian": "Андрій Ікерат"
+      }
+    ],
+    "fields": {
+      "district_literal": "Sbr. K.",
+      "estate_holder_group_as_written": "Wilhelm Fhr. v. Brückmann'sche Erben",
+      "unnamed_shareholders_count": 1
+    },
+    "title": "Provinzial-Handbuch der Königreiche Galizien und Lodomerien für das Jahr 1848. Lemberg."
+  }
+]
