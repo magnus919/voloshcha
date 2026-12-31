@@ -25286,3 +25286,7 @@ INSERT INTO "event_participation" VALUES('499f3126-6518-5e95-a3f3-590b88e1817a',
 INSERT INTO "event_participation" VALUES('5f36d0b7-968a-5527-8aea-785b1c39b579','3105f684-e0f5-5673-8cb4-34efbb0cdbef','estate_holder');
 INSERT INTO "event_participation" VALUES('5bfaec93-900b-5057-8ae0-f78aed064007','b4c2f88a-4dd5-51cb-8565-606c1ebe52f3','reported_person');
 INSERT INTO "event_participation" VALUES('436baf6c-dc83-513d-83c6-36cdf6316045','f8f328f7-55f0-5605-82d8-07db2ee2c6d5','reported_person');
+INSERT INTO "event_participation" VALUES('530066a6-4c59-5f04-beab-6574bb5d85bf','cb98808f-7a56-5fe6-b93c-dc1e449d7e71','estate_holder');
+INSERT INTO "event_participation" VALUES('530066a6-4c59-5f04-beab-6574bb5d85bf','3aafc3c5-bc18-5ed9-8695-6655c5dfb4b3','estate_holder');
+INSERT INTO "event_participation" VALUES('d818e0d9-6d2a-5080-813e-91022ef5cb38','4b3844fe-3007-575b-b473-06ccc684cdee','estate_holder');
+INSERT INTO "event_participation" VALUES('a90deb12-b631-58e7-8f41-a3916723ba27','e9d4ed47-685d-532f-b50e-da2d79eace8a','estate_holder');
