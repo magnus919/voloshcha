@@ -97,3 +97,10 @@ for(const [l,labels] of Object.entries({
  pl:{villageHistory:'Historia wsi',villageHistoryIntro:'Datowane źródła dotyczące parafii, szkoły, majątków i ludności. Granice i rodzaje zestawień zależą od źródła.',browseHistory:'Przeglądaj historię miejscowości',population_census:'Spis ludności',economic_census:'Spis gospodarczy i gruntowy',estate_subdivision_report:'Informacja o parcelacji majątku',conflictingAnnotation:'Sprzeczna adnotacja historyczna'},
  ru:{villageHistory:'История села',villageHistoryIntro:'Датированные сведения о приходе, школе, имениях и населении. Границы и виды подсчётов различаются по источникам.',browseHistory:'Просмотреть историю общины',population_census:'Перепись населения',economic_census:'Хозяйственная и земельная перепись',estate_subdivision_report:'Сообщение о разделе имения на участки',conflictingAnnotation:'Противоречивая историческая помета'}
 })) Object.assign(translations[l],labels);
+
+for(const [l,labels] of Object.entries({
+ en:{historical_newspaper_report:'Historical newspaper report',reported_person:'Person named in report'},
+ uk:{historical_newspaper_report:'Історичне газетне повідомлення',reported_person:'Особа, згадана в повідомленні'},
+ pl:{historical_newspaper_report:'Historyczne doniesienie prasowe',reported_person:'Osoba wymieniona w doniesieniu'},
+ ru:{historical_newspaper_report:'Историческое газетное сообщение',reported_person:'Лицо, упомянутое в сообщении'}
+})) Object.assign(translations[l],labels);
