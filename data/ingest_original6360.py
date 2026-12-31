@@ -49,6 +49,8 @@ PAGES.update({8927: ('1553035', '592418fdaebe2c9d3fd0e6a0df14fa6982b76cf270abc10
 PAGE_NOTES.update({8927: 'Twelve local births; one corrected given name illegible.', 8928: 'Local original p216 and unique signed 1891 Roman Catholic emergency baptism letter of 1884; no birth date stated for letter.', 8929: 'Six local entries on p217, reverse of signed insertion overlays already-indexed page.', 8930: 'Twelve local births, widow and distinct prior sibling.', 8931: 'Eleven local entries, one unnamed stillbirth and one explicit 1889 legitimation with father added later.', 8932: 'Twelve local births, later pencil house annotation and distinct parental couples.', 8933: 'Thirteen local births including distinct twins; competing maternal grandmother claim for Spodar couple.', 8934: 'Twelve local births; corroborated Lew–Matyk parent pairs and Bilinski–Lew parents of emergency baptism child.', 8935: 'Twelve local births, widow named with maternal grandparents and unnamed father; name reuse.', 8936: 'Eleven local entries, year boundary, distinct qualified blacksmith father.'})
 PAGES.update({8937: ('1553001', 'ec2fa346ec46fb179e3e5631d12553d1b12cfb6148325ca87245a4d80c9f21fe', 12, '232–233', 'Latn'), 8938: ('1552890', '44bab22b4661bcef89a92636832c1fe801fb336df9ae922b50e35bd4aae1a39e', 12, '234–235', 'Latn'), 8939: ('1552932', 'dcdea091e0d8190182b65acee1b34c1b1b275e9c6b799bfdfd035ee9114107f5', 12, '236–237', 'Latn'), 8940: ('1552929', '08e2edce38c800cbf05389037e1ba60b2b8c73127926a8817d8ea64e14a38a72', 12, '238–239', 'Latn'), 8941: ('1552992', '7735f3a4a8f7e25727ee3d5f68887738df0c8a6cf0c620ef83329468785cbebf', 11, '240–241', 'Latn'), 8943: ('1552965', '345da3b0895527bd5959a6d3f63ad66b350a36d96e788ca392778b104135d511', 7, '242 and loose signed attestation', 'Latn'), 8945: ('1552908', '842d98e0bcaa7a6e578a498c3f82af3c875ad3cd5171207e4903ea33034af349', 6, '243 (reverse of loose leaf on left)', 'Latn'), 8946: ('1552915', 'cfb859734d0db01f26169f99b6f3652bfff0e28634723172a3408db375d42894', 12, '244–245', 'Latn'), 8947: ('1552986', '1bd90bc2380623cb0b15499cc5a95422a165b2d79ae46c95f11329ff2b88497e', 12, '246–247', 'Latn')})
 PAGE_NOTES.update({8937: 'Twelve local entries; original and later house numbers separately recorded.', 8938: 'Twelve local entries, mother-only birth and distinct families.', 8939: 'Twelve local births, corrected maternal grandfather and source-specific certificate annotations.', 8940: 'Twelve local births, year boundary 1886–1887.', 8941: 'Eleven local entries and separate deanery inspection.', 8943: 'Six local birth entries on p242 plus unique 1896 signed Roman Catholic attestation of 1887 birth and later legitimation and acknowledgment.', 8945: 'Six local births on p243; reverse of signed insertion covers p242, not a second birth source.', 8946: 'Twelve local births with blacksmith father explicit, distinct source grandmother claims.', 8947: 'Twelve local births and final 1887 entries, crossed-out corrected mother name and later house annotation.'})
+PAGES.update({8948: ('1553005', 'f5eceb19ceae7996cc63efa674d438def37a6ec7f11db297502c7ecb449c5a83', 11, '248–249', 'Latn'), 8949: ('1552891', 'f7461acc2b4581df2980da5f4b895813d1aa99a4c7b886321f22c07e10038548', 12, '250–251', 'Latn'), 8950: ('1552953', 'e211c3e251f40831eeb8f59f9914e1c79f83c9122d353f6505198a391b06c537', 12, '252–253', 'Latn'), 8951: ('1552937', 'a83fed7dbcf6967ff1304ee7afcbb692ec0a5e8a0427078378b27e428554a773', 12, '254–255', 'Latn'), 8952: ('1553020', 'c915b0bb4ed8f93296c94f2c1581e1912282df128495239244f6d3210215c839', 12, '256–257', 'Latn'), 8953: ('1552895', '284af646a2a136769e79cffe0353d866b110d5a0d872dfeaf81a9e235fdf94f9', 13, '258–259', 'Latn'), 8954: ('1552906', '156f3708d441aa071060600d0066e137a0105a358187459b5d3da279e6cf0fa4', 12, '260–261', 'Latn'), 8955: ('1552959', 'e8ecf34dd6d2a633597d562b4d797d7280b88eafa3c2467d1487a274c5740f6b', 11, '262–263', 'Latn'), 8957: ('1552917', 'cae488363247a46e87393a00fb176caf33785ea88121862da3b0084e8eb40276', 12, '264–265', 'Latn'), 8959: ('1552997', '40109cfd46bcd09d170cb067ecdc152852e35e8cf64f71a188354e6f309c131f', 3, '266–267', 'Latn')})
+PAGE_NOTES.update({8948: '11 original birth entries matched to extant 1888–1889 annual copies; independent source claims retained.', 8949: '12 original birth entries matched to extant 1888–1889 annual copies; independent source claims retained.', 8950: '12 original birth entries matched to extant 1888–1889 annual copies; independent source claims retained.', 8951: '12 original birth entries matched to extant 1888–1889 annual copies; independent source claims retained.', 8952: '12 original birth entries matched to extant 1888–1889 annual copies; independent source claims retained.', 8953: '13 original birth entries matched to extant 1888–1889 annual copies; independent source claims retained.', 8954: '12 original birth entries matched to extant 1888–1889 annual copies; independent source claims retained.', 8955: '11 original birth entries matched to extant 1888–1889 annual copies; independent source claims retained. Deanery inspection notation between rows 25 and 26 indexed separately.', 8957: '12 original birth entries matched to extant 1888–1889 annual copies; independent source claims retained.', 8959: '3 original birth entries matched to extant 1888–1889 annual copies; independent source claims retained. First three 1889 rows only; 1890 rows indexed in next batch.'})
 NON_RECORDS={8804: ('1552996', '49118cfd6a79699f2fe5a6396851b1f0ed30a30616e0e9339b568c10869d119a', 'Archival cover; no birth entries.'), 8805: ('1552962', 'aa425d749ba3d6350e13cd37f7bf8238eff462e21ab7bdddd1cf61b9a1c3b8cd', 'Administrative/title leaf; no birth entries.'), 8815: ('1552878', '1d6cb2e72e2133968247b6d4a07d25aa83982e046a1cc632db11f3a810925d16', 'Archive explicitly marks documents intentionally repeated; duplicate pp16–17, indexed as image8814.'), 8817: ('1552956', 'd3f31b4dea3cf64132f8a0178a234f3a0bc82dffd03b4386bc5a363f5693fbaa', 'Archive explicitly marks documents intentionally repeated; duplicate pp18–19, indexed as image8816.')}
 NON_RECORDS.update({8845: ('1553015', 'ca42ba21647c4df17fa0947c5a396a81c239d0fc5b209d45f4e642dfd2e82e27', 'Archive explicitly marks documents intentionally repeated; duplicate pp70–71, indexed as image8844.')})
 NON_RECORDS.update({8859: ('1553011', 'd8f1d778e49eceaa752b616228e3bbc780f6aca8d94de1d279f11edb5a147093', 'Archive explicitly marks documents intentionally repeated; duplicate pp96–97 indexed as 8858.')})
@@ -58,6 +60,8 @@ NON_RECORDS.update({8891: ('1552941', 'b0e54c56234236fac78e440cfb4ed74dd4c421c80
 NON_RECORDS.update({8899: ('1552919', '0d12a7ab4a0db37c833f5065fc5d03cb6ea0d6deb8990552ec8740e9c72a78d1', 'Refilmed duplicate of image8898, pp160–161; same entries and dates visually verified.')})
 NON_RECORDS.update({8895: ('1553024', '13246411411e539195c1d419c8b8f04d66ecc4b0a2e956b6572e9f300c1c5997', 'Archive explicitly marks documents intentionally repeated; duplicate pp154–155 indexed as image8894.')})
 NON_RECORDS.update({8942: ('1553025', '29b5fc77c3ff7fd0020f71a20157f3aad424e0cdb748260780351afa43424acb', 'Duplicate photograph of pp240–241, indexed on image8941; no distinct row.'), 8944: ('1552993', 'ff11a3dd86570822decf3a935c957d12f6ddbf7e558313b78adeb744f87d68ae', 'Duplicate photograph of p242 and unique signed letter on image8943; no distinct row.')})
+
+NON_RECORDS.update({8956: ('1552978', 'f0642b8b817fe604dd5a59df328ed56549b1e8c52462eb1aa2854359cb986405', 'Explicit intentionally repeated duplicate photograph of image 8955.'), 8958: ('1552961', '344c09a27c67d873cb416949250f9723aaaa8d78beca19082f5d06a3840df668', 'Explicit intentionally repeated duplicate photograph of image 8957.')})
 
 def uid(x):return str(uuid.uuid5(uuid.NAMESPACE_URL,'voloshcha-original-6360:'+x))
 # Explicitly known historical forms, not a translation of verbless kin assertions.
@@ -214,6 +218,11 @@ def ingest_1877_sources(c):
   c.execute('INSERT OR IGNORE INTO record VALUES(?,?,?,?,?,?,?,?)',(rid,page,d['row'],'parish_register_inspection',d['literal'],'Cyrl','qualified',d['note']))
   c.execute('INSERT OR IGNORE INTO event VALUES(?,?,?,?,?,?,?,?,?,?)',(eid,'parish_register_inspection','28° Сѣчня (:9° Лютого:) 1880',d['date_normalized'],'day','Dual Julian/Gregorian','Волоща','Voloshcha',None,rid))
   c.execute('UPDATE page SET expected_rows=? WHERE id=?',(PAGES[8907][2]+1,page))
+ path=BASE/'transcriptions'/'tsdial-201-4a-6360-inspection-8955.json'
+ if path.exists():
+  d=json.loads(path.read_text());rid=uid('8955:'+d['row']);page=uid('page:8955');eid=uid(rid+':parish_register_inspection')
+  c.execute('INSERT OR IGNORE INTO record VALUES(?,?,?,?,?,?,?,?)',(rid,page,d['row'],'parish_register_inspection',d['literal'],'Cyrl','qualified',d['note']))
+  c.execute('INSERT OR IGNORE INTO event VALUES(?,?,?,?,?,?,?,?,?,?)',(eid,'parish_register_inspection',d['literal'],'1889','year',None,'Волоща','Voloshcha',None,rid))
  path=BASE/'transcriptions'/'tsdial-201-4a-6360-inspection-8941.json'
  if path.exists():
   d=json.loads(path.read_text());rid=uid('8941:'+d['row']);page=uid('page:8941');eid=uid(rid+':parish_register_inspection')
@@ -257,6 +266,11 @@ def ingest_1877_sources(c):
 def ingest():
  c=sqlite3.connect(BASE/'voloshcha.sqlite');c.execute('pragma foreign_keys=on')
  sid=uid('source')
+ from original_birth_comparisons import compare,load_mapping
+ from ingest_births import uid as copy_uid
+ mapping=load_mapping(BASE/'original6360_comparison_map.tsv')
+ from original6360_death_annotations import add as add_death_annotation,load_annotations
+ annotations=load_annotations()
  c.execute('INSERT OR IGNORE INTO source VALUES(?,?,?,?,?,?,?,?)',(sid,REF,'Original Greek Catholic parish birth register, Voloshcha, catalog 1861–1891; partial index',URL,None,'original','Zyyy','Transcriptions and source URLs only; original scans not republished.'))
  c.execute("UPDATE source SET title=? WHERE id=?",('Original Greek Catholic parish birth register, Voloshcha, catalog 1861–1891; partial index',sid))
  for img,(anchor,sha,note) in NON_RECORDS.items():
@@ -269,10 +283,15 @@ def ingest():
   page=uid(f'page:{img}');link=URL+'#file-'+anchor
   c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(page,sid,f'Image {img}',link,sha,'transcribed',n,f'Selected complete original spread, printed pages {pages}; {n} children, twins separate. Exact source script {script}.'))
   if img in PAGE_NOTES:
-   c.execute('UPDATE page SET expected_rows=?,notes=?,status=? WHERE id=?',(n,'Printed pages '+pages+'; '+PAGE_NOTES[img], 'partial' if img in (8806,8807) else 'transcribed',page))
+   c.execute('UPDATE page SET expected_rows=?,notes=?,status=? WHERE id=?',(n,'Printed pages '+pages+'; '+PAGE_NOTES[img], 'partial' if img in (8806,8807,8959) and (img!=8959 or n==3) else 'transcribed',page))
   for r in rows:
    script=r.get("row_script") or page_script
    assert script in ("Cyrl","Latn"), (img,r["row"],script)
+   if (img,r['row']) in mapping:
+    rid=uid(f'{img}:{r["row"]}')
+    target=compare(c,r,img,page,rid,link,uid,person_name,mapping,copy_uid=copy_uid,source_archive='TsDIAL 201/4a/6360')
+    add_death_annotation(c,r,img,page,rid,link,uid,target,annotations.get((img,r['row'])))
+    continue
    rid=uid(f'{img}:{r["row"]}');note=r.get('notes','');local='Mainych' if 'Mainych' in note or 'Майнчъ' in note else 'Voloshcha'
    # 1871 h3/h28 etc are explicitly Mainych; register otherwise Voloshcha.
    raw={k:v for k,v in r.items() if k not in ('notes','source_uri','image','row','birth_normalized','baptism_normalized','printed_page')}
