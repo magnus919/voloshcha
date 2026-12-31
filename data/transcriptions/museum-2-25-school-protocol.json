@@ -228,6 +228,42 @@
       "status": "transcribed",
       "expected_rows": 16,
       "note": "1890 exhibits 15–30."
+    },
+    "39": {
+      "sha256": "0437fc6138d1b01676148ac074ee57c28ccfcaeb7eaaf9215846dd2fe5d84abe",
+      "status": "transcribed",
+      "expected_rows": 16,
+      "note": "1891 exhibits 1–16."
+    },
+    "40": {
+      "sha256": "c406e7d5ac31647ae76aee15b39b6d5ccfe06d938b7b49e378a7a0361ea0dbce",
+      "status": "transcribed",
+      "expected_rows": 13,
+      "note": "Final 1891 exhibits 17–22 and initial 1892 exhibits 1–7."
+    },
+    "41": {
+      "sha256": "c411429e203ba5c3a3c75f850088c277bc90c13f57c01afec1972c68a03df31c",
+      "status": "transcribed",
+      "expected_rows": 14,
+      "note": "Final 1892 exhibits 8–11 and surviving 1893 exhibits 1–10. Next image jumps to 1895 exhibit 5; 1894 and beginning of 1895 not present in the PDF."
+    },
+    "42": {
+      "sha256": "044fb5450254d148a30b2a557e4f552aefbe1454475b55e40656caba5a93ecf1",
+      "status": "transcribed",
+      "expected_rows": 13,
+      "note": "Surviving 1895 exhibits 5–6 and 1896 exhibits 1–11. 1894 and 1895 exhibits 1–4 absent from digitized sequence; no inferred records."
+    },
+    "43": {
+      "sha256": "5d3c74995c25a6c817b70a2009db2acc4df71cf8e67686cd96fc59609e05e525",
+      "status": "transcribed",
+      "expected_rows": 2,
+      "note": "Final 1896 exhibit 12 and sole 1897 exhibit 1; obscured duplicate of prior page along left edge, blank facing leaf."
+    },
+    "44": {
+      "sha256": "e3399f24b8c4926f5c8fd0b14ef8095f5c752e2874e62d2b5da335f94b62e7f8",
+      "status": "non_record",
+      "expected_rows": 0,
+      "note": "Rear cover; no record."
     }
   },
   "entries": [
@@ -5718,6 +5754,710 @@
       "script": "Cyrl",
       "literal_excerpt": "въ отвѣтъ на здѣшнее представленіє удѣляє для учителя 2. недѣльный отпускъ.",
       "summary": "District grants teacher two weeks leave in response to request at exhibit 27; acknowledged."
+    },
+    {
+      "page": 39,
+      "serial": 1,
+      "date": "1891-01-01",
+      "date_basis": "receipt",
+      "script": "Cyrl",
+      "literal_excerpt": "Учитель явивъ ся лично ... квитъ ... за мѣсяцъ Януаръ 1891 ... скрѣплено.",
+      "summary": "January teacher salary receipt certified.",
+      "dispatch_date": "1891-01-01"
+    },
+    {
+      "page": 39,
+      "serial": 2,
+      "date": "1891-01-26",
+      "date_basis": "dispatch",
+      "script": "Cyrl",
+      "literal_excerpt": "предложено рахунокъ зъ доходовъ и выдатковъ на потребы школьныи за годъ 1890.",
+      "summary": "1890 school accounts submitted to district school council."
+    },
+    {
+      "page": 39,
+      "serial": 3,
+      "date": "1891-02-04",
+      "date_basis": "receipt",
+      "script": "Cyrl",
+      "literal_excerpt": "Учитель ... квитъ предкладає ... мѣсяць Февраль 1891 ... щобы таковый скрѣпити.",
+      "summary": "Teacher requests certification of February salary receipt.",
+      "dispatch_date": "1891-02-04"
+    },
+    {
+      "page": 39,
+      "serial": 4,
+      "date": "1891-02-10",
+      "date_basis": "receipt",
+      "script": "Cyrl",
+      "literal_excerpt": "рахунки приходовъ и выдатковъ за минувшій годъ 1890 суть удовольнительны ... 8 зр. 60 кр. ... на годъ 1891 позостає.",
+      "summary": "District approves 1890 accounts and identifies cash balance carried forward into 1891, apparently 8 gulden 60 kreuzer (amount reading qualified)."
+    },
+    {
+      "page": 39,
+      "serial": 5,
+      "date": "1891-03-01",
+      "date_basis": "receipt",
+      "script": "Cyrl",
+      "literal_excerpt": "Учитель ... квитъ ... Мартъ 1891 – и квитъ на выдатки школьныи за 2-ге полрочіє.",
+      "summary": "March salary and school expense receipts endorsed.",
+      "dispatch_date": "1891-03-01"
+    },
+    {
+      "page": 39,
+      "serial": 6,
+      "date": "1891-03-05",
+      "date_basis": "receipt",
+      "script": "Cyrl",
+      "literal_excerpt": "удѣляє отпускъ учителеви Василю Тарновскому [qualified] – дабы ... экзаменъ квалификаційного изъ руского языка.",
+      "summary": "District grants Vasyl Tarnovskyi leave to take qualifying examination in Ruthenian language; notification delivered March 6. Examination locality uncertain.",
+      "people": [
+        {
+          "name": "Василю Тарновскому [qualified]",
+          "normalized": "Vasyl Tarnovskyi",
+          "ukrainian": "Василь Тарновський",
+          "role": "teacher"
+        }
+      ],
+      "dispatch_date": "1891-03-06"
+    },
+    {
+      "page": 39,
+      "serial": 7,
+      "date": "1891-04-01",
+      "date_basis": "receipt",
+      "script": "Cyrl",
+      "literal_excerpt": "Учителеви закор... квитъ ... мѣсяць Апрѣль 1891.",
+      "summary": "April teacher salary receipt endorsed.",
+      "dispatch_date": "1891-04-01"
+    },
+    {
+      "page": 39,
+      "serial": 8,
+      "date": "1891-04-23",
+      "date_basis": "receipt",
+      "script": "Cyrl",
+      "literal_excerpt": "присылає Листу конкурентівъ на посаду сталого учителя въ Волощи ... одинъ Тарновскій ... высказанія о его поведенію.",
+      "summary": "District sends list of applicants for permanent teaching post in Voloshcha; only Tarnovskyi applied, requests statement concerning conduct. Meeting scheduled May 26 and response submitted.",
+      "people": [
+        {
+          "name": "Тарновскій [qualified]",
+          "normalized": "Tarnovskyi (teacher)",
+          "ukrainian": "Тарновський",
+          "role": "applicant"
+        }
+      ],
+      "dispatch_date": "1891-05-26"
+    },
+    {
+      "page": 39,
+      "serial": 9,
+      "date": "1891-06-01",
+      "date_basis": "receipt",
+      "script": "Cyrl",
+      "literal_excerpt": "учитель явивъ ся ... квитъ ... мѣсяць Червень 1891.",
+      "summary": "June teacher salary receipt certified.",
+      "dispatch_date": "1891-06-01"
+    },
+    {
+      "page": 39,
+      "serial": 10,
+      "date": "1891-06-15",
+      "date_basis": "receipt",
+      "script": "Cyrl",
+      "literal_excerpt": "припоручає ... абы учитель для вислѣду ... 1. моргъ ... грунту.",
+      "summary": "District instruction concerning land for teacher, apparently one morgen; details of purpose and status unclear. Written reply submitted.",
+      "dispatch_date": "1891-06-15"
+    },
+    {
+      "page": 39,
+      "serial": 11,
+      "date": "1891-07-13",
+      "date_basis": "receipt",
+      "script": "Cyrl",
+      "literal_excerpt": "взываетъ, щобы ... донести ... на феріи ... въ здѣшной школѣ ... старого и нового календаря?",
+      "summary": "District requests information on school vacation/calendar observance, including old and new calendar; written reply sent July 15. Other details uncertain.",
+      "dispatch_date": "1891-07-15"
+    },
+    {
+      "page": 39,
+      "serial": 12,
+      "date": "1891-07-13",
+      "date_basis": "receipt",
+      "script": "Cyrl",
+      "literal_excerpt": "сего рочный испитъ ... отбуде ся дня 15. ... Іюля подъ предсѣдательствомъ о. Лисковича [qualified].",
+      "summary": "School examination scheduled July 15 under Father Lyskovych (surname reading qualified).",
+      "people": [
+        {
+          "name": "о. Лисковича [qualified]",
+          "normalized": "Lyskovych (priest)",
+          "ukrainian": "Лискович",
+          "role": "exam_presider"
+        }
+      ],
+      "scheduled_exam_date": "1891-07-15"
+    },
+    {
+      "page": 39,
+      "serial": 13,
+      "date": "1891-08-01",
+      "date_basis": "receipt",
+      "script": "Cyrl",
+      "literal_excerpt": "присылає Патентъ на сталого учителя для Г. Василя Тарновского [qualified] ... Патентъ доручено.",
+      "summary": "District sends patent of permanent teacher position for Vasyl Tarnovskyi; delivered August 1.",
+      "people": [
+        {
+          "name": "Г. Василя Тарновского [qualified]",
+          "normalized": "Vasyl Tarnovskyi",
+          "ukrainian": "Василь Тарновський",
+          "role": "permanent_teacher"
+        }
+      ],
+      "dispatch_date": "1891-08-01"
+    },
+    {
+      "page": 39,
+      "serial": 14,
+      "date": "1891-08-14",
+      "date_basis": "receipt",
+      "script": "Cyrl",
+      "literal_excerpt": "взываетъ, дабы въ избѣ школьной ... еще одно окно – въ сторонѣ одъ запада – казати доробити.",
+      "summary": "District orders an additional window on west side of school classroom. No evidence work completed in this entry.",
+      "building_phase": "window_requirement"
+    },
+    {
+      "page": 39,
+      "serial": 15,
+      "date": "1891-08-30",
+      "date_basis": "receipt",
+      "script": "Cyrl",
+      "literal_excerpt": "взываетъ, дабы якъ скорше кончити будинокъ школьный – понеже въ старой наука ... не може.",
+      "summary": "District urges completing new school building as soon as possible because instruction cannot proceed in old school. Explicitly distinguishes old and new buildings; no completion date.",
+      "building_phase": "completion_urged_old_unusable"
+    },
+    {
+      "page": 39,
+      "serial": 16,
+      "date": "1891-09-24",
+      "date_basis": "dispatch",
+      "script": "Cyrl",
+      "literal_excerpt": "Завѣзвано властителя обшару дворского ... зложилъ на выдатки школьныи 4 зр. 16 кр. ...",
+      "summary": "Estate proprietor requested to remit school appropriation of 4 gulden 16 kreuzer, based on approved 1891 budget."
+    },
+    {
+      "page": 40,
+      "serial": 17,
+      "date": "1891-10-24",
+      "date_basis": "receipt",
+      "script": "Cyrl",
+      "literal_excerpt": "завѣдомляє, що зъ днемъ 26. Жовтня 1891 завѣшеные будутъ уроки ... въ избѣ школьной одна стѣна грозитъ заваленьемъ.",
+      "summary": "School administration notifies that classes will be suspended October 26 because a classroom wall threatens collapse. Report forwarded to district October 29. No actual collapse established.",
+      "building_phase": "closure_structural_hazard",
+      "closure_start_date": "1891-10-26",
+      "dispatch_date": "1891-10-29"
+    },
+    {
+      "page": 40,
+      "serial": 18,
+      "date": "1891-11-01",
+      "date_basis": "receipt",
+      "script": "Cyrl",
+      "literal_excerpt": "присилає 3 справозданія здѣшнего учителя ... и требуетъ выш... справозданія.",
+      "summary": "District returns three teacher reports and requests further report; report submitted November 3.",
+      "dispatch_date": "1891-11-03"
+    },
+    {
+      "page": 40,
+      "serial": 19,
+      "date": "1891-11-18",
+      "date_basis": "receipt",
+      "script": "Cyrl",
+      "literal_excerpt": "требує, щобы до 14. днеи предложити въ двохъ экземплярахъ прелиминаръ выдатковъ школьныхъ на г. 1892 ... Г. Діамантш...",
+      "summary": "District requires two copies of 1892 school budget; meeting with estate representative arranged and budget submitted November 25. Name in marginal meeting note reads Diamantshtein, qualified.",
+      "people": [
+        {
+          "name": "Г. Діамантштайн [qualified]",
+          "normalized": "Diamantshtein",
+          "ukrainian": "Діамантштайн",
+          "role": "meeting_invitee"
+        }
+      ],
+      "dispatch_date": "1891-11-25"
+    },
+    {
+      "page": 40,
+      "serial": 20,
+      "date": "1891-11-25",
+      "date_basis": "receipt",
+      "script": "Cyrl",
+      "literal_excerpt": "взываетъ, щобы якъ наискорше выпорядковати старый школьный будинокъ, и учителя завѣзвати, дабы сей часъ розпочалъ науку школьну ... 30/11 1891 ... донесено, що наука розпочата.",
+      "summary": "District orders old school building put in safe order promptly and instruction resumed. Reply sent November 26, report November 30 says lessons had resumed. No new-school completion or specific repair recorded.",
+      "building_phase": "old_school_reopened",
+      "resumption_report_date": "1891-11-30",
+      "dispatch_date": "1891-11-26"
+    },
+    {
+      "page": 40,
+      "serial": 21,
+      "date": "1891-12-01",
+      "date_basis": "receipt",
+      "script": "Cyrl",
+      "literal_excerpt": "Зарядъ школьный ... доноситъ, що нема соломы на опалъ ... школьнои, и проситъ ... о томъ опалѣ постаратися.",
+      "summary": "School administration reports lack of straw for school heating; council forwards request to community authority the same day.",
+      "dispatch_date": "1891-12-01"
+    },
+    {
+      "page": 40,
+      "serial": 22,
+      "date": "1891-12-09",
+      "date_basis": "receipt",
+      "script": "Cyrl",
+      "literal_excerpt": "звертає одинъ экземпляръ затвержденного прелиминара школьного на годъ 1892 ... обшаръ дворскій и зверхность громадску ...",
+      "summary": "District returns one approved 1892 budget, directs notification of estate and communal authorities."
+    },
+    {
+      "page": 40,
+      "serial": 1,
+      "date": "1892-01-09",
+      "date_basis": "receipt",
+      "script": "Cyrl",
+      "literal_excerpt": "взываетъ, дабы на указанномъ аркушу выказати ... фонда школьного мѣстцевого за годъ 1890 ... выказъ предложено.",
+      "summary": "District requests local school fund statement for 1890 on supplied form; submitted January 14.",
+      "dispatch_date": "1892-01-14"
+    },
+    {
+      "page": 40,
+      "serial": 2,
+      "date": "1892-01-14",
+      "date_basis": "dispatch",
+      "script": "Cyrl",
+      "literal_excerpt": "предложено Рахунокъ доходовъ и выдатковъ на потребы школьныи за годъ 1891.",
+      "summary": "1891 income and school expense accounts submitted."
+    },
+    {
+      "page": 40,
+      "serial": 3,
+      "date": "1892-02-15",
+      "date_basis": "receipt",
+      "script": "Cyrl",
+      "literal_excerpt": "завѣдомляє, що предложенный рахунокъ за годъ 1891 приняла до вѣдомости и удѣляє ... абсолюторію.",
+      "summary": "District acknowledges and approves 1891 school accounts."
+    },
+    {
+      "page": 40,
+      "serial": 4,
+      "date": "1892-07-07",
+      "date_basis": "receipt",
+      "script": "Cyrl",
+      "literal_excerpt": "завѣдомляє, що сего рочный испитъ ... отбудеся дня 14. Іюля подъ предсѣдательствомъ о. Лисковича [qualified].",
+      "summary": "Annual school examination scheduled July 14 under Father Lyskovych (surname qualified); acknowledged.",
+      "people": [
+        {
+          "name": "о. Лисковича [qualified]",
+          "normalized": "Lyskovych (priest)",
+          "ukrainian": "Лискович",
+          "role": "exam_presider"
+        }
+      ],
+      "scheduled_exam_date": "1892-07-14"
+    },
+    {
+      "page": 40,
+      "serial": 5,
+      "date": "1892-07-08",
+      "date_basis": "receipt",
+      "script": "Cyrl",
+      "literal_excerpt": "требує скорѣйшаго донесенія, чи въ томъ году была удѣляна наука роботъ женскихъ? ... дано отвѣтъ негативный.",
+      "summary": "District asks whether girls’/women’s handiwork instruction was provided during year; negative response sent July 8.",
+      "dispatch_date": "1892-07-08"
+    },
+    {
+      "page": 40,
+      "serial": 6,
+      "date": "1892-07-25",
+      "date_basis": "receipt",
+      "script": "Cyrl",
+      "literal_excerpt": "... въ дорозѣ дисциплинарной переноситъ тутейшаго учителя Г. Василя Тарновского [qualified] до ... и припоручає, отъ него школьный инвентарь протокольно одобрати.",
+      "summary": "District reports provincial council disciplinary transfer of local teacher Vasyl Tarnovskyi, directs formal recovery of school inventory. Destination and decree number partly uncertain, no offense or cause stated.",
+      "people": [
+        {
+          "name": "Г. Василя Тарновского [qualified]",
+          "normalized": "Vasyl Tarnovskyi",
+          "ukrainian": "Василь Тарновський",
+          "role": "outgoing_teacher"
+        }
+      ]
+    },
+    {
+      "page": 40,
+      "serial": 7,
+      "date": "1892-08-01",
+      "date_basis": "receipt",
+      "script": "Cyrl",
+      "literal_excerpt": "на тимчасового учителя въ Волощи призначила Іосифа Загечка [qualified] ... по прибы... въ должность впровадити.",
+      "summary": "District appoints Iosif Zahechka temporary teacher in Voloshcha, orders introduction when he arrives. Surname qualified; appointment, not arrival.",
+      "people": [
+        {
+          "name": "Іосифа Загечка [qualified]",
+          "normalized": "Iosif Zahechka",
+          "ukrainian": "Йосип Загечка",
+          "role": "proposed_teacher"
+        }
+      ]
+    },
+    {
+      "page": 41,
+      "serial": 8,
+      "date": "1892-08-04",
+      "date_basis": "receipt",
+      "script": "Cyrl",
+      "literal_excerpt": "взываетъ – дабы якъ наискорше выкончити будинокъ школьный, а то – щобы уже съ новымъ школьнымъ рокомъ, наука школьна розпочалася въ новомъ будинку ... будинокъ выконано.",
+      "summary": "District urges school building finished promptly so classes begin in the new building with new school year. Action column explicitly states building completed; completion day not given, so only 1892 year established. No parcel or actual start of classes stated.",
+      "building_phase": "completion_confirmed",
+      "completion_year": 1892
+    },
+    {
+      "page": 41,
+      "serial": 9,
+      "date": "1892-08-20",
+      "date_basis": "receipt",
+      "script": "Cyrl",
+      "literal_excerpt": "завѣдомляє, що съ початкомъ шк. року 1892/3 буде въ Самборѣ отворена учительска семинарія.",
+      "summary": "District notifies that teachers’ seminary will open in Sambir at beginning of 1892/93 school year; acknowledged. No local attendance established."
+    },
+    {
+      "page": 41,
+      "serial": 10,
+      "date": "1892-08-20",
+      "date_basis": "receipt",
+      "script": "Cyrl",
+      "literal_excerpt": "призначенный ... учитель Загечекъ [qualified] – не хоче той посады приняти, – тому ... призначена учителька Зигмунта Бортнѣвска [qualified] ... пани Зигмунта Бортнѣвска ... въ зарядъ школы достала введена.",
+      "summary": "District reports proposed teacher Zahechka declined Voloshcha appointment; female teacher Zygmunta Bortniewska (surname qualified) appointed instead. Report August 30 records her installation in school charge.",
+      "people": [
+        {
+          "name": "Загечекъ [qualified]",
+          "normalized": "Zahechka (teacher)",
+          "ukrainian": "Загечка",
+          "role": "declined_teacher"
+        },
+        {
+          "name": "Зигмунта Бортнѣвска [qualified]",
+          "normalized": "Zygmunta Bortniewska",
+          "ukrainian": "Зигмунта Бортнєвська",
+          "role": "incoming_teacher"
+        }
+      ],
+      "dispatch_date": "1892-08-30"
+    },
+    {
+      "page": 41,
+      "serial": 11,
+      "date": "1892-11-14",
+      "date_basis": "receipt",
+      "script": "Cyrl",
+      "literal_excerpt": "взываетъ, дабы якъ наискорше предложити прелиминаръ школьный на г. 1893 ... дано отвѣтъ.",
+      "summary": "District requests prompt 1893 school budget; reply sent November 14.",
+      "dispatch_date": "1892-11-14"
+    },
+    {
+      "page": 41,
+      "serial": 1,
+      "date": "1893-01-24",
+      "date_basis": "dispatch",
+      "script": "Cyrl",
+      "literal_excerpt": "предложено Рахунокъ приходовъ и выдатковъ за минувшій годъ 1892 ... до того рахунку прилучено рахунокъ приходовъ и выдатковъ на будову новои школы.",
+      "summary": "1892 accounts submitted to district school council; note explicitly says accounts of income and expenditure for construction of the new school attached.",
+      "building_phase": "construction_accounts_submitted"
+    },
+    {
+      "page": 41,
+      "serial": 2,
+      "date": "1893-01-26",
+      "date_basis": "dispatch",
+      "script": "Cyrl",
+      "literal_excerpt": "предложено Рахунокъ приходовъ и выдатковъ при будовѣ новои школы.",
+      "summary": "Separate construction income/expenditure accounts submitted to district January 26, corroborating new school building work.",
+      "building_phase": "construction_accounts_submitted"
+    },
+    {
+      "page": 41,
+      "serial": 3,
+      "date": "1893-01-26",
+      "date_basis": "dispatch",
+      "script": "Cyrl",
+      "literal_excerpt": "завѣзвано Г. Діамантштайна, щобы зложилъ 3 зр. 83 кр. ... за 1892 ... Прелиминара затвержденного ... 30. Листопада 1891.",
+      "summary": "Diamantshtein requested to remit 3 gulden 83 kreuzer outstanding on 1892 school expenses under approved 1892 budget.",
+      "people": [
+        {
+          "name": "Г. Діамантштайна",
+          "normalized": "Diamantshtein",
+          "ukrainian": "Діамантштайн",
+          "role": "estate_levy_recipient"
+        }
+      ]
+    },
+    {
+      "page": 41,
+      "serial": 4,
+      "date": "1893-02-04",
+      "date_basis": "receipt",
+      "script": "Cyrl",
+      "literal_excerpt": "удѣляє абсолюторію изъ предложенныхъ еи рахунковъ за г. 1892 – изъявляє, что рахунокъ зъ будовы школы позднѣйше ...",
+      "summary": "District approves general 1892 accounts; new school construction accounts to receive separate later response. Completion corroborated by accounting process; no additional construction date."
+    },
+    {
+      "page": 41,
+      "serial": 5,
+      "date": "1893-02-27",
+      "date_basis": "receipt",
+      "script": "Cyrl",
+      "literal_excerpt": "удѣляє Инструкцію ... грішевыи кары ... одъ родичей за непосыланіє дѣтей до школы.",
+      "summary": "District supplies instructions concerning collection/accounting of monetary penalties on parents for not sending children to school; acknowledged."
+    },
+    {
+      "page": 41,
+      "serial": 6,
+      "date": "1893-04-21",
+      "date_basis": "receipt",
+      "script": "Cyrl",
+      "literal_excerpt": "удѣляє до вѣдомости листу ... кандидата – Іоанна Горбалевича [qualified] ... посаду ... учителя ... засѣданіє отбылося дня 23. Апрѣля 1893.",
+      "summary": "District sends application list naming candidate Ioann Horbalevych (surname qualified) for teaching post; asks for opinion. Council meeting held April 23, protocol forwarded April 24.",
+      "people": [
+        {
+          "name": "Іоанна Горбалевича [qualified]",
+          "normalized": "Ioann Horbalevych",
+          "ukrainian": "Іван Горбалевич",
+          "role": "teacher_applicant"
+        }
+      ],
+      "meeting_date": "1893-04-23",
+      "dispatch_date": "1893-04-24"
+    },
+    {
+      "page": 41,
+      "serial": 7,
+      "date": "1893-05-25",
+      "date_basis": "dispatch",
+      "script": "Cyrl",
+      "literal_excerpt": "просило ... выасигновала 50 зр. ... на плату учителя ... на огороженіє и будову стайнѣ и шопы.",
+      "summary": "Council asks district for allocation of 50 gulden relating to teacher land/needs and fencing plus construction of stable and shed; purpose and funding source partly unclear. Request only, no completion.",
+      "building_phase": "outbuilding_and_fence_request"
+    },
+    {
+      "page": 41,
+      "serial": 8,
+      "date": "1893-06-12",
+      "date_basis": "receipt",
+      "script": "Cyrl",
+      "literal_excerpt": "удѣляє до вѣдомости ... каталогъ книжокъ, якыи молодѣжи школьной яко нагороду можно роздавати.",
+      "summary": "District circulates book catalogue for possible prizes to schoolchildren; acknowledged."
+    },
+    {
+      "page": 41,
+      "serial": 9,
+      "date": "1893-07-12",
+      "date_basis": "receipt",
+      "script": "Cyrl",
+      "literal_excerpt": "завѣдомляє, що ... Рада шк. краева ... 26. Мая 1893 ... патентъ номинаційный на учителя при тутейшой школѣ ... застерегалъ собѣ платню 400 зр. – которой Волоща не имѣє.",
+      "summary": "District reports provincial decision concerning nomination of teacher for local school, apparently cancelled/refused because applicant stipulated salary of 400 gulden unavailable in Voloshcha. No arrival established; decision wording qualified."
+    },
+    {
+      "page": 41,
+      "serial": 10,
+      "date": "1893-09-13",
+      "date_basis": "receipt",
+      "script": "Cyrl",
+      "literal_excerpt": "требує скорѣйшого предложенія ... параграфъ ... доходу ... учителеви ... пенсіи ... дано отвѣтъ.",
+      "summary": "District requests rapid clarification on teacher salary/pension income and two specified paragraphs; reply sent September 13. Details uncertain.",
+      "dispatch_date": "1893-09-13"
+    },
+    {
+      "page": 42,
+      "serial": 5,
+      "date": "1895-02-19",
+      "date_basis": "receipt",
+      "script": "Cyrl",
+      "literal_excerpt": "въ отвѣтѣ на здѣшное предложеніе ... удѣляє абсолюторію на рахунокъ ... 1894 ... остатню квоту 37 зр. 45 кр. ... на годъ 1895.",
+      "summary": "District approves 1894 accounts and directs remaining balance (apparently 37 gulden 45 kreuzer) carried into 1895. Earlier exhibits and 1894 section absent in surviving scan."
+    },
+    {
+      "page": 42,
+      "serial": 6,
+      "date": "1895-07-25",
+      "date_basis": "receipt",
+      "script": "Cyrl",
+      "literal_excerpt": "взываетъ, абы выкупити полису обезпеченя школы, и до 30. днеи заплатити 1 зр. 59 кр. ... въ Волощи школа не асекурує.",
+      "summary": "District asks to obtain insurance policy and pay 1 gulden 59 kreuzer within 30 days. Council notes money sent for previous insurance and reports school is not currently insured (qualified reading). Dispatch appears 26 July 1896 although under 1895 heading.",
+      "dispatch_date_literal": "26 July 1896 (as written)"
+    },
+    {
+      "page": 42,
+      "serial": 1,
+      "date": "1896-01-27",
+      "date_basis": "dispatch",
+      "script": "Cyrl",
+      "literal_excerpt": "предложено рахунокъ приходовъ и выдатковъ школьныхъ за г. 1895.",
+      "summary": "1895 school income and expense accounts submitted."
+    },
+    {
+      "page": 42,
+      "serial": 2,
+      "date": "1896-02-13",
+      "date_basis": "receipt",
+      "script": "Cyrl",
+      "literal_excerpt": "удѣляє абсолюторію ... рахунокъ ... за минувшій г. 1895 ... додатки на потребы школьныи ... 62 зр. 85 кр. ... дано отвѣтъ негативный.",
+      "summary": "District approves 1895 accounts and asks whether community collected school levy of 62 gulden 85 kreuzer. Negative response sent February 24.",
+      "dispatch_date": "1896-02-24"
+    },
+    {
+      "page": 42,
+      "serial": 3,
+      "date": "1896-03-02",
+      "date_basis": "receipt",
+      "script": "Cyrl",
+      "literal_excerpt": "ц. к. Рада шк. краева затвердила ухвалу тутейшой Рады громадской, котра повисшила дотацію для тутейшаго учителя о 100 зр. ... конкурсъ на учительску посаду.",
+      "summary": "Provincial school council approves local community resolution increasing teacher allowance by 100 gulden; competition for local teaching post announced."
+    },
+    {
+      "page": 42,
+      "serial": 4,
+      "date": "1896-03-09",
+      "date_basis": "receipt",
+      "script": "Cyrl",
+      "literal_excerpt": "... складъ нововыбранихъ членовъ Рады шк. мѣст. ... новои уставы школьнои зъ д. 23/5 1895 ... запрошено Г. Фрудзинского [qualified], Діамантштайна, о. Кисѣлевича [qualified] ...",
+      "summary": "District requests local council membership under new school statute of May 23, 1895 and convening election; meeting arranged March 11, named invitees Frudzynskyi, Diamantshtein and priest Kisilevych plus three community representatives. Name readings qualified.",
+      "people": [
+        {
+          "name": "Г. Фрудзинского [qualified]",
+          "normalized": "Frudzynskyi",
+          "ukrainian": "Фрудзинський",
+          "role": "council_invitee"
+        },
+        {
+          "name": "Діамантштайна",
+          "normalized": "Diamantshtein",
+          "ukrainian": "Діамантштайн",
+          "role": "council_invitee"
+        },
+        {
+          "name": "о. Кисѣлевича [qualified]",
+          "normalized": "Kisilevych (priest)",
+          "ukrainian": "Кисілевич",
+          "role": "council_invitee"
+        }
+      ],
+      "meeting_date": "1896-03-11",
+      "dispatch_date": "1896-03-12"
+    },
+    {
+      "page": 42,
+      "serial": 5,
+      "date": "1896-03-21",
+      "date_basis": "receipt",
+      "script": "Zyyy",
+      "literal_excerpt": "Ustawę o Radach szkolnych miejscowych i okręgowych dla szkół ludowych ... Ustawę z d. 23. maja 1895 o zakładaniu i utrzymaniu publicznych szkół ludowych i obowiązku posyłania do nich dzieci.",
+      "summary": "District forwards statute governing local/district school councils and May 23 1895 law on establishment and maintenance of public primary schools and compulsory attendance; filed."
+    },
+    {
+      "page": 42,
+      "serial": 6,
+      "date": "1896-04-08",
+      "date_basis": "receipt",
+      "script": "Cyrl",
+      "literal_excerpt": "Товариство асекураційное Краковское ... будинокъ школьный ... асекураційному Товариствѣ ...",
+      "summary": "District correspondence concerning fire insurance of school building through Krakow insurance company. Reply to insurer concerns current-year insurance; precise policy status uncertain.",
+      "dispatch_date": "1896-04-08"
+    },
+    {
+      "page": 42,
+      "serial": 7,
+      "date": "1896-05-04",
+      "date_basis": "receipt",
+      "script": "Zyyy",
+      "literal_excerpt": "присылає Listę kompetentów na posadę nauczyciela przy tutejszej 1 kl. szkole ludowej ... opinię ...",
+      "summary": "District sends candidate list for teacher of local one-class primary school, requests opinion within six weeks; local school council took up matter June 4.",
+      "dispatch_date": "1896-06-04"
+    },
+    {
+      "page": 42,
+      "serial": 8,
+      "date": "1896-05-31",
+      "date_basis": "receipt",
+      "script": "Cyrl",
+      "literal_excerpt": "... выбрати предсѣдателя и заступника ... Засѣданіє отбылося 3. Червця 1896 ... Предсѣд. выбрано о. З. Дрималика [initial qualified] ... Заступ: о. І. Кисѣлевича [qualified].",
+      "summary": "District directs election of chairman and deputy under new statute. Meeting held June 3, protocol submitted June 4; Father Z. Drymlyk (initial uncertain) elected chair, Father I. Kisilevych elected deputy. Do not equate chair automatically with earlier Ioann Drymlyk.",
+      "people": [
+        {
+          "name": "о. З. Дрималика [qualified]",
+          "normalized": "Z. Drymlyk (priest)",
+          "ukrainian": "З. Дримлик",
+          "role": "council_chair"
+        },
+        {
+          "name": "о. І. Кисѣлевича [qualified]",
+          "normalized": "I. Kisilevych (priest)",
+          "ukrainian": "І. Кисілевич",
+          "role": "council_deputy"
+        }
+      ],
+      "meeting_date": "1896-06-03",
+      "dispatch_date": "1896-06-04"
+    },
+    {
+      "page": 42,
+      "serial": 9,
+      "date": "1896-07-05",
+      "date_basis": "receipt",
+      "script": "Cyrl",
+      "literal_excerpt": "взываетъ, абы отвѣтити ... отъ д. 20. Апреля 1896 ч. 529 ... якъ выше подъ ч. 7.",
+      "summary": "District reminder to respond to earlier applicant-list correspondence (explicit exhibit 7)."
+    },
+    {
+      "page": 42,
+      "serial": 10,
+      "date": "1896-07-16",
+      "date_basis": "receipt",
+      "script": "Cyrl",
+      "literal_excerpt": "Рада шк. краева заименовала учителемъ для тутейшой школы Михаила Бустовича [qualified] ... зголосивъ ся дня 19. Августа 1896.",
+      "summary": "Provincial school authority appoints Mykhailo Bustovych (surname uncertain) to local teaching post; note records that he presented himself August 19.",
+      "people": [
+        {
+          "name": "Михаила Бустовича [qualified]",
+          "normalized": "Mykhailo Bustovych",
+          "ukrainian": "Михайло Бустович",
+          "role": "incoming_teacher"
+        }
+      ],
+      "arrival_date": "1896-08-19"
+    },
+    {
+      "page": 42,
+      "serial": 11,
+      "date": "1896-08-08",
+      "date_basis": "receipt",
+      "script": "Cyrl",
+      "literal_excerpt": "припоминає, дабы въ часѣ ферій уряд... будинокъ шк. такъ – щобы дня 1. Вересня наука школьна могла розпочатися.",
+      "summary": "District reminders to prepare school building during vacation for instruction on September 1; acknowledged.",
+      "target_school_start_date": "1896-09-01"
+    },
+    {
+      "page": 43,
+      "serial": 12,
+      "date": "1896-11-14",
+      "date_basis": "receipt",
+      "script": "Cyrl",
+      "literal_excerpt": "завѣдомляє ... въ избѣ школьной затопити ... розпущены дѣти – бо ... въ избѣ зимно учитися не могутъ ... завѣзвано воїта ... о топливо.",
+      "summary": "School administration reports lack of heating, children sent home because classroom too cold for instruction. Village head summoned and instructed to obtain fuel. No individual pupil or casualty recorded.",
+      "building_phase": "heating_failure"
+    },
+    {
+      "page": 43,
+      "serial": 1,
+      "date": "1897-01-04",
+      "date_basis": "dispatch",
+      "script": "Cyrl",
+      "literal_excerpt": "ц. к. Радѣ школьной окружной предложено рахунокъ приходовъ и выдатковъ школьныхъ за г. 1896.",
+      "summary": "1896 school income and expense accounts submitted January 4, 1897. Final written exhibit in this digitized protocol."
     }
   ],
   "banns_certificate": {
