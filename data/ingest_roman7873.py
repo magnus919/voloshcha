@@ -25,6 +25,17 @@ def ingest(c):
    literal=' | '.join(k+': '+str(v) for k,v in raw.items() if v)
    c.execute('INSERT OR IGNORE INTO record VALUES(?,?,?,?,?,?,?,?)',(rid,pg,r['row'],'birth_parallel' if r.get('parallel_original_record_id') else 'stillbirth' if stillborn else 'birth_and_baptism' if r.get('baptism_date') else 'birth',literal,'Latn','qualified',note))
    for k,v in raw.items():field(rid,k,v,r['birth_date'] if k=='birth_literal' else r.get('baptism_date') if k=='baptism_literal' else None)
+   # This one published row was re-read from the rotated original against
+   # the exact marriage register it cites. Update the record in place,
+   # preserving UUIDs and the superseded reading in the source note.
+   corrected_caecilia=(img=='125' and r['row']=='loose page 121 row 2')
+   if corrected_caecilia:
+    assert rid=='742aa3b4-e4ff-5a90-951f-f8ce588e1e39'
+    c.execute('UPDATE record SET exact_transcription=?,notes=? WHERE id=?',(literal,note,rid))
+    for k in ('mother','maternal_grandfather','maternal_grandmother'):
+     v=r[k]
+     c.execute('UPDATE record_field SET value_as_written=?,verification=? WHERE record_id=? AND field_key=?',(v,'qualified' if '[' in v else 'clear',rid,k))
+
    if stillborn:c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(rid,'child','',None,'clear','No child name recorded; explicitly stillborn.'))
    field(rid,'denomination','Roman Catholic community register',None,'Source catalog denomination; individual religion marks retained separately.')
    for k,v in r.items():
@@ -67,12 +78,21 @@ def ingest(c):
     c.execute('INSERT OR IGNORE INTO observation VALUES(?,?,?,?,?,?,?,?)',(oid,rid,pid,role,name,'Latn',None,'Source reading qualified; roles as recorded.'))
     actual=c.execute('SELECT person_id FROM observation WHERE id=?',(oid,)).fetchone()[0];people[key]=actual
     c.execute('INSERT OR IGNORE INTO name_form VALUES(?,?,?,?,?,?,?,?,?)',(uid(oid+':as-written'),actual,oid,name,'Latn',None,'as_written','observed',None))
+    corrected_name=corrected_caecilia and key in ('mother','maternal_grandfather','maternal_grandmother')
+    if corrected_name:
+     c.execute('UPDATE observation SET name_as_written=? WHERE id=?',(name,oid))
+     c.execute('UPDATE name_form SET name=? WHERE id=?',(name,uid(oid+':as-written')))
+
     sn=r.get(key+'_proposed_surname') or (surname_token(r.get('father') or r.get('mother') or '') if key=='child' else surname_token(name))
     # Spouse references are not maiden names; only explicit parentage alias allowed.
     norm=None if key=='child' and stillborn else person_name(name,sn)
     if norm:
      for val,script,k in [(norm[0],'Cyrl','canonical_ukrainian'),(norm[1],'Latn','latin_alias')]:
       c.execute('INSERT OR IGNORE INTO name_form VALUES(?,?,?,?,?,?,?,?,?)',(uid(oid+':'+k),actual,oid,val,script,'uk' if script=='Cyrl' else None,k,'proposed','Search-normalized name; historical spelling retained.'))
+      if corrected_name:c.execute('UPDATE name_form SET name=? WHERE id=?',(val,uid(oid+':'+k)))
+    if corrected_name and not norm:
+     c.execute('DELETE FROM name_form WHERE observation_id=? AND id IN (?,?)',(oid,uid(oid+':canonical_ukrainian'),uid(oid+':latin_alias')))
+
     kinds=('birth',) if key=='midwife' else ('birth','baptism') if key not in ('godfather','godmother','priest') else ('baptism',)
     if key=='supplemental_ceremony_officiant':kinds=('supplemental_baptismal_ceremony',)
     if key in ('child',) and 'supplemental_baptismal_ceremony' in events:kinds+=('supplemental_baptismal_ceremony',)
