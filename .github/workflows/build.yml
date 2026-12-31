@@ -42,6 +42,7 @@ jobs:
           python3 data/ingest_landregister1905.py
           python3 data/ingest_rudcze1893.py
           python3 data/ingest_school_funding1903.py
+          python3 data/ingest_livestock_reports.py
 
           python3 data/ingest_houses.py
           python3 data/reconcile.py

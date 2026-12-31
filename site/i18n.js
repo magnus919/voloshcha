@@ -108,3 +108,5 @@ for(const [l,labels] of Object.entries({
 for(const [l,label] of Object.entries({en:'Land registry notice',uk:'Оголошення земельного реєстру',pl:'Ogłoszenie księgi gruntowej',ru:'Объявление земельного реестра'})) translations[l].land_registry_notice=label;
 
 for(const [l,label] of Object.entries({en:'School funding report',uk:'Звіт про фінансування школи',pl:'Sprawozdanie o finansowaniu szkoły',ru:'Отчёт о финансировании школы'})) translations[l].school_funding_report=label;
+
+for(const [l,label] of Object.entries({en:'Livestock disease report',uk:'Звіт про хвороби худоби',pl:'Raport o chorobach zwierząt gospodarskich',ru:'Отчёт о болезнях скота'})) translations[l].livestock_disease_report=label;
