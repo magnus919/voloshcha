@@ -46,6 +46,7 @@ jobs:
           python3 tests/test_identity_chains.py
           python3 tests/test_review_context.py
           python3 tests/test_storage.py
+          python3 tests/test_release_retention.py
       - uses: actions/upload-artifact@v4
         with:
           name: voloshcha-static
