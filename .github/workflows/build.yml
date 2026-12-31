@@ -46,6 +46,7 @@ jobs:
           python3 data/ingest_agricultural_circles1921.py
           python3 data/ingest_public_administration1910_1912.py
           python3 data/ingest_estate_and_tax1877_1878.py
+          python3 data/ingest_parish_directory1868.py
 
           python3 data/ingest_houses.py
           python3 data/reconcile.py
