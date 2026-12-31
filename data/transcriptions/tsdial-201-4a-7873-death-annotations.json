@@ -343,5 +343,765 @@
     "date": "1903-04-04",
     "literal": "+ 4/4 903",
     "notes": "Explicit death annotation beside same child in original Roman Catholic birth register; birth house is not asserted as death location."
+  },
+  {
+    "image": 121,
+    "row": "left row 4",
+    "date": "1873-08-19",
+    "literal": "+ 873 19/8 [qualified]",
+    "reading": "+ 873 19/8",
+    "notes": "Death annotation reinspection of original image. Blue annotation +873 19/8 is clear on reinspection. Earlier qualified transcription: + 873 19/8 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 122,
+    "row": "left row 4",
+    "date": "1876-01-02",
+    "literal": "+ 876 2/1 [qualified]",
+    "reading": "+ 876 2/1",
+    "notes": "Death annotation reinspection of original image. Blue +876 2/1 legible; confirmed. Earlier qualified transcription: + 876 2/1 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 122,
+    "row": "right row 5",
+    "date": "1879-10-09",
+    "literal": "+ 9/10 879 [qualified]",
+    "reading": "+ 9/10 879",
+    "notes": "Death annotation reinspection of original image. Annotation below given name +9/10 879 legible; confirmed. Earlier qualified transcription: + 9/10 879 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 123,
+    "row": "left row 2",
+    "date": "1879",
+    "literal": "+ 879",
+    "reading": "+ 879",
+    "notes": "Death annotation reinspection of original image. Clear +879 only, year precision. Earlier qualified transcription: + 879. The birth house is not asserted as death location."
+  },
+  {
+    "image": 124,
+    "row": "left row 4",
+    "date": "1877",
+    "literal": "+ 16/[month uncertain] 877 [qualified]",
+    "reading": "+ 16/[month uncertain] 877",
+    "notes": "Death annotation reinspection of original image. Year 877 and day 16 clear, month illegible, year precision only. Earlier qualified transcription: + 16/[month uncertain] 877 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 132,
+    "row": "right page 125 row 1",
+    "date": "1881-10-12",
+    "literal": "+ 12/10 881 [qualified]",
+    "reading": "+ 12/10 881",
+    "notes": "Death annotation reinspection of original image. +12/10 881 above given name verified. Earlier qualified transcription: + 12/10 881 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 133,
+    "row": "left row 3",
+    "date": "1881",
+    "literal": "+ 2/5 81 [qualified]",
+    "reading": "+ [day/month uncertain] 81",
+    "notes": "Death annotation reinspection of original image. Faint day/month, 81 clearly legible; year precision only. Earlier qualified transcription: + 2/5 81 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 134,
+    "row": "left row 2",
+    "date": "1882-03-29",
+    "literal": "+ 82 29/3 [qualified]",
+    "reading": "+ 82 29/3",
+    "notes": "Death annotation reinspection of original image. Pencil +82 29/3 clear on reinspection. Earlier qualified transcription: + 82 29/3 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 134,
+    "row": "left row 3",
+    "date": "1894-11-28",
+    "literal": "+ 28/11 94 [qualified]",
+    "reading": "+ 28/11 94",
+    "notes": "Death annotation reinspection of original image. +28/11 94 clear. Earlier qualified transcription: + 28/11 94 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 134,
+    "row": "right row 1",
+    "date": "1883-08-11",
+    "literal": "+ 1/8 883 [qualified]",
+    "reading": "+ 11/8 883",
+    "notes": "Death annotation reinspection of original image. Crop clearly +11/8 883; earlier 1/8 qualified omitted one digit. Earlier qualified transcription: + 1/8 883 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 135,
+    "row": "left row 1",
+    "date": "1886-02-02",
+    "literal": "+ 2/2 86 [qualified]",
+    "reading": "+ 2/2 86",
+    "notes": "Death annotation reinspection of original image. Blue +2/2 86 legible; other writing separate. Earlier qualified transcription: + 2/2 86 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 136,
+    "row": "left row 1",
+    "date": "1892-10-02",
+    "literal": "+ 2/10 1892 [qualified]",
+    "reading": "+ 2/10 1892",
+    "notes": "Death annotation reinspection of original image. +2/10 1892 legible. Earlier qualified transcription: + 2/10 1892 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 136,
+    "row": "left row 2",
+    "date": "1891-10-13",
+    "literal": "+ 13/10 1891 [qualified]",
+    "reading": "+ 13/10 1891",
+    "notes": "Death annotation reinspection of original image. +13/10 1891 legible. Earlier qualified transcription: + 13/10 1891 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 138,
+    "row": "left row 2",
+    "date": "1883-02-09",
+    "literal": "+ 9/2 883 [qualified]",
+    "reading": "+ 9/2 83",
+    "notes": "Death annotation reinspection of original image. Faint pencil +9/2 83 legible. Earlier qualified transcription: + 9/2 883 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 138,
+    "row": "right row 2",
+    "date": "1884-03-01",
+    "literal": "+ 1/3 884 [qualified]",
+    "reading": "+ 1/3 884",
+    "notes": "Death annotation reinspection of original image. Pencil +1/3 884 verified. Earlier qualified transcription: + 1/3 884 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 139,
+    "row": "right row 1",
+    "date": "1884-09-14",
+    "literal": "+ 14/9 884 [qualified]",
+    "reading": "+ 14/9 884",
+    "notes": "Death annotation reinspection of original image. Blue +14/9 884 verified. Earlier qualified transcription: + 14/9 884 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 140,
+    "row": "left row 4",
+    "date": "1885-06-06",
+    "literal": "+ 6/6 1885 [qualified]",
+    "reading": "+ 6/6 1885",
+    "notes": "Death annotation reinspection of original image. Ink +6/6 1885 verified. Earlier qualified transcription: + 6/6 1885 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 140,
+    "row": "right row 4",
+    "date": "1887-02-10",
+    "literal": "+ 10/2 887 [qualified]",
+    "reading": "+ 10/2 87",
+    "notes": "Death annotation reinspection of original image. Crop +10/2 87 verified. Earlier qualified transcription: + 10/2 887 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 141,
+    "row": "left row 1",
+    "date": "1890-12-11",
+    "literal": "+ 1/12 890 [qualified]",
+    "reading": "+ 11/12 890",
+    "notes": "Death annotation reinspection of original image. Crop confirms +11/12 890; earlier 1/12 omitted digit. Earlier qualified transcription: + 1/12 890 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 142,
+    "row": "left row 1",
+    "date": "1893-04-19",
+    "literal": "+ 19/4 893 [qualified]",
+    "reading": "+ 19/4 893",
+    "notes": "Death annotation reinspection of original image. +19/4 893 visible. Earlier qualified transcription: + 19/4 893 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 142,
+    "row": "right row 2",
+    "date": "1899-11-25",
+    "literal": "+ 25/11 899 [qualified]",
+    "reading": "+ 25/11 899",
+    "notes": "Death annotation reinspection of original image. Crop clearly 25/11 899 above given name. Earlier qualified transcription: + 25/11 899 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 143,
+    "row": "left row 2",
+    "date": "1887-03-09",
+    "literal": "+ 9/3 887 [qualified]",
+    "reading": "+ 9/3 887",
+    "notes": "Death annotation reinspection of original image. Blue +9/3 887 verified. Earlier qualified transcription: + 9/3 887 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 143,
+    "row": "left row 3",
+    "date": "1887-04-04",
+    "literal": "+ 4/4 87 [qualified]",
+    "reading": "+ 4/4 87",
+    "notes": "Death annotation reinspection of original image. +4/4 87 verified. Earlier qualified transcription: + 4/4 87 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 143,
+    "row": "left row 5",
+    "date": "1890-10-24",
+    "literal": "+ 24/10 890 [qualified]",
+    "reading": "+ 24/10 890",
+    "notes": "Death annotation reinspection of original image. +24/10 890 verified. Earlier qualified transcription: + 24/10 890 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 143,
+    "row": "right row 3",
+    "date": "1898-12-16",
+    "literal": "+ 16/12 898 [qualified]",
+    "reading": "+ 16/12 898",
+    "notes": "Death annotation reinspection of original image. +16/12 898 verified. Earlier qualified transcription: + 16/12 898 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 147,
+    "row": "right page 139 row 2",
+    "date": "1897-04-15",
+    "literal": "+ 15/4 1897 [qualified]",
+    "reading": "+ 15/4 1897",
+    "notes": "Death annotation reinspection of original image. Pencil +15/4 1897 verified. Earlier qualified transcription: + 15/4 1897 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 147,
+    "row": "right page 139 row 3",
+    "date": "1889-07-19",
+    "literal": "+ 19/7 889 [qualified]",
+    "reading": "+ 19/7 889",
+    "notes": "Death annotation reinspection of original image. +19/7 889 verified. Earlier qualified transcription: + 19/7 889 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 148,
+    "row": "left row 4",
+    "date": "1889-10-17",
+    "literal": "+ 7/10 889 [date conflicts with birth; qualified]",
+    "reading": "+ 17/10 889",
+    "notes": "Death annotation reinspection of original image. Crop confirms +17/10 889; previous 7/10 was missing first digit, now resolves birth-date conflict. Earlier qualified transcription: + 7/10 889 [date conflicts with birth; qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 148,
+    "row": "left row 6 twin 2",
+    "date": "1890-02",
+    "literal": "+ 19/2 890 [qualified]",
+    "reading": "+ [13 or 19]/2 890",
+    "notes": "Death annotation reinspection of original image. Month/year +[13 or 19]/2 890; day uncertain, use month precision. Earlier qualified transcription: + 19/2 890 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 149,
+    "row": "left row 2",
+    "date": "1895-05-17",
+    "literal": "+ 17/3 895 [qualified]",
+    "reading": "+ 17/5 895",
+    "notes": "Death annotation reinspection of original image. Crop clearly +17/5 895, not 3. Earlier qualified transcription: + 17/3 895 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 149,
+    "row": "left row 7",
+    "date": "1891-03-08",
+    "literal": "+ 8/3 891 [qualified]",
+    "reading": "+ 8/3 891",
+    "notes": "Death annotation reinspection of original image. +8/3 891 clear. Earlier qualified transcription: + 8/3 891 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 151,
+    "row": "left row 2",
+    "date": "1891-11-01",
+    "literal": "+ 1/4 894 [qualified]",
+    "reading": "+ 1/11 891",
+    "notes": "Death annotation reinspection of original image. Crop +1/11 891; correct prior 1/4 894. Earlier qualified transcription: + 1/4 894 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 151,
+    "row": "left row 7",
+    "date": "1891-10-05",
+    "literal": "+ 4/10 891 [qualified]",
+    "reading": "+ 5/10 891",
+    "notes": "Death annotation reinspection of original image. Crop +5/10 891; correct earlier 4/10. Earlier qualified transcription: + 4/10 891 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 151,
+    "row": "right row 1",
+    "date": "1896-08-14",
+    "literal": "+ 1/3 892 [qualified]",
+    "reading": "+ 14/8 896",
+    "notes": "Death annotation reinspection of original image. Crop appears +14/8 896; correction to earlier qualified 1/3 892. Earlier qualified transcription: + 1/3 892 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 151,
+    "row": "right row 2",
+    "date": "1897-02-24",
+    "literal": "+ 24/2 891 [date conflict, qualified]",
+    "reading": "+ 24/2 1897",
+    "notes": "Death annotation reinspection of original image. Crop clearly +24/2 1897, not 1891; resolves death-before-birth conflict. Earlier qualified transcription: + 24/2 891 [date conflict, qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 152,
+    "row": "left row 1",
+    "date": "1893-09-05",
+    "literal": "+ 5/9 893 [qualified]",
+    "reading": "+ 5/9 893",
+    "notes": "Death annotation reinspection of original image. +5/9 893 verified. Earlier qualified transcription: + 5/9 893 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 152,
+    "row": "left row 2",
+    "date": "1895-09-23",
+    "literal": "+ 23/9 89[5/8] [qualified]",
+    "reading": "+ 23/9 895",
+    "notes": "Death annotation reinspection of original image. Crop confirms +23/9 895, not 898. Earlier qualified transcription: + 23/9 89[5/8] [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 152,
+    "row": "left row 3",
+    "date": "1898-06-10",
+    "literal": "+ 10/6 898 [qualified]",
+    "reading": "+ 10/6 898",
+    "notes": "Death annotation reinspection of original image. +10/6 898 verified. Earlier qualified transcription: + 10/6 898 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 152,
+    "row": "left row 6",
+    "date": "1892-09",
+    "literal": "+ 7/6 892 [qualified]",
+    "reading": "+ [2 or 7]/9 892",
+    "notes": "Death annotation reinspection of original image. Crop shows month 9, day looks 2 or 7; month precision. Earlier qualified transcription: + 7/6 892 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 152,
+    "row": "right row 1",
+    "date": "1892-09-18",
+    "literal": "+ 18/9 892 [qualified]",
+    "reading": "+ 18/9 892",
+    "notes": "Death annotation reinspection of original image. +18/9 892 verified. Earlier qualified transcription: + 18/9 892 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 152,
+    "row": "right row 4",
+    "date": "1896-01-02",
+    "literal": "+ [2?]/[?] 896 [qualified]",
+    "reading": "+ 2/1 896",
+    "notes": "Death annotation reinspection of original image. Crop +2/1 896 confirmed. Earlier qualified transcription: + [2?]/[?] 896 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 152,
+    "row": "right row 6",
+    "date": "1897-01-12",
+    "literal": "+ 12/1 1897 [qualified]",
+    "reading": "+ 12/1 1897",
+    "notes": "Death annotation reinspection of original image. +12/1 1897 verified. Earlier qualified transcription: + 12/1 1897 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 153,
+    "row": "left row 2",
+    "date": "1894-10-12",
+    "literal": "+ 1/10 1897 [qualified]",
+    "reading": "+ 12/10 894",
+    "notes": "Death annotation reinspection of original image. Crop confirms +12/10 894, not 1/10 1897. Earlier qualified transcription: + 1/10 1897 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 153,
+    "row": "left row 5",
+    "date": "1895-09-16",
+    "literal": "+ 16/9 895 [qualified]",
+    "reading": "+ 16/9 895",
+    "notes": "Death annotation reinspection of original image. +16/9 895 verified. Earlier qualified transcription: + 16/9 895 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 153,
+    "row": "right row 1",
+    "date": "1896-12-06",
+    "literal": "+ 6/12 896 [qualified]",
+    "reading": "+ 6/12 896",
+    "notes": "Death annotation reinspection of original image. +6/12 896 verified. Earlier qualified transcription: + 6/12 896 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 153,
+    "row": "right row 2",
+    "date": "1893-12-17",
+    "literal": "+ 17/12 1893 [qualified]",
+    "reading": "+ 17/12 1893",
+    "notes": "Death annotation reinspection of original image. +17/12 1893 verified. Earlier qualified transcription: + 17/12 1893 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 153,
+    "row": "right row 3",
+    "date": "1904-09-28",
+    "literal": "+ 28/9 1904 [qualified]",
+    "reading": "+ 28/9 1904",
+    "notes": "Death annotation reinspection of original image. +28/9 1904 verified. Earlier qualified transcription: + 28/9 1904 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 154,
+    "row": "left row 4",
+    "date": "1897-04-11",
+    "literal": "+ 11/1 1897 [qualified]",
+    "reading": "+ 11/4 1897",
+    "notes": "Death annotation reinspection of original image. Crop +11/4 1897 rather than 11/1. Earlier qualified transcription: + 11/1 1897 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 154,
+    "row": "left row 6",
+    "date": "1898",
+    "literal": "+ 4/1 898 [qualified]",
+    "reading": "+ 4/[month uncertain] 898",
+    "notes": "Death annotation reinspection of original image. Day 4 and year 898 confirmed; month looks 5 but uncertain, year precision. Earlier qualified transcription: + 4/1 898 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 154,
+    "row": "right row 4",
+    "date": "1895-08-05",
+    "literal": "+ 3/8 895 [qualified]",
+    "reading": "+ 5/8 895",
+    "notes": "Death annotation reinspection of original image. Crop +5/8 895, not 3/8. Earlier qualified transcription: + 3/8 895 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 155,
+    "row": "left row 5",
+    "date": "1896-03-03",
+    "literal": "+ 3/8 896 [qualified]",
+    "reading": "+ 3/3 896",
+    "notes": "Death annotation reinspection of original image. Crop clearly +3/3 896, correct earlier qualified 3/8. Earlier qualified transcription: + 3/8 896 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 155,
+    "row": "left row 6",
+    "date": "1904-02-07",
+    "literal": "+ 2/7 1904 [qualified]",
+    "reading": "+ 7/2 1904",
+    "notes": "Death annotation reinspection of original image. Crop reads +7/2 1904 rather than earlier 2/7; corroboration desirable. Earlier qualified transcription: + 2/7 1904 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 155,
+    "row": "left row 7",
+    "date": "1896-01-04",
+    "literal": "+ 4/1 1896 [qualified]",
+    "reading": "+ 4/1 1896",
+    "notes": "Death annotation reinspection of original image. Crop unambiguously +4/1 1896. Earlier qualified transcription: + 4/1 1896 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 155,
+    "row": "right row 2 twin A",
+    "date": "1895-05-31",
+    "literal": "+ 31/5 895 [qualified]",
+    "reading": "+ 31/5 895",
+    "notes": "Death annotation reinspection of original image. Crop reads +31/5 895; same day as birth. Earlier qualified transcription: + 31/5 895 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 155,
+    "row": "right row 2 twin B",
+    "date": "1895-05-31",
+    "literal": "+ 3/6 895 [qualified]",
+    "reading": "+ 31/5 895",
+    "notes": "Death annotation reinspection of original image. Crop reads +31/5 895, like twin A, not +3/6 895; corroboration desirable. Earlier qualified transcription: + 3/6 895 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 155,
+    "row": "right row 6",
+    "date": "1896-01-18",
+    "literal": "+ 18/1 1896 [qualified]",
+    "reading": "+ 18/1 1896",
+    "notes": "Death annotation reinspection of original image. +18/1 1896 clear. Earlier qualified transcription: + 18/1 1896 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 156,
+    "row": "left row 1",
+    "date": "1902-06-02",
+    "literal": "+ 2/6 1902 [qualified]",
+    "reading": "+ 2/6 1902",
+    "notes": "Death annotation reinspection of original image. +2/6 1902 verified. Earlier qualified transcription: + 2/6 1902 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 156,
+    "row": "left row 3",
+    "date": "1898-03-21",
+    "literal": "+ 21/3 898 [qualified]",
+    "reading": "+ 21/3 898",
+    "notes": "Death annotation reinspection of original image. +21/3 898 verified. Earlier qualified transcription: + 21/3 898 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 156,
+    "row": "left row 5",
+    "date": "1902-02-08",
+    "literal": "+ 8/2 1902 [qualified]",
+    "reading": "+ 8/2 1902",
+    "notes": "Death annotation reinspection of original image. +8/2 1902 verified. Earlier qualified transcription: + 8/2 1902 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 156,
+    "row": "right row 1",
+    "date": "1900-08-05",
+    "literal": "+ 5/8 1900 [qualified]",
+    "reading": "+ 5/8 1900",
+    "notes": "Death annotation reinspection of original image. Faint +5/8 1900 verified. Earlier qualified transcription: + 5/8 1900 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 156,
+    "row": "right row 3",
+    "date": "1903-05-08",
+    "literal": "+ 8/7 903 [qualified]",
+    "reading": "+ 8/5 903",
+    "notes": "Death annotation reinspection of original image. Crop +8/5 903, not 8/7. Earlier qualified transcription: + 8/7 903 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 156,
+    "row": "right row 7",
+    "date": "1898-05-16",
+    "literal": "+ 16/5 898 [qualified]",
+    "reading": "+ 16/5 898",
+    "notes": "Death annotation reinspection of original image. +16/5 898 verified. Earlier qualified transcription: + 16/5 898 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 157,
+    "row": "left row 1",
+    "date": "1900-01-28",
+    "literal": "+ 28/1 1900 [qualified]",
+    "reading": "+ 28/1 1900",
+    "notes": "Death annotation reinspection of original image. +28/1 1900 verified. Earlier qualified transcription: + 28/1 1900 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 157,
+    "row": "right row 1",
+    "date": "1897-12-28",
+    "literal": "+ 28/11 897 [qualified]",
+    "reading": "+ 28/12 897",
+    "notes": "Death annotation reinspection of original image. Crop +28/12 897, not 28/11. Earlier qualified transcription: + 28/11 897 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 157,
+    "row": "right row 4",
+    "date": "1898-10-16",
+    "literal": "+ 16/10 898 [qualified]",
+    "reading": "+ 16/10 898",
+    "notes": "Death annotation reinspection of original image. +16/10 898 verified. Earlier qualified transcription: + 16/10 898 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 158,
+    "row": "rotated loose leaf row 1",
+    "date": "1899-12-12",
+    "literal": "+ 12/12 899 [qualified]",
+    "reading": "+ 12/12 899",
+    "notes": "Death annotation reinspection of original image. +12/12 899 verified. Earlier qualified transcription: + 12/12 899 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 159,
+    "row": "rotated loose leaf row 2",
+    "date": "1899-04-08",
+    "literal": "+ 8/4 899 [qualified]",
+    "reading": "+ 8/4 899",
+    "notes": "Death annotation reinspection of original image. +8/4 899 verified. Earlier qualified transcription: + 8/4 899 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 159,
+    "row": "rotated loose leaf row 5",
+    "date": "1902-05-25",
+    "literal": "+ 25/5 1902 [qualified]",
+    "reading": "+ 25/5 1902",
+    "notes": "Death annotation reinspection of original image. +25/5 1902 verified. Earlier qualified transcription: + 25/5 1902 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 159,
+    "row": "rotated loose leaf row 7",
+    "date": "1902-06-15",
+    "literal": "+ 15/6 1902 [qualified]",
+    "reading": "+ 15/6 1902",
+    "notes": "Death annotation reinspection of original image. +15/6 1902 verified. Earlier qualified transcription: + 15/6 1902 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 160,
+    "row": "rotated loose leaf row 4",
+    "date": "1899-11-06",
+    "literal": "+ 6/11 899 [qualified]",
+    "reading": "+ 6/11 899",
+    "notes": "Death annotation reinspection of original image. +6/11 899 verified. Earlier qualified transcription: + 6/11 899 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 160,
+    "row": "rotated loose leaf row 5",
+    "date": "1901-12-30",
+    "literal": "+ 30/12 901 [qualified]",
+    "reading": "+ 30/12 901",
+    "notes": "Death annotation reinspection of original image. +30/12 901 verified. Earlier qualified transcription: + 30/12 901 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 161,
+    "row": "rotated loose leaf row 1",
+    "date": "1905-05-13",
+    "literal": "+ 13/5 905 [qualified]",
+    "reading": "+ 13/5 905",
+    "notes": "Death annotation reinspection of original image. +13/5 905 verified. Earlier qualified transcription: + 13/5 905 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 161,
+    "row": "rotated loose leaf row 3",
+    "date": "1900-01-01",
+    "literal": "+ 1/1 1900 [qualified]",
+    "reading": "+ 1/1 1900",
+    "notes": "Death annotation reinspection of original image. +1/1 1900 verified. Earlier qualified transcription: + 1/1 1900 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 161,
+    "row": "rotated loose leaf row 7",
+    "date": "1901-08-17",
+    "literal": "+ 17/8 1901 [qualified]",
+    "reading": "+ 17/8 1901",
+    "notes": "Death annotation reinspection of original image. +17/8 1901 verified. Earlier qualified transcription: + 17/8 1901 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 162,
+    "row": "right row 5",
+    "date": "1900-09-03",
+    "literal": "+ 3/7 900 [qualified]",
+    "reading": "+ 3/9 900",
+    "notes": "Death annotation reinspection of original image. Crop +3/9 900, not 3/7. Earlier qualified transcription: + 3/7 900 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 163,
+    "row": "left row 4",
+    "date": "1902-07-27",
+    "literal": "+ 24/7 1902 [qualified]",
+    "reading": "+ 27/7 1902",
+    "notes": "Death annotation reinspection of original image. Crop +27/7 1902, not 24/7. Earlier qualified transcription: + 24/7 1902 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 164,
+    "row": "left row 5",
+    "date": "1902-10-24",
+    "literal": "+ 24/10 902 [qualified]",
+    "reading": "+ 24/10 902",
+    "notes": "Death annotation reinspection of original image. +24/10 902 verified. Earlier qualified transcription: + 24/10 902 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 164,
+    "row": "right row 2",
+    "date": "1905-02-14",
+    "literal": "+ 14/2 1905 [qualified]",
+    "reading": "+ 14/2 1905",
+    "notes": "Death annotation reinspection of original image. +14/2 1905 verified. Earlier qualified transcription: + 14/2 1905 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 164,
+    "row": "right row 4",
+    "date": "1904-11-11",
+    "literal": "+ 11/11 1904 [qualified]",
+    "reading": "+ 11/11 1904",
+    "notes": "Death annotation reinspection of original image. +11/11 1904 verified. Earlier qualified transcription: + 11/11 1904 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 164,
+    "row": "right row 5",
+    "date": "1903-09-19",
+    "literal": "+ 19/9 1903 [qualified]",
+    "reading": "+ 19/9 1903",
+    "notes": "Death annotation reinspection of original image. +19/9 1903 verified. Earlier qualified transcription: + 19/9 1903 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 164,
+    "row": "right row 6",
+    "date": "1902-09-16",
+    "literal": "+ 16/9 1902 [qualified]",
+    "reading": "+ 16/9 1902",
+    "notes": "Death annotation reinspection of original image. +16/9 1902 verified. Earlier qualified transcription: + 16/9 1902 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 165,
+    "row": "left row 5",
+    "date": "1902-05-30",
+    "literal": "+ 30/5 1902 [qualified]",
+    "reading": "+ 30/5 1902",
+    "notes": "Death annotation reinspection of original image. +30/5 1902 verified. Earlier qualified transcription: + 30/5 1902 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 165,
+    "row": "right row 4",
+    "date": "1902-09-19",
+    "literal": "+ 19/9 1902 [qualified]",
+    "reading": "+ 19/9 1902",
+    "notes": "Death annotation reinspection of original image. +19/9 1902 verified. Earlier qualified transcription: + 19/9 1902 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 165,
+    "row": "right row 5",
+    "date": "1902-11-02",
+    "literal": "+ 2/11 1902 [qualified]",
+    "reading": "+ 2/11 1902",
+    "notes": "Death annotation reinspection of original image. +2/11 1902 verified. Earlier qualified transcription: + 2/11 1902 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 165,
+    "row": "right row 7",
+    "date": "1903-01-03",
+    "literal": "+ 3/1 903 [qualified]",
+    "reading": "+ 3/1 903",
+    "notes": "Death annotation reinspection of original image. +3/1 903 verified. Earlier qualified transcription: + 3/1 903 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 165,
+    "row": "right row 8",
+    "date": "1902-11-18",
+    "literal": "+ 18/11 902 [qualified]",
+    "reading": "+ 18/11 902",
+    "notes": "Death annotation reinspection of original image. +18/11 902 verified. Earlier qualified transcription: + 18/11 902 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 166,
+    "row": "left row 6",
+    "date": "1903-07-07",
+    "literal": "+ 7/7 903 [qualified]",
+    "reading": "+ 7/7 903",
+    "notes": "Death annotation reinspection of original image. +7/7 903 verified. Earlier qualified transcription: + 7/7 903 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 166,
+    "row": "right row 1",
+    "date": "1903-12-22",
+    "literal": "+ 22/12 1903 [qualified]",
+    "reading": "+ 22/12 1903",
+    "notes": "Death annotation reinspection of original image. +22/12 1903 verified. Earlier qualified transcription: + 22/12 1903 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 166,
+    "row": "right row 2",
+    "date": "1905-05-21",
+    "literal": "+ 21/5 1905 [qualified]",
+    "reading": "+ 21/5 1905",
+    "notes": "Death annotation reinspection of original image. +21/5 1905 verified. Earlier qualified transcription: + 21/5 1905 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 166,
+    "row": "right row 4",
+    "date": "1904-01-20",
+    "literal": "+ 20/1 904 [qualified]",
+    "reading": "+ 20/1 904",
+    "notes": "Death annotation reinspection of original image. +20/1 904 verified. Earlier qualified transcription: + 20/1 904 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 170,
+    "row": "left row 5",
+    "date": "1905-01-02",
+    "literal": "+ 2/1 1905 [qualified]",
+    "reading": "+ 2/1 1905",
+    "notes": "Death annotation reinspection of original image. +2/1 1905 verified. Earlier qualified transcription: + 2/1 1905 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 170,
+    "row": "right row 4",
+    "date": "1906-08-29",
+    "literal": "+ 29/8 1906 [qualified]",
+    "reading": "+ 29/8 1906",
+    "notes": "Death annotation reinspection of original image. +29/8 1906 verified. Earlier qualified transcription: + 29/8 1906 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 171,
+    "row": "right row 1",
+    "date": "1906-01-13",
+    "literal": "+ 13/1 906 [qualified]",
+    "reading": "+ 13/1 906",
+    "notes": "Death annotation reinspection of original image. +13/1 906 verified. Earlier qualified transcription: + 13/1 906 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 171,
+    "row": "right row 3",
+    "date": "1905-11-14",
+    "literal": "+ 14/11 1905 [qualified]",
+    "reading": "+ 14/11 1905",
+    "notes": "Death annotation reinspection of original image. +14/11 1905 verified, same day. Earlier qualified transcription: + 14/11 1905 [qualified]. The birth house is not asserted as death location."
+  },
+  {
+    "image": 172,
+    "row": "right row 4 twin 2",
+    "date": "1906-07-26",
+    "literal": "+ 26/7 906 [qualified]",
+    "reading": "+ 26/7 906",
+    "notes": "Death annotation reinspection of original image. +26/7 906 verified. Earlier qualified transcription: + 26/7 906 [qualified]. The birth house is not asserted as death location."
   }
 ]
