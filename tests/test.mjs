@@ -197,15 +197,16 @@ const birthParallelRows=d.records.filter(r=>r.record_type==='birth_parallel');
 const marriageParallelRows=d.records.filter(r=>r.record_type==='marriage_parallel');
 const earlierTranscriptions=d.records.filter(r=>r.record_type==='earlier_transcription');
 const signedParallelRows=d.records.filter(r=>r.record_type==='parallel_baptism_attestation');
+const historicalConflictRows=d.records.filter(r=>r.record_type==='historical_annotation_conflict');
 assert.equal(earlierTranscriptions.length,1);
-assert.equal(d.record_equivalence.length,copyRows.length+parallelRows.length+birthParallelRows.length+marriageParallelRows.length+earlierTranscriptions.length+signedParallelRows.length-1+54);
-assert(!d.events.some(e=>[...copyRows,...parallelRows,...birthParallelRows,...marriageParallelRows,...earlierTranscriptions,...signedParallelRows].some(r=>r.id===e.source_record_id)));
+assert.equal(d.record_equivalence.length,copyRows.length+parallelRows.length+birthParallelRows.length+marriageParallelRows.length+earlierTranscriptions.length+signedParallelRows.length+historicalConflictRows.length-1+54);
+assert(!d.events.some(e=>[...copyRows,...parallelRows,...birthParallelRows,...marriageParallelRows,...earlierTranscriptions,...signedParallelRows,...historicalConflictRows].some(r=>r.id===e.source_record_id)));
 const barbaraCopy=copyRows.find(r=>r.page_locator==='Image 4346'&&r.row_locator==='right row 4');
 assert(barbaraCopy&&barbaraCopy.exact_transcription.includes('Szakalio consors'));
 const barbaraOriginal=d.record_equivalence.find(r=>r.comparison_record_id===barbaraCopy.id).original_record_id;
 assert(ix.records.get(barbaraOriginal).comparison_record_ids.includes(barbaraCopy.id));
 assert.equal(d.events.filter(e=>e.source_record_id===barbaraOriginal).length,1);
-assert.equal(d.coverage.comparison_records,copyRows.length+parallelRows.length+birthParallelRows.length+marriageParallelRows.length+earlierTranscriptions.length+signedParallelRows.length+42+d.records.filter(r=>r.record_type==='marriage_cancelled').length);
+assert.equal(d.coverage.comparison_records,copyRows.length+parallelRows.length+birthParallelRows.length+marriageParallelRows.length+earlierTranscriptions.length+signedParallelRows.length+historicalConflictRows.length+42+d.records.filter(r=>r.record_type==='marriage_cancelled').length);
 console.log('Historical death copies preserve their own row citations without adding duplicate events or people.');
 
 const nextMarriageRows=d.records.filter(r=>r.archive_ref==='TsDIAL 201/4a/953 — Voloshcha marriages 1801–1810');
@@ -828,7 +829,7 @@ assert(cfRec.comparison_record_ids.length===1);
 assert(ix.records.get(cfRec.comparison_record_ids[0]).fields.some(f=>f.field_key==='mother'&&f.value_as_written.includes('Joanis Pinczak')));
 console.log('Terszak sibling, repeated priest daughter sponsors and conflicting grandfather identifications verified.');
 
-const vol4rows=d.records.filter(r=>r.archive_ref==='Voloshcha school museum 2-24');
+const vol4rows=d.records.filter(r=>r.archive_ref==='Voloshcha school museum 2-24'&&!['document_issuance','historical_annotation_conflict'].includes(r.record_type));
 assert.equal(vol4rows.length,409);
 const vol4events=d.events.filter(e=>vol4rows.some(r=>r.id===e.source_record_id));
 assert.equal(vol4events.length,818);
@@ -3708,7 +3709,7 @@ console.log('1888–1889: all 110 original birth comparisons, 50 dated death ann
 const v245Rows=rows6360.filter(r=>Number(r.page_locator.split(' ')[1])>=8959&&Number(r.page_locator.split(' ')[1])<=8963&&r.record_type==='birth_and_baptism');assert.equal(v245Rows.length,56);
 const v245Events=events6360.filter(e=>v245Rows.some(r=>r.id===e.source_record_id));assert.equal(v245Events.filter(e=>e.event_type==='birth').length,56);assert.equal(v245Events.filter(e=>e.event_type==='death').length,21);
 const basil1890=b6360(8960,'left row 6');const theo1893=d.events.find(e=>e.archive_ref==='TsDIAL 201/4a/7709 — Voloshcha original births'&&e.event_type==='birth'&&e.date_normalized==='1893-03-15'&&e.house_number_original==='59');assert(theo1893);assert.equal(basil1890.date_normalized,'1890-03-12');for(const role of ['father','mother','paternal_grandfather_reference','paternal_grandmother_reference','maternal_grandfather_reference','maternal_grandmother_reference'])assert.equal(role145(basil1890,role),role145(theo1893,role));assert.notEqual(role145(basil1890,'child'),role145(theo1893,'child'));
-const irina1890=b6360(8959,'right row 5'),irina1888=v244BirthEvent(8952,'right row 2');assert.equal(irina1888.date_normalized,'1888-10-26');assert.equal(irina1890.date_normalized,'1890-01-28');assert.notEqual(role145(irina1890,'child'),role145(irina1888,'child'));assert.equal(role145(irina1890,'father'),role145(irina1888,'father'));assert.equal(role145(irina1890,'mother'),role145(irina1888,'mother'));assert.equal(d.fields.filter(f=>f.field_key==='death_annotation_conflict').length,2);
+const irina1890=b6360(8959,'right row 5'),irina1888=v244BirthEvent(8952,'right row 2');assert.equal(irina1888.date_normalized,'1888-10-26');assert.equal(irina1890.date_normalized,'1890-01-28');assert.notEqual(role145(irina1890,'child'),role145(irina1888,'child'));assert.equal(role145(irina1890,'father'),role145(irina1888,'father'));assert.equal(role145(irina1890,'mother'),role145(irina1888,'mother'));assert.equal(d.fields.filter(f=>f.field_key==='death_annotation_conflict'&&['866d0cc8-0fb2-561e-90c2-723c9c0f945d','ab307d1e-ab2e-5430-864f-3d6bd1149edc'].includes(f.record_id)).length,2);
 const nic1890=b6360(8961,'right row 6');assert.equal(nic1890.date_normalized,'1890-07-20');const nicEarlier=d.events.find(e=>e.event_type==='birth'&&e.house_number_original==='113'&&e.date_normalized<'1890-01-01'&&role145(e,'father')===role145(nic1890,'father')&&role145(e,'mother')===role145(nic1890,'mother'));assert(nicEarlier);assert.notEqual(role145(nic1890,'child'),role145(nicEarlier,'child'));
 console.log('1890: 56 complete primary birth entries, dated annotations, corroborated families, and ambiguous identical annotation retained without sibling merge.');
 
@@ -3915,3 +3916,19 @@ assert(!da270.some(r=>r.page_locator==='Image 171'&&r.row_locator==='left row 5 
 for(const [p,row] of [[120,'right row 4'],[121,'left row 1'],[144,'left row 1'],[169,'right row 6']])assert(!da270.some(r=>r.page_locator===`Image ${p}`&&r.row_locator===row+' death annotation'));
 assert(!da270.some(r=>r.page_locator==='Image 149'&&r.row_locator==='right row 6 death annotation'));
 console.log('95 reinspection-based death dates; partial precision, corrected date conflicts, distinct twins, withdrawn out-of-scope and unresolved annotations.');
+
+const chaika272='fad450b6-c302-5905-8b2c-94290903e3ff',ben272='607893be-4c37-57ca-83b8-7ffa628e09b9';
+assert(ix.find('Vasyl Chaika').some(p=>p.id===chaika272));
+assert(ix.find('Василь Чайка').some(p=>p.id===chaika272));
+assert(ix.find('Benedictus Czayka').some(p=>p.id===ben272));
+const extract272=d.records.find(r=>r.record_type==='document_issuance'&&r.page_locator==='PDF page 14'&&r.archive_ref==='Voloshcha school museum 2-24');
+assert(extract272);const ee272=d.events.find(e=>e.source_record_id===extract272.id);assert.equal(ee272.date_normalized,'1867');assert.equal(ee272.date_precision,'year');assert.equal(role145(ee272,'document_subject'),chaika272);assert(!ee272.house_number_original);
+const art272=d.records.find(r=>r.record_type==='historical_artwork_attribution'&&r.archive_ref.includes('Lviv open-air museum'));
+assert(art272);const ae272=d.events.find(e=>e.source_record_id===art272.id);assert.equal(ae272.date_normalized,'1889');assert.equal(role145(ae272,'artist'),chaika272);assert.equal(ae272.locality_normalized,'Tysovets (artwork, not residence)');
+const conflict272=d.records.find(r=>r.record_type==='historical_annotation_conflict'&&r.page_locator==='PDF page 26');assert(conflict272);assert(d.record_equivalence.some(q=>q.comparison_record_id===conflict272.id&&q.original_record_id==='43df749e-9235-55ba-9680-c8194d778de7'));assert(!d.events.some(e=>e.source_record_id===conflict272.id));
+assert.deepEqual(d.events.filter(e=>e.event_type==='death'&&role145(e,'deceased')===ben272).map(e=>e.date_normalized),['1841-09-25']);
+assert(ix.records.get('a3d0309d-f339-5a2b-ac16-ec6d9f7ac7b8').notes.includes('From house 96 to the Lviv museum'));
+console.log('Voloshcha-born icon painter: stable aliases, 1867 birth extract, 1889 museum artwork, preserved conflicting 1849 marginal reading without duplicate death.');
+const chaikaGed272=gedcom(d,chaika272);assert(chaikaGed272.includes('2 TYPE document_issuance (document_subject)'));assert(chaikaGed272.includes('2 TYPE historical_artwork_attribution (artist)'));assert(chaikaGed272.includes('2 DATE 1867'));assert(chaikaGed272.includes('2 DATE 1889'));assert(chaikaGed272.includes('Lviv open-air museum'));
+const benGed272=gedcom(d,ben272);assert(benGed272.includes('Conflicting historical annotation; not a second death or corroborating date.'));
+for(const l of ['en','uk','pl','ru'])assert(translations[l].historical_artwork_attribution&&translations[l].document_issuance);
