@@ -109,6 +109,13 @@ with sync_playwright() as p:
  assert 'Image 4372' in copy.inner_text()
  assert copy.locator('a[target="_blank"]').get_attribute('href').endswith('#file-1012485')
  print('Parallel baptism date and exact archival row link verified on person profile.')
+ page.goto(url.rstrip('/')+'/houses/a968c168-c039-5200-8d1d-60d31ad1c8b1/')
+ page.locator('#house-profile .profile').wait_for()
+ claim=page.locator('#house-profile .timeline li').filter(has_text='Probable fire association (inferred)')
+ assert claim.count()==1
+ assert claim.locator('a[href*="/people/"]').count()==1
+ assert claim.locator('a[href*="archium.tsdial.archives.gov.ua"]').count()==5
+ assert 'repaired or replaced' in claim.inner_text()
  page.screenshot(path='/tmp/voloshcha-mobile-pilot.png')
  assert not errors,errors
  b.close()

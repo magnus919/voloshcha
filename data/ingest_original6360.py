@@ -27,8 +27,13 @@ PAGES.update({8840: ('1552963', 'cd266106a509ef9903ec04fe4ad71d1cc2301a63efd7fe3
 PAGE_NOTES.update({8840: '16 physical rows; 14 local entries; Maynicz left2/right7 excluded; end 1868, start 1869. Separate undated acknowledgment on right1.', 8841: '18 physical rows; 15 local entries; Maynicz left7/right1,5 excluded.', 8842: '8 visible birth rows, 6 local, Maynicz left2/3 excluded. Right page69 covered by correspondence, indexed from 8843. Parish inspection note dated5 (17) June1869. Inserted letter linked to h15 birth.', 8843: '10 visible birth rows, 7 local, Maynicz right1,7,9 excluded. Left page68 covered by correspondence reverse, birth rows indexed from 8842. Parish correspondence continuation and commentary; right5 explicit undated acknowledgment.', 8844: '19 local birth rows, including left2 explicit undated acknowledgment and left3/7 and right7 mother-only births.'})
 PAGES.update({8846: ('1552934', '3ef06b287990a746ac4a2eebf654033e93c55208d8b29b7cdf72272a88118115', 15, '72–73', 'Cyrl'), 8847: ('1552882', '7ec774c280cbea55afe64bcc49ea997643a9c27f965091c0d2b65b14d3b51a29', 18, '74–75', 'Cyrl'), 8848: ('1552925', 'd2cb0c311a8fde2bc7b70cc32806be327034b3e2dd62e91e0803c56c677024a8', 9, '76–77', 'Cyrl')})
 PAGE_NOTES.update({8846: '15 local births; explicitly nonlocal rows omitted.', 8847: '18 local children in 16 rows; twins separated, left6/right8 Maynicz excluded.', 8848: '9 local births, left4/right2 Maynicz excluded. The separate 1870 fire memorial on p77 is indexed as a village fire event.'})
+PAGES.update({8849: ('1552901', '14ea8d033ff1a1a75004dedece8443467eb717e2f63161c78fd95c91c80e173b', 15, '78–79', 'Cyrl'), 8850: ('1552987', 'd2afd7bdfc240a5a2db1468ac40dae52a70407d99332fc1e9d47fa0bfd21e467', 15, '80–81', 'Cyrl'), 8851: ('1553012', '4508d90bbc3bb628a6e4ce88d9dc6bb03e788a4a7637b2e71cf8e35bc6932438', 14, '82–83', 'Cyrl'), 8852: ('1552947', 'f4fbdfa0e620785f30fc2c5b4407da1f406994c9444604195a68fbc8c7324e34', 12, '84–85', 'Cyrl')})
+PAGE_NOTES.update({8849: '15 local children in 14 local rows; left row 2 twins; right6/8 explicitly Maynicz excluded.', 8850: '15 local children; right5 explicitly Maynicz excluded; left7 explicit undated paternity acknowledgment with two witnesses.', 8851: '14 local children in 13 local rows, left5 explicitly Maynicz excluded; right1 twins; exact Baran ancestry at right3.', 8852: '12 local children in 11 local rows, left1/4/6 and right2/4 explicitly Maynicz excluded; right7 twins; left5 later house 261 alongside original 259.'})
+PAGES.update({8854: ('1552969', 'f3245ab414819a62c6e0f16dbda3ebfcb963e4ca7ba743bd0462dcce2c9ec275', 14, '88–89', 'Cyrl'), 8855: ('1552946', '2b9e0bc57cf4c1c0910fd94f66b4090822d772e86802ef3b01490d5a1831c327', 12, '90–91', 'Cyrl'), 8856: ('1552922', '94b2cd8f579e5afa9e0e39d04d199a0e40395eb8271d58f135ac2c2ec44cf548', 14, '92–93', 'Cyrl'), 8857: ('1552914', 'a364eb82295507309939a8b8e5f9ee3085da83827c6f356c5120c8f0f6efbe72', 14, '94–95', 'Cyrl'), 8858: ('1552928', '8c9cf6c124deb81878ef39a914923bf05fcb7000ab32847ecfac448498dec831', 16, '96–97', 'Cyrl')})
+PAGE_NOTES.update({8854: '14 local children in 13 physical rows including twins; left3/4 right6 explicitly Maynicz excluded; h45 and h37 two men named Andreas Lev with different named fathers.', 8855: '12 local children; left6/right7 Mainych excluded. End 1871, start 1872; p90 inspection note not a birth. Literal maternal phrase жена in left1 preserved, no assumed maternal grandparents.', 8856: '14 local children, left6/right6 expressly Mainych excluded. Mother-only right2/3. Right4 named Cyril Baran godfather.', 8857: '14 local children, left4/5 expressly Mainych excluded; left3 explicitly Voloshcha. h57 mother previous unmarried birth now married, no inferred parentage for older child.', 8858: '16 local children; left4 mother-only. Right2 house72 with later 272 notation. Right4 1872 Anna Baran distinct from 1863 same-name sister.'})
 NON_RECORDS={8804: ('1552996', '49118cfd6a79699f2fe5a6396851b1f0ed30a30616e0e9339b568c10869d119a', 'Archival cover; no birth entries.'), 8805: ('1552962', 'aa425d749ba3d6350e13cd37f7bf8238eff462e21ab7bdddd1cf61b9a1c3b8cd', 'Administrative/title leaf; no birth entries.'), 8815: ('1552878', '1d6cb2e72e2133968247b6d4a07d25aa83982e046a1cc632db11f3a810925d16', 'Archive explicitly marks documents intentionally repeated; duplicate pp16–17, indexed as image8814.'), 8817: ('1552956', 'd3f31b4dea3cf64132f8a0178a234f3a0bc82dffd03b4386bc5a363f5693fbaa', 'Archive explicitly marks documents intentionally repeated; duplicate pp18–19, indexed as image8816.')}
 NON_RECORDS.update({8845: ('1553015', 'ca42ba21647c4df17fa0947c5a396a81c239d0fc5b209d45f4e642dfd2e82e27', 'Archive explicitly marks documents intentionally repeated; duplicate pp70–71, indexed as image8844.')})
+NON_RECORDS.update({8859: ('1553011', 'd8f1d778e49eceaa752b616228e3bbc780f6aca8d94de1d279f11edb5a147093', 'Archive explicitly marks documents intentionally repeated; duplicate pp96–97 indexed as 8858.')})
 def uid(x):return str(uuid.uuid5(uuid.NAMESPACE_URL,'voloshcha-original-6360:'+x))
 # Explicitly known historical forms, not a translation of verbless kin assertions.
 GIVEN={}
@@ -168,7 +173,7 @@ def ingest():
     c.execute('INSERT OR IGNORE INTO event VALUES(?,?,?,?,?,?,?,?,?,?)',(eid,k,literal,d,{4:'year',7:'month',10:'day'}.get(len(d),'unknown') if d else 'unknown','Gregorian (assumed)' if d else None,r.get('locality_literal') or local+' (register locality)',local,(r['house'] or None) if k=='birth' else None,rid))
    # Explicitly annotate later pencil/parenthesized designations as separate
    # source observations, never silently replace original conscription number.
-   alternate={(8833,'left row 4'):'232',(8876,'right row 4'):'298'}.get((img,r['row']))
+   alternate={(8833,'left row 4'):'232',(8852,'left row 5'):'261',(8858,'right row 2'):'272',(8876,'right row 4'):'298'}.get((img,r['row']))
    if alternate:
     try:from .ingest_houses import uid as huid
     except ImportError:from ingest_houses import uid as huid
@@ -203,6 +208,13 @@ def ingest():
    ms=surname(mg) if mg else None
    ch=add('child',field(r,'child',script),fs,['birth','baptism','paternity_acknowledgment']);dad=add('father',father,fs,['paternity_acknowledgment'] if ack else ['birth','baptism']);mom=add('mother',mother,ms,['birth','baptism'])
    rel(dad,'father_of',ch,'paternity_acknowledgment' if ack else 'birth');rel(mom,'mother_of',ch,'birth')
+   if (img,r['row'])==(8851,'right row 3'):
+    deathid=uid(rid+':death');deathliteral='+ 2. Октобрія 1871.'
+    c.execute('INSERT OR IGNORE INTO event VALUES(?,?,?,?,?,?,?,?,?,?)',(deathid,'death',deathliteral,'1871-10-02','day','Gregorian (assumed)',None,None,None,rid))
+    childobs=c.execute('SELECT id FROM observation WHERE source_record_id=? AND role=?',(rid,'child')).fetchone()[0]
+    c.execute('INSERT OR IGNORE INTO event_participation VALUES(?,?,?)',(deathid,childobs,'deceased'))
+    c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(rid,'death_annotation_literal',deathliteral,'1871-10-02','clear','Date explicitly annotated on the birth entry; death locality and house unrecorded.'))
+
    if new and is_jewish:
     for key in ('witness_1','witness_2'):
      v=r.get(key,'');w=add('birth_witness',v,pair_surname(v),['birth'],key=key);rel(w,'witness_to_birth_of',ch,'birth')
@@ -235,5 +247,14 @@ def ingest():
   print(img,n,script)
  ingest_correspondence(c)
  ingest_fire(c)
+ # An inference, never a recorded house observation. Source record and ordinal
+ # remain independently addressable through stable source observation IDs.
+ if (BASE/'transcriptions'/'tsdial-201-4a-6360-births-img8854.tsv').exists():
+  fire_rid=uid('8848:p77 fire memorial')
+  claim={'designation_id':'a968c168-c039-5200-8d1d-60d31ad1c8b1','event_id':uid(fire_rid+':village_fire'),'observation_id':uid(fire_rid+':observation:householder:35'),'status':'probable','evidence_record_ids':[uid(f'{image}:{row}') for image,row in [(8808,'left row 4'),(8838,'left row 6'),(8847,'right row 7'),(8854,'right row 2')]],'explanation_key':'fireHouse45Explanation'}
+  explanation='The fire memorial names Andrus Lev, son of Harasym, as householder 35. Birth records place Andreas Lev, son of Harasym, and his wife Sophia at no. 45 in 1861, 1868, March 1870 and November 1871. No. 45 was probably affected, but the memorial records no house number and the later entry does not establish whether the building was repaired or replaced.'
+  assert all(c.execute('SELECT 1 FROM record WHERE id=?',(r,)).fetchone() for r in claim['evidence_record_ids'])
+  assert c.execute('SELECT 1 FROM observation WHERE id=?',(claim['observation_id'],)).fetchone()
+  c.execute('INSERT OR REPLACE INTO record_field VALUES(?,?,?,?,?,?)',(fire_rid,'inferred_house_claim_45',None,json.dumps(claim,ensure_ascii=False,sort_keys=True),'qualified',explanation))
  assert not c.execute('pragma foreign_key_check').fetchall();c.commit()
 if __name__=='__main__':ingest()

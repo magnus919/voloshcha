@@ -3413,13 +3413,13 @@ assert.equal(role145(ob7709('1897',5)[0],'child'),role145(d1899(15),'deceased'))
 console.log('Original 1896 register: 70 independent comparisons with no duplicate events, two divergent house claims preserved, nine omitted midwives, corrected maternal pedigree and matched deaths.');
 const source6360='TsDIAL 201/4a/6360 — Voloshcha original births';
 const rows6360=d.records.filter(r=>r.archive_ref===source6360);
-const earlier6360=rows6360.filter(r=>[8833,8839,8853,8865,8876].includes(Number(r.page_locator.split(' ')[1])));assert.equal(earlier6360.length,71);assert.equal(rows6360.length,514);
+const earlier6360=rows6360.filter(r=>[8833,8839,8853,8865,8876].includes(Number(r.page_locator.split(' ')[1])));assert.equal(earlier6360.length,71);assert.equal(rows6360.length,640);
 assert.deepEqual([...new Set(earlier6360.map(r=>r.page_locator))].sort(),['Image 8833','Image 8839','Image 8853','Image 8865','Image 8876']);
 assert.equal(earlier6360.filter(r=>r.source_script==='Latn').length,15);
 assert.equal(earlier6360.filter(r=>r.source_script==='Cyrl').length,56);
 const events6360=d.events.filter(e=>e.archive_ref===source6360);
 const oldEvents6360=events6360.filter(e=>earlier6360.some(r=>r.id===e.source_record_id));assert.equal(oldEvents6360.length,142);
-assert.equal(oldEvents6360.filter(e=>e.event_type==='birth').length,71);assert.equal(events6360.filter(e=>e.event_type==='birth').length,511);
+assert.equal(oldEvents6360.filter(e=>e.event_type==='birth').length,71);assert.equal(events6360.filter(e=>e.event_type==='birth').length,637);
 const b6360=(img,row)=>{const record=rows6360.find(r=>r.page_locator==='Image '+img&&r.row_locator===row);assert(record);const e=events6360.find(e=>e.source_record_id===record.id&&e.event_type==='birth');assert(e);return e;};
 const j1867=b6360(8833,'left row 4'),cal1868=b6360(8839,'left row 4'),p1871=b6360(8853,'left row 5'),e1873=b6360(8865,'right row 4'),e1875=b6360(8876,'right row 5');
 for(const [e,date,house] of [[j1867,'1867-02-04','101'],[cal1868,'1868-10-08','59'],[p1871,'1871-07-08','232'],[e1873,'1873-10-14','232'],[e1875,'1875-10-14','232']]){
@@ -3569,3 +3569,21 @@ const fire1870=v230Events.find(e=>e.event_type==='village_fire');assert.equal(fi
 for(const row of fireRoles){assert(ix.profile(row.person_id).timeline.some(e=>e.id===fire1870.id&&e.role==='affected_householder'));}const fireGed=gedcom(d,fireRoles[0].person_id);assert(fireGed.includes('village_fire'));assert(fireGed.includes('file-1552925'));
 for(const pair of [['right row 6 twin 1','right row 6 twin 2'],['right row 9 twin 1','right row 9 twin 2']]){const a=b6360(8847,pair[0]),b=b6360(8847,pair[1]);assert(a&&b);assert.notEqual(role145(a,'child'),role145(b,'child'));}
 console.log('1869–1870 original register: 42 births plus a single source-cited village fire event on 47 distinct profiles; no invented house numbers or same-name merges.');
+
+const v231Rows=rows6360.filter(r=>{const i=Number(r.page_locator.split(' ')[1]);return i>=8849&&i<=8852});assert.equal(v231Rows.length,56);
+const v231Events=events6360.filter(e=>v231Rows.some(r=>r.id===e.source_record_id));assert.equal(v231Events.filter(e=>e.event_type==='birth').length,56);assert.equal(v231Events.filter(e=>e.event_type==='baptism').length,56);assert.equal(v231Events.filter(e=>e.event_type==='paternity_acknowledgment').length,1);assert.equal(v231Events.filter(e=>e.event_type==='death').length,1);
+const antoniy1871=b6360(8851,'right row 3');assert.equal(antoniy1871.house_number_original,'59');assert.equal(antoniy1871.date_normalized,'1871-01-29');assert.notEqual(role145(antoniy1871,'child'),role145(auntAnna,'child'));for(const k of ['father','mother'])assert.equal(role145(antoniy1871,k),role145(auntAnna,k));const antoniyDeath=v231Events.find(e=>e.event_type==='death');assert.equal(antoniyDeath.date_normalized,'1871-10-02');assert.equal(antoniyDeath.house_number_original,null);assert.equal(antoniyDeath.locality_normalized,null);assert.equal(role145(antoniyDeath,'deceased'),role145(antoniy1871,'child'));assert(gedcom(d,role145(antoniy1871,'child')).includes('1 DEAT'));
+console.log('1870–1871 original register: 56 births, separate Baran infant death annotated on birth record, paternity acknowledgment and alternate house number.');
+
+const v232Rows=rows6360.filter(r=>{const i=Number(r.page_locator.split(' ')[1]);return i>=8854&&i<=8858});assert.equal(v232Rows.length,70);assert(!rows6360.some(r=>r.page_locator==='Image 8859'));
+const v232Events=events6360.filter(e=>v232Rows.some(r=>r.id===e.source_record_id));assert.equal(v232Events.filter(e=>e.event_type==='birth').length,70);assert.equal(v232Events.filter(e=>e.event_type==='baptism').length,70);
+const auntAnna1872=b6360(8858,'right row 4');assert.equal(auntAnna1872.date_normalized,'1872-10-15');assert.equal(auntAnna1872.house_number_original,'59');assert.notEqual(role145(auntAnna1872,'child'),role145(auntAnna,'child'));for(const k of ['father','mother'])assert.equal(role145(auntAnna1872,k),role145(auntAnna,k));assert(ix.records.get(auntAnna1872.source_record_id).notes.includes('1943'));const a1903=ob7709('1903',31)[0];assert.notEqual(role145(a1903,'mother'),role145(auntAnna,'child'));assert.notEqual(role145(a1903,'mother'),role145(auntAnna1872,'child'));
+const andrii45=b6360(8854,'right row 2'),andrii37=b6360(8854,'left row 8');assert.notEqual(role145(andrii45,'father'),role145(andrii37,'father'));assert.equal(andrii45.house_number_original,'45');assert.equal(andrii37.house_number_original,'37');assert.equal(new Set(ix.roleRows.get(fire1870.id).map(o=>o.person_id)).size,47);
+console.log('1871–1872: 70 births, distinct same-name Baran sisters, no inferred merge to later mother, two distinct Andreas Lev households, duplicate film excluded.');
+
+const fireHouse=ix.houseTimeline('a968c168-c039-5200-8d1d-60d31ad1c8b1');
+const fireClaim=fireHouse.timeline.find(o=>o.event_id===fire1870.id);
+assert(fireClaim?.inferred);assert.equal(fireClaim.status,'probable');assert.equal(fireClaim.associated_participants.length,1);assert.equal(fireClaim.associated_participants[0].name_as_written,'Андрусъ Гарасимовъ Левъ');assert.equal(fireClaim.associated_participants[0].person_id,role145(andrii45,'father'));assert.equal(fireClaim.evidence.length,4);
+for(const anchor of ['1552882','1552911','1552976','1552969'])assert(fireClaim.evidence.some(r=>r.citation.includes(anchor)));
+assert(!d.house_observations.some(o=>o.event_id===fire1870.id));assert(!ix.eventHouses.has(fire1870.id));assert(!ix.findHouses('45').filter(h=>h.id!==fireHouse.id).some(h=>ix.houseTimeline(h.id).timeline.some(o=>o.event_id===fire1870.id)));
+console.log('House 45: probable fire association confined to one identified householder, four independent birth record citations; no recorded number invented.');
