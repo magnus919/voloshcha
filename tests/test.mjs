@@ -3414,13 +3414,13 @@ assert.equal(role145(ob7709('1897',5)[0],'child'),role145(d1899(15),'deceased'))
 console.log('Original 1896 register: 70 independent comparisons with no duplicate events, two divergent house claims preserved, nine omitted midwives, corrected maternal pedigree and matched deaths.');
 const source6360='TsDIAL 201/4a/6360 — Voloshcha original births';
 const rows6360=d.records.filter(r=>r.archive_ref===source6360);
-const earlier6360=rows6360.filter(r=>[8833,8839,8853,8865,8876].includes(Number(r.page_locator.split(' ')[1])));assert.equal(earlier6360.length,71);assert.equal(rows6360.length,914);
+const earlier6360=rows6360.filter(r=>[8833,8839,8853,8865,8876].includes(Number(r.page_locator.split(' ')[1])));assert.equal(earlier6360.length,71);assert.equal(rows6360.length,1029);
 assert.deepEqual([...new Set(earlier6360.map(r=>r.page_locator))].sort(),['Image 8833','Image 8839','Image 8853','Image 8865','Image 8876']);
 assert.equal(earlier6360.filter(r=>r.source_script==='Latn').length,15);
 assert.equal(earlier6360.filter(r=>r.source_script==='Cyrl').length,56);
 const events6360=d.events.filter(e=>e.archive_ref===source6360);
 const oldEvents6360=events6360.filter(e=>earlier6360.some(r=>r.id===e.source_record_id));assert.equal(oldEvents6360.length,142);
-assert.equal(oldEvents6360.filter(e=>e.event_type==='birth').length,71);assert.equal(events6360.filter(e=>e.event_type==='birth').length,904);
+assert.equal(oldEvents6360.filter(e=>e.event_type==='birth').length,71);assert.equal(events6360.filter(e=>e.event_type==='birth').length,1018);
 const b6360=(img,row)=>{const record=rows6360.find(r=>r.page_locator==='Image '+img&&r.row_locator===row);assert(record);const e=events6360.find(e=>e.source_record_id===record.id&&e.event_type==='birth');assert(e);return e;};
 const j1867=b6360(8833,'left row 4'),cal1868=b6360(8839,'left row 4'),p1871=b6360(8853,'left row 5'),e1873=b6360(8865,'right row 4'),e1875=b6360(8876,'right row 5');
 for(const [e,date,house] of [[j1867,'1867-02-04','101'],[cal1868,'1868-10-08','59'],[p1871,'1871-07-08','232'],[e1873,'1873-10-14','232'],[e1875,'1875-10-14','232']]){
@@ -3624,3 +3624,15 @@ const lewicki1877=b6360(8892,'right row 1');assert.equal(lewicki1877.date_normal
 const inspection1877=v237Events.find(e=>e.event_type==='parish_register_inspection');assert.equal(inspection1877.date_normalized,'1877-07-03');assert.equal(inspection1877.house_number_original,null);const voter1873=d.events.find(e=>e.event_type==='landholding_voter_roll'&&e.date_normalized==='1873-09-26');assert(voter1873);assert(voter1873.citation.endsWith('#page=7'));assert.equal(voter1873.house_number_original,null);assert(ix.roleRows.get(voter1873.id).some(o=>o.name_as_written.includes('Brückman')));
 const h45dec1877=b6360(8894,'left row 3');assert.equal(h45dec1877.date_normalized,'1877-12-17');assert.equal(role145(h45dec1877,'father'),role145(b6360(8854,'right row 2'),'father'));const h276god=b6360(8887,'right row 2'),h276Bap=v237Events.find(e=>e.source_record_id===h276god.source_record_id&&e.event_type==='baptism');assert.equal(role145(h276Bap,'godmother'),role145(michael1876By59,'mother'));
 console.log('1877 and early 1878: 63 births including two distinct unnamed stillbirths, 12 death dates, undated acknowledgment and legitimation, parallel signed baptism proof, deanery inspection and independent landholding voter roll.');
+
+const v238Rows=rows6360.filter(r=>Number(r.page_locator.split(' ')[1])>=8896&&Number(r.page_locator.split(' ')[1])<=8907);assert.equal(v238Rows.length,115);assert(!rows6360.some(r=>r.page_locator==='Image 8899'));
+const v238Events=events6360.filter(e=>v238Rows.some(r=>r.id===e.source_record_id));assert.equal(v238Events.filter(e=>e.event_type==='birth').length,114);assert.equal(v238Events.filter(e=>e.event_type==='baptism').length,113);assert.equal(v238Events.filter(e=>e.event_type==='death').length,24);
+const still1878=b6360(8898,'left row 4');assert.equal(ix.records.get(still1878.source_record_id).record_type,'stillbirth');assert(!v238Events.some(e=>e.source_record_id===still1878.source_record_id&&e.event_type==='baptism'));
+const inspect1880=v238Events.find(e=>e.event_type==='parish_register_inspection');assert.equal(inspect1880.date_normalized,'1880-02-09');assert.equal(inspect1880.house_number_original,null);assert(inspect1880.citation.endsWith('file-1553021'));
+for(const [img,row,alias,norm] of [[8900,'right row 2','Christina','Photinia'],[8898,'right row 1','Aksina','Acilina']]){
+ const b=b6360(img,row),p=d.people.find(p=>p.id===role145(b,'child'));assert(p.names.some(n=>n.name===alias&&n.kind==='other_alias'&&n.verification==='observed'));assert(p.names.some(n=>n.name===norm&&n.kind==='as_written'));assert(p.names.some(n=>n.kind==='canonical_ukrainian'&&n.name.includes(' ')));
+}
+const elias1879=b6360(8904,'left row 2');assert.equal(elias1879.house_number_original,'46');assert.equal(elias1879.date_normalized,'1879-07-20');assert.equal(role145(elias1879,'father'),role145(b6360(8835,'right row 6'),'father'));
+const m106a=b6360(8903,'left row 4'),m106b=b6360(8904,'right row 6');assert.equal(m106a.house_number_original,'106');assert.equal(m106b.house_number_original,'106');assert.notEqual(role145(m106a,'child'),role145(m106b,'child'));assert(!ix.roleRows.get(m106b.id).some(o=>o.role==='father'));
+for(const [img,a,b] of [[8902,'right row 2a','right row 2b'],[8905,'left row 3a','left row 3b']]){const x=b6360(img,a),y=b6360(img,b);assert.notEqual(role145(x,'child'),role145(y,'child'));assert.equal(role145(x,'father'),role145(y,'father'));assert.equal(role145(x,'mother'),role145(y,'mother'));assert.equal(v238Events.filter(e=>e.event_type==='death'&&e.source_record_id===x.source_record_id).length,1);assert.equal(v238Events.filter(e=>e.event_type==='death'&&e.source_record_id===y.source_record_id).length,0);}
+console.log('1878–1879 and start of 1880: 114 birth rows, one stillbirth, 24 death annotations, source-known alternate names, inspection and distinct twins/household identities.');
