@@ -51,6 +51,7 @@ jobs:
           python3 data/ingest_directories1862.py
           python3 data/ingest_directory1839.py
           python3 data/ingest_directory1841.py
+          python3 data/ingest_directories1859.py
 
           python3 data/ingest_houses.py
           python3 data/reconcile.py
