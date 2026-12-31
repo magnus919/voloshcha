@@ -16710,3 +16710,5 @@ INSERT INTO "event" VALUES('ba996c1a-b159-5c44-901e-7f2add020a4c','population_ce
 INSERT INTO "event" VALUES('d818e0d9-6d2a-5080-813e-91022ef5cb38','estate_directory','1868','1868','year','Gregorian','Wołoszcza i Zady','Voloshcha and Zady',NULL,'3b44ed96-a493-55af-988f-223696f72e59');
 INSERT INTO "event" VALUES('a90deb12-b631-58e7-8f41-a3916723ba27','estate_directory','1904','1904','year','Gregorian','Wołoszcza i Zady','Voloshcha and Zady',NULL,'ba1a025e-330e-5500-acbf-8363face4505');
 INSERT INTO "event" VALUES('ed2fabe9-f9a6-57cb-a218-d5934491ffea','population_census','1900','1900','year','Gregorian','Wołoszcza i Zady','Voloshcha and Zady',NULL,'b65dd24b-67eb-5b2f-857e-47aa6d401860');
+INSERT INTO "event" VALUES('d88319aa-f581-5264-b4df-c0a1a7f5418d','estate_directory','1890','1890','year','Gregorian','Wołoszcza','Voloshcha (registered estate)',NULL,'862cb3f8-3ab2-5393-9180-934bb2bb3158');
+INSERT INTO "event" VALUES('16600763-43be-57ec-ab38-af5bbb8284bb','estate_directory','1890','1890','year','Gregorian','Wołoszcza','Voloshcha (registered estate)',NULL,'db7fcf71-f209-5e58-91ae-fe82dc4605ff');

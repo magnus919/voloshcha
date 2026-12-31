@@ -25290,3 +25290,4 @@ INSERT INTO "event_participation" VALUES('530066a6-4c59-5f04-beab-6574bb5d85bf',
 INSERT INTO "event_participation" VALUES('530066a6-4c59-5f04-beab-6574bb5d85bf','3aafc3c5-bc18-5ed9-8695-6655c5dfb4b3','estate_holder');
 INSERT INTO "event_participation" VALUES('d818e0d9-6d2a-5080-813e-91022ef5cb38','4b3844fe-3007-575b-b473-06ccc684cdee','estate_holder');
 INSERT INTO "event_participation" VALUES('a90deb12-b631-58e7-8f41-a3916723ba27','e9d4ed47-685d-532f-b50e-da2d79eace8a','estate_holder');
+INSERT INTO "event_participation" VALUES('d88319aa-f581-5264-b4df-c0a1a7f5418d','5b537760-64c0-51f5-af06-bb7768123b6a','estate_holder');
