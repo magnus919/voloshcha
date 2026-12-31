@@ -37,11 +37,15 @@ PAGES.update({8869: ('1552923', '37afe87bdbe9444c54a1cc0b8aa00d532dd9d25978d6084
 PAGE_NOTES.update({8869: '11 local births; left5 Mainych excluded.', 8871: '11 local births; left1 Mainych excluded.', 8872: '10 local births; left4/7 and right4 Mainych excluded. End 1874 and start 1875.', 8873: '9 local births; left1/2 and right3 Mainych excluded.', 8874: '10 local births; right2/3 Mainych excluded.', 8875: '11 local births; left1 Mainych excluded.', 8877: '11 local births; right4 Mainych excluded.', 8878: '6 local births; left3/right2 Mainych excluded. End 1875; independent administrative circular on p129.'})
 PAGES.update({8879: ('1553016', '66f2801899ae6261517269a5db5201fde0a1146dd52160a45a345f13d5bf32c1', 6, '130–131', 'Latn'), 8880: ('1553019', 'e0fb84a867ad8eb4f2c1a95464d9685375ad25857451289ca808038fcebf4e2f', 11, '132–133', 'Latn'), 8881: ('1552958', 'f65315ba393e804e45afbfadbfd69b631d0fa3dc67e22fd567a1d11e844512df', 12, '134–135', 'Latn'), 8882: ('1553023', '6d704eae2943e8557fadb24cd762d24ba5c6c3f9e0bfa80a1790e9ee9b85c873', 9, '136–137', 'Latn'), 8883: ('1552970', '9d0cc4ec47be47f7c0199e3e303187f1bcde10f1cbddce8c8f1b121583a2b70e', 6, '138–139', 'Latn'), 8884: ('1552954', '92b29a638f0e8c1090897a511ef37ff18b9010c1e42fd84336e9b8f6bddf159c', 11, '140–141', 'Latn'), 8885: ('1552926', 'c94a0b5b0ab4267ac78e6d18515b8978acffaa46f75943933d23f8d23bdbe573', 10, '142–143', 'Latn')})
 PAGE_NOTES.update({8879: 'Six local births; left2/3/4 right1/2 Mainych excluded; transition to Latin after separate priest commentary p130.', 8880: 'Eleven local births; right3 Mainych excluded.', 8881: 'Twelve local children, twins distinct; left5 Mainych excluded; right5 year 1875 literal amid 1876.', 8882: 'Nine local births; left3/right3 Mainych excluded; land commission memorial starts p137.', 8883: 'Six local births; left1/right4 Mainych excluded; land commission memorial continues p138.', 8884: 'Eleven local births; left1 Mainych excluded.', 8885: 'Ten local births; left2 Mainych excluded; end 1876 and start 1877.'})
+PAGES.update({8886: ('1552967', 'cdb185a25a76f1c9f0d6bc6c5ece075f5c021dae18aa9ca445a6c806482cc426', 8, '144–145', 'Latn'), 8887: ('1552936', '72c980d670a81539eebf6d942dcd1477f92d6b8dbe3538f36ec8b3986ebfd434', 11, '146–147', 'Latn'), 8888: ('1552991', '4ca7d6fc6f63bf43735b6df1f9ec44425e962f283184197f4fcbf29aec7249ae', 11, '148–149', 'Latn'), 8889: ('1552940', 'ac07a6d6de4aeb84d729e3f69c0f3a7cdb2b2828814cc97dfa29e6be13a44648', 10, '150–151', 'Latn'), 8890: ('1552951', '7b9af6a418c7fafab96652e1805575a150d4d44d19ea184f8c6553f4def3c87a', 6, '152 and loose leaf', 'Latn'), 8892: ('1553022', '1976fd88197fbb7b9b04c321e9d8d7dba83dde6c141bb694133e7ab1ed802830', 5, '153 (left reverse of loose leaf)', 'Latn'), 8894: ('1552930', 'f6170f969e4b72f5767b7db242b07a0c220cbee6e912fdea063cde55b1ffdc6c', 12, '154–155', 'Latn')})
+PAGE_NOTES.update({8886: 'Eight local births; left3/6 and right1/3 Mainych excluded.', 8887: 'Eleven local births; right1 Mainych excluded; Matrona h206 has later crossreference p199.', 8888: 'Eleven local birth entries, including one unidentified female stillbirth; separate Cyrillic paternity acknowledgment at right1, inspection note p148.', 8889: 'Ten local children, left1/6 and right6 Mainych excluded, twins separate, one unidentified male stillbirth.', 8890: 'Six local births on p152; right loose leaf separately attests the same 8892 p153 baptism, no duplicate ceremony; left6 subsequent legitimation.', 8892: 'Five local birth rows p153; right6 Mainych excluded; first birth independently attested on loose leaf at image8890.', 8894: 'Twelve local births, left7 Mainych excluded; end 1877 and first 1878 entries.'})
 NON_RECORDS={8804: ('1552996', '49118cfd6a79699f2fe5a6396851b1f0ed30a30616e0e9339b568c10869d119a', 'Archival cover; no birth entries.'), 8805: ('1552962', 'aa425d749ba3d6350e13cd37f7bf8238eff462e21ab7bdddd1cf61b9a1c3b8cd', 'Administrative/title leaf; no birth entries.'), 8815: ('1552878', '1d6cb2e72e2133968247b6d4a07d25aa83982e046a1cc632db11f3a810925d16', 'Archive explicitly marks documents intentionally repeated; duplicate pp16–17, indexed as image8814.'), 8817: ('1552956', 'd3f31b4dea3cf64132f8a0178a234f3a0bc82dffd03b4386bc5a363f5693fbaa', 'Archive explicitly marks documents intentionally repeated; duplicate pp18–19, indexed as image8816.')}
 NON_RECORDS.update({8845: ('1553015', 'ca42ba21647c4df17fa0947c5a396a81c239d0fc5b209d45f4e642dfd2e82e27', 'Archive explicitly marks documents intentionally repeated; duplicate pp70–71, indexed as image8844.')})
 NON_RECORDS.update({8859: ('1553011', 'd8f1d778e49eceaa752b616228e3bbc780f6aca8d94de1d279f11edb5a147093', 'Archive explicitly marks documents intentionally repeated; duplicate pp96–97 indexed as 8858.')})
 NON_RECORDS.update({8861: ('1552902', '0b6d69a171f8165db7cb4f572f9614c864c1e430155bec93441ae239b511c717', 'Archive explicitly marks documents intentionally repeated; duplicate pp98–99 indexed as 8860.'), 8868: ('1553032', 'e87addf4a131c7298b88ee925c6e8e7a11f7ba0beb6ab40d1fe80997b0d80602', 'Archive explicitly marks documents intentionally repeated; duplicate pp110–111 indexed as 8867.')})
 NON_RECORDS.update({8870: ('1552900', 'bea2df355aeb4c5a9964269ddf97557ffaef5dbd8e4ef52b3242b80d440e2c86', 'Archive explicitly marks documents intentionally repeated; duplicate pp112–113 indexed as 8869.')})
+NON_RECORDS.update({8891: ('1552941', 'b0e54c56234236fac78e440cfb4ed74dd4c421c80c452c910a7aab226457b07f', 'Archive explicitly marks documents intentionally repeated; duplicate of image 8890.'), 8893: ('1552898', '0891f0c2e5976160ae0cc3d8ede51b75794bc0ee927b9a48213704cca339c6c1', 'Archive explicitly marks documents intentionally repeated; duplicate of image 8892.')})
+NON_RECORDS.update({8895: ('1553024', '13246411411e539195c1d419c8b8f04d66ecc4b0a2e956b6572e9f300c1c5997', 'Archive explicitly marks documents intentionally repeated; duplicate pp154–155 indexed as image8894.')})
 def uid(x):return str(uuid.uuid5(uuid.NAMESPACE_URL,'voloshcha-original-6360:'+x))
 # Explicitly known historical forms, not a translation of verbless kin assertions.
 GIVEN={}
@@ -184,6 +188,36 @@ def ingest_historical_commentary(c):
  person(r2,'ksawery','Каверій Брикманъ [reading qualified]','estate_seller','Ksawery Brykman','Priest reports sale in 1875; name reading and estate extent qualified.',[(sale,'estate_seller')])
  for i in (8882,8883):c.execute('UPDATE page SET expected_rows=? WHERE id=?',(PAGES[i][2]+1,uid(f'page:{i}')))
 
+def ingest_1877_sources(c):
+ path=BASE/'transcriptions'/'tsdial-201-4a-6360-inspection-8888.json'
+ if path.exists():
+  d=json.loads(path.read_text());rid=uid('8888:'+d['row']);page=uid('page:8888');eid=uid(rid+':parish_register_inspection')
+  c.execute('INSERT OR IGNORE INTO record VALUES(?,?,?,?,?,?,?,?)',(rid,page,d['row'],'parish_register_inspection',d['literal'],'Cyrl','qualified',d['note']))
+  c.execute('INSERT OR IGNORE INTO event VALUES(?,?,?,?,?,?,?,?,?,?)',(eid,'parish_register_inspection','21° Іюнія (:3° Іюлія:) 1877',d['date_normalized'],'day','Dual Julian/Gregorian','Ортиничахъ','Ortynychi (inspection of Voloshcha register)',None,rid))
+  c.execute('UPDATE page SET expected_rows=? WHERE id=?',(PAGES[8888][2]+1,page))
+ path=BASE/'transcriptions'/'tsdial-201-4a-6360-inset-8890.json'
+ if path.exists():
+  d=json.loads(path.read_text());rid=uid('8890:loose signed baptism attestation');original=uid('8892:right row 1');source_page=uid('page:8890')
+  tr=' | '.join(k+': '+str(d[k]) for k in ['child_literal','birth_original','baptism_original','house','locality','father','mother','paternal_grandfather','paternal_grandmother','maternal_grandfather','maternal_grandmother','godfather','godmother','midwife','officiant'])
+  c.execute('INSERT OR IGNORE INTO record VALUES(?,?,?,?,?,?,?,?)',(rid,source_page,'loose signed baptism attestation','parallel_baptism_attestation',tr,'Latn','qualified',d['note']))
+  c.execute('INSERT OR IGNORE INTO record_equivalence VALUES(?,?,?,?)',(rid,original,'parallel_register_entry',d['note']))
+  for k in ('birth_original','baptism_original','house','child_literal','father','mother','paternal_grandfather','paternal_grandmother','maternal_grandfather','maternal_grandmother','godfather','godmother','midwife','officiant'):
+   norm=d.get(k.replace('_original','_normalized')) if k.endswith('_original') else None
+   c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(rid,k,d[k],norm,'qualified',None))
+  c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(original,'related_source_signed_attestation','Loose signed baptism attestation, image 8890',d['source_uri'],'qualified',d['note']))
+  c.execute('UPDATE page SET expected_rows=? WHERE id=?',(PAGES[8890][2]+1,source_page))
+ path=BASE/'transcriptions'/'gazeta-lwowska-1873-222-p7-voloshcha.json'
+ if not path.exists():return
+ d=json.loads(path.read_text());sid=uid('gazeta-lwowska-1873-222');page=uid('gazeta-lwowska-1873-222-p7');rid=uid('gazeta-lwowska-1873-222-p7-brueckman');eid=uid(rid+':landholding_voter_roll')
+ c.execute('INSERT OR IGNORE INTO source VALUES(?,?,?,?,?,?,?,?)',(sid,'Gazeta Lwowska 1873 nr.222',d['source_title'],d['source_uri'].split('#')[0],None,'original','Latn','Official electoral list in a contemporary public newspaper; scan remains at contributing library.'))
+ c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(page,sid,'Printed p7, column 4',d['source_uri'],None,'partial',1,'Only directly relevant Voloshcha entry indexed; no redistribution of scan.'))
+ c.execute('INSERT OR IGNORE INTO record VALUES(?,?,?,?,?,?,?,?)',(rid,page,d['row_locator'],'landholding_voter_roll',d['name_as_written']+'; '+d['locality_as_written']+'.','Latn','clear',d['note']))
+ c.execute('INSERT OR IGNORE INTO event VALUES(?,?,?,?,?,?,?,?,?,?)',(eid,d['event_type'],d['date_normalized'],d['date_normalized'],'day','Gregorian',d['locality_as_written'],'Voloshcha',None,rid))
+ pid=uid(rid+':person:landholder');oid=uid(rid+':observation:landholder');c.execute('INSERT OR IGNORE INTO person VALUES(?,?,?,NULL)', (pid,'2026-12-30T00:00:00Z','provisional'));c.execute('INSERT OR IGNORE INTO observation VALUES(?,?,?,?,?,?,?,?)',(oid,rid,pid,'landholding_voter',d['name_as_written'],'Latn',None,'Named as qualified large-estate voter for Wołoszcza; no parcel identification.'));actual=c.execute('SELECT person_id FROM observation WHERE id=?',(oid,)).fetchone()[0]
+ c.execute('INSERT OR IGNORE INTO event_participation VALUES(?,?,?)',(eid,oid,'landholding_voter'))
+ for key,val,sc,kind,status in [('as_written',d['name_as_written'],'Latn','as_written','observed'),('latin_alias','Franciszek Xawery Brückman','Latn','latin_alias','proposed'),('canonical_ukrainian','Францішек Ксаверій Брюкман','Cyrl','canonical_ukrainian','proposed')]:c.execute('INSERT OR IGNORE INTO name_form VALUES(?,?,?,?,?,?,?,?,?)',(uid(oid+':'+key),actual,oid,val,sc,None,kind,status,None))
+ c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(rid,'related_source_1876_priest_account','1876 parish account of reported 1875 sale',URL+'#file-1552970','qualified','Independent name and estate association corroboration; not proof of later sale.'))
+
 def ingest():
  c=sqlite3.connect(BASE/'voloshcha.sqlite');c.execute('pragma foreign_keys=on')
  sid=uid('source')
@@ -220,18 +254,22 @@ def ingest():
    events={k:uid(rid+':'+k) for k in ('birth','baptism')}
    new=img in PAGE_NOTES
    is_jewish=new and r.get('religion')=='Israelita'
-   no_rite=new and (is_jewish or (img==8806 and r['row']=='right row 1') or (img==8807 and r['row']=='left row 1'))
+   stillbirth=new and r.get('birth_outcome')=='stillbirth'
+   no_rite=new and (stillbirth or is_jewish or (img==8806 and r['row']=='right row 1') or (img==8807 and r['row']=='left row 1'))
    if no_rite:events.pop('baptism',None)
    ack=new and bool(r.get('acknowledgment_literal'))
+   legitimated=new and img==8890 and r['row']=='left row 6'
+   if legitimated:events['legitimation']=uid(rid+':legitimation')
    if ack:events['paternity_acknowledgment']=uid(uid(f'{img}:right row 4 twin 1')+':paternity_acknowledgment') if img==8821 else uid(rid+':paternity_acknowledgment')
-   if no_rite:c.execute('UPDATE record SET record_type=? WHERE id=?',('birth' if is_jewish else 'birth_attestation',rid))
+   if no_rite:c.execute('UPDATE record SET record_type=? WHERE id=?',('stillbirth' if stillbirth else 'birth' if is_jewish else 'birth_attestation',rid))
+   if img==8888 and r['row']=='right row 1':c.execute("UPDATE record SET source_script='Zyyy' WHERE id=?",(rid,))
    if new and ('qualified' in note or '[' in transcript or 'damaged' in note):c.execute("UPDATE record SET confidence='qualified' WHERE id=?",(rid,))
    for k,eid in events.items():
-    d=(r.get('acknowledgment_normalized') if k=='paternity_acknowledgment' else r[k+'_normalized']) or None;literal=(r.get('acknowledgment_literal') if k=='paternity_acknowledgment' else r[k+'_literal']) or None
+    d=(None if k=='legitimation' else r.get('acknowledgment_normalized') if k=='paternity_acknowledgment' else r[k+'_normalized']) or None;literal=(r.get('paternity_note') if k=='legitimation' else r.get('acknowledgment_literal') if k=='paternity_acknowledgment' else r[k+'_literal']) or None
     c.execute('INSERT OR IGNORE INTO event VALUES(?,?,?,?,?,?,?,?,?,?)',(eid,k,literal,d,{4:'year',7:'month',10:'day'}.get(len(d),'unknown') if d else 'unknown','Gregorian (assumed)' if d else None,r.get('locality_literal') or local+' (register locality)',local,(r['house'] or None) if k=='birth' else None,rid))
    # Explicitly annotate later pencil/parenthesized designations as separate
    # source observations, never silently replace original conscription number.
-   alternate={(8833,'left row 4'):'232',(8852,'left row 5'):'261',(8858,'right row 2'):'272',(8864,'left row 4'):'278',(8876,'right row 4'):'298'}.get((img,r['row']))
+   alternate={(8833,'left row 4'):'232',(8852,'left row 5'):'261',(8858,'right row 2'):'272',(8864,'left row 4'):'278',(8876,'right row 4'):'298',(8890,'left row 6'):'305'}.get((img,r['row']))
    if alternate:
     try:from .ingest_houses import uid as huid
     except ImportError:from ingest_houses import uid as huid
@@ -245,17 +283,19 @@ def ingest():
    original_pids={}
    def add(role,raw,sn,eventtypes,key=None):
     if not raw:return None
+    actual_script='Cyrl' if img==8888 and r['row']=='right row 1' and re.search(r'[\u0400-\u052f]',raw) else script
+    actual_norm=norm_cyr if actual_script=='Cyrl' else person_name
     pid=uid(rid+':person:'+(key or role));oid=uid(rid+':observation:'+(key or role))
     c.execute('INSERT OR IGNORE INTO person VALUES(?,?,?,NULL)',(pid,'2026-12-30T00:00:00Z','provisional'))
-    c.execute('INSERT OR IGNORE INTO observation VALUES(?,?,?,?,?,?,?,?)',(oid,rid,pid,role,raw,script,None,'Explicit original register phrase; reference roles do not imply presence.'))
+    c.execute('INSERT OR IGNORE INTO observation VALUES(?,?,?,?,?,?,?,?)',(oid,rid,pid,role,raw,actual_script,None,'Explicit original register phrase; reference roles do not imply presence.'))
     actual=c.execute('select person_id from observation where id=?',(oid,)).fetchone()[0];original_pids[actual]=pid
     for k in eventtypes:
      if k not in events:continue
      c.execute('INSERT OR IGNORE INTO event_participation VALUES(?,?,?)',(events[k],oid,role))
     if new and raw.startswith('['):return actual
-    c.execute('INSERT OR IGNORE INTO name_form VALUES(?,?,?,?,?,?,?,?,?)',(uid(oid+':as_written'),actual,oid,raw,script,None,'as_written','observed',None))
+    c.execute('INSERT OR IGNORE INTO name_form VALUES(?,?,?,?,?,?,?,?,?)',(uid(oid+':as_written'),actual,oid,raw,actual_script,None,'as_written','observed',None))
     if sn and '[?' in sn:sn=None
-    if names:=norm(raw,sn):
+    if names:=actual_norm(raw,sn):
      for val,sc,kind in [(names[0],'Cyrl','canonical_ukrainian'),(names[1],'Latn','latin_alias')]:
       c.execute('INSERT OR IGNORE INTO name_form VALUES(?,?,?,?,?,?,?,?,?)',(uid(oid+':'+kind),actual,oid,val,sc,'uk',kind,'proposed','Normalized or transliterated form, not original spelling.'))
     return actual
@@ -264,9 +304,9 @@ def ingest():
    father=field(r,'father',script);mother=field(r,'mother',script);mg=field(r,'maternal_grandfather',script)
    fs=pair_surname(father) if father else (pair_surname(mother) if not father else None)
    ms=surname(mg) if mg else None
-   ch=add('child',field(r,'child',script),fs,['birth','baptism','paternity_acknowledgment']);dad=add('father',father,fs,['paternity_acknowledgment'] if ack else ['birth','baptism']);mom=add('mother',mother,ms,['birth','baptism'])
-   rel(dad,'father_of',ch,'paternity_acknowledgment' if ack else 'birth');rel(mom,'mother_of',ch,'birth')
-   if (declaration:={(8851, 'right row 3'): ('+ 2. Октобрія 1871.', '1871-10-02'), (8860, 'right row 4'): ('+ 6/9 1874', '1874-09-06'), (8862, 'right row 2'): ('+ 21/4 1873', '1873-04-21'), (8862, 'right row 6'): ('+ 1/6 1873', '1873-06-01'), (8863, 'left row 2'): ('+ 10/11 1873', '1873-11-10'), (8863, 'right row 3'): ('+ 26/5 1874', '1874-05-26'), (8863, 'right row 5'): ('+ 24/2 1874', '1874-02-24'), (8864, 'left row 1'): ('+ 2/8 1873', '1873-08-02'), (8864, 'left row 2'): ('+ 9/8 1873', '1873-08-09'), (8864, 'left row 4'): ('+ 10/12 1879', '1879-12-10'), (8864, 'right row 1'): ('+ 26/8 1874', '1874-08-26'), (8864, 'right row 6'): ('+ 12/8 1873', '1873-08-12'), (8866, 'right row 1'): ('+ 1/1 1875', '1875-01-01'), (8866, 'right row 3'): ('+ 29/12 1873', '1873-12-29'), (8867, 'left row 1'): ('+ 12 Сент. 874', '1874-09-12'), (8867, 'right row 3'): ('+ 14. ок. 875', '1875-10-14'), (8869, 'right row 3'): ('+ 22 Nov. 874', '1874-11-22'), (8869, 'right row 4'): ('+ 16 Фев. 876', '1876-02-16'), (8871, 'right row 2'): ('+ 19 Apr. 884', '1884-04-19'), (8871, 'right row 5'): ('+ 6 Ноя. 886', '1886-11-06'), (8872, 'left row 6'): ('+ 26 Dek. 880', '1880-12-26'), (8873, 'left row 4'): ('+ 15 Лютого 1875', '1875-02-15'), (8873, 'right row 2'): ('+ 13 Мая 1879', '1879-05-13'), (8874, 'left row 2'): ('+ 3 Лютого 1884', '1884-02-03'), (8874, 'left row 3'): ('+ 1 Сентембрія 1875', '1875-09-01'), (8874, 'left row 5'): ('+ 1 Марта 1879', '1879-03-01'), (8875, 'left row 4'): ('+ 24 Іюлія 1875', '1875-07-24'), (8875, 'left row 6'): ('+ 3 Апрѣля 1883', '1883-04-03'), (8875, 'right row 1'): ('+ 11 Февраля 1878', '1878-02-11'), (8877, 'left row 4'): ('+ 4 Апрѣля 1885', '1885-04-04'), (8877, 'right row 3'): ('+ 14 Іюлія 1881', '1881-07-14'), (8878, 'left row 2'): ('+ 28 Августа 1876', '1876-08-28'), (8879, 'left row 1'): ('+12/1 1876', '1876-01-12'), (8881, 'left row 2a'): ('+1/4 1876', '1876-04-01'), (8881, 'left row 6'): ('+22/5 1877', '1877-05-22'), (8881, 'right row 1'): ('+14/5 1878', '1878-05-14'), (8881, 'right row 3'): ('+10/4 1891', '1891-04-10'), (8881, 'right row 4'): ('+13/1 1888', '1888-01-13'), (8883, 'right row 1'): ('+2/3 1883', '1883-03-02'), (8883, 'right row 3'): ('+2/3 1877', '1877-03-02'), (8885, 'left row 3'): ('+1/12 1876', '1876-12-01'), (8885, 'right row 1'): ('+3/1 1877', '1877-01-03')}.get((img,r['row']))):
+   ch=add('child',('[unnamed stillborn '+r['sex']+']') if stillbirth else field(r,'child',script),fs,['birth','baptism','paternity_acknowledgment','legitimation']);dad=add('father',father,fs,['legitimation'] if legitimated else ['paternity_acknowledgment'] if ack else ['birth','baptism']);mom=add('mother',mother,ms,['birth','baptism','legitimation'])
+   rel(dad,'father_of',ch,'legitimation' if legitimated else 'paternity_acknowledgment' if ack else 'birth');rel(mom,'mother_of',ch,'birth')
+   if (declaration:={(8851, 'right row 3'): ('+ 2. Октобрія 1871.', '1871-10-02'), (8860, 'right row 4'): ('+ 6/9 1874', '1874-09-06'), (8862, 'right row 2'): ('+ 21/4 1873', '1873-04-21'), (8862, 'right row 6'): ('+ 1/6 1873', '1873-06-01'), (8863, 'left row 2'): ('+ 10/11 1873', '1873-11-10'), (8863, 'right row 3'): ('+ 26/5 1874', '1874-05-26'), (8863, 'right row 5'): ('+ 24/2 1874', '1874-02-24'), (8864, 'left row 1'): ('+ 2/8 1873', '1873-08-02'), (8864, 'left row 2'): ('+ 9/8 1873', '1873-08-09'), (8864, 'left row 4'): ('+ 10/12 1879', '1879-12-10'), (8864, 'right row 1'): ('+ 26/8 1874', '1874-08-26'), (8864, 'right row 6'): ('+ 12/8 1873', '1873-08-12'), (8866, 'right row 1'): ('+ 1/1 1875', '1875-01-01'), (8866, 'right row 3'): ('+ 29/12 1873', '1873-12-29'), (8867, 'left row 1'): ('+ 12 Сент. 874', '1874-09-12'), (8867, 'right row 3'): ('+ 14. ок. 875', '1875-10-14'), (8869, 'right row 3'): ('+ 22 Nov. 874', '1874-11-22'), (8869, 'right row 4'): ('+ 16 Фев. 876', '1876-02-16'), (8871, 'right row 2'): ('+ 19 Apr. 884', '1884-04-19'), (8871, 'right row 5'): ('+ 6 Ноя. 886', '1886-11-06'), (8872, 'left row 6'): ('+ 26 Dek. 880', '1880-12-26'), (8873, 'left row 4'): ('+ 15 Лютого 1875', '1875-02-15'), (8873, 'right row 2'): ('+ 13 Мая 1879', '1879-05-13'), (8874, 'left row 2'): ('+ 3 Лютого 1884', '1884-02-03'), (8874, 'left row 3'): ('+ 1 Сентембрія 1875', '1875-09-01'), (8874, 'left row 5'): ('+ 1 Марта 1879', '1879-03-01'), (8875, 'left row 4'): ('+ 24 Іюлія 1875', '1875-07-24'), (8875, 'left row 6'): ('+ 3 Апрѣля 1883', '1883-04-03'), (8875, 'right row 1'): ('+ 11 Февраля 1878', '1878-02-11'), (8877, 'left row 4'): ('+ 4 Апрѣля 1885', '1885-04-04'), (8877, 'right row 3'): ('+ 14 Іюлія 1881', '1881-07-14'), (8878, 'left row 2'): ('+ 28 Августа 1876', '1876-08-28'), (8879, 'left row 1'): ('+12/1 1876', '1876-01-12'), (8881, 'left row 2a'): ('+1/4 1876', '1876-04-01'), (8881, 'left row 6'): ('+22/5 1877', '1877-05-22'), (8881, 'right row 1'): ('+14/5 1878', '1878-05-14'), (8881, 'right row 3'): ('+10/4 1891', '1891-04-10'), (8881, 'right row 4'): ('+13/1 1888', '1888-01-13'), (8883, 'right row 1'): ('+2/3 1883', '1883-03-02'), (8883, 'right row 3'): ('+2/3 1877', '1877-03-02'), (8885, 'left row 3'): ('+1/12 1876', '1876-12-01'), (8885, 'right row 1'): ('+3/1 1877', '1877-01-03'), (8886, 'left row 5'): ('+3/3 1877', '1877-03-03'), (8886, 'right row 6'): ('+2/6 1877', '1877-06-02'), (8887, 'left row 4'): ('+15/12 1890', '1890-12-15'), (8887, 'right row 3'): ('+9/5 1881', '1881-05-09'), (8887, 'right row 6'): ('+21/1 1879', '1879-01-21'), (8888, 'left row 5'): ('+28/7 1877', '1877-07-28'), (8888, 'right row 1'): ('+4/8 1877', '1877-08-04'), (8888, 'right row 4'): ('+15/9 1877', '1877-09-15'), (8889, 'left row 2a'): ('+23/6 1879', '1879-06-23'), (8889, 'left row 3'): ('+1/9 1877', '1877-09-01'), (8890, 'left row 5'): ('+11/4 1882', '1882-04-11'), (8894, 'left row 4'): ('+3/3 1878', '1878-03-03')}.get((img,r['row']))):
     deathid=uid(rid+':death');deathliteral,deathdate=declaration
     c.execute('INSERT OR IGNORE INTO event VALUES(?,?,?,?,?,?,?,?,?,?)',(deathid,'death',deathliteral,deathdate,'day','Gregorian (assumed)',None,None,None,rid))
     childobs=c.execute('SELECT id FROM observation WHERE source_record_id=? AND role=?',(rid,'child')).fetchone()[0]
@@ -306,6 +346,7 @@ def ingest():
  ingest_correspondence(c)
  ingest_circular(c)
  ingest_historical_commentary(c)
+ ingest_1877_sources(c)
  for firepath in sorted((BASE/'transcriptions').glob('tsdial-201-4a-6360-fire-*.json')):ingest_fire(c,firepath)
  # An inference, never a recorded house observation. Source record and ordinal
  # remain independently addressable through stable source observation IDs.

@@ -1,0 +1,30 @@
+{
+  "image": 8890,
+  "page": "loose leaf over printed p153",
+  "source_uri": "https://archium.tsdial.archives.gov.ua/file-viewer/143633#file-1552951",
+  "counterpart": {
+    "image": 8892,
+    "page": "153",
+    "row": "right row 1",
+    "uri": "https://archium.tsdial.archives.gov.ua/file-viewer/143633#file-1553022"
+  },
+  "record_type": "parallel_baptism_attestation",
+  "child_literal": "Theodosium Thadeum binominis",
+  "birth_original": "die 8. Novembris 1877",
+  "birth_normalized": "1877-11-08",
+  "baptism_original": "Die 22 Novembris 1877 baptisavi et confirmavi",
+  "baptism_normalized": "1877-11-22",
+  "house": "94",
+  "locality": "in pago Woloszcza [reading qualified]",
+  "father": "D. Eustachii Wladimiri Lewicki, praeceptoris loci",
+  "mother": "D. Herminae Lewicka nata de Antonio Strzelecki c. r. magistro postae in Halicz et Antonia Wohner",
+  "paternal_grandfather": "A. R. Theodoro Lewicki ... parocho ... Chyscerice [reading qualified]",
+  "paternal_grandmother": "D. Tecla Lewicka nata de A. R. Antonio Torlecki [reading qualified]",
+  "maternal_grandfather": "Antonio Strzelecki c. r. magistro postae in Halicz",
+  "maternal_grandmother": "Antonia Wohner",
+  "godfather": "Domino Simeone Konstankiewicz, praeceptore in Tynow",
+  "godmother": "Maria Hellena Konstankiewicz, ejusdem uxor",
+  "midwife": "Anastasia Pawluch",
+  "officiant": "Ex delegatione A. R. parochi loci Theodorus Lewicki",
+  "note": "Signed loose baptism attestation for the same boy registered on p153 with identical birthday, baptism date, house, parent and sponsor pair. First/second given-name ordering varies between documents; preserve both. The attestation additionally calls the godmother Maria Hellena, gives specific delegated officiant, and appears to name Tecla’s father A. R. Antonio Torlecki with an additional maiden-name phrase requiring further review. This is a parallel record, not a second child or ceremony. 8891 refilmed duplicate, 8892 reverse/underlying page, 8893 refilmed duplicate."
+}
