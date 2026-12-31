@@ -1,0 +1,29 @@
+{
+  "image": 8864,
+  "page": "104",
+  "source_uri": "https://archium.tsdial.archives.gov.ua/file-viewer/143633#file-1552980",
+  "event_date_literal": "29° Іюнія (:11° Іюлія:) 1873",
+  "date_normalized": "1873-07-11",
+  "calendar": "Dual date as written: 29 June (Julian) / 11 July (Gregorian)",
+  "written_date_literal": "Волоща дня 30° Іюнія (12° Іюлія) 1873",
+  "report_date_normalized": "1873-07-12",
+  "heading": "Во вѣчную память.",
+  "opening": "Дня 29° Іюнія (:11° Іюлія:) 1873. т. е. въ день праздника св. верховныхъ Апостоловъ Петра и Павла о ½ до 1° часа зъ полудня вкинувъ ся въ Волощи такъ сильный пожаръ, що въ одномъ часѣ 12 хатъ съ еншими [reading qualified] господарскими будинками — со всѣмъ спеплило; господарскихъ будинковъ не много тутъ было, они-бо всѣ передъ 3-ма годами погорѣли, онѣ еще во всѣхъ господарскихъ будинкахъ не заосмотрілися. Погорѣли слѣдующіи господарѣ:",
+  "closing": "Огонь вышолъ зъ шопки стоячой за хатою Сенька тесте Лонгина Шиха; по всѣй вѣроятности, реченный Шихъ, прийшовши зъ церкви и пообѣдавши, пошовъ зъ файковъ до той шопки отдыхати, и черезъ неосторожность — выпустивши огонь — подпатилъ шопку, и зробивъ несчастливыми себе и своихъ сусѣдовъ. [Some letter readings qualified.]",
+  "signature": "Іоаннъ [surname uncertain], русскій приходникъ",
+  "note": "The Greek Catholic parish priest recorded a second devastating fire in Voloshcha on 29 June/11 July 1873, the feast of Saints Peter and Paul, around half past noon. Twelve houses and agricultural buildings burned. He explicitly observed that some outbuildings had not yet been restored following the fire three years earlier. He listed 12 affected householders, and said the fire came from a shed behind the house of Senko (father-in-law of Longin Shykh [?]); he suspected, not proved, accidental ignition involving a pipe after the named Shykh returned from church, ate and went to the shed to rest. The relationship phrase 'тесте Лонгина Шиха' is retained verbatim pending review (probably father-in-law of Longin Shykh). The numbers are list ordinal positions, not house designations. Several names recur in the 1870 list but are not by themselves proof of same-person identity. Signed the following day, 30 June/12 July 1873.",
+  "householders": [
+    "Сенько тесте Лонгина Шихъ",
+    "Панько Левъ",
+    "Андрусъ Левъ",
+    "Гарасимъ Грущакъ",
+    "Кузь Нечипоръ",
+    "Василь Маликъ",
+    "Кузь Маликъ",
+    "Марко Рапенскій [?]",
+    "Тома Чайка",
+    "Якимъ Чайка",
+    "Іванъ Ганчинъ [?]",
+    "Войтко Бадецкій"
+  ]
+}
