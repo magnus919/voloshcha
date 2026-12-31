@@ -885,3 +885,4 @@ INSERT INTO "house_designation" VALUES('97528ff7-d4fc-50a6-a12b-762f45de0763','2
 INSERT INTO "house_designation" VALUES('239f79b3-770f-5c51-a279-fd99f84b976a','308','Voloshcha','Numbering era unresolved','provisional');
 INSERT INTO "house_designation" VALUES('ac63fd47-62e6-5136-9f54-37c36f749142','272','Voloshcha','Numbering era unresolved','provisional');
 INSERT INTO "house_designation" VALUES('bb34ecb3-9a10-5b9b-b5b2-db1804d38a98','281','Voloshcha','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('abbded2f-8e73-550b-87fd-970b9d7529be','261','Voloshcha','Numbering era unresolved','provisional');

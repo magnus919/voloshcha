@@ -155,6 +155,14 @@ def main():
    e=evmap[o['event_id']];lines.append(event_line(e))
    for participant in byevent[e['id']]:
     pid=participant['person_id'];lines.append(f"  - [{pmap[pid]['display_name']}](/people/{pid}/index.md): {participant['role']}")
+  for f in fields:
+   if not f['field_key'].startswith('inferred_house_claim_'): continue
+   claim=json.loads(f['value_normalized'])
+   if claim['designation_id']!=h['id']: continue
+   lines.extend(['','## Probable fire association (inferred)',f["notes"],'','Source citations:'])
+   for rid in [f['record_id'],*claim['evidence_record_ids']]:
+    r=next(r for r in records if r['id']==rid)
+    lines.append(f"- [{r['archive_ref']}, {r['page_locator']}, {r['row_locator']}]({r['citation']})")
   write_profile(OUT/'houses'/h['id'],title,lines)
  for key,table in [('people',people),('events',events),('observations',obs),('relationships',edges),('records',records),('record_equivalence',comparisons),('fields',fields),('houses',houses),('house_observations',house_obs)]:
   flat=[{k:json.dumps(v,ensure_ascii=False) if isinstance(v,(dict,list)) else v for k,v in r.items()} for r in table]
