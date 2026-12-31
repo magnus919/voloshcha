@@ -1,0 +1,491 @@
+{
+  "artifact_sha256": "e2c5665e3dc050af9a6d5e79086ea412b65ea4506100d5e181673584b6bea4c5",
+  "pages": {
+    "1": {
+      "sha256": "c7452a0c5aee571030923f59e9ca02119a9d7c358fda58ab6727f726901aa954",
+      "status": "non_record",
+      "expected_rows": 0,
+      "note": "Cover only; no historical event entry."
+    },
+    "2": {
+      "sha256": "49996713bb74f4b6927303e6a0ff516a451b36a50bae5b66cd110bda3dbbf1ed",
+      "status": "transcribed",
+      "expected_rows": 5,
+      "note": "Blank left leaf; right exhibits 51–55 of 1879."
+    },
+    "3": {
+      "sha256": "6bc33f90a67687e2b72f7b49ed017c1013d8418d10dea20daac6e3fa52696fa6",
+      "status": "transcribed",
+      "expected_rows": 7,
+      "note": "Left exhibits 56–60 of 1879; right loose 1845 banns certificate and later 1852 Cyrillic note obscure part of underlying protocol. Underlying right rows indexed from PDF page 4, not duplicated."
+    },
+    "4": {
+      "sha256": "56b3084628599be35b503a34994b696a743f8736275c23a2986da21ed959cd0a",
+      "status": "transcribed",
+      "expected_rows": 6,
+      "note": "Left partially obscured duplicate of page 3; right exhibits 61–66 of 1879."
+    },
+    "5": {
+      "sha256": "007154f7d97f1b92d663f6c3135fddccc18298e48d9f333beaf07f1c33f5250a",
+      "status": "transcribed",
+      "expected_rows": 10,
+      "note": "Exhibits 67–76 of 1879, both pages."
+    },
+    "6": {
+      "sha256": "51f6241766c1286d58b0fb8d5a1ca242264edb2af03597194c0424384d4ba6c4",
+      "status": "partial",
+      "expected_rows": 6,
+      "note": "Exhibits 77–82 (final 1879 entries); 1880 exhibits 1–3 also visible, reserved for next batch."
+    }
+  },
+  "entries": [
+    {
+      "page": 2,
+      "serial": 51,
+      "date": "1879-08-06",
+      "date_basis": "receipt",
+      "document_date": "1879-07-31",
+      "reference": "l. 958",
+      "literal_excerpt": "c. k. Rada szkol. okręg. pod dniem 31. lipca 1879 l. 958 ... zarządzono przymusowe ściągnięcie kwoty 5 zł. 36 ct na potrzeby szkolne od Józefa Diamantsteina [name orthography qualified].",
+      "summary": "The imperial-royal district school council notified the local council that compulsory collection of 5 gulden and 36 kreuzer for school needs from Józef Diamantstein had been ordered. Receipt acknowledged; no proof of payment.",
+      "people": [
+        {
+          "name": "Józefa Diamantsteina",
+          "normalized": "Józef Diamantstein",
+          "role": "school_contribution_debtor",
+          "ukrainian": "Йосип Діамантштайн"
+        }
+      ]
+    },
+    {
+      "page": 2,
+      "serial": 52,
+      "date": "1879-08-19",
+      "date_basis": "receipt",
+      "document_date": "1879-08-19",
+      "reference": "l. 29",
+      "literal_excerpt": "Zarząd szkoły miejscowej ... pokrycie słomiane tak na budynku szkolnym jak też na szopie ... jest tak dalece popsute, że przy teraźniejszej długotrwałej słocie do środka deszcz przecieka ...",
+      "summary": "Local school management says the thatched roofs on the school and fuel-storage shed are so deteriorated that during prolonged rain water leaks inside. It requests that the roofs be put in proper condition. No named house number or completed repair."
+    },
+    {
+      "page": 2,
+      "serial": 53,
+      "date": "1879-09-10",
+      "date_basis": "receipt",
+      "document_date": "1879-08-29",
+      "reference": "l. 32",
+      "dispatch_date": "1879-09-18",
+      "literal_excerpt": "przedkłada Wykaz tych gospodarzy, którzy w swoim czasie okłotów na opał szkoły niedostarczyli ...",
+      "summary": "The school submits a list of householders who failed to deliver the straw fuel contribution (okłoty, reading qualified); the village authority is instructed to collect it. Individual names are not included in the protocol entry."
+    },
+    {
+      "page": 2,
+      "serial": 54,
+      "date": "1879-09-14",
+      "date_basis": "receipt",
+      "document_date": "1879-09-14",
+      "reference": "l. 32",
+      "literal_excerpt": "przedkłada Wykaz tych rodziców, które swoich dzieci na naukę szkolną niezapisali.",
+      "summary": "School management submits a register of parents who had not enrolled their children in school; the entry does not reproduce the names."
+    },
+    {
+      "page": 2,
+      "serial": 55,
+      "date": "1879-09-15",
+      "date_basis": "dispatch",
+      "meeting_date": "1879-09-16",
+      "literal_excerpt": "Przewodniczący Rady sz. m. przeznacza posiedzenie na dzień 16. września 1879 o godzinie 4. po południu ...",
+      "summary": "Chairman of the local school council convenes a meeting for 4 p.m. on 16 September, inviting members in writing. Dispatch 15 September; no named member."
+    },
+    {
+      "page": 3,
+      "serial": 56,
+      "date": "1879-09-16",
+      "date_basis": "meeting",
+      "dispatch_date": "1879-09-17",
+      "literal_excerpt": "po odbytem w d. 16. września 1879 posiedzeniu ... mieszkańców mają zapłacić karę za to, że swych dzieci do szkoły niezapisali ... zaś 2 mieszkańców, jako ubodzy, mają po 1 dniu w areszcie siedzieć.",
+      "summary": "The council resolved to fine non-enrolling residents (number overwritten and uncertain); two residents who were poor would instead spend one day in arrest. Instructions to the municipal authority and district school council were issued. The document does not name the two residents or confirm incarceration."
+    },
+    {
+      "page": 3,
+      "serial": 57,
+      "date": "1879-09-15",
+      "date_basis": "dispatch",
+      "literal_excerpt": "zawiadomiono c. k. Radę sz. okręgową, że p. Józef Diamantstein długu na potrzeby szkolne pomimo użycia środków przymusowych — w kwocie 5 zł. 36 ct — do tych czas nieuiścił.",
+      "summary": "The district school council is notified that Józef Diamantstein had still not paid the stated school debt of 5 gulden and 36 kreuzer despite coercive collection measures. This follows entry 51; literal date in dispatch column is 15 September.",
+      "people": [
+        {
+          "name": "Józef Diamantstein",
+          "normalized": "Józef Diamantstein",
+          "role": "school_contribution_debtor",
+          "ukrainian": "Йосип Діамантштайн"
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "serial": 58,
+      "date": "1879-10-03",
+      "date_basis": "receipt",
+      "document_date": "1879-09-18",
+      "reference": "l. 1155",
+      "dispatch_date": "1879-10-11",
+      "literal_excerpt": "... Chaimа Badiana [qualified] zawczwano, ażeby karę w kwocie 3 zł. do 8. dni złożył, gdyż swoich 3 synów: Lejba — Lipę i Szimszona [qualified] do szkoły niezapisał.",
+      "summary": "The district council instructs collection of fines from parents who did not enroll children. Chaim Badian (surname reading qualified) is summoned to pay three gulden within eight days for failure to enroll his three sons, Lejb, Lipa and Szimszon (literal readings qualified). This is a school administrative allegation, not independent proof of attendance or payment.",
+      "people": [
+        {
+          "name": "Chaima Badiana",
+          "normalized": "Chaim Badian",
+          "role": "parent_fined",
+          "ukrainian": "Хаїм Бадіан"
+        },
+        {
+          "name": "Lejba",
+          "normalized": "Lejb Badian",
+          "role": "son_named",
+          "father_index": 0,
+          "ukrainian": "Лейб Бадіан"
+        },
+        {
+          "name": "Lipę",
+          "normalized": "Lipa Badian",
+          "role": "son_named",
+          "father_index": 0,
+          "ukrainian": "Ліпа Бадіан"
+        },
+        {
+          "name": "Szimszona",
+          "normalized": "Szimszon Badian",
+          "role": "son_named",
+          "father_index": 0,
+          "ukrainian": "Шимшон Бадіан"
+        }
+      ]
+    },
+    {
+      "page": 3,
+      "serial": 59,
+      "date": "1879-10-12",
+      "date_basis": "receipt",
+      "document_date": "1879-10-11",
+      "reference": "l. 33",
+      "dispatch_date": "1879-10-19",
+      "literal_excerpt": "przysyła wykaz tych dzieci, które w pierwszym tygodniu miesiąca października 1879 naukę szkolną opuścili ... Wszyscy rodzice zostali upomnieni do posyłania dzieci do szkoły.",
+      "summary": "The school submits the list of pupils absent during the first week of October; all parents were admonished to send their children to school. No individual names copied into the protocol."
+    },
+    {
+      "page": 3,
+      "serial": 60,
+      "date": "1879-10-18",
+      "date_basis": "receipt",
+      "document_date": "1879-09-20",
+      "reference": "l. 837",
+      "dispatch_date": "1879-10-22",
+      "literal_excerpt": "zwraca przedłożone jej dwa równobrzmiące egzemplarze inwentarza majątku tutejszej szkoły ... Jeden egzemplarz udzielono zarządowi szkoły — drugi zatrzymano dla użytku Rady szk. miejscowej.",
+      "summary": "The district school council returns two approved copies of the local school's property inventory. One was given to school management and the other retained by the local council. Future property changes were to be recorded. The inventory itself is not included."
+    },
+    {
+      "page": 4,
+      "serial": 61,
+      "date": "1879-10-23",
+      "date_basis": "dispatch",
+      "literal_excerpt": "zawczwano Pana Józefa Diamantsteina, ażeby zaległy datek na utrzymanie nauczyciela za drugie półrocze w kwocie 15 zł. 1 ct. a. W. [amount reading qualified] jak najrychlej złożył.",
+      "summary": "Józef Diamantstein is summoned to pay arrears of the contribution toward the teacher's maintenance for the second half-year. Amount appears 15 gulden 1 kreuzer Austrian currency; payment not proved.",
+      "people": [
+        {
+          "name": "Józefa Diamantsteina",
+          "normalized": "Józef Diamantstein",
+          "role": "school_contribution_debtor",
+          "ukrainian": "Йосип Діамантштайн"
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "serial": 62,
+      "date": "1879-10-23",
+      "date_basis": "dispatch",
+      "literal_excerpt": "... zwierzchność gminna ... grzywien od opieszałych rodziców dotychczas nieściągnęła ... proszono aby od Chaima Badiana ściągnąć grzywnę za pośrednictwem przełożonego obszaru dworskiego ... zapytano, czy Ozyasz Roher [qualified] i Izrael Weinfelda [qualified] grzywnę złożyli?",
+      "summary": "The district school council is notified that the municipal authority has not collected fines. The local council requests collection of Chaim Badian's fine through the estate administration and asks if two other named persons paid. Names/orthography qualified; no proof of payment.",
+      "people": [
+        {
+          "name": "Chaima Badiana",
+          "normalized": "Chaim Badian",
+          "role": "parent_fined",
+          "ukrainian": "Хаїм Бадіан"
+        },
+        {
+          "name": "Ozyasz Roher [qualified]",
+          "normalized": "Ozyasz Roher",
+          "role": "fine_status_inquiry",
+          "ukrainian": "Озіяш Рогер"
+        },
+        {
+          "name": "Izrael Weinfelda [qualified]",
+          "normalized": "Izrael Weinfeld",
+          "role": "fine_status_inquiry",
+          "ukrainian": "Ізраель Вайнфельд"
+        }
+      ]
+    },
+    {
+      "page": 4,
+      "serial": 63,
+      "date": "1879-10-25",
+      "date_basis": "receipt",
+      "document_date": "1879-10-25",
+      "reference": "l. 36",
+      "literal_excerpt": "przedkłada Wykaz tych dzieci, które w I. [reading qualified] tygodniu miesiąca października 1879 naukę szkolną opuścili — obacz l. 67.",
+      "summary": "School management forwards an absence list for the indicated week in October; refers to entry 67. The week numeral is qualified and pupils are not named here."
+    },
+    {
+      "page": 4,
+      "serial": 64,
+      "date": "1879-10-27",
+      "date_basis": "receipt",
+      "document_date": "1879-10-22",
+      "reference": "l. 1353",
+      "literal_excerpt": "wzywa, ażeby na opieszałych rodziców i opiekunów, który mimo nałożonej kary po 1 zł. ... swych dzieci do szkoły niezapisali — w myśl art. 43 stopniowo coraz wyższą karę orzekać.",
+      "summary": "District school council calls for progressively higher penalties under Article 43 for parents or guardians who persist in not enrolling children despite a one-gulden fine."
+    },
+    {
+      "page": 4,
+      "serial": 65,
+      "date": "1879-10-29",
+      "date_basis": "dispatch",
+      "literal_excerpt": "doniesiono c. k. Radzie sz. okręgowej, że dach na budynku szkolnym potrzebuje naprawy, zaś dach na szopie musi być nowo pokryty ...",
+      "summary": "Reports the school roof requires repair and the shed needs an entirely new roof. The district council is asked to direct the municipal authority to complete the work promptly. No completion recorded."
+    },
+    {
+      "page": 4,
+      "serial": 66,
+      "date": "1879-11-03",
+      "date_basis": "receipt",
+      "document_date": "1879-11-03",
+      "reference": "l. 37",
+      "literal_excerpt": "przedkłada wykaz tych dzieci które w II. [reading qualified] tygodniu miesiąca października 1879 naukę szkolną opuścili — obacz l. 67.",
+      "summary": "School management sends an October absence list; refers to entry 67, no names copied here."
+    },
+    {
+      "page": 5,
+      "serial": 67,
+      "date": "1879-11-07",
+      "date_basis": "meeting",
+      "dispatch_date": "1879-11-15",
+      "literal_excerpt": "Przewodniczący naznacza posiedzenie Rady sz. m. na dzień 7. listopada 1879 o godzinie 2 po południu ... 18 członków gminy zasądzono na karę po 50 ct ...",
+      "summary": "A 7 November meeting was called to address children not sent to school. Eighteen members of the municipality were fined 50 kreuzer each; the list was sent to district school council and municipal authority. Names not copied."
+    },
+    {
+      "page": 5,
+      "serial": 68,
+      "date": "1879-11-14",
+      "date_basis": "receipt",
+      "document_date": "1879-11-01",
+      "reference": "l. 1433 [qualified]",
+      "dispatch_date": "1879-11-15",
+      "meeting_date": "1879-11-18",
+      "literal_excerpt": "poleca – ułożyć preliminarz szkolny na r. 1880 ... w dwóch egzemplarzach przedłożyć ... zwołano radę sz. m. na dzień 18 listopada 1879 ... w domu przewodniczącego.",
+      "summary": "District council orders a two-copy proposed school budget for 1880. Local council convened for 18 November at 11 a.m. in the chairman's house; no house number or named chairman."
+    },
+    {
+      "page": 5,
+      "serial": 69,
+      "date": "1879-11-17",
+      "date_basis": "receipt",
+      "document_date": "1879-11-14",
+      "reference": "l. 1515",
+      "dispatch_date": "1879-11-17",
+      "literal_excerpt": "przypomina, ażeby bezzwłocznie zadość uczynić wezwaniu z dnia 1. listopada 1879 ... preliminarza dochodów i wydatków tutejszego Funduszu miejscowego szkolnego na r. 1880.",
+      "summary": "District council sends a reminder to submit the 1880 local school fund's projected income and expenditures immediately. Reply recorded."
+    },
+    {
+      "page": 5,
+      "serial": 70,
+      "date": "1879-11-19",
+      "date_basis": "receipt",
+      "document_date": "1879-11-18",
+      "reference": "l. 38",
+      "literal_excerpt": "przedkłada wykaz tych dzieci, które w pierwszym i w drugim tygodniu miesiąca listopada 1879 naukę szkolną opuścili.",
+      "summary": "School submits absence list for the first two weeks of November; pupils not named in protocol."
+    },
+    {
+      "page": 5,
+      "serial": 71,
+      "date": "1879-11-22",
+      "date_basis": "dispatch",
+      "meeting_date": "1879-11-25",
+      "literal_excerpt": "z przyczyny, że p. Diamantstein na posiedzenie rady sz. m. w dniu 18. listopada 1879 przybyć niemógł ... wyznacza posiedzenie na d. 25. listopada 1879 o godzinie 11. przed południem ... preliminarz w 2ch egzemplarzach przedłożono.",
+      "summary": "Mr Diamantstein could not attend the 18 November meeting and requested postponement. Chairman sets new meeting for 25 November, 11 a.m.; budget submitted in two copies on 25 November. Surname only, no evidence here of formal membership or given name.",
+      "people": [
+        {
+          "name": "p. Diamantstein",
+          "normalized": "Diamantstein",
+          "role": "meeting_participant",
+          "ukrainian": "Діамантштайн"
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "serial": 72,
+      "date": "1879-11-27",
+      "date_basis": "receipt",
+      "document_date": "1879-11-26",
+      "reference": "l. 39",
+      "literal_excerpt": "przedkłada wykaz dzieci, które w 3cim tygodniu miesiąca listopada 1879 naukę szkolną opuścili.",
+      "summary": "Third-week November absence list submitted by school, no individual names recorded."
+    },
+    {
+      "page": 5,
+      "serial": 73,
+      "date": "1879-11-27",
+      "date_basis": "receipt",
+      "document_date": "1879-11-01",
+      "reference": "l. 1421",
+      "literal_excerpt": "nakazano zwierzchności gminnej, pod zagrożeniem kary 10 zł, ażeby dach na szkole naprawić, zaś na szopce szkolnej nowe pokrycie dać kazał, i to najdalej do 20. listopada 1879.",
+      "summary": "District council replies to entry 65: municipal authority ordered, under threat of a ten-gulden penalty, to repair the school roof and replace the shed roof by 20 November. Receipt acknowledged; work completion not stated."
+    },
+    {
+      "page": 5,
+      "serial": 74,
+      "date": "1879-11-27",
+      "date_basis": "receipt",
+      "document_date": "1879-11-06",
+      "reference": "l. 1369",
+      "literal_excerpt": "na wójta orzeczono karę 5 zł za nieściągnięcie kar od rodziców ... względem ściągnięcia kar od Izaji Bohrera [reading qualified] i Izraela Weinfelda odniesiono się do c. k. Starostwa o środki egzekucyjne.",
+      "summary": "In response to 23 October entry 62 the district council says the village mayor was fined five gulden for failing to collect parents' fines, and enforcement was requested from the imperial-royal district authority against Izaja Bohrer (qualified reading) and Izrael Weinfeld. No payment confirmed.",
+      "people": [
+        {
+          "name": "Izaji Bohrera",
+          "normalized": "Izaja Bohrer",
+          "role": "fine_status_inquiry",
+          "ukrainian": "Ізая Борер"
+        },
+        {
+          "name": "Izraela Weinfelda",
+          "normalized": "Izrael Weinfeld",
+          "role": "fine_status_inquiry",
+          "ukrainian": "Ізраель Вайнфельд"
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "serial": 75,
+      "date": "1879-11-27",
+      "date_basis": "receipt",
+      "document_date": "1879-11-06",
+      "reference": "l. 1369",
+      "literal_excerpt": "Chaim Badian został zawezwany, aby karę w kwocie 3 zł – za niezapisanie swoich 3 synów do szkoły do 3 dni za pośrednictwem Rady sz. miejscowej złożył.",
+      "summary": "District council says Chaim Badian summoned to pay a three-gulden fine for not enrolling his three sons within three days through the local school council. Explicit follow-up to entries 58 and 62.",
+      "people": [
+        {
+          "name": "Chaim Badian",
+          "normalized": "Chaim Badian",
+          "role": "parent_fined",
+          "ukrainian": "Хаїм Бадіан"
+        }
+      ]
+    },
+    {
+      "page": 5,
+      "serial": 76,
+      "date": "1879-12-02",
+      "date_basis": "receipt",
+      "document_date": "1879-12-01",
+      "reference": "l. 40 i 41",
+      "literal_excerpt": "przedkłada wykaz dzieci, które w 4tym tygodniu miesiąca listopada 1879 naukę szkolną opuścili; i wykaz tych gospodarzy, którzy okłotów na opalenie izby szkolnej nieoddali.",
+      "summary": "School office sends fourth-week November absence list plus households not supplying straw to heat the classroom. Names absent from protocol."
+    },
+    {
+      "page": 6,
+      "serial": 77,
+      "date": "1879-12-08",
+      "date_basis": "receipt",
+      "document_date": "1879-11-30",
+      "reference": "l. 1627",
+      "dispatch_date": "1879-12-09",
+      "literal_excerpt": "zwraca po zatwierdzeniu 1. egzemplarz preliminarza szkolnego na r. 1880 ... z końcem r. 1879 przedłożyć rachunek udokumentowany ze ściągniętej gotówki ...",
+      "summary": "District council returns approved 1880 budget and directs parties supporting the school to receive relevant extracts; documented 1879 cash account must be submitted. Estate and municipal authority notified and told to pay regular installments."
+    },
+    {
+      "page": 6,
+      "serial": 78,
+      "date": "1879-12-09",
+      "date_basis": "receipt",
+      "document_date": "1879-11-20",
+      "reference": "l. 1557",
+      "dispatch_date": "1879-12-09",
+      "literal_excerpt": "począwszy z 1 stycznia 1880 jest gmina obowiązaną – na dotacyę nauczyciela rocznych 188 zł – w ratach miesięcznych ... obszaru dworskiego ... wpłacania rocznie 30 zł 1 ct ...",
+      "summary": "From 1 January 1880 the municipality must contribute 188 gulden annually toward the teacher's pay in monthly installments, while the estate owes 30 gulden 1 kreuzer annually for the same purpose (amounts transcribed from the protocol). Both parties notified."
+    },
+    {
+      "page": 6,
+      "serial": 79,
+      "date": "1879-12-10",
+      "date_basis": "dispatch",
+      "literal_excerpt": "p. Józef Diamantstein w tym roku (1879) na utrzymanie nauczyciela tylko 15 zł uiścił, zaś z resztującą kwotą 15 zł 1 ct ... l. 61 ... zostaje w zaległości.",
+      "summary": "Chairman reports Józef Diamantstein paid only 15 gulden toward the teacher in 1879 and still owed 15 gulden 1 kreuzer, despite the 23 October demand in entry 61. This independently resolves the amount and confirms partial payment, not full payment.",
+      "people": [
+        {
+          "name": "p. Józef Diamantstein",
+          "normalized": "Józef Diamantstein",
+          "role": "school_contribution_debtor",
+          "ukrainian": "Йосип Діамантштайн"
+        }
+      ]
+    },
+    {
+      "page": 6,
+      "serial": 80,
+      "date": "1879-12-15",
+      "date_basis": "receipt",
+      "document_date": "1879-12-14",
+      "reference": "l. 45",
+      "literal_excerpt": "przedkłada wykaz tych dzieci, które w Iwszym i IIgim tygodniu miesiąca grudnia 1879 szkołę opuścili.",
+      "summary": "School submits absences for first and second weeks of December; no names here."
+    },
+    {
+      "page": 6,
+      "serial": 81,
+      "date": "1879-12-15",
+      "date_basis": "receipt",
+      "document_date": "1879-12-14",
+      "reference": "l. 46",
+      "literal_excerpt": "... z d. 1 grudnia 1879 l. 40 prosi o danie nakazu zwierzchności gminnej, ażeby ta członków gminy przynagliła do złożenia okłotów na opał izby szkolnej.",
+      "summary": "School reiterates 1 December request for municipal action compelling residents to supply classroom fuel. No individual names or completed collection."
+    },
+    {
+      "page": 6,
+      "serial": 82,
+      "date": "1879-12-25",
+      "date_basis": "receipt",
+      "document_date": "1879-12-20",
+      "reference": "ч. 1550 [qualified]",
+      "script": "Cyrl",
+      "literal_excerpt": "ц. к. Рада шк. ок. подъ днемъ 20. Листопада [month reading qualified] 1879 ... припоручає, щобы вписати въ инвентаръ школьный надосланыи для школы книжки и дѣла математическии [reading qualified].",
+      "summary": "Cyrillic entry directs that supplied school books and mathematical material be entered in the school inventory. Document month and several words qualified; receipt appears 25 December under the 1879 heading."
+    }
+  ],
+  "banns_certificate": {
+    "page": 3,
+    "locator": "loose signed Świadectwo Zapowiedzi laid over right page, between serials 61–65",
+    "certificate_date_literal": "w Manastercu dn. 2. 9bris 1845 [day reading qualified]",
+    "certificate_date": "1845-11-02",
+    "literal_excerpt": "Świadectwo Zapowiedzi ... Iwanowi Lesiowemu poddanemu z Mostow pod No 12 militarnym mieszkańcem urodzonemu dnia 12 Januarij Tysiącznego Ośmsetnego Czternastego, urodzonemu z Ojca Łucki Lesiowego rol z Mostow i Matki Maryi urodzonej z Ojca Fedora Maliki ... z Parascewiją córką Jakima Neczyporowego rol z Wołoszcza i Matki Katarzyny urodzonej z Ojca Jakoba Krupacza ... trzy opowiedzi ... żadna przeszkoda do zawarcia Ślubu Małżeńskiego nie okazała się ... [qualified reading and omitted words]",
+    "summary": "Signed Polish certificate of publication of banns from Manastyrets, apparently dated 2 November 1845. Iwan Lesiow, military-numbered house 12, from Mosty, born 12 January 1814 according to this certificate, son of Łucka/Łucki Lesiow and Marya daughter of Fedor Malik, was preparing to marry Parascevia (Praxeda/Paraszka) daughter of Jakim Necypor of Voloshcha and Catharina daughter of Jakob Krupacz. Three banns were proclaimed and no impediment found. Corroborates museum 2-20 PDF page 52 left row 1 (banns dated 12 Oct, 19 Oct, 2 Nov 1845, age 33) and 2-19 PDF page 23 left row 1 (marriage 3 Nov 1845, age 33). Certificate exact birth date implies age 31, not 33; preserve discrepancy. The certificate is not a separate actual wedding. The groom’s birth was outside Voloshcha: only the report in the Voloshcha archival marriage certificate belongs in the public atlas. The original external birth record is not claimed. Signature reading qualified.",
+    "groom_literal": "Iwanowi Lesiowemu",
+    "groom_birth_report": "12 Januarij 1814",
+    "groom_birth_normalized": "1814-01-12",
+    "groom_father_literal": "Łucki Lesiowego",
+    "groom_mother_literal": "Maryi",
+    "groom_maternal_grandfather_literal": "Fedora Maliki [reading qualified]",
+    "bride_literal": "Parascewiją",
+    "bride_father_literal": "Jakima Neczyporowego",
+    "bride_mother_literal": "Katarzyny",
+    "bride_maternal_grandfather_literal": "Jakoba Krupacza",
+    "preservation_note_literal": "Сіи акта оставляю въ доказъ для потомности, — якіи то горькіи времена мы перебули!!! — Волоща дня 2. Липня 1852 [qualified excerpt]",
+    "preservation_note_date": "1852-07-02",
+    "preservation_note_summary": "A later Cyrillic note says the cleric leaves this document as evidence for posterity of the bitter times they have lived through; dated Voloshcha 2 July 1852, signer reading uncertain. Separate historical note, not another marriage or banns."
+  }
+}
