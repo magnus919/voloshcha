@@ -1,0 +1,15 @@
+page	image	row	death_date	burial_date	house	name_phrase	deceased_given	deceased_surname	related_role	related_name	sex	age_as_written	cause_as_written	notes
+67	0049	1	1881-01-01	1881-01-03	16	Josephus filius legitimi thori agricola Joannis Pawluch	Josephus	Pawluch	father	Joannis Pawluch	M	9 menses	ordinario morbili	
+67	0049	2	1881-01-15	1881-01-17	292	Basilius filius legitimi thori agricola Andrea Czajka	Basilius	Czajka	father	Andrea Czajka	M	1 anni	Ordinario angina	
+67	0049	3	1881-01-16	1881-01-18	151	Joannes Necypor agricola	Joannes	Necypor			M	50 annorum	ordinario bronchitis	Hour annotation 12; possible husband of Maria Jakubow in 1883 birth entry, verify contextual identity.
+67	0049	4	1881-01-21	1881-01-23	63	Theodorus filius legitimi thori agricola Cosma Lew	Theodorus	Lew	father	Cosma Lew	M	2 annorum	Ordinario morbili	
+67	0049	5	1881-01-22	1881-01-24	65	Irina Kuspis vidua	Irina	Kuspis			F	74 annorum	ordinario senectus	Widow.
+67	0049	7	1881-01-28	1881-01-30	90	Catharina filia legitimi thori agricola Basilii Pawluch	Catharina	Pawluch	father	Basilii Pawluch	F	1 anni	Ordinario morbili	
+67	0049	8	1881-01-31	1881-02-02	159	Nicolaus filius legitimi thori agricola Gregorii Bokalo	Nicolaus	Bokalo	father	Gregorii Bokalo	M	1 1/2 anni	ordinario morbili	
+67	0049	10	1881-02-12	1881-02-14	142	Ahaphia filia legitimi thori agricola Michaelis Wytrykusz	Ahaphia	Wytrykusz	father	Michaelis Wytrykusz	F	2 annorum	ordinario inflamatio cerebri	Compare original birth 1879-05-11 h142, same father and given name.
+67	0049	11	1881-02-13	1881-02-15	65	Pelagia filia agricola Andrea Kuspis	Pelagia	Kuspis	father	Andrea Kuspis	F	6 annorum	ordinario scarlatina	
+67	0049	12	1881-02-16	1881-02-18	175	Petrus filius legitimi thori agricola Laurentii Dudycz	Petrus	Dudycz	father	Laurentii Dudycz	M	1 7/12 anni	Ordinario morbili	
+67	0049	13	1881-03-02	1881-03-04	167	Joannes Terszak	Joannes	Terszak			M	64 annorum	ordinario icterus	
+67	0049	14	1881-03-17	1881-03-19	160	Anna Terszak vidua	Anna	Terszak			F	60 annorum	ordinario hydrops	Widow.
+67	0049	15	1881-04-02	1881-04-04	21	Helenna Necypor vidua	Helenna	Necypor			F	69 annorum	ordinario senectus	Widow.
+67	0049	16	1881-04-07	1881-04-09	171	Eustachius Iwachow agricola	Eustachius	Iwachow			M	67 annorum	ordinario bronchitis	

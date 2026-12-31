@@ -29,6 +29,7 @@ jobs:
           python3 data/ingest_museum_death_comparisons.py
           python3 data/ingest_deaths_1821_copy.py
           python3 data/ingest_medieval.py
+          python3 data/ingest_agad1881.py
 
           python3 data/ingest_houses.py
           python3 data/reconcile.py
