@@ -1,0 +1,109 @@
+[
+  {
+    "image": 8969,
+    "page": "286",
+    "row": "p286 first chronicle paragraph",
+    "date_normalized": "1877-02-12",
+    "date_literal": "Года 1877 дня 12° лат: Февраля",
+    "event_type": "parish_commentary",
+    "script": "Cyrl",
+    "literal_excerpt": "Года 1877 дня 12° лат: Февраля была велика буря ... у тутейшого властителя большей посѣлости Єврея Іоська Діамантштейна завалила тая буря стайню, въ котрой забила 3. коровъ на смерть ... Зломила тая буря деревянный крестъ, котрый стоявъ на цвинтари коло церкви ... Въ Клинцу [place qualified] завалила тая буря муровану стайню, и забила на смерть 36. коровъ ...",
+    "summary": "The parish chronicler describes a severe windstorm on 12 February 1877 (Latin/Gregorian date as written), damaging roofs and farm outbuildings. At the local large estate of a named Jewish proprietor, Iosko Diamantshtein (reading qualified), a stable collapsed, killing three cows and injuring others. The storm broke a wooden cemetery cross and toppled a stone cross. At another locality, apparently Klynets, a masonry stable collapsed, killing 36 cows. The locality and second estate owner's name require further handwriting review. No building numbers recorded.",
+    "person_mentions": [
+      {
+        "name": "Іоська Діамантштейна",
+        "role": "estate_owner",
+        "normalized_name": "Iosko Diamantshtein",
+        "note": "Qualified name reading from the description of the local large estate; not linked to any other person without evidence."
+      }
+    ]
+  },
+  {
+    "image": 8969,
+    "page": "286",
+    "row": "p286 second chronicle paragraph",
+    "date_normalized": "1877-03-10",
+    "date_literal": "26° Февраля (:10° Марта:) 1877",
+    "event_type": "parish_commentary",
+    "script": "Cyrl",
+    "literal_excerpt": "Того года была зима дуже непостоянна ... на саме Рождество Христове ... було таке тепло, що люде въ сорочкахъ и босо ходили ... зачалася четверта зима ...",
+    "summary": "The priest remembers a winter with repeated freezing and thawing. Around Christmas it was so warm that people walked barefoot in shirts. By 26 February/10 March 1877 another cold spell had begun after warmth and melting snow. Local observations, not modern instrument readings."
+  },
+  {
+    "image": 8969,
+    "page": "286",
+    "row": "p286 third chronicle paragraph",
+    "date_normalized": "1877-04-17",
+    "date_literal": "5° (:17°:) Апреля 1877",
+    "event_type": "parish_commentary",
+    "script": "Cyrl",
+    "literal_excerpt": "Года 1877 припадали Воскресенскіи свята дня 27° Марта (:8° Апреля:) ... до нынѣ продолжается ... 5° (:17°:) Апреля ... До нынѣ никто еще ... зерна не посѣявъ ...",
+    "summary": "Easter was 8 April Gregorian. The priest records rain around Easter services, wet ground, subsequent snowfall and mud. By 17 April he reports no one has yet sown grain. Qualified excerpt, no exact precipitation quantity inferred."
+  },
+  {
+    "image": 8969,
+    "page": "287",
+    "row": "p287 first account, weather and wages",
+    "date_normalized": "1871-05-13",
+    "date_literal": "Волоща дня 1° (:13°) Мая 1871",
+    "event_type": "parish_commentary",
+    "script": "Cyrl",
+    "literal_excerpt": "Года 1871 весна была дуже мокра, слотлива, зимна ... Дня 27° Апрѣля (:9° Мая:) ... той градъ ... землю закрылъ ... съ дня 29° Апрѣля на 30° было 4 степеней морозу ... Богъ есть справедливый, знае що робитъ!!! ... Роботникови платилися денно по 50 центівъ ... слузѣ ... по 40 ... а лѣпшому слузѣ по 60 ...",
+    "summary": "Wet, cold spring of 1871. On 9 May Gregorian a hailstorm covered the ground; the priest describes four degrees of frost on a subsequent night and delayed planting, with land near the stream flooded. He feared food shortage. He also describes competition among employers for workers, with day laborers paid 50 cents and ordinary/better servants around 40 and 60 florins respectively (currency notation qualified). These wages are the priest's contemporary claims, not verified statistical averages."
+  },
+  {
+    "image": 8969,
+    "page": "287",
+    "row": "p287 second account, delayed sowing",
+    "date_normalized": "1871-06-10",
+    "date_literal": "Волоща дня 29° Мая (:10° Юнія:) 1871",
+    "event_type": "parish_commentary",
+    "script": "Cyrl",
+    "literal_excerpt": "Додамъ еще и тое, що въ селѣ незмѣренне болото ... Дня 28° Мая (:9° Юнія:) 1871 ... а много землѣ остане незасѣяной.",
+    "summary": "The priest adds that the village was so muddy that carts could barely leave in any direction. Many fields remained unsown by 9 June Gregorian. Several locality/householder references are unclear and must not be guessed."
+  },
+  {
+    "image": 8969,
+    "page": "287",
+    "row": "p287 third account, railway construction",
+    "date_normalized": "1872-05-31",
+    "date_literal": "Волоща, дня 19° (:31°) Мая 1872",
+    "event_type": "parish_commentary",
+    "script": "Cyrl",
+    "literal_excerpt": "Года 1872 весна дуже красна, але посушна ... люде мали значный заробокъ при Желѣзници (:Ейсенбанку:) котра въ томъ году одъ Самбора черезъ Дубровляны [reading qualified] до Дрогобыча будовалася.",
+    "summary": "A good but dry spring. The priest says villagers earned substantial wages working on railway construction from Sambor through a place apparently Dubliany/Dubrovlyany to Drohobych. Passage provides direct evidence of wage labor beyond agriculture; intermediate locality reading qualified."
+  },
+  {
+    "image": 8969,
+    "page": "287",
+    "row": "p287 fourth account, 1872 harvest",
+    "date_normalized": "1872-12-17",
+    "date_literal": "Дня 5° (17°) Декембрія 1872",
+    "event_type": "parish_commentary",
+    "script": "Cyrl",
+    "literal_excerpt": "Года 1872 лѣто было дуже мокре, сѣна мало кто зробивъ ... осѣнь была дуже красна, суха и неслыхано погодна. Озимина оказує дуже красно ...",
+    "summary": "Very wet summer in 1872 with poor haymaking, followed by an unusually fine, dry autumn and promising winter crops. On 17 December Gregorian the priest noted a transition toward winter. Qualified excerpt; no yield quantities inferred."
+  },
+  {
+    "image": 8970,
+    "page": "288",
+    "row": "p288 postscript, 1874 spring",
+    "date_normalized": "1874-05-17",
+    "date_literal": "Волоща дня 5° (:17°) Мая 1874",
+    "event_type": "parish_commentary",
+    "script": "Cyrl",
+    "literal_excerpt": "Года 1874 весна была дуже мокра ... Дня 5° (17°) Мая 1874 ... снѣгъ, котрый бывъ уже въ ночи упавъ, падавъ черезъ весь день ... вся Кощава подъ водою ... Черезъ попередніи два года не было нѣякого овощу ... все цвѣтъ змерзавъ.",
+    "summary": "The priest describes snow falling all day on 17 May, exceptionally wet weather and flooding of the local watercourse (name Koshava, reading qualified). He says fruit had failed over the preceding two years, and blossoms froze again. He records travelling to a feast at Raleva on 14 May in a winter coat and wishing for another coat during the journey. Qualified transcription excerpts."
+  },
+  {
+    "image": 8970,
+    "page": "288",
+    "row": "p288 official book certification",
+    "date_normalized": "1861-03-10",
+    "date_literal": "am 10ten März 1861",
+    "event_type": "parish_register_inspection",
+    "script": "Latn",
+    "literal_excerpt": "Z. 1389. ... Woloszcza ... aus 288 Seiten bestehende Taufmatrikelbuch ... vom 26 März 1830 Z. 13431 [number reading qualified] ... K. k. Bezirksamt Łąka [locality reading qualified] am 10ten März 1861",
+    "summary": "A German-language official certification of the 288-page Voloshcha baptism register, dated 10 March 1861. It refers to an earlier government directive dated 26 March 1830 and describes the book’s formal certification. The district office appears to be Łąka; the signature and the entire legal formula remain qualified. Two seal impressions are visible. This dates the book itself, not any birth."
+  }
+]

@@ -49,3 +49,21 @@ image	row	death_literal	death_date	matched_death_event	notes
 8957	right row 6	+26/5 1893	1893-05-26		Dated death annotation written beside child’s birth. No death locality or house inferred.
 8959	left row 1	+17 Декабря 1889	1889-12-17	ac4f445f-19f3-5958-86fb-386877a069ff	Dated death annotation written beside child’s birth. No death locality or house inferred. Compared against independently indexed death-register entry; not a second death event.
 8959	left row 3	+8/1 891	1891-01-08	13c4e285-5810-5940-97ef-d911a1f7f5b6	Dated death annotation written beside child’s birth. No death locality or house inferred. Compared against independently indexed death-register entry; not a second death event.
+8964	left row 5	+31/1 1891	1891-01-31	0b6cbfc4-fa43-5833-a2dd-76f6ffd31e8d	Exact date, house 286, same child and mother-only entry, compatible age 14 days; mother surname Bokato/Bokalo preserved.
+8964	right row 3	+28/4 1891	1891-04-28	4dd827ec-638e-5433-bcb5-250d6bdc4998	Exact date, name, house 215, father and compatible age three months.
+8965	right row 4	+22/3 1893	1893-03-22		Dated death annotation on birth entry; no death locality or house inferred.
+8965	right row 5	+1/9 1901	1901-09-01		Dated death annotation on birth entry; no death locality or house inferred.
+8966	left row 4	+13/6 1891	1891-06-13	aff16cf6-6757-5344-89c4-cfea2e3e9501	Exact date, name, house 10, father and compatible age two months.
+8966	left row 5	+14/5 1891	1891-05-14	ca823c06-b5b7-5c18-8b9d-369da68f25a8	Exact date, name, house 186, father and compatible age one month.
+8966	right row 1	+27/10 1891	1891-10-27	8a7e033b-5284-5a12-8aff-f348cb944134	Exact date, name, house 24, father and compatible age five months.
+8966	right row 4	+10/8 1891	1891-08-10	e01b2514-d7d2-5941-81bb-7028bf50cc2b	Exact date, name, house 76, father and compatible age two months.
+8966	right row 6	+6/1 1892	1892-01-06		Dated death annotation on birth entry; no death locality or house inferred.
+8967	left row 1	+24/10 1893	1893-10-24		Dated death annotation on birth entry; no death locality or house inferred.
+8967	left row 5	+13/2 1892	1892-02-13		Dated death annotation on birth entry; no death locality or house inferred.
+8967	left row 6	+25/11 1891	1891-11-25		Dated death annotation on birth entry; no death locality or house inferred.
+8967	right row 2	+14/12 1892	1892-12-14		Dated death annotation on birth entry; no death locality or house inferred.
+8967	right row 3	+23/4 1894	1894-04-23		Dated death annotation on birth entry; no death locality or house inferred.
+8968	left row 2	+29/9 1891	1891-09-29	e55f6420-7b90-537a-be34-843daaf4d962	Exact date, name, father and age one day; original birth house 336 whereas certified birth and death house 338; distinct house claims retained.
+8968	left row 5	+1/11 1895	1895-11-01		Dated death annotation on birth entry; no death locality or house inferred.
+8968	right row 2	+11/9 1892	1892-09-11		Dated death annotation on birth entry; no death locality or house inferred.
+8968	right row 6	+22/9 1893	1893-09-22		Dated death annotation on birth entry; no death locality or house inferred.

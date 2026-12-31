@@ -230,8 +230,8 @@ assert(andriiGED.includes('https://archium.tsdial.archives.gov.ua/file-viewer/13
 assert.equal(d.events.filter(e=>e.event_type==='death'&&e.date_normalized.startsWith('1810')&&e.source_record_id&&ix.records.get(e.source_record_id).archive_ref==='Voloshcha school museum 2-18').length,17);
 console.log('1810 final original page and multiple GEDCOM citations for one death verified.');
 
-assert.equal(parallelRows.length,518);
-assert.equal(new Set(d.record_equivalence.filter(x=>x.relationship==='parallel_register_entry'&&parallelRows.some(r=>r.id===x.comparison_record_id)).map(x=>x.original_record_id )).size,518);
+assert.equal(parallelRows.length,525);
+assert.equal(new Set(d.record_equivalence.filter(x=>x.relationship==='parallel_register_entry'&&parallelRows.some(r=>r.id===x.comparison_record_id)).map(x=>x.original_record_id )).size,525);
 const death1810Decade=d.events.filter(e=>e.event_type==='death'&&e.date_normalized.slice(0,4)>='1801'&&e.date_normalized.slice(0,4)<='1810');
 assert.equal(death1810Decade.length,251);
 assert(death1810Decade.every(e=>d.record_equivalence.some(x=>x.original_record_id===e.source_record_id&&x.relationship==='parallel_register_entry')));
@@ -3414,7 +3414,7 @@ assert.equal(role145(ob7709('1897',5)[0],'child'),role145(d1899(15),'deceased'))
 console.log('Original 1896 register: 70 independent comparisons with no duplicate events, two divergent house claims preserved, nine omitted midwives, corrected maternal pedigree and matched deaths.');
 const source6360='TsDIAL 201/4a/6360 — Voloshcha original births';
 const rows6360=d.records.filter(r=>r.archive_ref===source6360);
-const earlier6360=rows6360.filter(r=>[8833,8839,8853,8865,8876].includes(Number(r.page_locator.split(' ')[1])));assert.equal(earlier6360.length,71);assert.equal(rows6360.length,1654);
+const earlier6360=rows6360.filter(r=>[8833,8839,8853,8865,8876].includes(Number(r.page_locator.split(' ')[1])));assert.equal(earlier6360.length,71);assert.equal(rows6360.length,1743);
 assert.deepEqual([...new Set(earlier6360.map(r=>r.page_locator))].sort(),['Image 8833','Image 8839','Image 8853','Image 8865','Image 8876']);
 assert.equal(earlier6360.filter(r=>r.source_script==='Latn').length,15);
 assert.equal(earlier6360.filter(r=>r.source_script==='Cyrl').length,56);
@@ -3711,3 +3711,15 @@ const basil1890=b6360(8960,'left row 6');const theo1893=d.events.find(e=>e.archi
 const irina1890=b6360(8959,'right row 5'),irina1888=v244BirthEvent(8952,'right row 2');assert.equal(irina1888.date_normalized,'1888-10-26');assert.equal(irina1890.date_normalized,'1890-01-28');assert.notEqual(role145(irina1890,'child'),role145(irina1888,'child'));assert.equal(role145(irina1890,'father'),role145(irina1888,'father'));assert.equal(role145(irina1890,'mother'),role145(irina1888,'mother'));assert.equal(d.fields.filter(f=>f.field_key==='death_annotation_conflict').length,2);
 const nic1890=b6360(8961,'right row 6');assert.equal(nic1890.date_normalized,'1890-07-20');const nicEarlier=d.events.find(e=>e.event_type==='birth'&&e.house_number_original==='113'&&e.date_normalized<'1890-01-01'&&role145(e,'father')===role145(nic1890,'father')&&role145(e,'mother')===role145(nic1890,'mother'));assert(nicEarlier);assert.notEqual(role145(nic1890,'child'),role145(nicEarlier,'child'));
 console.log('1890: 56 complete primary birth entries, dated annotations, corroborated families, and ambiguous identical annotation retained without sibling merge.');
+
+const v246Rows=rows6360.filter(r=>Number(r.page_locator.split(' ')[1])>=8964&&Number(r.page_locator.split(' ')[1])<=8970);assert.equal(v246Rows.length,89);
+assert.equal(v246Rows.filter(r=>r.record_type==='birth_parallel').length,61);assert.equal(v246Rows.filter(r=>r.record_type==='death_parallel').length,7);assert.equal(v246Rows.filter(r=>r.record_type==='death_annotation').length,11);assert.equal(v246Rows.filter(r=>r.record_type==='parish_commentary').length,8);
+const v246Events=events6360.filter(e=>v246Rows.some(r=>r.id===e.source_record_id));assert.equal(v246Events.length,22);assert.equal(v246Events.filter(e=>e.event_type==='birth').length,0);
+const v246Orig=(i,row)=>v246Rows.find(r=>r.page_locator==='Image '+i&&r.row_locator===row);const v246Copy=(i,row)=>{const t=v246Orig(i,row);assert(t);return d.record_equivalence.find(q=>q.comparison_record_id===t.id).original_record_id;};const v246Birth=(i,row)=>d.events.find(e=>e.source_record_id===v246Copy(i,row)&&e.event_type==='birth');
+const p1891=v246Orig(8968,'right row 4');assert(p1891.exact_transcription.includes('sex: F'));assert(d.fields.some(f=>f.record_id===v246Copy(8968,'right row 4')&&f.field_key==='sex'&&f.value_as_written==='M'));assert(d.fields.some(f=>f.record_id===v246Copy(8968,'right row 4')&&f.field_key==='original_sex'&&f.value_normalized==='F'));
+const c1891=v246Birth(8968,'left row 2');assert.equal(c1891.house_number_original,'338');assert(d.house_observations.some(h=>h.event_id===c1891.id&&h.number_literal==='336'));
+const cosma91=v246Birth(8965,'left row 2');assert(!role145(cosma91,'father'));const legit91=v246Events.find(e=>e.event_type==='legitimation'),ack91=v246Events.find(e=>e.event_type==='paternity_acknowledgment');assert.equal(legit91.date_normalized,'1892-05-31');assert.equal(ack91.date_normalized,null);assert.equal(role145(cosma91,'child'),role145(ack91,'child'));assert(role145(ack91,'father'));assert.equal(ack91.house_number_original,null);
+const storms=v246Events.find(e=>e.date_normalized==='1877-02-12');assert(storms);assert(ix.records.get(storms.source_record_id).notes.includes('36 cows'));assert(role145(storms,'estate_owner'));assert(v246Events.some(e=>e.date_normalized==='1872-05-31'&&ix.records.get(e.source_record_id).notes.includes('railway construction')));assert(v246Events.some(e=>e.date_normalized==='1861-03-10'&&e.event_type==='parish_register_inspection'));
+const feuronia91=v246Birth(8966,'left row 4'),alexius88=v244BirthEvent(8949,'right row 5');assert.equal(role145(feuronia91,'father'),role145(alexius88,'father'));assert.equal(role145(feuronia91,'mother'),role145(alexius88,'mother'));assert.notEqual(role145(feuronia91,'child'),role145(alexius88,'child'));
+const maria91=v246Birth(8968,'left row 5'),anna86=b6360(8940,'right row 1');assert.equal(role145(maria91,'father'),role145(anna86,'father'));assert.equal(role145(maria91,'mother'),role145(anna86,'mother'));assert.notEqual(role145(maria91,'child'),role145(anna86,'child'));
+console.log('1891 final original register: 61 birth comparisons, 18 dated death annotations, qualified legitimation and acknowledgment; eight chronicle accounts and book certification.');
