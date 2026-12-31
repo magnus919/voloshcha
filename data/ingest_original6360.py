@@ -25,6 +25,8 @@ PAGES.update({8834: ('1553003', '39973e7c37498ee73a2ed3bd84e8d036efc6e0b1d49ff6e
 PAGE_NOTES.update({8834: '14 physical rows; 11 local entries, explicit Maynicz right3,5 excluded; left5 servant at Maynicz manor, house15 locality not explicit, retained for separate scope review; left3 explicit undated paternity acknowledgment.', 8835: '16 local entries; first entry has ambiguous month correction, no guessed exact date.', 8836: '15 physical rows; 14 local entries, Maynicz left4 excluded; Latin script through December1867 and Cyrillic from January1868; each row retains its script.', 8837: '16 physical rows; 12 local entries, Maynicz left4,5,6 right7 excluded; Cyrillic; two midwife as-above references explicitly resolved from preceding row.', 8838: '19 physical rows; 15 local entries, Maynicz right2,3,4,7 excluded; Cyrillic.'})
 PAGES.update({8840: ('1552963', 'cd266106a509ef9903ec04fe4ad71d1cc2301a63efd7fe361d368dcb776378c6', 14, '64–65', 'Cyrl'), 8841: ('1552998', 'f9bd6302523ec0c3d9ab3ef0ae7fb6dc445e9ea22999258f29ac07f071f21556', 15, '66–67', 'Cyrl'), 8842: ('1553029', '40698d255cc7e6fd05ab74f7d6394d20f278a541fdb16a5b238fc14377b6f117', 6, '68 (left), inserted correspondence front (right)', 'Cyrl'), 8843: ('1553039', '12bb7bb67580d2d6f4be526ed5cb7bf190ce56e7c1360ff1a08e16577ce2bdf3', 7, 'inserted correspondence reverse (left), 69 (right)', 'Cyrl'), 8844: ('1552971', '60216cdcab6ececbe50db0de0b28b7b8ff13cd00bc8ad77a28d3c2d4a2af1934', 19, '70–71', 'Cyrl')})
 PAGE_NOTES.update({8840: '16 physical rows; 14 local entries; Maynicz left2/right7 excluded; end 1868, start 1869. Separate undated acknowledgment on right1.', 8841: '18 physical rows; 15 local entries; Maynicz left7/right1,5 excluded.', 8842: '8 visible birth rows, 6 local, Maynicz left2/3 excluded. Right page69 covered by correspondence, indexed from 8843. Parish inspection note dated5 (17) June1869. Inserted letter linked to h15 birth.', 8843: '10 visible birth rows, 7 local, Maynicz right1,7,9 excluded. Left page68 covered by correspondence reverse, birth rows indexed from 8842. Parish correspondence continuation and commentary; right5 explicit undated acknowledgment.', 8844: '19 local birth rows, including left2 explicit undated acknowledgment and left3/7 and right7 mother-only births.'})
+PAGES.update({8846: ('1552934', '3ef06b287990a746ac4a2eebf654033e93c55208d8b29b7cdf72272a88118115', 15, '72–73', 'Cyrl'), 8847: ('1552882', '7ec774c280cbea55afe64bcc49ea997643a9c27f965091c0d2b65b14d3b51a29', 18, '74–75', 'Cyrl'), 8848: ('1552925', 'd2cb0c311a8fde2bc7b70cc32806be327034b3e2dd62e91e0803c56c677024a8', 9, '76–77', 'Cyrl')})
+PAGE_NOTES.update({8846: '15 local births; explicitly nonlocal rows omitted.', 8847: '18 local children in 16 rows; twins separated, left6/right8 Maynicz excluded.', 8848: '9 local births, left4/right2 Maynicz excluded. The separate 1870 fire memorial on p77 is indexed as a village fire event.'})
 NON_RECORDS={8804: ('1552996', '49118cfd6a79699f2fe5a6396851b1f0ed30a30616e0e9339b568c10869d119a', 'Archival cover; no birth entries.'), 8805: ('1552962', 'aa425d749ba3d6350e13cd37f7bf8238eff462e21ab7bdddd1cf61b9a1c3b8cd', 'Administrative/title leaf; no birth entries.'), 8815: ('1552878', '1d6cb2e72e2133968247b6d4a07d25aa83982e046a1cc632db11f3a810925d16', 'Archive explicitly marks documents intentionally repeated; duplicate pp16–17, indexed as image8814.'), 8817: ('1552956', 'd3f31b4dea3cf64132f8a0178a234f3a0bc82dffd03b4386bc5a363f5693fbaa', 'Archive explicitly marks documents intentionally repeated; duplicate pp18–19, indexed as image8816.')}
 NON_RECORDS.update({8845: ('1553015', 'ca42ba21647c4df17fa0947c5a396a81c239d0fc5b209d45f4e642dfd2e82e27', 'Archive explicitly marks documents intentionally repeated; duplicate pp70–71, indexed as image8844.')})
 def uid(x):return str(uuid.uuid5(uuid.NAMESPACE_URL,'voloshcha-original-6360:'+x))
@@ -96,6 +98,30 @@ def ingest_correspondence(c):
  if note not in original:c.execute('UPDATE record SET notes=? WHERE id=?',(original+'\n\n'+note,birthrid))
  for i,url in enumerate(urls,1):
   c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(birthrid,f'related_source_{i}',f'Parish correspondence, image {story["records"][i-1]["image"]}',url,'qualified','Related historical evidence, not a duplicate life event.'))
+
+def ingest_fire(c):
+ path=BASE/'transcriptions'/'tsdial-201-4a-6360-fire-8848.json'
+ if not path.exists():return
+ fire=json.loads(path.read_text());img=fire['image'];page=uid(f'page:{img}');row='p77 fire memorial';rid=uid(f'{img}:{row}');eid=uid(rid+':village_fire')
+ assert len(fire['householders'])==47
+ transcript='\n'.join([fire['heading'],fire['opening'],', '.join(f'{i}. {n}' for i,n in enumerate(fire['householders'],1)),fire['closing'],fire['written_date_literal'],fire['signature']])
+ c.execute('INSERT OR IGNORE INTO record VALUES(?,?,?,?,?,?,?,?)',(rid,page,row,'village_fire',transcript,'Cyrl','qualified',fire['note']))
+ c.execute('INSERT OR IGNORE INTO event VALUES(?,?,?,?,?,?,?,?,?,?)',(eid,'village_fire',fire['event_date_literal'],fire['date_normalized'],'day',fire['calendar'],'Волоща','Voloshcha',None,rid))
+ for key,val,norm in [('date_as_recorded',fire['event_date_literal'],fire['date_normalized']),('report_date',fire['written_date_literal'],'1870-06-20'),('reported_houses_burned','47','47'),('list_ordinal_explanation','Numbers are positions in the householders list, not property designations.',None)]:
+  c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(rid,key,val,norm,'qualified',None))
+ for i,raw in enumerate(fire['householders'],1):
+  key=f'householder:{i}';pid=uid(rid+':person:'+key);oid=uid(rid+':observation:'+key)
+  c.execute('INSERT OR IGNORE INTO person VALUES(?,?,?,NULL)',(pid,'2026-12-30T00:00:00Z','provisional'))
+  c.execute('INSERT OR IGNORE INTO observation VALUES(?,?,?,?,?,?,?,?)',(oid,rid,pid,'affected_householder',raw,'Cyrl',None,f'Named as affected householder, ordinal {i} of 47. Not a house number. Identity unresolved unless independently corroborated.'))
+  actual=c.execute('SELECT person_id FROM observation WHERE id=?',(oid,)).fetchone()[0]
+  c.execute('INSERT OR IGNORE INTO event_participation VALUES(?,?,?)',(eid,oid,'affected_householder'))
+  c.execute('INSERT OR IGNORE INTO name_form VALUES(?,?,?,?,?,?,?,?,?)',(uid(oid+':as_written'),actual,oid,raw,'Cyrl',None,'as_written','observed',None))
+  # Do not discard patronymics or uncertain surnames in a normalized alias.
+  tokens=clean(raw)
+  if len(tokens)==2 and tokens[1] in SUR and (names:=norm_cyr(raw,tokens[1])):
+   for val,sc,kind in [(names[0],'Cyrl','canonical_ukrainian'),(names[1],'Latn','latin_alias')]:
+    c.execute('INSERT OR IGNORE INTO name_form VALUES(?,?,?,?,?,?,?,?,?)',(uid(oid+':'+kind),actual,oid,val,sc,'uk',kind,'proposed','Normalized or transliterated form, not original spelling.'))
+ c.execute('UPDATE page SET expected_rows=? WHERE id=?',(PAGES[img][2]+1,page))
 
 def ingest():
  c=sqlite3.connect(BASE/'voloshcha.sqlite');c.execute('pragma foreign_keys=on')
@@ -208,5 +234,6 @@ def ingest():
     raw=wid.group(1);former=add('mother_former_spouse_reference',raw,surname(raw),['birth']);rel(former,'former_spouse_of',mom,'birth')
   print(img,n,script)
  ingest_correspondence(c)
+ ingest_fire(c)
  assert not c.execute('pragma foreign_key_check').fetchall();c.commit()
 if __name__=='__main__':ingest()

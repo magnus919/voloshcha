@@ -3413,13 +3413,13 @@ assert.equal(role145(ob7709('1897',5)[0],'child'),role145(d1899(15),'deceased'))
 console.log('Original 1896 register: 70 independent comparisons with no duplicate events, two divergent house claims preserved, nine omitted midwives, corrected maternal pedigree and matched deaths.');
 const source6360='TsDIAL 201/4a/6360 — Voloshcha original births';
 const rows6360=d.records.filter(r=>r.archive_ref===source6360);
-const earlier6360=rows6360.filter(r=>[8833,8839,8853,8865,8876].includes(Number(r.page_locator.split(' ')[1])));assert.equal(earlier6360.length,71);assert.equal(rows6360.length,471);
+const earlier6360=rows6360.filter(r=>[8833,8839,8853,8865,8876].includes(Number(r.page_locator.split(' ')[1])));assert.equal(earlier6360.length,71);assert.equal(rows6360.length,514);
 assert.deepEqual([...new Set(earlier6360.map(r=>r.page_locator))].sort(),['Image 8833','Image 8839','Image 8853','Image 8865','Image 8876']);
 assert.equal(earlier6360.filter(r=>r.source_script==='Latn').length,15);
 assert.equal(earlier6360.filter(r=>r.source_script==='Cyrl').length,56);
 const events6360=d.events.filter(e=>e.archive_ref===source6360);
 const oldEvents6360=events6360.filter(e=>earlier6360.some(r=>r.id===e.source_record_id));assert.equal(oldEvents6360.length,142);
-assert.equal(oldEvents6360.filter(e=>e.event_type==='birth').length,71);assert.equal(events6360.filter(e=>e.event_type==='birth').length,469);
+assert.equal(oldEvents6360.filter(e=>e.event_type==='birth').length,71);assert.equal(events6360.filter(e=>e.event_type==='birth').length,511);
 const b6360=(img,row)=>{const record=rows6360.find(r=>r.page_locator==='Image '+img&&r.row_locator===row);assert(record);const e=events6360.find(e=>e.source_record_id===record.id&&e.event_type==='birth');assert(e);return e;};
 const j1867=b6360(8833,'left row 4'),cal1868=b6360(8839,'left row 4'),p1871=b6360(8853,'left row 5'),e1873=b6360(8865,'right row 4'),e1875=b6360(8876,'right row 5');
 for(const [e,date,house] of [[j1867,'1867-02-04','101'],[cal1868,'1868-10-08','59'],[p1871,'1871-07-08','232'],[e1873,'1873-10-14','232'],[e1875,'1875-10-14','232']]){
@@ -3562,3 +3562,10 @@ const wenceslaus1869=b6360(8842,'left row 4');const wenceslausId=role145(wencesl
 const motherOnlyMacrina=b6360(8844,'right row 7');assert(!role145(motherOnlyMacrina,'father'));for(const r of ['grandfather_reference','grandmother_reference'])assert.equal(parent1893(motherOnlyMacrina,'maternal_'+r),parent1893(wenceslaus1869,'paternal_'+r));
 const laterAck=b6360(8840,'right row 1');const earlierAck=b6360(8834,'left row 3');const ackFor=e=>events6360.find(x=>x.source_record_id===e.source_record_id&&x.event_type==='paternity_acknowledgment');assert.equal(role145(ackFor(laterAck),'father'),role145(ackFor(earlierAck),'father'));assert.notEqual(role145(laterAck,'child'),role145(earlierAck,'child'));assert.equal(ix.roleRows.get(ackFor(laterAck).id).filter(o=>o.role==='paternity_acknowledgment_witness').length,2);
 console.log('1868–1869 original register: 61 local births, 3 explicit acknowledgments, two distinct parish correspondence documents with one child UUID, story/citations on profile, GEDCOM custom events, and household connections.');
+
+const v230Rows=rows6360.filter(r=>{const i=Number(r.page_locator.split(' ')[1]);return i>=8846&&i<=8848});assert.equal(v230Rows.length,43);
+const v230Events=events6360.filter(e=>v230Rows.some(r=>r.id===e.source_record_id));assert.equal(v230Events.filter(e=>e.event_type==='birth').length,42);assert.equal(v230Events.filter(e=>e.event_type==='baptism').length,42);assert.equal(v230Events.filter(e=>e.event_type==='village_fire').length,1);
+const fire1870=v230Events.find(e=>e.event_type==='village_fire');assert.equal(fire1870.date_normalized,'1870-06-17');assert.equal(fire1870.house_number_original,null);assert.equal(fire1870.locality_normalized,'Voloshcha');const fireRecord=ix.records.get(fire1870.source_record_id);assert(fireRecord.citation.includes('file-1552925'));assert(fireRecord.notes.includes('ordinal positions'));assert(fireRecord.notes.includes('probability'));const fireRoles=ix.roleRows.get(fire1870.id).filter(o=>o.role==='affected_householder');assert.equal(fireRoles.length,47);assert.equal(new Set(fireRoles.map(o=>o.person_id)).size,47);const sameFireName=fireRoles.filter(o=>o.name_as_written==='Андрусъ Левъ');assert.equal(sameFireName.length,2);assert.notEqual(sameFireName[0].person_id,sameFireName[1].person_id);
+for(const row of fireRoles){assert(ix.profile(row.person_id).timeline.some(e=>e.id===fire1870.id&&e.role==='affected_householder'));}const fireGed=gedcom(d,fireRoles[0].person_id);assert(fireGed.includes('village_fire'));assert(fireGed.includes('file-1552925'));
+for(const pair of [['right row 6 twin 1','right row 6 twin 2'],['right row 9 twin 1','right row 9 twin 2']]){const a=b6360(8847,pair[0]),b=b6360(8847,pair[1]);assert(a&&b);assert.notEqual(role145(a,'child'),role145(b,'child'));}
+console.log('1869–1870 original register: 42 births plus a single source-cited village fire event on 47 distinct profiles; no invented house numbers or same-name merges.');
