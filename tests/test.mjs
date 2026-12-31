@@ -4047,3 +4047,30 @@ assert(p59&&s59);assert(p59.record.citation.includes('page=96')&&s59.record.cita
 assert.equal(p59.participants.find(o=>o.role==='parish_priest').person_id,priest285.person_id);assert.deepEqual(p59.participants.filter(o=>o.role==='parish_patron').map(o=>o.person_id).sort(),['6ee38dde-3bd8-5fcf-8daa-43cc367a4b50','9f6d8da4-8e10-5eb3-bf78-3a8e0af0d38f']);
 assert.deepEqual([pf274(s59).school_eligible_reported,pf274(s59).school_attending_reported,pf274(s59).annual_pay_austrian_florins,pf274(s59).annual_pay_kreuzer],['168','42','66','78']);assert.equal(s59.participants.length,1);assert.equal(s59.participants[0].role,'school_adjunct');assert.equal(s59.participants[0].person_id,'56beb52c-3d1b-51d8-9b5f-1c7049846571');assert(ix.profile(s59.participants[0].person_id).timeline.some(e=>e.event_type==='marriage'&&e.date_normalized==='1852-11-21'));
 assert([p59,s59].every(e=>e.date_precision==='year'&&!e.house_number_original));assert(!d.house_observations.some(h=>[p59,s59].some(e=>h.record_id===e.source_record_id)));console.log('1859 Polona original parish and school records: conflicting ordination year retained, original scan links, same 1852 parish school teacher, separate attendance and payment figures.');
+
+// Roman Catholic marriage leaves 1871–76, census locality qualified.
+const roman3592=d.records.filter(r=>r.archive_ref==='TsDIAL 618/2/3592 — Voloshcha Roman Catholic marriages and deaths');
+assert.equal(roman3592.length,21);
+for(const [anchor,n] of [['1654815',3],['1654828',6],['1654784',6],['1654806',6]])assert.equal(roman3592.filter(r=>r.citation.includes('file-'+anchor)).length,n);
+const roman3592Events=d.events.filter(e=>roman3592.some(r=>r.id===e.source_record_id));
+assert.equal(roman3592Events.filter(e=>e.event_type==='marriage').length,21);
+assert(roman3592Events.every(e=>!e.house_number_original&&e.date_normalized.slice(0,4)<='1906'));
+const r3592third=roman3592Events.find(e=>e.date_normalized==='1871-10-31');
+assert(d.observations.some(o=>o.source_record_id===r3592third.source_record_id&&o.role==='bride_prior_spouse'&&o.name_as_written.includes('Onuphrium Spadar')));
+assert(d.relationships.some(r=>r.record_id===r3592third.source_record_id&&r.predicate==='former_spouse_of'));
+const cert3592=roman3592Events.filter(e=>e.event_type==='banns_attestation');
+assert.equal(cert3592.length,1);assert.equal(cert3592[0].date_normalized,'1872-11-10');
+assert(roman3592Events.some(e=>e.source_record_id===cert3592[0].source_record_id&&e.event_type==='marriage'&&e.date_normalized==='1872'&&e.date_precision==='year'));
+const curate3592=d.observations.filter(o=>roman3592.some(r=>r.id===o.source_record_id)&&o.role==='marriage_officiant_reference'&&o.name_as_written.includes('Filar'));
+assert.equal(curate3592.length,20);assert.equal(new Set(curate3592.map(o=>o.person_id)).size,1);
+assert(d.observations.some(o=>o.source_record_id===cert3592[0].source_record_id&&o.role==='marriage_officiant_reference'&&o.person_id==='a3d6c440-e7cf-5e91-bd0a-35d5e20d246d'));
+const brideAlias3592=d.observations.find(o=>roman3592.some(r=>r.id===o.source_record_id)&&o.role==='bride'&&o.name_as_written.includes('alias Pinczak'));assert(brideAlias3592);
+assert(!d.house_observations.some(h=>roman3592.some(r=>r.id===h.record_id)));
+console.log('Roman Catholic 3592: 21 marriages, separate banns certificate, explicit alias, exact citations, clergy identities and qualified house labels.');
+const match3592=(date,role,pid)=>assert(d.observations.some(o=>o.role===role&&o.person_id===pid&&roman3592Events.some(e=>e.source_record_id===o.source_record_id&&e.event_type==='marriage'&&e.date_normalized===date)));
+match3592('1875-11-21','groom','824c796b-6037-5416-8ee5-10bf88c3aac3');
+match3592('1875-11-21','bride','40aca058-d61d-57f3-b51a-97f59344c59f');
+match3592('1875-11-07','groom','2dadf079-0096-5eef-abe3-809fc1155545');
+match3592('1875-11-07','bride','4cd83eea-c6aa-5ab9-8986-4e36e2968898');
+match3592('1875-11-14','groom','1720b693-6c49-5c72-977a-0110f101f9b9');
+match3592('1875-11-14','bride','b41e6328-dd81-529d-bd05-0eb7e1fdb965');
