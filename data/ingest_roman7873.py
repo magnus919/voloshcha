@@ -20,13 +20,24 @@ def ingest(c):
    assert r['birth_date'] and r['birth_date'][:4]<='1906' and (not r.get('baptism_date') or r['baptism_date'][:4]<='1906')
    rid=uid(img+':'+r['row']);note=r.get('notes','')
    roles={'child':'child','father':'father','mother':'mother','paternal_grandfather':'paternal_grandfather_reference','paternal_grandmother':'paternal_grandmother_reference','maternal_grandfather':'maternal_grandfather_reference','maternal_grandmother':'maternal_grandmother_reference','godfather':'godfather','godmother':'godmother','midwife':'midwife','priest':'baptizing_priest','supplemental_ceremony_officiant':'supplemental_ceremony_officiant'}
-   raw={k:v for k,v in r.items() if k not in ('image','row','notes','birth_date','baptism_date') and not k.endswith('_proposed_surname') and k not in ('legitimation_date','supplemental_ceremony_date','baptism_by_midwife')}
+   raw={k:v for k,v in r.items() if k not in ('image','row','notes','birth_date','baptism_date') and not k.endswith('_proposed_surname') and k not in ('legitimation_date','supplemental_ceremony_date','baptism_by_midwife','parallel_original_record_id','parallel_note')}
    literal=' | '.join(k+': '+str(v) for k,v in raw.items() if v)
-   c.execute('INSERT OR IGNORE INTO record VALUES(?,?,?,?,?,?,?,?)',(rid,pg,r['row'],'birth_and_baptism' if r.get('baptism_date') else 'birth',literal,'Latn','qualified',note))
+   c.execute('INSERT OR IGNORE INTO record VALUES(?,?,?,?,?,?,?,?)',(rid,pg,r['row'],'birth_parallel' if r.get('parallel_original_record_id') else 'birth_and_baptism' if r.get('baptism_date') else 'birth',literal,'Latn','qualified',note))
    for k,v in raw.items():field(rid,k,v,r['birth_date'] if k=='birth_literal' else r.get('baptism_date') if k=='baptism_literal' else None)
    field(rid,'denomination','Roman Catholic community register',None,'Source catalog denomination; individual religion marks retained separately.')
    for k,v in r.items():
     if k.endswith('_proposed_surname'):field(rid,k,v,None,'Proposed search alias from explicit parentage, not part of name as written.')
+   if r.get('parallel_original_record_id'):
+    target=r['parallel_original_record_id'];assert c.execute("SELECT 1 FROM record WHERE id=?",(target,)).fetchone();assert c.execute("SELECT date_normalized FROM event WHERE source_record_id=? AND event_type='birth'",(target,)).fetchone()[0]==r['birth_date']
+    c.execute('INSERT OR IGNORE INTO record_equivalence VALUES(?,?,?,?)',(rid,target,'parallel_register_entry',r['parallel_note']))
+    field(rid,'comparison_note',r['parallel_note'])
+    date=r.get('baptism_date');old=c.execute("SELECT id,date_normalized FROM event WHERE source_record_id=? AND event_type='baptism'",(target,)).fetchone();assert old
+    if date and old[1] is None:
+     c.execute("UPDATE event SET date_normalized=?,date_original=?,date_precision='day',calendar='Gregorian (assumed)' WHERE id=?",(date,r['baptism_literal'],old[0]))
+     field(target,'baptism_date_parallel',r['baptism_literal'],date,'Date from Roman Catholic parallel register; original Greek entry did not specify baptism date. '+link)
+    elif date:assert date==old[1],(rid,target,date,old[1])
+    if r.get('legitimation_date'):assert c.execute("SELECT date_normalized FROM event WHERE source_record_id=? AND event_type='legitimation'",(target,)).fetchone()[0]==r['legitimation_date']
+    continue
    events={}
    for kind in ('birth','baptism'):
     date=r.get(kind+'_date')
