@@ -77,7 +77,16 @@ with sync_playwright() as p:
    timeline=page.evaluate("async(id)=>{const api=document.modelContext;const t=(await api.getTools()).find(x=>x.name==='get_house_timeline');return await api.executeTool(t,{id})}",h['houses'][0]['id'])
    timeline=json.loads(timeline) if isinstance(timeline,str) else timeline
    assert timeline['house']['timeline']
-   print('All seven native WebMCP tools executed successfully.')
+   hist=page.evaluate("async()=>{const api=document.modelContext;const t=(await api.getTools()).find(x=>x.name==='get_village_history');return await api.executeTool(t,{type:'population_census',year_from:1921,year_to:1921})}")
+   hist=json.loads(hist) if isinstance(hist,str) else hist
+   assert hist['total']==1 and hist['entries'][0]['date_normalized']=='1921-09-30' and not hist['entries'][0]['participants'],hist
+   page.goto(url);page.locator('#stats .stat').first.wait_for()
+   assert page.locator('#history-browse').get_attribute('open') is None
+   page.locator('#history-browse summary').click()
+   page.locator('#history-results .source').first.wait_for()
+   assert page.locator('#history-results .source').count()>0
+   assert page.locator('#history-results a[target=_blank]').count()>0
+   print('All eight native WebMCP tools executed successfully.')
   except Exception as e: print('Native execution unavailable:',str(e)[:500]);raise
 
  page.goto(url.rstrip('/')+'/people/e4a1291d-1af8-5dcd-a13b-2ef3da8a6fdb/')
