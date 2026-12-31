@@ -17427,3 +17427,11 @@ INSERT INTO "event_participation" VALUES('a73a8ab0-cd80-56e8-b6bc-fd102fb9516c',
 INSERT INTO "event_participation" VALUES('a73a8ab0-cd80-56e8-b6bc-fd102fb9516c','f0593b9e-d06d-513e-a65e-3a71ee712503','bride_mother');
 INSERT INTO "event_participation" VALUES('a73a8ab0-cd80-56e8-b6bc-fd102fb9516c','96094c64-bf28-5902-955f-3ceb01087db9','bride_maternal_grandfather_reference');
 INSERT INTO "event_participation" VALUES('a73a8ab0-cd80-56e8-b6bc-fd102fb9516c','dd22c002-b948-5759-a686-fd0bb5f46c0c','groom_maternal_grandfather_reference');
+INSERT INTO "event_participation" VALUES('43e43ac4-ec4d-5cf7-962c-b73c08a93538','4ffec211-8ca1-5013-ad4f-88fc56d3fb23','parent_fined');
+INSERT INTO "event_participation" VALUES('43e43ac4-ec4d-5cf7-962c-b73c08a93538','4f17d794-ff5c-5f39-ac45-4e2fcc5b72b6','fine_status_inquiry');
+INSERT INTO "event_participation" VALUES('c55feb6a-e96a-5a24-a5fa-c53327b136bf','67ff99eb-6684-55d9-b836-8d60f7e88030','estate_owner');
+INSERT INTO "event_participation" VALUES('2d9dfe23-f2b4-563a-bf50-815eaa5b673d','54ca10f5-6963-5819-8b5f-bf99b16995a3','parent_fined');
+INSERT INTO "event_participation" VALUES('5be66a44-ca7f-5246-9ae5-a9671b22d2a7','88e27cfd-fde3-5d52-ae87-96a2950847a6','budget_appellant');
+INSERT INTO "event_participation" VALUES('cf9868d8-fc48-5c3e-ab4c-5b896b6f08eb','272cb4ce-2ef9-5d66-a8b0-5af5ff4f55f5','school_age_parent');
+INSERT INTO "event_participation" VALUES('cf9868d8-fc48-5c3e-ab4c-5b896b6f08eb','941c6429-b1e5-5daa-87fb-c25045b5ddec','child_named');
+INSERT INTO "event_participation" VALUES('cf9868d8-fc48-5c3e-ab4c-5b896b6f08eb','d4f63dce-fa0c-512b-b085-1ce102c4c1e4','child_named');

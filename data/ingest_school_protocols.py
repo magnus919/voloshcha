@@ -18,7 +18,7 @@ def ingest(c):
  def field(rid,k,v,n=None,verification='qualified',notes=None):
   c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(rid,k,v,n,verification,notes))
  def event(rid,kind,date,date_literal,local='Voloshcha'):
-  eid=uid(rid+':'+kind);c.execute('INSERT OR IGNORE INTO event VALUES(?,?,?,?,?,?,?,?,?,?)',(eid,kind,date_literal,date,'day' if date else 'unknown','Gregorian (assumed)' if date else None,local,local,None,rid));return eid
+  eid=uid(rid+':'+kind);c.execute('INSERT OR IGNORE INTO event VALUES(?,?,?,?,?,?,?,?,?,?)',(eid,kind,date_literal,date,('year' if len(date)==4 else 'day') if date else 'unknown','Gregorian (assumed)' if date else None,local,local,None,rid));return eid
  for r in rows:
   year=r['date'][:4];serial=str(r['serial']);rid=uid(f'{year}:{serial}');pg=uid('page:'+str(r['page']));script=r.get('script','Latn');kind='school_administration';note=r['summary']+' Selected qualified excerpt; ellipses mark omissions. The exhibit serial is not a house number.'
   c.execute('INSERT OR IGNORE INTO record VALUES(?,?,?,?,?,?,?,?)',(rid,pg,f'{year}, exhibit {serial}',kind,r['literal_excerpt'],script,'qualified',note));eid=event(rid,kind,r['date'],r['date_basis']+' date: '+r['date'])
@@ -34,7 +34,7 @@ def ingest(c):
     c.execute('INSERT OR IGNORE INTO name_form VALUES(?,?,?,?,?,?,?,?,?)',(uid(oid+':'+kind),actual,oid,n,sc,lang,kind,ver,note))
    c.execute('INSERT OR IGNORE INTO event_participation VALUES(?,?,?)',(eid,oid,role))
    if 'father_index' in m:
-    father=people[m['father_index']];c.execute('INSERT OR IGNORE INTO relationship_assertion VALUES(?,?,?,?,?,?,?,?)',(uid(rid+f':father-of:{i}'),father,'father_of',actual,eid,rid,'observed','The protocol explicitly describes the named children as his sons; surname is inferred only for the normalized search alias.'))
+    father=people[m['father_index']];c.execute('INSERT OR IGNORE INTO relationship_assertion VALUES(?,?,?,?,?,?,?,?)',(uid(rid+f':father-of:{i}'),father,'father_of',actual,eid,rid,'observed','The protocol explicitly describes the named children as his children; surname is inferred only for the normalized search alias.'))
  # The loose certificate is part of the village-held original collection, not an independent record of birth in the other village.
  if cert:=d.get('banns_certificate'):
   pg=uid('page:'+str(cert['page']));rid=uid('loose:1845-banns');kind='banns_attestation'
