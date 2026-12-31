@@ -7,19 +7,20 @@ from pathlib import Path
 BASE=Path(__file__).parent
 REF='TsDIAL 201/4a/956 — Voloshcha births 1888–1899'
 
-def load_mapping():
-    path=BASE/'original_birth_comparison_map.tsv'
+def load_mapping(path=None):
+    path=path or BASE/'original_birth_comparison_map.tsv'
     if not path.exists(): return {}
     with path.open() as f:
         return {(int(r['image']),r['row']):r for r in csv.DictReader(f,delimiter='\t')}
 
-def compare(c,r,img,pg,rid,link,uid,person_name,mapping):
+def compare(c,r,img,pg,rid,link,uid,person_name,mapping,*,copy_uid=None,source_archive="TsDIAL 201/4a/7709"):
+    copy_uid=copy_uid or uid
     m=mapping[(img,r['row'])]
     assert (r['birth_normalized'][:4],r['serial_number'],r['child'])==(m['year'],m['serial'],m['child'])
-    target=uid(f'956:{m["copy_image"]}:{m["copy_row"]}')
+    target=copy_uid(f'956:{m["copy_image"]}:{m["copy_row"]}')
     old=c.execute('''SELECT r.id FROM record r JOIN page p ON p.id=r.page_id JOIN source s ON s.id=p.source_id WHERE r.id=? AND s.archive_ref=?''',(target,REF)).fetchone();assert old,(img,r['row'],target)
     fields=dict(c.execute('SELECT field_key,value_as_written FROM record_field WHERE record_id=?',(target,)))
-    assert fields['serial_number']==r['serial_number'] and fields['child']==r['child']
+    assert fields['serial_number']==r['serial_number'] and fields['child']==m.get('copy_child',r['child']) and (source_archive!='TsDIAL 201/4a/6360' or fields['sex']==r['sex'])
     event=c.execute("SELECT id,date_normalized,house_number_original FROM event WHERE source_record_id=? AND event_type='birth'",(target,)).fetchone();assert event
     eid,copydate,copyhouse=event
     assert copydate[:4]==m['year']
@@ -37,7 +38,7 @@ def compare(c,r,img,pg,rid,link,uid,person_name,mapping):
     c.execute('INSERT OR IGNORE INTO record_equivalence VALUES(?,?,?,?)',(rid,target,'parallel_register_entry',note))
     # Original evidence is discoverable from the earlier stable event's sources.
     k='original_register_'+str(img)+'_'+r['row'].replace(' ','_')
-    c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(target,k,f'TsDIAL 201/4a/7709; Image {img}; {r["row"]}',link,'qualified',note+' | '+tr))
+    c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(target,k,f'{source_archive}; Image {img}; {r["row"]}',link,'qualified',note+' | '+tr))
     for field,original,copy in [('birth_date',r['birth_normalized'],copydate),('house',r['house'],copyhouse or '')]:
         if original!=copy:
             c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(target,'original_'+field,original,original,'qualified',f'Original register records {original}; certified copy records {copy}. Both source claims retained. {link}'))
@@ -48,6 +49,18 @@ def compare(c,r,img,pg,rid,link,uid,person_name,mapping):
         c.execute('INSERT OR IGNORE INTO house_designation VALUES(?,?,?,?,?)',(did,number,scope,era,'provisional'))
         did=c.execute('SELECT id FROM house_designation WHERE number_literal=? AND locality_scope=? AND numbering_era=?',(number,scope,era)).fetchone()[0]
         c.execute('INSERT OR IGNORE INTO house_number_observation VALUES(?,?,?,?,?,?,?)',(huid('observation:'+eid+'|'+number),did,eid,rid,number,r['locality_literal'],'original_register_house'))
+    if source_archive=='TsDIAL 201/4a/6360':
+        # Preserve later conscription-number annotations without asserting a move or building identity.
+        c.execute('UPDATE record SET notes=? WHERE id=?',(note,rid))
+        c.execute('UPDATE record_field SET notes=? WHERE record_id=? AND field_key=?',(note+' | '+tr,target,k))
+        alternate={(8949,'right row 5'):'10',(8950,'left row 1'):'380',(8951,'right row 4'):'315'}.get((img,r['row']))
+        if alternate:
+            from ingest_houses import uid as huid
+            scope='Voloshcha';era='Numbering era unresolved';did=huid('designation:'+scope+'|'+era+'|'+alternate)
+            c.execute('INSERT OR IGNORE INTO house_designation VALUES(?,?,?,?,?)',(did,alternate,scope,era,'provisional'))
+            did=c.execute('SELECT id FROM house_designation WHERE number_literal=? AND locality_scope=? AND numbering_era=?',(alternate,scope,era)).fetchone()[0]
+            c.execute('INSERT OR IGNORE INTO house_number_observation VALUES(?,?,?,?,?,?,?)',(huid('observation:'+eid+'|'+alternate),did,eid,rid,alternate,scope,'later_source_house_annotation'))
+            c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(rid,'later_house_annotation',alternate,alternate,'qualified','Later pencil/strikeout annotation; no inferred move or building continuity.'))
     # Only add an explicitly named midwife where the certified copy omits that role.
     # Existing differing names remain as literal competing source evidence rather
     # than being silently treated as the same person or two actual midwives.
