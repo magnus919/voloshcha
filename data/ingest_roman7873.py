@@ -20,7 +20,7 @@ def ingest(c):
    assert r['birth_date'] and r['birth_date'][:4]<='1906' and (not r.get('baptism_date') or r['baptism_date'][:4]<='1906')
    rid=uid(img+':'+r['row']);note=r.get('notes','')
    roles={'child':'child','father':'father','mother':'mother','paternal_grandfather':'paternal_grandfather_reference','paternal_grandmother':'paternal_grandmother_reference','maternal_grandfather':'maternal_grandfather_reference','maternal_grandmother':'maternal_grandmother_reference','godfather':'godfather','godmother':'godmother','midwife':'midwife','priest':'baptizing_priest'}
-   raw={k:v for k,v in r.items() if k not in ('image','row','notes','birth_date','baptism_date') and not k.endswith('_proposed_surname')}
+   raw={k:v for k,v in r.items() if k not in ('image','row','notes','birth_date','baptism_date') and not k.endswith('_proposed_surname') and k!='legitimation_date'}
    literal=' | '.join(k+': '+str(v) for k,v in raw.items() if v)
    c.execute('INSERT OR IGNORE INTO record VALUES(?,?,?,?,?,?,?,?)',(rid,pg,r['row'],'birth_and_baptism' if r.get('baptism_date') else 'birth',literal,'Latn','qualified',note))
    for k,v in raw.items():field(rid,k,v,r['birth_date'] if k=='birth_literal' else r.get('baptism_date') if k=='baptism_literal' else None)
@@ -33,6 +33,11 @@ def ingest(c):
     if not date:continue
     eid=uid(rid+':'+kind);events[kind]=eid
     c.execute('INSERT OR IGNORE INTO event VALUES(?,?,?,?,?,?,?,?,?,?)',(eid,kind,r.get(kind+'_literal',date),date,'day' if len(date)==10 else 'month' if len(date)==7 else 'year','Gregorian (assumed)',r.get('locality_literal','Voloshcha (register context)'),'Voloshcha',(r.get('house') or None) if kind=='birth' else None,rid))
+   if r.get('legitimation_date'):
+    date=r['legitimation_date'];assert date[:4]<='1906';eid=uid(rid+':legitimation');events['legitimation']=eid
+    field(rid,'legitimation_date_literal',r['legitimation_date_literal'],date,'Subsequent marriage explicitly dated in annotation; not a marriage-register transcription.')
+    c.execute("UPDATE record_field SET value_normalized=?,notes=? WHERE record_id=? AND field_key='legitimation_date_literal'",(date,'Subsequent marriage explicitly dated in annotation; not a marriage-register transcription.',rid))
+    c.execute('INSERT OR IGNORE INTO event VALUES(?,?,?,?,?,?,?,?,?,?)',(eid,'legitimation',r['legitimation_date_literal'],date,'day','Gregorian (assumed)','Voloshcha (register context)','Voloshcha',None,rid))
    # Child surname alias inferred from explicitly named father, or mother only when father field blank.
    people={}
    for key,role in roles.items():
@@ -50,6 +55,7 @@ def ingest(c):
      for val,script,k in [(norm[0],'Cyrl','canonical_ukrainian'),(norm[1],'Latn','latin_alias')]:
       c.execute('INSERT OR IGNORE INTO name_form VALUES(?,?,?,?,?,?,?,?,?)',(uid(oid+':'+k),actual,oid,val,script,'uk' if script=='Cyrl' else None,k,'proposed','Search-normalized name; historical spelling retained.'))
     kinds=('birth',) if key=='midwife' else ('birth','baptism') if key not in ('godfather','godmother','priest') else ('baptism',)
+    if key in ('child','father','mother') and 'legitimation' in events:kinds+=('legitimation',)
     for kind in kinds:
      if kind in events:c.execute('INSERT OR IGNORE INTO event_participation VALUES(?,?,?)',(events[kind],oid,role))
    for parent,child,pred in [('father','child','father_of'),('mother','child','mother_of'),('paternal_grandfather','father','father_of'),('paternal_grandmother','father','mother_of'),('maternal_grandfather','mother','father_of'),('maternal_grandmother','mother','mother_of')]:

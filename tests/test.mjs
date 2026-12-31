@@ -3798,7 +3798,7 @@ console.log('All 10 surviving 1893 school exhibits; separate building accounts a
 
 const ex262=(y,n)=>sch247.find(r=>r.row_locator===`${y}, exhibit ${n}`);assert(ex262(1895,5));assert(ex262(1895,6));for(let n=1;n<=12;n++)assert(ex262(1896,n));assert(ex262(1897,1));assert(!sch247.filter(r=>r.row_locator.startsWith('1895,')).some(r=>Number(r.row_locator.split(' ').at(-1))<5));assert(ex262(1896,8).notes.includes('June 3'));assert(ex262(1896,12).notes.includes('too cold'));assert(ex262(1897,1).notes.includes('Final written exhibit'));
 console.log('All 488 surviving school protocol exhibits indexed from all 44 scans, plus two loose records; absent leaf sequence explicitly retained.');
-const rom263=d.records.filter(r=>r.archive_ref==='TsDIAL 201/4a/7873 — Voloshcha Roman Catholic births');
+const rom263=d.records.filter(r=>r.archive_ref==='TsDIAL 201/4a/7873 — Voloshcha Roman Catholic births'&&Number(r.page_locator.split(' ').at(-1))<=123);
 assert.equal(rom263.length,36);const rev263=d.events.filter(e=>rom263.some(r=>r.id===e.source_record_id));assert.equal(rev263.length,72);
 assert(rev263.every(e=>e.date_normalized.slice(0,4)<='1906'&&e.locality_normalized==='Voloshcha'));
 assert.equal(rev263.filter(e=>e.event_type==='birth').length,36);assert(rev263.filter(e=>e.event_type==='baptism').every(e=>e.house_number_original===null));
@@ -3813,3 +3813,22 @@ assert.equal(role145(rb263(121,'left row 4'),'father'),undefined);
 assert.equal(role145(rb263(120,'right row 1'),'midwife'), '7551d66a-7fa3-5ddb-8e36-93d2a2512e77');
 assert(ix.records.get(re263(122,'left row 6').id).fields.some(f=>f.field_key==='denomination'&&f.value_as_written==='Roman Catholic community register'));
 console.log('Roman Catholic original 1872–1876 pilot: 36 births and baptisms, distinct same-day children, sibling parent reconciliation, disputed grandfather stays separate, no later annotations.');
+
+const rom264=d.records.filter(r=>r.archive_ref==='TsDIAL 201/4a/7873 — Voloshcha Roman Catholic births'&&Number(r.page_locator.split(' ').at(-1))>=124);
+assert.equal(rom264.length,37);const rev264=d.events.filter(e=>rom264.some(r=>r.id===e.source_record_id));assert.equal(rev264.length,75);
+assert.equal(rev264.filter(e=>e.event_type==='birth').length,37);assert.equal(rev264.filter(e=>e.event_type==='baptism').length,37);
+assert(rev264.every(e=>e.date_normalized.slice(0,4)<='1906'&&e.locality_normalized==='Voloshcha'));
+assert(!rom264.some(r=>r.page_locator==='Image 129'));
+const legit264=rev264.find(e=>e.event_type==='legitimation');assert.equal(legit264.date_normalized,'1877-11-05');assert.equal(ix.roleRows.get(legit264.id).filter(o=>['father','mother','child'].includes(o.role)).length,3);
+assert(rev264.filter(e=>e.event_type==='baptism').every(e=>e.house_number_original===null&&!ix.roleRows.get(e.id).some(o=>o.role==='midwife')));
+const partial264=rom264.filter(r=>r.page_locator==='Image 127');assert.equal(partial264.length,3);assert(rev264.filter(e=>partial264.some(r=>r.id===e.source_record_id)).every(e=>e.date_precision==='year'));
+console.log('Roman register folded-page recovery: 37 unique births, qualified torn dates, one subsequent legitimation event, refilm not double-counted.');
+const cross264=(ref,page,row)=>d.records.find(r=>r.archive_ref===ref&&r.page_locator===`Image ${page}`&&r.row_locator===row);
+const birth264=r=>d.events.find(e=>e.source_record_id===r.id&&e.event_type==='birth');
+const roman264Ref='TsDIAL 201/4a/7873 — Voloshcha Roman Catholic births',greek264Ref='TsDIAL 201/4a/6360 — Voloshcha original births';
+for(const [rpage,rrow,gpage,grow] of [[124,'left row 1',8888,'right row 6'],[133,'left row 1',8915,'right row 5'],[124,'left row 2',8896,'right row 6']]){
+ const rb=birth264(cross264(roman264Ref,rpage,rrow)),gb=birth264(cross264(greek264Ref,gpage,grow));assert.notEqual(role145(rb,'child'),role145(gb,'child'));
+ for(const role of ['father','mother','paternal_grandfather_reference','paternal_grandmother_reference','maternal_grandfather_reference','maternal_grandmother_reference']){assert(role145(rb,role));assert.equal(role145(rb,role),role145(gb,role));}
+}
+for(const role of ['maternal_grandfather_reference','maternal_grandmother_reference'])assert.equal(role145(birth264(cross264(roman264Ref,124,'left row 1')),role),role145(birth264(cross264(roman264Ref,124,'left row 2')),role));
+console.log('Cross-denomination sibling networks: two families share six named parent/grandparent identities across original registers, separate child UUIDs retained.');
