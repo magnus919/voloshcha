@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build the published historical snapshot; never copy private evidence or DB."""
-import csv, json, sqlite3, shutil, sys, uuid
+import csv, json, sqlite3, shutil, sys, uuid, re
 from pathlib import Path
 from html import escape
 from collections import defaultdict
@@ -101,7 +101,9 @@ def main():
 
  assert len({p['id'] for p in people})==len(people)
  for p in people: uuid.UUID(p['id'])
- for r in records: assert r['citation'].startswith('https://')
+ # The official AGAD scan gallery is HTTP-only; allow only the verified unit/image pattern.
+ for r in records:
+  assert r['citation'].startswith('https://') or (r['archive_ref']=='AGAD 1/298/0/-/88 — Voloshcha 1881 certified register' and re.fullmatch(r'http://agadd2\.home\.net\.pl/metrykalia/298/sygn\.%2088/album/slides/1_298_0_0_88_00(?:4[5-9]|5[0-3])\.jpg',r['citation'])),r['citation']
  if OUT.exists():shutil.rmtree(OUT)
  OUT.mkdir()
  shutil.copytree(BASE/'site',OUT,dirs_exist_ok=True)

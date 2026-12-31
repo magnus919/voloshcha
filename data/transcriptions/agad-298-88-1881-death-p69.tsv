@@ -1,0 +1,7 @@
+page	image	row	death_date	burial_date	house	name_phrase	deceased_given	deceased_surname	related_role	related_name	sex	age_as_written	cause_as_written	notes
+69	0050	1	1881-08-26	1881-08-28	277	Basilius Matyk agricola	Basilius	Matyk			M	48 annorum	ordinario typhus	Hour annotation 22.
+69	0050	3	1881-10-08	1881-10-10	39	Catharina filia agricola Pantalemonis Lew	Catharina	Lew	father	Pantalemonis Lew	F	9 annorum	Ordinario scarlatina	
+69	0050	5	1881-10-17	1881-10-19	57	Demetrius filius legitimi thori agricola Alexii Kopacz	Demetrius	Kopacz	father	Alexii Kopacz	M	8 dierum	ordinario scarlatina	
+69	0050	6	1881-10-24	1881-10-26	187	Christina filia illegitimi thori Catharina Pinczak	Christina	Pinczak	mother	Catharina Pinczak	F	8 dierum	ordinario scarlatina	Father not named.
+69	0050	8	1881-11-24	1881-11-26	157	Catharina Iwachow	Catharina	Iwachow			F	69 annorum	ordinario senectus	Hour annotation 48 as written, unclear; do not normalize.
+69	0050	9	1881-12-19	1881-12-21	87	Anna uxor agricola Michaelis Necypor	Anna		spouse	Michaelis Necypor	F	51 annorum	ordinario hydrops	Hour annotation 21; maiden surname not stated.
