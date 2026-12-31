@@ -1,0 +1,67 @@
+"""Source-specific Roman Catholic Voloshcha register; source reference and literal role names retained."""
+import json, sqlite3, uuid, re
+from pathlib import Path
+from ingest_births import person_name, surname_token
+BASE=Path(__file__).resolve().parent
+REF='TsDIAL 201/4a/7873 — Voloshcha Roman Catholic births'
+URL='https://archium.tsdial.archives.gov.ua/file-viewer/145146'
+def uid(key):return str(uuid.uuid5(uuid.NAMESPACE_URL,'voloshcha-roman-7873:'+key))
+def ingest(c):
+ d=json.loads((BASE/'transcriptions/tsdial-201-4a-7873-roman.json').read_text())
+ sid=uid('source');c.execute('INSERT OR IGNORE INTO source VALUES(?,?,?,?,?,?,?,?)',(sid,REF,'Original Roman Catholic community birth and baptism register, Voloshcha, archival catalog 1872–1933; public historical selection through 1906',URL,None,'original','Latn','Mixed archival file, Medenychi sections excluded. No scans hosted; later notes/events outside 1906 publication ceiling excluded.'))
+ def field(rid,k,v,n=None,notes=None):
+  if v not in (None,''):c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(rid,k,str(v),n,'qualified' if '[' in str(v) or 'qualified' in str(v) else 'clear',notes))
+ for img,meta in d['pages'].items():
+  rows=[r for r in d['entries'] if str(r['image'])==img]; assert len(rows)==meta['expected_rows'],(img,len(rows))
+  pg=uid('page:'+img);link=URL+'#file-'+meta['anchor']
+  c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(pg,sid,'Image '+img,link,meta['sha256'],meta['status'],meta['expected_rows'],meta['note']))
+  c.execute('UPDATE page SET status=?,expected_rows=?,notes=? WHERE id=?',(meta['status'],meta['expected_rows'],meta['note'],pg))
+  for r in rows:
+   assert r['birth_date'] and r['birth_date'][:4]<='1906' and (not r.get('baptism_date') or r['baptism_date'][:4]<='1906')
+   rid=uid(img+':'+r['row']);note=r.get('notes','')
+   roles={'child':'child','father':'father','mother':'mother','paternal_grandfather':'paternal_grandfather_reference','paternal_grandmother':'paternal_grandmother_reference','maternal_grandfather':'maternal_grandfather_reference','maternal_grandmother':'maternal_grandmother_reference','godfather':'godfather','godmother':'godmother','midwife':'midwife','priest':'baptizing_priest'}
+   raw={k:v for k,v in r.items() if k not in ('image','row','notes','birth_date','baptism_date') and not k.endswith('_proposed_surname')}
+   literal=' | '.join(k+': '+str(v) for k,v in raw.items() if v)
+   c.execute('INSERT OR IGNORE INTO record VALUES(?,?,?,?,?,?,?,?)',(rid,pg,r['row'],'birth_and_baptism' if r.get('baptism_date') else 'birth',literal,'Latn','qualified',note))
+   for k,v in raw.items():field(rid,k,v,r['birth_date'] if k=='birth_literal' else r.get('baptism_date') if k=='baptism_literal' else None)
+   field(rid,'denomination','Roman Catholic community register',None,'Source catalog denomination; individual religion marks retained separately.')
+   for k,v in r.items():
+    if k.endswith('_proposed_surname'):field(rid,k,v,None,'Proposed search alias from explicit parentage, not part of name as written.')
+   events={}
+   for kind in ('birth','baptism'):
+    date=r.get(kind+'_date')
+    if not date:continue
+    eid=uid(rid+':'+kind);events[kind]=eid
+    c.execute('INSERT OR IGNORE INTO event VALUES(?,?,?,?,?,?,?,?,?,?)',(eid,kind,r.get(kind+'_literal',date),date,'day' if len(date)==10 else 'month' if len(date)==7 else 'year','Gregorian (assumed)',r.get('locality_literal','Voloshcha (register context)'),'Voloshcha',(r.get('house') or None) if kind=='birth' else None,rid))
+   # Child surname alias inferred from explicitly named father, or mother only when father field blank.
+   people={}
+   for key,role in roles.items():
+    name=r.get(key)
+    if not name:continue
+    pid=uid(rid+':person:'+key);oid=uid(rid+':observation:'+key)
+    c.execute('INSERT OR IGNORE INTO person VALUES(?,?,?,NULL)',(pid,'2026-12-31T00:00:00Z','provisional'))
+    c.execute('INSERT OR IGNORE INTO observation VALUES(?,?,?,?,?,?,?,?)',(oid,rid,pid,role,name,'Latn',None,'Source reading qualified; roles as recorded.'))
+    actual=c.execute('SELECT person_id FROM observation WHERE id=?',(oid,)).fetchone()[0];people[key]=actual
+    c.execute('INSERT OR IGNORE INTO name_form VALUES(?,?,?,?,?,?,?,?,?)',(uid(oid+':as-written'),actual,oid,name,'Latn',None,'as_written','observed',None))
+    sn=r.get(key+'_proposed_surname') or (surname_token(r.get('father') or r.get('mother') or '') if key=='child' else surname_token(name))
+    # Spouse references are not maiden names; only explicit parentage alias allowed.
+    norm=person_name(name,sn)
+    if norm:
+     for val,script,k in [(norm[0],'Cyrl','canonical_ukrainian'),(norm[1],'Latn','latin_alias')]:
+      c.execute('INSERT OR IGNORE INTO name_form VALUES(?,?,?,?,?,?,?,?,?)',(uid(oid+':'+k),actual,oid,val,script,'uk' if script=='Cyrl' else None,k,'proposed','Search-normalized name; historical spelling retained.'))
+    kinds=('birth',) if key=='midwife' else ('birth','baptism') if key not in ('godfather','godmother','priest') else ('baptism',)
+    for kind in kinds:
+     if kind in events:c.execute('INSERT OR IGNORE INTO event_participation VALUES(?,?,?)',(events[kind],oid,role))
+   for parent,child,pred in [('father','child','father_of'),('mother','child','mother_of'),('paternal_grandfather','father','father_of'),('paternal_grandmother','father','mother_of'),('maternal_grandfather','mother','father_of'),('maternal_grandmother','mother','mother_of')]:
+    if parent in people and child in people:
+     c.execute('INSERT OR IGNORE INTO relationship_assertion VALUES(?,?,?,?,?,?,?,?)',(uid(rid+':'+parent+':'+child),people[parent],pred,people[child],events['birth'],rid,'observed','Relationship explicitly indicated in original parent column; reading qualified.'))
+   if 'midwife' in people and 'child' in people:
+    c.execute('INSERT OR IGNORE INTO relationship_assertion VALUES(?,?,?,?,?,?,?,?)',(uid(rid+':midwife-of'),people['midwife'],'midwife_of',people['child'],events['birth'],rid,'observed','Named midwife. Reading qualified.'))
+   if 'baptism' in events:
+    if 'priest' in people and 'child' in people:c.execute('INSERT OR IGNORE INTO relationship_assertion VALUES(?,?,?,?,?,?,?,?)',(uid(rid+':baptized-child'),people['priest'],'baptized_child',people['child'],events['baptism'],rid,'observed','Named officiant. Reading qualified.'))
+    for key in ('godfather','godmother'):
+     if key in people and 'child' in people:
+      c.execute('INSERT OR IGNORE INTO relationship_assertion VALUES(?,?,?,?,?,?,?,?)',(uid(rid+':'+key),people[key],key+'_of',people['child'],events['baptism'],rid,'observed','Named baptism sponsor; no biological relationship inferred.'))
+ assert not c.execute('pragma foreign_key_check').fetchall()
+if __name__=='__main__':
+ with sqlite3.connect(BASE/'voloshcha.sqlite') as c:c.execute('pragma foreign_keys=ON');ingest(c)

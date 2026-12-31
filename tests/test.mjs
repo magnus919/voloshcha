@@ -719,8 +719,8 @@ const petrusFedorBrother=volume3events.find(e=>e.event_type==='birth'&&e.date_no
 for(const role of ['father','mother'])assert.equal(ix.roleRows.get(petrusFedorBrother.id).find(o=>o.role===role).person_id,ix.roleRows.get(fedor.id).find(o=>o.role===role).person_id);
 const petrusBaptism=volume3events.find(e=>e.event_type==='baptism'&&e.source_record_id===petrusFedorBrother.source_record_id);
 assert.equal(ix.roleRows.get(petrusBaptism.id).find(o=>o.role==='godfather').person_id,ix.roleRows.get(kozmaBaptism.id).find(o=>o.role==='godfather').person_id);
-const explicitMidwives=d.relationships.filter(r=>r.predicate==='midwife_of'&&!ix.records.get(r.record_id).archive_ref.startsWith('TsDIAL 201/4a/955')&&!ix.records.get(r.record_id).archive_ref.startsWith('TsDIAL 201/4a/956')&&!ix.records.get(r.record_id).archive_ref.startsWith('TsDIAL 201/4a/7709')&&!ix.records.get(r.record_id).archive_ref.startsWith('TsDIAL 201/4a/6360'));
-const contextualMidwives=d.relationships.filter(r=>r.predicate==='possible_midwife_of'&&!ix.records.get(r.record_id).archive_ref.startsWith('TsDIAL 201/4a/955')&&!ix.records.get(r.record_id).archive_ref.startsWith('TsDIAL 201/4a/956')&&!ix.records.get(r.record_id).archive_ref.startsWith('TsDIAL 201/4a/7709')&&!ix.records.get(r.record_id).archive_ref.startsWith('TsDIAL 201/4a/6360'));
+const explicitMidwives=d.relationships.filter(r=>r.predicate==='midwife_of'&&!ix.records.get(r.record_id).archive_ref.startsWith('TsDIAL 201/4a/955')&&!ix.records.get(r.record_id).archive_ref.startsWith('TsDIAL 201/4a/956')&&!ix.records.get(r.record_id).archive_ref.startsWith('TsDIAL 201/4a/7709')&&!ix.records.get(r.record_id).archive_ref.startsWith('TsDIAL 201/4a/6360')&&!ix.records.get(r.record_id).archive_ref.startsWith('TsDIAL 201/4a/7873'));
+const contextualMidwives=d.relationships.filter(r=>r.predicate==='possible_midwife_of'&&!ix.records.get(r.record_id).archive_ref.startsWith('TsDIAL 201/4a/955')&&!ix.records.get(r.record_id).archive_ref.startsWith('TsDIAL 201/4a/956')&&!ix.records.get(r.record_id).archive_ref.startsWith('TsDIAL 201/4a/7709')&&!ix.records.get(r.record_id).archive_ref.startsWith('TsDIAL 201/4a/6360')&&!ix.records.get(r.record_id).archive_ref.startsWith('TsDIAL 201/4a/7873'));
 assert.equal(explicitMidwives.length,667);assert(explicitMidwives.every(r=>r.status==='observed'));
 assert.equal(contextualMidwives.length,110);assert(contextualMidwives.every(r=>r.status==='hypothesis'));
 assert.equal(new Set([...explicitMidwives,...contextualMidwives].map(r=>r.subject_person_id)).size,30);
@@ -3798,3 +3798,18 @@ console.log('All 10 surviving 1893 school exhibits; separate building accounts a
 
 const ex262=(y,n)=>sch247.find(r=>r.row_locator===`${y}, exhibit ${n}`);assert(ex262(1895,5));assert(ex262(1895,6));for(let n=1;n<=12;n++)assert(ex262(1896,n));assert(ex262(1897,1));assert(!sch247.filter(r=>r.row_locator.startsWith('1895,')).some(r=>Number(r.row_locator.split(' ').at(-1))<5));assert(ex262(1896,8).notes.includes('June 3'));assert(ex262(1896,12).notes.includes('too cold'));assert(ex262(1897,1).notes.includes('Final written exhibit'));
 console.log('All 488 surviving school protocol exhibits indexed from all 44 scans, plus two loose records; absent leaf sequence explicitly retained.');
+const rom263=d.records.filter(r=>r.archive_ref==='TsDIAL 201/4a/7873 — Voloshcha Roman Catholic births');
+assert.equal(rom263.length,36);const rev263=d.events.filter(e=>rom263.some(r=>r.id===e.source_record_id));assert.equal(rev263.length,72);
+assert(rev263.every(e=>e.date_normalized.slice(0,4)<='1906'&&e.locality_normalized==='Voloshcha'));
+assert.equal(rev263.filter(e=>e.event_type==='birth').length,36);assert(rev263.filter(e=>e.event_type==='baptism').every(e=>e.house_number_original===null));
+const re263=(p,row)=>rom263.find(r=>r.page_locator===`Image ${p}`&&r.row_locator===row);
+const rb263=(p,row)=>rev263.find(e=>e.source_record_id===re263(p,row).id&&e.event_type==='birth');
+for(const [a,ar,b,br] of [[120,'right row 2',123,'left row 2'],[120,'right row 4',123,'left row 3'],[121,'right row 2',123,'right row 1'],[122,'right row 3',123,'left row 6'],[121,'left row 2',122,'right row 1']]){
+ const x=rb263(a,ar),y=rb263(b,br);assert.notEqual(role145(x,'child'),role145(y,'child'));
+ for(const role of ['father','mother','paternal_grandfather_reference','paternal_grandmother_reference','maternal_grandfather_reference','maternal_grandmother_reference'])assert.equal(role145(x,role),role145(y,role));
+}
+assert.notEqual(role145(rb263(121,'right row 3'),'maternal_grandfather_reference'),role145(rb263(123,'right row 2'),'maternal_grandfather_reference'));
+assert.equal(role145(rb263(121,'left row 4'),'father'),undefined);
+assert.equal(role145(rb263(120,'right row 1'),'midwife'), '7551d66a-7fa3-5ddb-8e36-93d2a2512e77');
+assert(ix.records.get(re263(122,'left row 6').id).fields.some(f=>f.field_key==='denomination'&&f.value_as_written==='Roman Catholic community register'));
+console.log('Roman Catholic original 1872–1876 pilot: 36 births and baptisms, distinct same-day children, sibling parent reconciliation, disputed grandfather stays separate, no later annotations.');
