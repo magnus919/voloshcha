@@ -31,6 +31,7 @@ jobs:
           python3 data/ingest_medieval.py
           python3 data/ingest_agad1881.py
           python3 data/ingest_school_protocols.py
+          python3 data/ingest_roman7873.py
 
           python3 data/ingest_houses.py
           python3 data/reconcile.py
