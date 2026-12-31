@@ -141,9 +141,27 @@
     },
     "24": {
       "sha256": "51755b6869b742a705e142cd2e0b6ce1abe07f10d6eeb85885ad42c752426ac7",
-      "status": "partial",
+      "status": "transcribed",
+      "expected_rows": 13,
+      "note": "Final 1884 exhibits 36–46 and initial 1885 exhibits 1–2."
+    },
+    "25": {
+      "sha256": "0cc5ce52614ac0f8c391fb37533156af87bff4c2f33ab4e1fa3b5049066811b1",
+      "status": "transcribed",
+      "expected_rows": 12,
+      "note": "1885 exhibits 3–14."
+    },
+    "26": {
+      "sha256": "636173b26e8819fa153b50b930f895c997585785fad4b5e8c049f05ac30dc54f",
+      "status": "transcribed",
       "expected_rows": 11,
-      "note": "Final 1884 exhibits 36–46; 1885 exhibits 1–2 visible, reserved for next batch."
+      "note": "1885 exhibits 15–25."
+    },
+    "27": {
+      "sha256": "df66de4b20ba0bf5b352aa770e048f4f4962ca2c5bc4079c0ee06c22b5a2762c",
+      "status": "partial",
+      "expected_rows": 10,
+      "note": "Final 1885 exhibits 26–35; 1886 exhibits 1–2 visible, reserved for next batch."
     }
   },
   "entries": [
@@ -3278,6 +3296,531 @@
       "public_health_cause": "smallpox",
       "disease_literal": "оспы",
       "closure_until": "1885-01-01"
+    },
+    {
+      "page": 24,
+      "serial": 1,
+      "date": "1885-01-01",
+      "date_basis": "receipt",
+      "document_date": "1885-01-01",
+      "dispatch_date": "1885-01-01",
+      "script": "Cyrl",
+      "literal_excerpt": "Учитель присылає квитъ, датованный п. д. 1. Сѣчня 1885 ... на побранїє его жалованія за мѣсяць сѣчень 1885 ... квитъ скрѣплено.",
+      "summary": "Teacher requests certification of January 1885 salary receipt; certified January 1. No teacher named or amount."
+    },
+    {
+      "page": 24,
+      "serial": 2,
+      "date": "1885-01-12",
+      "date_basis": "receipt",
+      "document_date": "1885-01-05",
+      "reference": "ч. 2",
+      "script": "Cyrl",
+      "literal_excerpt": "припоручає – уволити [qualified] – дабы учитель належито огрѣвалъ школу.",
+      "summary": "District council directs local action so teacher properly heats school. Exact procedural wording qualified; no heating result stated."
+    },
+    {
+      "page": 25,
+      "serial": 3,
+      "date": "1885-01-23",
+      "date_basis": "receipt",
+      "document_date": "1885-01-07",
+      "reference": "ч. 1531",
+      "script": "Cyrl",
+      "literal_excerpt": "затверджує предложенный ей прелиминаръ приходовъ и выдатковъ школьныхъ на г. 1885 ... стороны до удержанія школы обовязаныи о томъ завѣдомити.",
+      "summary": "District council approves proposed 1885 school budget and instructs notification of persons responsible for school maintenance."
+    },
+    {
+      "page": 25,
+      "serial": 4,
+      "date": "1885-01-26",
+      "date_basis": "receipt",
+      "document_date": "1885-01-26",
+      "reference": "ч. 2",
+      "script": "Cyrl",
+      "literal_excerpt": "завѣдомляє, що онъ въ минувшую недѣлю – т. е. 25. Сѣчня 1885 – недержалъ науки повторительнои ... же нужно было ему зъ дому выѣхати.",
+      "summary": "Teacher advises he did not hold Sunday review lesson 25 January because he needed to leave home. Acknowledged."
+    },
+    {
+      "page": 25,
+      "serial": 5,
+      "date": "1885-01-26",
+      "date_basis": "dispatch",
+      "script": "Cyrl",
+      "literal_excerpt": "Рахунокъ приходовъ и выдатковъ за г. 1884 ц. к. Радѣ шк. окр. предложено.",
+      "summary": "1884 income and expenditure accounts submitted to district council."
+    },
+    {
+      "page": 25,
+      "serial": 6,
+      "date": "1885-02-05",
+      "date_basis": "receipt",
+      "document_date": "1885-02-04",
+      "reference": "ч. 4",
+      "script": "Cyrl",
+      "literal_excerpt": "Учитель Г. Вильманъ [qualified] ... завѣдомляє, що по слабости – въ яку въ Самборѣ попалъ ся, немогъ онъ дня 3 и 4 Лютого до дому изъ Самбора вернути, – и въ тыхъ дняхъ школу держати.",
+      "summary": "Teacher, surname here apparently Wilman (same local teacher as earlier qualified Vintyn reading), says illness in Sambir prevented his return and teaching on February 3–4. Acknowledged; no diagnosis stated.",
+      "people": [
+        {
+          "name": "Г. Вильманъ [qualified]",
+          "normalized": "Wilman (teacher)",
+          "ukrainian": "Вільман",
+          "role": "teacher"
+        }
+      ]
+    },
+    {
+      "page": 25,
+      "serial": 7,
+      "date": "1885-02-05",
+      "date_basis": "receipt",
+      "dispatch_date": "1885-02-06",
+      "script": "Cyrl",
+      "literal_excerpt": "Учитель Г. Вильманъ [qualified] явивъ ся лично и просить о 3 дневну отпуску ... же есть слабый – и нужно ему до лѣкаря удатися ... 3 дневну отпуску письменно удѣлено.",
+      "summary": "Teacher appears in person, requests three days' leave because unwell and needs a physician. Leave granted in writing February 6.",
+      "people": [
+        {
+          "name": "Г. Вильманъ [qualified]",
+          "normalized": "Wilman (teacher)",
+          "ukrainian": "Вільман",
+          "role": "teacher"
+        }
+      ]
+    },
+    {
+      "page": 25,
+      "serial": 8,
+      "date": "1885-02-13",
+      "date_basis": "receipt",
+      "document_date": "1885-02-05",
+      "reference": "ч. 154",
+      "script": "Cyrl",
+      "literal_excerpt": "затверджує предложенный рахунокъ приходовъ и выдатковъ школьныхъ за г. 1884 – и удѣляє абсолюторію.",
+      "summary": "District council approves 1884 school accounts and grants discharge; acknowledged."
+    },
+    {
+      "page": 25,
+      "serial": 9,
+      "date": "1885-03-05",
+      "date_basis": "receipt",
+      "document_date": "1885-03-01",
+      "dispatch_date": "1885-03-05",
+      "meeting_date": "1885-03-07",
+      "script": "Cyrl",
+      "literal_excerpt": "предкладає Выказъ дѣтей въ минувшомъ мѣсяцю науку школьну занехавшихъ ... опредѣлено засѣданіє на день 7. Марта 1885 – на годину 2 по полудни и запрошено всѣхъ членовъ.",
+      "summary": "February absence list; meeting scheduled March 7 at 2 p.m., all members invited."
+    },
+    {
+      "page": 25,
+      "serial": 10,
+      "date": "1885-03-18",
+      "date_basis": "dispatch",
+      "meeting_date": "1885-03-07",
+      "script": "Cyrl",
+      "literal_excerpt": "Выказъ тыхъ родичей, котріи дѣти до школы непосылаютъ, и за тоє на кару грошеву ухвалою зъ д. 7. Марта 1885 засуджены зостали – а то: 1. Венедиктъ Артемовъ Нечипоръ – за Гнатка [qualified] – 1; 2. Владько Грущакъ – за Данила – 50; 3. Парашка Грущакъ – за Марію – 50.",
+      "summary": "District council receives list of parents fined by decision March 7 for failure to send children to school: Venedykt Artemov Nechypor one gulden for Hnatko (child name qualified); Vladko Hrushchak 50 kreuzer for Danylo; Parashka Hrushchak 50 kreuzer for Maria. Parent-child links derived from explicitly labeled parent list, gender reading qualified; no houses or payment evidence.",
+      "people": [
+        {
+          "name": "Венедиктъ Артемовъ Нечипоръ",
+          "normalized": "Venedykt Artemov Nechypor",
+          "ukrainian": "Венедикт Артемов Нечипор",
+          "role": "parent_fined"
+        },
+        {
+          "name": "Гнатка [qualified]",
+          "normalized": "Hnatko Nechypor",
+          "ukrainian": "Гнатко Нечипор",
+          "role": "child_named",
+          "father_index": 0
+        },
+        {
+          "name": "Владько Грущакъ",
+          "normalized": "Vladko Hrushchak",
+          "ukrainian": "Владько Грущак",
+          "role": "parent_fined"
+        },
+        {
+          "name": "Данила",
+          "normalized": "Danylo Hrushchak",
+          "ukrainian": "Данило Грущак",
+          "role": "child_named",
+          "father_index": 2
+        },
+        {
+          "name": "Парашка Грущакъ",
+          "normalized": "Parashka Hrushchak",
+          "ukrainian": "Парашка Грущак",
+          "role": "parent_fined"
+        },
+        {
+          "name": "Марію",
+          "normalized": "Maria Hrushchak",
+          "ukrainian": "Марія Грущак",
+          "role": "child_named",
+          "mother_index": 4
+        }
+      ]
+    },
+    {
+      "page": 25,
+      "serial": 11,
+      "date": "1885-05-04",
+      "date_basis": "receipt",
+      "document_date": "1885-02-05",
+      "reference": "ч. 146",
+      "script": "Cyrl",
+      "literal_excerpt": "взыває, щобы перестерегати, щобы наука повторительная рано – въ часахъ до набоженства призначенныхъ неотбывалася.",
+      "summary": "District council orders repeat lessons not to be held in morning hours reserved for worship. Acknowledged. Document date February 5 precedes May receipt as written."
+    },
+    {
+      "page": 25,
+      "serial": 12,
+      "date": "1885-05-20",
+      "date_basis": "dispatch",
+      "script": "Cyrl",
+      "literal_excerpt": "ц. к. Радѣ шк. окр. донесено, що здѣшній учитель Г. Вильманъ [qualified] въ дню 18. тек. м. опустилъ Волощу, изъявляючи що удаєся въ Каменку Струмилову, ради отпокутованя 3 мѣсячного ареста, – на который тамъ же судомъ г. 1883 засужденъ зосталъ.",
+      "summary": "Local council reports teacher Wilman (qualified surname) left Voloshcha on May 18 saying he was going to Kamionka Strumilova to serve a three-month arrest sentence imposed by the court there in 1883. Source reports his stated purpose and sentence, not independent court judgment or proof incarceration completed. The recorded sentence predates the 1884 school complaints; its offense is not specified.",
+      "people": [
+        {
+          "name": "Г. Вильманъ [qualified]",
+          "normalized": "Wilman (teacher)",
+          "ukrainian": "Вільман",
+          "role": "teacher"
+        }
+      ]
+    },
+    {
+      "page": 25,
+      "serial": 13,
+      "date": "1885-06-01",
+      "date_basis": "receipt",
+      "document_date": "1885-04-17",
+      "reference": "ч. 485",
+      "script": "Cyrl",
+      "literal_excerpt": "припоминає конечность уставы § 6 ... зъ дня 25. Червня 1878 ... по истеченію 3охъ годовъ половина членовъ Рады шк. мѣст. уступає ... на ихъ мѣстце маєся перевести новый выборъ ... Нова Рада шк. мѣст. выбрана г. 1884 – отже ажъ г. 1887 въ осени має ся той выборъ перевести.",
+      "summary": "District council reminds local council that under Article 6 half of members retire after three years and replacements are elected. Local note says new council elected 1884 and next election due autumn 1887."
+    },
+    {
+      "page": 25,
+      "serial": 14,
+      "date": "1885-06-05",
+      "date_basis": "receipt",
+      "document_date": "1885-06-05",
+      "reference": "ч. 26",
+      "dispatch_date": "1885-06-05",
+      "script": "Cyrl",
+      "literal_excerpt": "завѣдомляє, що онъ опять возвратилъ ся во Волощу, – и нынѣшнего дня розпочалъ науку школьну молодежи школьной преподавати.",
+      "summary": "Teacher reports returning to Voloshcha and resuming lessons June 5. Forwarded to district council same day. In context follows the May departure report, but teacher unnamed here and there is no proof the three-month sentence was served."
+    },
+    {
+      "page": 26,
+      "serial": 15,
+      "date": "1885-06-10",
+      "date_basis": "dispatch",
+      "script": "Cyrl",
+      "literal_excerpt": "днесено, же дня 10 Червня 1885 припровадила Марія Гурська [surname qualified] свою дочку Єлену до подписавшогося ... изъявила, що дитину учитель такъ строго укаралъ.",
+      "summary": "Local official records mother Maria Hurska (surname qualified) brought her daughter Yelena on June 10, showing apparent extensive bruising and alleging severe punishment by teacher. Report sent same day to district school council. Explicit mother-child link; complaint and observed condition reported, teacher not named in this exhibit, no independent medical finding.",
+      "people": [
+        {
+          "name": "Марія Гурська [qualified]",
+          "normalized": "Maria Hurska",
+          "ukrainian": "Марія Гурська",
+          "role": "parent_named"
+        },
+        {
+          "name": "Єлену",
+          "normalized": "Yelena Hurska",
+          "ukrainian": "Єлена Гурська",
+          "role": "daughter_named",
+          "mother_index": 0
+        }
+      ]
+    },
+    {
+      "page": 26,
+      "serial": 16,
+      "date": "1885-06-18",
+      "date_basis": "receipt",
+      "document_date": "1885-06-18",
+      "reference": "ч. 0",
+      "script": "Cyrl",
+      "literal_excerpt": "Учитель ... просить о однодневу отпуску ... удѣлено.",
+      "summary": "Teacher requests one day of leave; granted. No teacher named."
+    },
+    {
+      "page": 26,
+      "serial": 17,
+      "date": "1885-06-28",
+      "date_basis": "receipt",
+      "document_date": "1885-06-24",
+      "reference": "ч. 733",
+      "script": "Cyrl",
+      "literal_excerpt": "увластняє предводителя Рады шк. мѣстцевой закрепидовати квитъ учителеви – за Червень – дня 1. Липня, а за Липень по отбытомъ испытѣ т. е. 15. Липня, – але ино втогда, если того окажется достойнъ.",
+      "summary": "District school council authorizes chairman to certify teacher's June receipt July 1 and July receipt after July 15 examination, only if teacher proves deserving. No actual July certification established."
+    },
+    {
+      "page": 26,
+      "serial": 18,
+      "date": "1885-06-29",
+      "date_basis": "receipt",
+      "document_date": "1885-06-29",
+      "reference": "ч. 29",
+      "dispatch_date": "1885-06-29",
+      "script": "Cyrl",
+      "literal_excerpt": "Учитель ... просить о одно-дневну отпуску ... отказано – зъ причины великого занедбанія обовязковъ школьныхъ.",
+      "summary": "Teacher requests one day's leave; refused for serious neglect of school duties. No teacher named, exact neglect not described."
+    },
+    {
+      "page": 26,
+      "serial": 19,
+      "date": "1885-07-01",
+      "date_basis": "dispatch",
+      "script": "Cyrl",
+      "literal_excerpt": "учителеви закрепидовано квитъ на 24 зр. яко жалованіє за мѣсяць Червень 1885.",
+      "summary": "Teacher's June salary receipt certified July 1 for 24 gulden. Payment itself not independently verified."
+    },
+    {
+      "page": 26,
+      "serial": 20,
+      "date": "1885-07-07",
+      "date_basis": "receipt",
+      "document_date": "1885-06-26",
+      "reference": "ч. 723",
+      "script": "Cyrl",
+      "literal_excerpt": "завѣдомляє, що испитъ съ молодежью школьною за второе теченіє має отбытися дня 15. Липня 1885 передъ полуднемъ – а то подъ предводительствомъ О. Якуба Фишера – мѣстцевого латинского пароха.",
+      "summary": "District council orders second-term examination July 15 before noon under Father Jakub Fisher, expressly local Latin-rite parish priest. Acknowledged. See exhibit 22 on cancellation.",
+      "people": [
+        {
+          "name": "О. Якуба Фишера",
+          "normalized": "Jakub Fisher",
+          "ukrainian": "Якуб Фішер",
+          "role": "exam_presider"
+        }
+      ]
+    },
+    {
+      "page": 26,
+      "serial": 21,
+      "date": "1885-07-07",
+      "date_basis": "receipt",
+      "document_date": "1885-06-22",
+      "reference": "ч. 715",
+      "script": "Cyrl",
+      "literal_excerpt": "присылає письмо – которымъ учителя Г. Вильмана [qualified] отъ должности учительскои увольняє – и припоручає таковое по отбытомъ испытѣ и по одобраню отъ него инвентаря школьного – учителеви доручити ... доручено – 18. Липця 1885 – о 4 часѣ рано, – когда Г. Вильмана ц. к. жандармъ забиралъ.",
+      "summary": "District council sends letter dismissing teacher Wilman (earlier qualified Vintyn reading), instructs delivery after examination and recovery of school inventory. Note explicitly records dismissal letter delivered July 18 at 4 a.m. when imperial-royal gendarme took him away. Does not identify charge or destination; do not assume 1883 sentence was for school misconduct.",
+      "people": [
+        {
+          "name": "Г. Вильмана [qualified]",
+          "normalized": "Wilman (teacher)",
+          "ukrainian": "Вільман",
+          "role": "teacher"
+        }
+      ]
+    },
+    {
+      "page": 26,
+      "serial": 22,
+      "date": "1885-07-07",
+      "date_basis": "dispatch",
+      "script": "Cyrl",
+      "literal_excerpt": "школьно-ординаріатскому комиссарю донесено, що здѣшній учитель Г. Вильманъ еще въ первой половинѣ мѣсяця Мая 1885 опустилъ свое становиско – въ цѣли отпокутованя кары 3 мѣсячного аресту, – прото тутъ испыту небуде.",
+      "summary": "Reports to ecclesiastical school commissioner that local teacher Wilman left position in May, intending to serve three months' arrest; therefore there will be no examination here. This account says first half of May, whereas exhibit 12 gives May 18 and exhibit 14 reports return June 5; preserve apparent inconsistency rather than assume uninterrupted absence or actual sentence service.",
+      "people": [
+        {
+          "name": "Г. Вильманъ [qualified]",
+          "normalized": "Wilman (teacher)",
+          "ukrainian": "Вільман",
+          "role": "teacher"
+        }
+      ]
+    },
+    {
+      "page": 26,
+      "serial": 23,
+      "date": "1885-08-03",
+      "date_basis": "dispatch",
+      "script": "Cyrl",
+      "literal_excerpt": "завѣзвано зверхность громадску, дабы скорѣйше зложила 19 зр. 44 кр. яко датокъ на потребы и выдатки школьныи за 3 кварталы, изъ загальнои квоты 26–55 ... квартально 6–63 [amounts qualified].",
+      "summary": "Municipal authority called on to remit contribution for first three quarters, approximately 19.44 gulden of total 26.55, with quarterly amount noted 6.63. Figures potentially inconsistent; retain qualified reading, no actual receipt."
+    },
+    {
+      "page": 26,
+      "serial": 24,
+      "date": "1885-08-28",
+      "date_basis": "receipt",
+      "document_date": "1885-08-22",
+      "reference": "ч. 807",
+      "dispatch_date": "1885-08-30",
+      "script": "Cyrl",
+      "literal_excerpt": "завѣдомляє, що призначила панну Валерію Фрудзиньску [surname qualified] временною учителькою въ Волощи ... дня 29 Серпня 1885 въ должность службову введено.",
+      "summary": "District school council appoints unmarried Valeriia Frudzynska (surname qualified) provisional teacher in Voloshcha, directs installation and report for salary arrangement. Local report confirms she entered service August 29; forwarded August 30.",
+      "people": [
+        {
+          "name": "панну Валерію Фрудзиньску [qualified]",
+          "normalized": "Valeriia Frudzynska",
+          "ukrainian": "Валерія Фрудзинська",
+          "role": "teacher"
+        }
+      ]
+    },
+    {
+      "page": 26,
+      "serial": 25,
+      "date": "1885-09-12",
+      "date_basis": "receipt",
+      "document_date": "1885-09-02",
+      "reference": "ч. 1035",
+      "dispatch_date": "1885-09-12",
+      "script": "Cyrl",
+      "literal_excerpt": "припоручає завѣдомити учительку п. Валерію Фрудзиньску [qualified], що пенсія въ роковои 288 зр. зостала для неи въ ц. к. урядѣ податковомъ въ Самборѣ залінована ... 10 зр. ...",
+      "summary": "District council directs notification of teacher Valeriia Frudzynska that her annual salary of 288 gulden has been assigned at Sambir tax office, to be drawn monthly. Also notes school-related 10 gulden allowance (exact category qualified). Notification given September 12; payment itself not established.",
+      "people": [
+        {
+          "name": "панну Валерію Фрудзиньску [qualified]",
+          "normalized": "Valeriia Frudzynska",
+          "ukrainian": "Валерія Фрудзинська",
+          "role": "teacher"
+        }
+      ]
+    },
+    {
+      "page": 27,
+      "serial": 26,
+      "date": "1885-09-15",
+      "date_basis": "dispatch",
+      "script": "Cyrl",
+      "literal_excerpt": "учительницѣ Валеріи Фрудзиньской [qualified] закрепидовано квитъ на ей жалованіє за мѣсяць Вересень 1885 – а также квитъ на выдатки школьныи за 1ое полуроче 1885/6.",
+      "summary": "Teacher Valeriia Frudzynska's September salary receipt certified, as well as receipt for first half of school year 1885/86 expenses.",
+      "people": [
+        {
+          "name": "Валеріи Фрудзиньской [qualified]",
+          "normalized": "Valeriia Frudzynska",
+          "ukrainian": "Валерія Фрудзинська",
+          "role": "teacher"
+        }
+      ]
+    },
+    {
+      "page": 27,
+      "serial": 27,
+      "date": "1885-10-01",
+      "date_basis": "dispatch",
+      "script": "Cyrl",
+      "literal_excerpt": "Dto за мѣсяць Жовтень 1885.",
+      "summary": "Same certification for October 1885 salary, refers to preceding exhibit 26. No name repeated."
+    },
+    {
+      "page": 27,
+      "serial": 28,
+      "date": "1885-11-01",
+      "date_basis": "dispatch",
+      "script": "Cyrl",
+      "literal_excerpt": "Dto за мѣсяць падолистъ 1885.",
+      "summary": "Same certification for November 1885 salary, refers to preceding entries. No name repeated."
+    },
+    {
+      "page": 27,
+      "serial": 29,
+      "date": "1885-11-03",
+      "date_basis": "receipt",
+      "document_date": "1885-11-03",
+      "reference": "ч. 10",
+      "dispatch_date": "1885-11-03",
+      "script": "Cyrl",
+      "literal_excerpt": "доносить, що по причинѣ выливу воды дѣти до школы неприходять – и ставить вопросъ що здѣлати ... дано отвѣтъ, дабы школу замкнути на такъ довго, доколи вода ненадпаде.",
+      "summary": "School reports children cannot come because of flooding; asks what to do. Local response orders school closed until floodwater recedes. No extent, damage, victims or reopening date reported.",
+      "weather_event": "flood",
+      "impact": "school closure until water recedes"
+    },
+    {
+      "page": 27,
+      "serial": 30,
+      "date": "1885-11-11",
+      "date_basis": "dispatch",
+      "meeting_date": "1885-11-13",
+      "script": "Cyrl",
+      "literal_excerpt": "въ цѣли уложенія Прелиминаря на г. 1886 призначено засѣданіє Рады шк. м. на день 13. Падолиста 1885 на 2ой часъ по полудни ... прелиминаръ въ 2охъ экземплярахъ предложено ц. к. Радѣ шк. окружной.",
+      "summary": "School budget meeting set November 13 at 2 p.m. Members and estate representative invited November 11; preliminary budget in two copies submitted November 16."
+    },
+    {
+      "page": 27,
+      "serial": 31,
+      "date": "1885-11-30",
+      "date_basis": "receipt",
+      "dispatch_date": "1885-11-30",
+      "script": "Cyrl",
+      "literal_excerpt": "Учителька Г. Фрудзиньска [qualified] просить о скрѣпленіє квита на ей жалованіє за мѣсяць Декабрь 1885 ... скрѣплено.",
+      "summary": "Teacher Frudzynska requests certification of December salary receipt; certified November 30.",
+      "people": [
+        {
+          "name": "Г. Фрудзиньска [qualified]",
+          "normalized": "Frudzynska (teacher)",
+          "ukrainian": "Фрудзинська",
+          "role": "teacher"
+        }
+      ]
+    },
+    {
+      "page": 27,
+      "serial": 32,
+      "date": "1885-12-21",
+      "date_basis": "dispatch",
+      "script": "Cyrl",
+      "literal_excerpt": "отнесено ся до Г. Іосифа Діамантштейна, дабы решту на потребы школьныи 3 зр. 95 кр. за г. 1885 прислалъ; – ибо далъ 2. фѣры хворосту [qualified] въ цѣнѣ 5 зр. 50 кр.",
+      "summary": "Iosif Diamantshtein requested to send remaining 3 gulden 95 kreuzer of his 1885 school contribution; entry records he already supplied two cartloads of brushwood (material reading qualified) valued at 5 gulden 50 kreuzer. Together equals 9.45 gulden. No remaining payment yet.",
+      "people": [
+        {
+          "name": "Іосифа Діамантштейна",
+          "normalized": "Iosif Diamantshtein",
+          "ukrainian": "Йосип Діамантштейн",
+          "role": "estate_owner"
+        }
+      ]
+    },
+    {
+      "page": 27,
+      "serial": 33,
+      "date": "1885-12-01",
+      "date_basis": "receipt",
+      "document_date": "1886-11-22",
+      "reference": "ч. 1461",
+      "script": "Cyrl",
+      "literal_excerpt": "затверджує Прелиминаръ школьный на г. 1886 ... обшаръ дворскій и зверхность громадску завѣдомити ... завѣдомлено обшаръ дворскій.",
+      "summary": "District school council approves 1886 preliminary budget and directs estate and municipality be notified of quarterly installment obligations; estate notified. Document date looks like 22 November 1886 despite 1885 year heading and 1 December receipt; chronological discrepancy retained, likely writing error."
+    },
+    {
+      "page": 27,
+      "serial": 34,
+      "date": "1885-12-02",
+      "date_basis": "receipt",
+      "document_date": "1885-12-01",
+      "reference": "ч. 14",
+      "script": "Cyrl",
+      "literal_excerpt": "предкладає выказъ дѣтей, котріи въ минувшемъ мѣсяцю Падолистѣ науку школьну занехали.",
+      "summary": "November school absence list."
+    },
+    {
+      "page": 27,
+      "serial": 35,
+      "date": "1885-12-23",
+      "date_basis": "receipt",
+      "document_date": "1885-12-16",
+      "reference": "ч. 1552",
+      "dispatch_date": "1885-12-31",
+      "script": "Cyrl",
+      "literal_excerpt": "припоручає изслѣдити, чи здѣшня школа есть въ уживаню парцелѣ 413/1 – котра граничить съ городомъ Ивана Стебельского? и при зверотѣ прилога о томъ донести ... донесено, що школа есть въ посѣданю сей парцелѣ.",
+      "summary": "District school council asks whether the Voloshcha school has use of cadastral parcel 413/1 adjoining the garden of Ivan Stebelskyi, and orders report. Reply on December 31 confirms school is in possession of that parcel. This is explicit land-parcel evidence, not a house number or GPS coordinate; no proof of school building footprint or later property continuity.",
+      "cadastral_parcel_literal": "413/1",
+      "cadastral_parcel_use": "school possession confirmed December 31, 1885",
+      "adjacent_property_description": "garden of Ivan Stebelskyi",
+      "people": [
+        {
+          "name": "Ивана Стебельского",
+          "normalized": "Ivan Stebelskyi",
+          "ukrainian": "Іван Стебельський",
+          "role": "adjacent_landholder"
+        }
+      ]
     }
   ],
   "banns_certificate": {
