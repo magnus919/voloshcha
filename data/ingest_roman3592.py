@@ -17,8 +17,23 @@ def ingest(c):
    assert r['date'][:4]<='1906' and r['kind']=='marriage';rid=uid(img+':'+r['row']);eid=uid(rid+':marriage')
    raw={k:v for k,v in r.items() if k not in ('image','row','kind','date','notes') and v is not None}
    c.execute('INSERT OR IGNORE INTO record VALUES(?,?,?,?,?,?,?,?)',(rid,pg,r['row'],'marriage',' | '.join(f'{k}: {v}' for k,v in raw.items()),'Latn','qualified',r['notes']))
+   # A reinspection of the 1877 original (image 6 right row 1)
+   # corrected Rosalia's surname. Refresh this precise published row
+   # without regenerating its identity, observation or record UUIDs.
+   corrected_herzyk=(img=='6' and r['row']=='right row 1')
+   if corrected_herzyk:
+    assert rid=='39357b71-32f8-50f5-bb15-51e8e72134c6' and r['bride_mother']=='Rosaliae Herzyk'
+    c.execute('UPDATE record SET exact_transcription=?,notes=? WHERE id=?',(' | '.join(f'{k}: {v}' for k,v in raw.items()),r['notes'],rid))
+    c.execute("UPDATE record_field SET value_as_written=?,verification='clear' WHERE record_id=? AND field_key='bride_mother'",(r['bride_mother'],rid))
+    oid=uid(rid+':observation:bride_mother')
+    c.execute('UPDATE observation SET name_as_written=? WHERE id=?',(r['bride_mother'],oid))
+    c.execute('UPDATE name_form SET name=? WHERE observation_id=? AND kind=?',(r['bride_mother'],oid,'as_written'))
+   # This row's month is clear but the day is ambiguous; normalize month only.
+   if img=='13' and r['row']=='left row 2':
+    c.execute("UPDATE event SET date_normalized=?,date_precision='month',date_original=? WHERE id=?",(r['date'],r['date_literal'],eid))
+    c.execute("UPDATE record_field SET value_normalized=? WHERE record_id=? AND field_key='date_literal'",(r['date'],rid))
    # Distinct spouse house designations have uncertain locality: preserve literal only.
-   c.execute('INSERT OR IGNORE INTO event VALUES(?,?,?,?,?,?,?,?,?,?)',(eid,'marriage',r['date_literal'],r['date'],'day' if len(r['date'])==10 else 'year','Gregorian (assumed)',r['locality_literal'],'Voloshcha parish (individual village not established)',None,rid))
+   c.execute('INSERT OR IGNORE INTO event VALUES(?,?,?,?,?,?,?,?,?,?)',(eid,'marriage',r['date_literal'],r['date'],'day' if len(r['date'])==10 else 'month' if len(r['date'])==7 else 'year','Gregorian (assumed)',r['locality_literal'],'Voloshcha parish (individual village not established)',None,rid))
    for k,v in raw.items():c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(rid,k,str(v),r['date'] if k=='date_literal' else r.get('banns_certificate_date') if k=='banns_certificate_literal' else None,'qualified' if '[' in str(v) or k in ('house_literal','locality_literal') else 'clear',None))
    c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(rid,'denomination','Roman Catholic metropolitan consistory register',None,'clear','Individual religion marks and ceremony rite recorded separately where available.'))
    people={};original={}
