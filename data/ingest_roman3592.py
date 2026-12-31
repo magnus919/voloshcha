@@ -37,7 +37,7 @@ def ingest(c):
     clean=re.sub(r'^p\.\s*d\.\s*','',name,flags=re.I)
     surname=surname_token(clean)
     father=r.get(key+'_father','')
-    if key in ('groom','bride') and (r.get(key+'_prior_spouse') or (key=='bride' and surname and surname.casefold().endswith(('owna','onka')))) and '[' not in father:
+    if key in ('groom','bride') and (not surname or r.get(key+'_prior_spouse') or (key=='bride' and surname and surname.casefold().endswith(('owna','onka')))) and '[' not in father:
      surname=surname_token(father) or surname
     normalized=person_name(clean,surname)
     explicit_alias=re.search(r'\balias\s+([^\s\[]+)',clean,re.I)
@@ -61,6 +61,8 @@ def ingest(c):
    def rel(a,p,b):
     if a in people and b in people and people[a]!=people[b]:c.execute('INSERT OR IGNORE INTO relationship_assertion VALUES(?,?,?,?,?,?,?,?)',(uid(rid+':'+a+':'+p+':'+b),people[a],p,people[b],eid,rid,'observed','Explicitly stated relationship in marriage record.'))
    rel('groom','spouse_of','bride')
+   if r.get('dispensation_literal'):
+    rel('groom','documented_consanguinity_with','bride')
    for key in ('groom','bride'):
     rel(key+'_father','father_of',key);rel(key+'_mother','mother_of',key);rel(key+'_prior_spouse','former_spouse_of',key)
     for w in ('witness1','witness2'):rel(w,'witness_of',key)
