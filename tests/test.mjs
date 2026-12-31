@@ -3933,7 +3933,7 @@ const chaikaGed272=gedcom(d,chaika272);assert(chaikaGed272.includes('2 TYPE docu
 const benGed272=gedcom(d,ben272);assert(benGed272.includes('Conflicting historical annotation; not a second death or corroborating date.'));
 for(const l of ['en','uk','pl','ru'])assert(translations[l].historical_artwork_attribution&&translations[l].document_issuance);
 // Annual printed directories preserve parish geography, source claims, distinct roles and provenance.
-const yrRows273=d.records.filter(r=>['parish_directory','school_directory','estate_directory'].includes(r.record_type)&&!['1856 Galician provincial directory — estate holdings','1868 Przemyśl gazetteer — Voloshcha and Zady','1897 Jan Bigo gazetteer — Voloshcha and Zady','1904 Jan Bigo gazetteer — Voloshcha and Zady'].includes(r.archive_ref));assert.equal(yrRows273.length,18);
+const yrRows273=d.records.filter(r=>['parish_directory','school_directory','estate_directory'].includes(r.record_type)&&!['1856 Galician provincial directory — estate holdings','1868 Przemyśl gazetteer — Voloshcha and Zady','1897 Jan Bigo gazetteer — Voloshcha and Zady','1904 Jan Bigo gazetteer — Voloshcha and Zady','1890 Pilat landholding register — Wołoszcza'].includes(r.archive_ref));assert.equal(yrRows273.length,18);
 const yrEvents273=d.events.filter(e=>yrRows273.some(r=>r.id===e.source_record_id));assert.equal(yrEvents273.length,18);assert(yrEvents273.every(e=>e.date_precision==='year'&&!e.house_number_original));
 const yrObs273=d.observations.filter(o=>yrRows273.some(r=>r.id===o.source_record_id));assert.equal(yrObs273.length,34);
 const dir273=(kind,year)=>yrRows273.find(r=>r.record_type===kind&&yrEvents273.some(e=>e.source_record_id===r.id&&e.date_normalized===String(year)));
@@ -3986,3 +3986,12 @@ const derivative277=y=>byYear275(y).find(e=>idx277.includes(e.record.archive_ref
 for(const id of ['b98d311e-9af5-58a5-a206-97444b2107d2','d7da88ff-9c4f-5d07-b509-e3fb2ce97624']){assert(ix.profile(id).timeline.some(e=>e.event_type==='estate_directory'&&e.date_normalized==='1897'));assert(gedcom(d,id).includes('2 DATE 1897'));}
 assert(ix.profile('b98d311e-9af5-58a5-a206-97444b2107d2').timeline.some(e=>e.event_type==='estate_directory'&&e.date_normalized==='1904'));
 console.log('Three gazetteers preserve unresolved 1868 holder, exact 1897/1904 ownership scopes, same historical persons, and derivative census counts.');
+
+const r278=d.records.filter(r=>r.archive_ref==='1890 Pilat landholding register — Wołoszcza');assert.equal(r278.length,2);
+const own278=r278.find(r=>r.row_locator.includes('registered owner'));const econ278=r278.find(r=>r.row_locator.includes('land use'));
+assert(own278.citation.endsWith('#page=256'));assert(econ278.citation.endsWith('#page=257'));
+const obs278=d.observations.filter(o=>r278.some(r=>r.id===o.source_record_id));assert.equal(obs278.length,1);assert.equal(obs278[0].person_id,'d9a7b2eb-8edc-529e-b2a4-66430135ec16');assert.equal(obs278[0].source_record_id,own278.id);
+const estate278=ix.villageHistory({type:'estate_directory',year_from:1890,year_to:1890,limit:200}).entries.filter(e=>e.record.archive_ref==='1890 Pilat landholding register — Wołoszcza');assert.equal(estate278.length,2);
+const economic278=estate278.find(e=>e.source_record_id===econ278.id);assert(!economic278.participants.length);const f278=pf274(economic278);assert.equal(f278.taverns,'2');assert.equal(f278.manorial_farms,'1');assert.equal(f278.area_total_morg,'1583');assert.equal(f278.area_total_square_fathoms,'20');assert.equal(f278.owner_row_citation,own278.citation);
+assert(!d.house_observations.some(h=>r278.some(r=>r.id===h.record_id)));assert(ix.profile(obs278[0].person_id).timeline.some(e=>e.source_record_id===own278.id));assert(gedcom(d,obs278[0].person_id).includes('2 DATE 1890'));
+console.log('1890 Pilat original estate register: facing page citations, same 1872 baroness identity, land-use and tax data, no manufactured house identifiers.');

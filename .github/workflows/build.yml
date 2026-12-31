@@ -38,6 +38,7 @@ jobs:
           python3 data/ingest_population_more.py
           python3 data/ingest_estate_news.py
           python3 data/ingest_bigo1897.py
+          python3 data/ingest_pilat1890.py
 
           python3 data/ingest_houses.py
           python3 data/reconcile.py
