@@ -3814,7 +3814,7 @@ assert.equal(role145(rb263(120,'right row 1'),'midwife'), '7551d66a-7fa3-5ddb-8e
 assert(ix.records.get(re263(122,'left row 6').id).fields.some(f=>f.field_key==='denomination'&&f.value_as_written==='Roman Catholic community register'));
 console.log('Roman Catholic original 1872–1876 pilot: 36 births and baptisms, distinct same-day children, sibling parent reconciliation, disputed grandfather stays separate, no later annotations.');
 
-const rom264=d.records.filter(r=>r.archive_ref==='TsDIAL 201/4a/7873 — Voloshcha Roman Catholic births'&&Number(r.page_locator.split(' ').at(-1))>=124);
+const rom264=d.records.filter(r=>r.archive_ref==='TsDIAL 201/4a/7873 — Voloshcha Roman Catholic births'&&Number(r.page_locator.split(' ').at(-1))>=124&&Number(r.page_locator.split(' ').at(-1))<=134);
 assert.equal(rom264.length,37);const rev264=d.events.filter(e=>rom264.some(r=>r.id===e.source_record_id));assert.equal(rev264.length,75);
 assert.equal(rev264.filter(e=>e.event_type==='birth').length,37);assert.equal(rev264.filter(e=>e.event_type==='baptism').length,37);
 assert(rev264.every(e=>e.date_normalized.slice(0,4)<='1906'&&e.locality_normalized==='Voloshcha'));
@@ -3832,3 +3832,11 @@ for(const [rpage,rrow,gpage,grow] of [[124,'left row 1',8888,'right row 6'],[133
 }
 for(const role of ['maternal_grandfather_reference','maternal_grandmother_reference'])assert.equal(role145(birth264(cross264(roman264Ref,124,'left row 1')),role),role145(birth264(cross264(roman264Ref,124,'left row 2')),role));
 console.log('Cross-denomination sibling networks: two families share six named parent/grandparent identities across original registers, separate child UUIDs retained.');
+
+const rom265=d.records.filter(r=>r.archive_ref===roman264Ref&&Number(r.page_locator.split(' ').at(-1))>=135&&Number(r.page_locator.split(' ').at(-1))<=140);
+assert.equal(rom265.length,40);const evt265=d.events.filter(e=>rom265.some(r=>r.id===e.source_record_id));assert.equal(evt265.length,82);assert.equal(evt265.filter(e=>e.event_type==='birth').length,40);
+const suppl265=evt265.filter(e=>e.event_type==='supplemental_baptismal_ceremony');assert.deepEqual(suppl265.map(e=>e.date_normalized).sort(),['1881-10-23','1882-03-13']);
+for(const e of suppl265){assert(ix.roleRows.get(e.id).some(o=>o.role==='supplemental_ceremony_officiant'));assert(ix.roleRows.get(e.id).some(o=>o.role==='child'));const bap=evt265.find(x=>x.source_record_id===e.source_record_id&&x.event_type==='baptism');assert(bap.date_normalized<e.date_normalized);assert.notEqual(role145(bap,'baptizing_priest'),role145(e,'supplemental_ceremony_officiant'));}
+const emergency265=evt265.find(e=>e.source_record_id===cross264(roman264Ref,139,'right row 3').id&&e.event_type==='baptism');assert(ix.roleRows.get(emergency265.id).some(o=>o.role==='baptizing_midwife'));assert(!ix.roleRows.get(emergency265.id).some(o=>o.role==='baptizing_priest'));
+assert(evt265.filter(e=>e.event_type==='baptism').every(e=>!e.house_number_original));
+console.log('40 new Roman birth entries, two supplemental ceremonies, emergency baptism by the midwife, original separate ceremony dates preserved.');

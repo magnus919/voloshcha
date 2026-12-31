@@ -19,8 +19,8 @@ def ingest(c):
   for r in rows:
    assert r['birth_date'] and r['birth_date'][:4]<='1906' and (not r.get('baptism_date') or r['baptism_date'][:4]<='1906')
    rid=uid(img+':'+r['row']);note=r.get('notes','')
-   roles={'child':'child','father':'father','mother':'mother','paternal_grandfather':'paternal_grandfather_reference','paternal_grandmother':'paternal_grandmother_reference','maternal_grandfather':'maternal_grandfather_reference','maternal_grandmother':'maternal_grandmother_reference','godfather':'godfather','godmother':'godmother','midwife':'midwife','priest':'baptizing_priest'}
-   raw={k:v for k,v in r.items() if k not in ('image','row','notes','birth_date','baptism_date') and not k.endswith('_proposed_surname') and k!='legitimation_date'}
+   roles={'child':'child','father':'father','mother':'mother','paternal_grandfather':'paternal_grandfather_reference','paternal_grandmother':'paternal_grandmother_reference','maternal_grandfather':'maternal_grandfather_reference','maternal_grandmother':'maternal_grandmother_reference','godfather':'godfather','godmother':'godmother','midwife':'midwife','priest':'baptizing_priest','supplemental_ceremony_officiant':'supplemental_ceremony_officiant'}
+   raw={k:v for k,v in r.items() if k not in ('image','row','notes','birth_date','baptism_date') and not k.endswith('_proposed_surname') and k not in ('legitimation_date','supplemental_ceremony_date','baptism_by_midwife')}
    literal=' | '.join(k+': '+str(v) for k,v in raw.items() if v)
    c.execute('INSERT OR IGNORE INTO record VALUES(?,?,?,?,?,?,?,?)',(rid,pg,r['row'],'birth_and_baptism' if r.get('baptism_date') else 'birth',literal,'Latn','qualified',note))
    for k,v in raw.items():field(rid,k,v,r['birth_date'] if k=='birth_literal' else r.get('baptism_date') if k=='baptism_literal' else None)
@@ -38,6 +38,11 @@ def ingest(c):
     field(rid,'legitimation_date_literal',r['legitimation_date_literal'],date,'Subsequent marriage explicitly dated in annotation; not a marriage-register transcription.')
     c.execute("UPDATE record_field SET value_normalized=?,notes=? WHERE record_id=? AND field_key='legitimation_date_literal'",(date,'Subsequent marriage explicitly dated in annotation; not a marriage-register transcription.',rid))
     c.execute('INSERT OR IGNORE INTO event VALUES(?,?,?,?,?,?,?,?,?,?)',(eid,'legitimation',r['legitimation_date_literal'],date,'day','Gregorian (assumed)','Voloshcha (register context)','Voloshcha',None,rid))
+   if r.get('supplemental_ceremony_date'):
+    date=r['supplemental_ceremony_date'];assert date[:4]<='1906';eid=uid(rid+':supplemental_baptismal_ceremony');events['supplemental_baptismal_ceremony']=eid
+    field(rid,'supplemental_ceremony_literal',r['supplemental_ceremony_literal'],date,'Subsequent baptismal ceremonies, distinct from original water-only baptism.')
+    c.execute("UPDATE record_field SET value_normalized=?,notes=? WHERE record_id=? AND field_key='supplemental_ceremony_literal'",(date,'Subsequent baptismal ceremonies, distinct from original water-only baptism.',rid))
+    c.execute('INSERT OR IGNORE INTO event VALUES(?,?,?,?,?,?,?,?,?,?)',(eid,'supplemental_baptismal_ceremony',r['supplemental_ceremony_literal'],date,'day','Gregorian (assumed)','Voloshcha (register context)','Voloshcha',None,rid))
    # Child surname alias inferred from explicitly named father, or mother only when father field blank.
    people={}
    for key,role in roles.items():
@@ -55,6 +60,8 @@ def ingest(c):
      for val,script,k in [(norm[0],'Cyrl','canonical_ukrainian'),(norm[1],'Latn','latin_alias')]:
       c.execute('INSERT OR IGNORE INTO name_form VALUES(?,?,?,?,?,?,?,?,?)',(uid(oid+':'+k),actual,oid,val,script,'uk' if script=='Cyrl' else None,k,'proposed','Search-normalized name; historical spelling retained.'))
     kinds=('birth',) if key=='midwife' else ('birth','baptism') if key not in ('godfather','godmother','priest') else ('baptism',)
+    if key=='supplemental_ceremony_officiant':kinds=('supplemental_baptismal_ceremony',)
+    if key in ('child',) and 'supplemental_baptismal_ceremony' in events:kinds+=('supplemental_baptismal_ceremony',)
     if key in ('child','father','mother') and 'legitimation' in events:kinds+=('legitimation',)
     for kind in kinds:
      if kind in events:c.execute('INSERT OR IGNORE INTO event_participation VALUES(?,?,?)',(events[kind],oid,role))
@@ -65,9 +72,14 @@ def ingest(c):
     c.execute('INSERT OR IGNORE INTO relationship_assertion VALUES(?,?,?,?,?,?,?,?)',(uid(rid+':midwife-of'),people['midwife'],'midwife_of',people['child'],events['birth'],rid,'observed','Named midwife. Reading qualified.'))
    if 'baptism' in events:
     if 'priest' in people and 'child' in people:c.execute('INSERT OR IGNORE INTO relationship_assertion VALUES(?,?,?,?,?,?,?,?)',(uid(rid+':baptized-child'),people['priest'],'baptized_child',people['child'],events['baptism'],rid,'observed','Named officiant. Reading qualified.'))
+    if r.get('baptism_by_midwife') and 'midwife' in people:
+     oid=uid(rid+':observation:midwife');c.execute('INSERT OR IGNORE INTO event_participation VALUES(?,?,?)',(events['baptism'],oid,'baptizing_midwife'))
+     c.execute('INSERT OR IGNORE INTO relationship_assertion VALUES(?,?,?,?,?,?,?,?)',(uid(rid+':midwife-baptized-child'),people['midwife'],'baptized_child',people['child'],events['baptism'],rid,'observed','Explicit emergency baptism by named midwife, not the signing priest.'))
     for key in ('godfather','godmother'):
      if key in people and 'child' in people:
       c.execute('INSERT OR IGNORE INTO relationship_assertion VALUES(?,?,?,?,?,?,?,?)',(uid(rid+':'+key),people[key],key+'_of',people['child'],events['baptism'],rid,'observed','Named baptism sponsor; no biological relationship inferred.'))
+   if 'supplemental_baptismal_ceremony' in events and 'supplemental_ceremony_officiant' in people:
+    c.execute('INSERT OR IGNORE INTO relationship_assertion VALUES(?,?,?,?,?,?,?,?)',(uid(rid+':supplemental-officiant'),people['supplemental_ceremony_officiant'],'officiated_supplemental_ceremony',people['child'],events['supplemental_baptismal_ceremony'],rid,'observed','Supplemental ceremony separately dated and named in original entry.'))
  assert not c.execute('pragma foreign_key_check').fetchall()
 if __name__=='__main__':
  with sqlite3.connect(BASE/'voloshcha.sqlite') as c:c.execute('pragma foreign_keys=ON');ingest(c)
