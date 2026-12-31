@@ -25300,3 +25300,5 @@ INSERT INTO "event_participation" VALUES('ebf8ca1e-de73-53f0-b381-6028552f5784',
 INSERT INTO "event_participation" VALUES('ebf8ca1e-de73-53f0-b381-6028552f5784','66c01eb6-6abf-57a5-9dbf-1bfc7ca0cd64','landholding_voter');
 INSERT INTO "event_participation" VALUES('ebf8ca1e-de73-53f0-b381-6028552f5784','be2dcc59-928a-5195-b1df-b20dc3bb7fcf','landholding_voter');
 INSERT INTO "event_participation" VALUES('ebf8ca1e-de73-53f0-b381-6028552f5784','45bfce9e-081b-5904-87a2-c9a74a556ac3','landholding_voter');
+INSERT INTO "event_participation" VALUES('57232c80-8f76-55b2-a033-56905d00f471','778588ef-8caa-52f7-ac3f-d472f543ded7','parish_priest');
+INSERT INTO "event_participation" VALUES('57232c80-8f76-55b2-a033-56905d00f471','0641a3f9-2dcc-5ed1-b365-2ce274d504dd','parish_patron');
