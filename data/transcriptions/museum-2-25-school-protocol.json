@@ -99,9 +99,27 @@
     },
     "17": {
       "sha256": "4dc617e5f08f9b22747a42a2acd8bd1a088589366e3c798d71751471a4b36dfe",
-      "status": "partial",
-      "expected_rows": 8,
-      "note": "Final 1882 exhibits 19–26; first 1883 exhibit visible, reserved for next batch."
+      "status": "transcribed",
+      "expected_rows": 9,
+      "note": "Final 1882 exhibits 19–26 and first 1883 exhibit."
+    },
+    "18": {
+      "sha256": "6cc8020d36fe04d37e93aa34a51dc0c362679d1ab0a977234f6183bf07fa426a",
+      "status": "transcribed",
+      "expected_rows": 12,
+      "note": "1883 exhibits 2–13."
+    },
+    "19": {
+      "sha256": "c90bb021b58c78b9f718d7653e7db6ecd94476db530d2cb01dbda3f044207779",
+      "status": "transcribed",
+      "expected_rows": 11,
+      "note": "1883 exhibits 18–28; digital sequence jumps from exhibit 13 on page 18 to 18 here; 14–17 not present in this sequence. No invented entries."
+    },
+    "20": {
+      "sha256": "2c1ef6a8a696b7b31053aa6f1d4818a61760f2c2b03bb2b6d5620dbf1b3c3a5d",
+      "status": "transcribed",
+      "expected_rows": 11,
+      "note": "1883 exhibits 29–39."
     }
   },
   "entries": [
@@ -2048,6 +2066,455 @@
       "script": "Cyrl",
       "literal_excerpt": "присылає затвердженный ... прелиминаръ на г. 1883 ... припоручає стороны до удержанія школы обовязаныи завѣдомити, дабы на нихъ припадаючи квоты въ ратахъ квартальныхъ ... до рукъ предводителя рады школьной мѣстцевой складали.",
       "summary": "District council forwards approved 1883 preliminary budget and orders responsible parties notified to remit quarterly contributions to local school council chairman. Estate notified 22 December; payment not established."
+    },
+    {
+      "page": 17,
+      "serial": 1,
+      "date": "1883-01-26",
+      "date_basis": "dispatch",
+      "script": "Cyrl",
+      "literal_excerpt": "Предложено ц. к. радѣ шк. окр. справозданіє на рескриптъ зъ дня 12. Студня 1882 ч. 1514 ... зри ч. 25 зъ р. 1882.",
+      "summary": "Local school council submits report on district school council rescript of 12 December 1882, no. 1514, expressly cross-referencing 1882 exhibit 25 concerning priest Fisher's complaint and reprimand. No report content or resolution copied."
+    },
+    {
+      "page": 18,
+      "serial": 2,
+      "date": "1883-01-26",
+      "date_basis": "dispatch",
+      "script": "Cyrl",
+      "literal_excerpt": "Рахунокъ приходовъ и выдатковъ школьныхъ за минувшій годъ 1882 ц. к. Радѣ шк. окр. предложено.",
+      "summary": "School income and expenditure accounts for 1882 submitted to district council."
+    },
+    {
+      "page": 18,
+      "serial": 3,
+      "date": "1883-01-26",
+      "date_basis": "receipt",
+      "document_date": "1883-01-14",
+      "reference": "ч. 60 и 61",
+      "script": "Cyrl",
+      "literal_excerpt": "предкладає выказъ дѣтей, котріи науку школьну въ мѣсяцю Студню 1882 и въ 1омъ тыждни сѣчня 1883 занехали.",
+      "summary": "School submits December 1882 and first-week January 1883 absence lists."
+    },
+    {
+      "page": 18,
+      "serial": 4,
+      "date": "1883-01-30",
+      "date_basis": "receipt",
+      "document_date": "1883-01-15",
+      "reference": "ч. 75",
+      "script": "Cyrl",
+      "literal_excerpt": "припоручає, дабы якъ найскорше предложити рахунокъ за минувшій годъ 1882 ... рахунокъ предложено – зри выше п. ч. 2.",
+      "summary": "District council instructs submission of 1882 accounts as soon as possible; response points to exhibit 2, where already submitted."
+    },
+    {
+      "page": 18,
+      "serial": 5,
+      "date": "1883-02-06",
+      "date_basis": "receipt",
+      "document_date": "1883-01-25",
+      "reference": "ч. 114",
+      "script": "Cyrl",
+      "literal_excerpt": "завѣдомляє, щобы на потребы школьныи получити 3 зр. отъ Гдна предводителя ц. к. Рады шк. окр. и 15 зр. 13 кр. має громада зложити.",
+      "summary": "District council advises three gulden for school needs to be received from its chair, and 15 gulden 13 kreuzer due from the municipality (wording qualified). No payment recorded."
+    },
+    {
+      "page": 18,
+      "serial": 6,
+      "date": "1883-02-10",
+      "date_basis": "receipt",
+      "document_date": "1883-02-10",
+      "reference": "ч. 62",
+      "dispatch_date": "1883-02-12",
+      "script": "Cyrl",
+      "literal_excerpt": "Г. Іосифъ Палашиновичъ [qualified] – учитель ... убивался о учительску посаду въ Броници – и предлагаючи въ той цѣли свои алегата ц. к. Радѣ окружной Самбірской ... просить о конкомитацію и о предложеніє тыхъ актовъ ...",
+      "summary": "Local teacher Iosif Palashynovych (surname qualified, compare Paloshynevych spellings in 1881 and 1882) applies for a teaching post in Bronytsia, requesting that his supporting documents be endorsed/forwarded through the local school council to Sambir district council. Papers forwarded 12 February. No appointment yet established.",
+      "people": [
+        {
+          "name": "Іосифъ Палашиновичъ [qualified]",
+          "normalized": "Iosif Palashynovych",
+          "ukrainian": "Йосип Палашинович",
+          "role": "teacher"
+        }
+      ]
+    },
+    {
+      "page": 18,
+      "serial": 7,
+      "date": "1883-02-13",
+      "date_basis": "dispatch",
+      "script": "Cyrl",
+      "literal_excerpt": "ц. к. Радѣ шк. окр. донесено, що маєся заплатити податокъ зъ грунту школьного за рокъ 1881 – 1–49, 1882 – 1–29, 2–78 – и поставлено вопросъ, зъ якого фонда маєся той податокъ заплатити?",
+      "summary": "Reports school land tax payable for 1881 (1.49 gulden) and 1882 (1.29 gulden), total 2.78, and asks from which fund it should be paid. No parcel, building number or payment recorded."
+    },
+    {
+      "page": 18,
+      "serial": 8,
+      "date": "1883-02-18",
+      "date_basis": "receipt",
+      "document_date": "1883-02-18",
+      "reference": "ч. 63",
+      "script": "Cyrl",
+      "literal_excerpt": "предкладає Выказъ дѣтей, котріи въ 1омъ и 2омъ тыждни мѣсяця Лютого науку школьну опустили.",
+      "summary": "First- and second-week February school absences."
+    },
+    {
+      "page": 18,
+      "serial": 9,
+      "date": "1883-02-25",
+      "date_basis": "receipt",
+      "document_date": "1883-02-25",
+      "reference": "ч. 64",
+      "script": "Cyrl",
+      "literal_excerpt": "предкладає Выказъ дѣтей, котріи въ мѣсяцю Лютомъ 1883 науку школьну занехали.",
+      "summary": "February school absences."
+    },
+    {
+      "page": 18,
+      "serial": 10,
+      "date": "1883-02-28",
+      "date_basis": "receipt",
+      "document_date": "1883-02-15",
+      "reference": "ч. 160",
+      "script": "Cyrl",
+      "literal_excerpt": "выдає абсолюторіумъ зъ рахунку за г. 1882 – зауважаючи, же асекураціи не 2 зр. 23 кр. – але 1 зр. 65 кр. заплатилося, – прото має въ конци года 1882 – не 2 зр. 54 кр. – але 3 зр. 12 кр. позостати.",
+      "summary": "District council approves 1882 accounts, correcting insurance premium actually paid from 2.23 to 1.65 gulden and year-end cash balance from 2.54 to 3.12 gulden. This corroborates a real insurance payment, following the school building insurance instruction of 1881 exhibit 7; policy issuer and number not stated here."
+    },
+    {
+      "page": 18,
+      "serial": 11,
+      "date": "1883-03-05",
+      "date_basis": "receipt",
+      "document_date": "1883-03-05",
+      "reference": "ч. 65",
+      "script": "Cyrl",
+      "literal_excerpt": "предкладає Выказъ дѣтей, котріи въ 1омъ тыждни Марта 1883 науку школьну опустили.",
+      "summary": "First-week March school absences."
+    },
+    {
+      "page": 18,
+      "serial": 12,
+      "date": "1883-03-11",
+      "date_basis": "receipt",
+      "document_date": "1883-03-11",
+      "reference": "ч. 66",
+      "script": "Cyrl",
+      "literal_excerpt": "предкладає Выказъ дѣтей, котріи въ 2омъ тыждни Марта 1883 науку школьну опустили.",
+      "summary": "Second-week March school absences; date reading qualified."
+    },
+    {
+      "page": 18,
+      "serial": 13,
+      "date": "1883-03-17",
+      "date_basis": "receipt",
+      "document_date": "1883-03-17",
+      "reference": "ч. 67",
+      "script": "Cyrl",
+      "literal_excerpt": "предкладає Выказъ дѣтей, котріи въ 3. тыждни Марта 1883 науку школьну опустили.",
+      "summary": "Third-week March school absences."
+    },
+    {
+      "page": 19,
+      "serial": 18,
+      "date": "1883-06-02",
+      "date_basis": "receipt",
+      "document_date": "1883-06-02",
+      "reference": "ч. 76",
+      "script": "Cyrl",
+      "literal_excerpt": "предкладає Выказъ дѣтей, котріи въ 4. тыждни Мая 1883 науку школьну опустили.",
+      "summary": "Fourth-week May school absences. The preceding surviving scanned page ends at exhibit 13; exhibits 14–17 not present at this location in digital sequence."
+    },
+    {
+      "page": 19,
+      "serial": 19,
+      "date": "1883-06-09",
+      "date_basis": "dispatch",
+      "dispatch_date": "1883-06-09",
+      "script": "Cyrl",
+      "literal_excerpt": "призначено засѣданіє рады школьной мѣстцевой на день 9. Мая 1883 о 4. часѣ по полудни ... засуждено 15. жителей на кару по 50 кр. и Выказъ ц. к. Радѣ школьной окр. предложено.",
+      "summary": "Council meeting date appears 9 May 1883 at 4 p.m., though response dated 9 June and sequence follows June 2; preserve date discrepancy. Fifteen residents fined 50 kreuzer each, list submitted to district council. Names not copied."
+    },
+    {
+      "page": 19,
+      "serial": 20,
+      "date": "1883-06-16",
+      "date_basis": "receipt",
+      "document_date": "1883-06-07",
+      "reference": "ч. 492",
+      "dispatch_date": "1883-08-25",
+      "script": "Cyrl",
+      "literal_excerpt": "завѣдомляє, що высока ц. к. Рада шк. краєва позволила перенестися тутешному учителеви до Броници – и припоручає, абы го отъ посады учительской въ Волощи уволнити ... дня 24. серпня 1883. уволнено Г. Палашиновича, и донесено о томъ Радѣ шк. ок.",
+      "summary": "District council announces provincial approval of the local teacher's transfer to Bronytsia and directs release from his Voloshcha post. Local response confirms teacher Palashynovych was released on 24 August 1883; report sent 25 August. This is actual approval and release after his previous applications, not merely an application. No actual starting date in Bronytsia stated.",
+      "people": [
+        {
+          "name": "Г. Палашиновича [qualified]",
+          "normalized": "Palashynovych (teacher)",
+          "ukrainian": "Палашинович",
+          "role": "teacher"
+        }
+      ]
+    },
+    {
+      "page": 19,
+      "serial": 21,
+      "date": "1883-06-30",
+      "date_basis": "receipt",
+      "document_date": "1883-06-15",
+      "reference": "ч. 732",
+      "script": "Cyrl",
+      "literal_excerpt": "удѣляє до вѣдомости списокъ книжокъ на нагороды для учениковъ школъ народныхъ припорученыхъ – и списокъ тыхъ книжокъ недозволеныхъ.",
+      "summary": "District council forwards both a recommended list of books for school pupil prizes and a list of prohibited books. Titles not copied. Acknowledged."
+    },
+    {
+      "page": 19,
+      "serial": 22,
+      "date": "1883-06-30",
+      "date_basis": "receipt",
+      "document_date": "1883-06-17",
+      "reference": "ч. 737",
+      "script": "Cyrl",
+      "literal_excerpt": "завѣдомляє, що испитъ въ здѣшной школѣ отбудеся дня 12. Липця 1883 подъ проводомъ О. Іоанна Дримлика [surname qualified].",
+      "summary": "District council announces school examination on 12 July 1883 under Father Ioann, surname apparently Drymlyk. Acknowledged; completion not stated.",
+      "people": [
+        {
+          "name": "О. Іоанна Дримлика [qualified]",
+          "normalized": "Ioann Drymlyk",
+          "ukrainian": "Іван Дримлик",
+          "role": "exam_presider"
+        }
+      ]
+    },
+    {
+      "page": 19,
+      "serial": 23,
+      "date": "1883-07-20",
+      "date_basis": "dispatch",
+      "script": "Cyrl",
+      "literal_excerpt": "властителя обшару дворского Г. Іосифа Д. завѣзвано, дабы зложивъ припадаючи на него належитость на покрытіє потребъ школьныхъ за время минувшее – изъ загальнои квоты 7 зр. 87 кр.",
+      "summary": "Estate proprietor Mr Iosif D. called upon to pay the school contribution due for elapsed period, amount seven gulden 87 kreuzer. Name abbreviated here; full name supplied in following exhibit 24. No receipt yet.",
+      "people": [
+        {
+          "name": "Г. Іосифа Д.",
+          "normalized": "Iosif D. (estate owner)",
+          "ukrainian": "Йосип Д.",
+          "role": "estate_owner"
+        }
+      ]
+    },
+    {
+      "page": 19,
+      "serial": 24,
+      "date": "1883-08-01",
+      "date_basis": "dispatch",
+      "script": "Cyrl",
+      "literal_excerpt": "ц. к. Радѣ школьной окр. донесено, що властитель обшару дворского Г. Іосифъ Діамантштейнъ на сей рокъ до сего часу на потребы школьныи ничего недалъ, и прошено, дабы го ц. к. Рада шк. окр. до того упомнула.",
+      "summary": "Reports to district council that Voloshcha estate owner Iosif Diamantshtein has given nothing for school needs this year to date; asks district council to remind him. Explicit full name and estate role support identity with earlier school contribution records and 1877 chronicle.",
+      "people": [
+        {
+          "name": "Іосифъ Діамантштейнъ",
+          "normalized": "Iosif Diamantshtein",
+          "ukrainian": "Йосип Діамантштейн",
+          "role": "estate_owner"
+        }
+      ]
+    },
+    {
+      "page": 19,
+      "serial": 25,
+      "date": "1883-08-01",
+      "date_basis": "receipt",
+      "document_date": "1883-07-23",
+      "reference": "ч. 861",
+      "script": "Cyrl",
+      "literal_excerpt": "припоминає, дабы довершити потребныи направы въ будынку школьномъ, щобы наука школьна точно дня 1. Вересня розпочатися могла.",
+      "summary": "District council reminds local authorities to finish necessary school building repairs so classes can start promptly on 1 September. Acknowledged. No numbered house, repair detail or completion confirmed."
+    },
+    {
+      "page": 19,
+      "serial": 26,
+      "date": "1883-08-10",
+      "date_basis": "receipt",
+      "document_date": "1883-08-05",
+      "reference": "ч. 913",
+      "script": "Cyrl",
+      "literal_excerpt": "въ отвѣтѣ на тутешній доносъ зъ дня 1. Серпня 1883 ч. 24 ... обшаръ дворскій завѣзвано до зложенія датки на потребы школьныи на тек. годъ ... зложилъ д. 12/8 1883 – 7 зр. 87 кр.",
+      "summary": "District council replies to 1 August exhibit 24: estate ordered to pay current school contribution. Note explicitly records payment of 7 gulden 87 kreuzer on 12 August 1883, corresponding to the amount demanded in exhibit 23."
+    },
+    {
+      "page": 19,
+      "serial": 27,
+      "date": "1883-08-16",
+      "date_basis": "receipt",
+      "document_date": "1883-08-07",
+      "reference": "ч. 858",
+      "dispatch_date": "1883-08-25",
+      "script": "Cyrl",
+      "literal_excerpt": "завѣдомляє, що на заступника учительского призначила Маріяна Винтина [surname qualified] – и припоручає, того-же въ тую должность въпровадити ... дня 24. Серпня 1883 введено Г. Винтина въ должность учительску.",
+      "summary": "District council appoints Marian Vintyn (surname qualified) as substitute teacher. Local record confirms installation in teaching duties on 24 August 1883, the same day outgoing teacher Palashynovych was released. Report sent 25 August.",
+      "people": [
+        {
+          "name": "Маріяна Винтина [qualified]",
+          "normalized": "Marian Vintyn",
+          "ukrainian": "Маріян Винтин",
+          "role": "teacher"
+        }
+      ]
+    },
+    {
+      "page": 19,
+      "serial": 28,
+      "date": "1883-08-31",
+      "date_basis": "receipt",
+      "document_date": "1883-08-27",
+      "reference": "ч. 997",
+      "script": "Cyrl",
+      "literal_excerpt": "завѣдомляє, що для здѣшного учительского заступника зостанє его жалованіє въ годичныхъ 288 зр. въ ц. к. Самбірской кассѣ податковой зааліноване [qualified].",
+      "summary": "District council advises annual pay for the local substitute teacher, 288 gulden, assigned through Sambir tax treasury. Acknowledged; no actual full-year payment recorded."
+    },
+    {
+      "page": 20,
+      "serial": 29,
+      "date": "1883-09-04",
+      "date_basis": "meeting",
+      "meeting_date": "1883-09-04",
+      "script": "Cyrl",
+      "literal_excerpt": "призначено засѣданіє рады шк. м. на день 4. Вересня 1883 о 3. часѣ по полудни ... запрошено всѣхъ членовъ.",
+      "summary": "Local school council schedules 4 September meeting at 3 p.m.; all members invited, actual holding not stated."
+    },
+    {
+      "page": 20,
+      "serial": 30,
+      "date": "1883-09-27",
+      "date_basis": "receipt",
+      "document_date": "1883-09-27",
+      "reference": "ч. 78",
+      "dispatch_date": "1883-09-27",
+      "script": "Cyrl",
+      "literal_excerpt": "Г. Винтинъ [qualified] – заступникъ учительскій ... просить о 3 дневу отпуску, поданъ за причину, що нужно ему удатися до родительского дому въ Рогатинѣ ... на 3 дни ... 28, 29 и 30 Вересня 1883.",
+      "summary": "Substitute teacher Vintyn requests three days' leave to travel to his parental home in Rohatyn (place reading qualified). Leave granted for September 28–30. This documents the parental home, not necessarily his birthplace or completed travel.",
+      "people": [
+        {
+          "name": "Г. Винтинъ [qualified]",
+          "normalized": "Vintyn (teacher)",
+          "ukrainian": "Винтин",
+          "role": "teacher"
+        }
+      ]
+    },
+    {
+      "page": 20,
+      "serial": 31,
+      "date": "1883-10-03",
+      "date_basis": "receipt",
+      "document_date": "1883-10-03",
+      "reference": "ч. 79",
+      "dispatch_date": "1883-10-03",
+      "script": "Cyrl",
+      "literal_excerpt": "Г. Винтинъ [qualified] ... просить о 24 годинномъ отпуску ... на той причинѣ ... попередньому есо прошенїю означено ... отпуску удѣлено – на четвергъ – якъ выше.",
+      "summary": "Substitute teacher requests 24 hours' further leave for the same reason stated in his previous application. Granted for Thursday 4 October. No actual travel confirmed.",
+      "people": [
+        {
+          "name": "Г. Винтинъ [qualified]",
+          "normalized": "Vintyn (teacher)",
+          "ukrainian": "Винтин",
+          "role": "teacher"
+        }
+      ]
+    },
+    {
+      "page": 20,
+      "serial": 32,
+      "date": "1883-10-06",
+      "date_basis": "dispatch",
+      "meeting_date": "1883-10-09",
+      "script": "Cyrl",
+      "literal_excerpt": "вызначено на 9. Жовтня 1883 о 11. часѣ передъ полуднемъ ... засѣданіє отбылося, и засуждено 9 ... на кару по 50 кр. – и ухвалено, абы наука повторительная отбывалася въ Пон. Середу и Пятокъ отъ 4 до 5 час.",
+      "summary": "Council meeting scheduled 9 October at 11 a.m. and recorded as held. Nine school attendance penalty cases at 50 kreuzer each (entry's person/child wording qualified; exhibit 34 describes parents penalized). Council sets review lessons Mondays, Wednesdays and Fridays from 4–5. Dispatch column says 6 October, before scheduled meeting; preserve discrepancy."
+    },
+    {
+      "page": 20,
+      "serial": 33,
+      "date": "1883-10-06",
+      "date_basis": "receipt",
+      "document_date": "1883-10-01",
+      "reference": "ч. 88",
+      "script": "Cyrl",
+      "literal_excerpt": "предкладає выказъ дѣтей, котріи въ мѣсяцю Вересню 1883 науку школьну занехали.",
+      "summary": "September school absences; acknowledged."
+    },
+    {
+      "page": 20,
+      "serial": 34,
+      "date": "1883-10-11",
+      "date_basis": "dispatch",
+      "script": "Cyrl",
+      "literal_excerpt": "ц. к. Радѣ шк. окр. предложено Выказъ дѣтей и взглядно родичей засужденыхъ на кару по 50 кр. за непосыланіє дѣтей до школы въ мѣсяцю Вересню 1883 ... наука повторительная не въ пережну [qualified] ... въ Понедѣлокъ Среду и Пятокъ отъ 4го до 5го часа отбывалася.",
+      "summary": "Report to district council of September absences and parents penalized 50 kreuzer; repeats council decision to hold review lessons Monday, Wednesday and Friday from 4 to 5. Explicit cross-reference exhibit 32; no names."
+    },
+    {
+      "page": 20,
+      "serial": 35,
+      "date": "1883-11-20",
+      "date_basis": "dispatch",
+      "meeting_date": "1883-11-23",
+      "script": "Cyrl",
+      "literal_excerpt": "для уложенія прелиминаря выдатковъ школьныхъ на г. 1884 – призначено засѣданіє на день 23. Листопада 1883 о 10. часѣ передъ полуднемъ ... кару родичей, котріи дѣти до школы ... въ мѣсяцю Жовтню 1883 не посылали.",
+      "summary": "Meeting arranged for 23 November at 10 a.m. on 1884 school budget and parents who failed to send children in October. Estate administration and members invited 20 November; cross-reference exhibit 37."
+    },
+    {
+      "page": 20,
+      "serial": 36,
+      "date": "1883-11-20",
+      "date_basis": "receipt",
+      "document_date": "1883-11-01",
+      "reference": "without number",
+      "dispatch_date": "1883-11-26",
+      "script": "Cyrl",
+      "literal_excerpt": "предкладає Выказъ дѣтей, котріи въ мѣсяцю Жовтню 1883 науку школьну занехали ... 5 тыхъ дѣтей засуждено дня 23 Листопада 1883 на кару ...",
+      "summary": "October absences; five penalty cases decided 23 November, report submitted 26 November. Person/child wording qualified; no names or amounts stated here."
+    },
+    {
+      "page": 20,
+      "serial": 37,
+      "date": "1883-11-21",
+      "date_basis": "receipt",
+      "document_date": "1883-11-15",
+      "reference": "ч. 1414",
+      "dispatch_date": "1883-11-26",
+      "script": "Cyrl",
+      "literal_excerpt": "взыває, абы якъ найскорше предложити прелиминаръ школьный на г. 1884 ... прелиминаръ предложено.",
+      "summary": "District council requests preliminary school budget for 1884 as soon as possible. Submitted 26 November."
+    },
+    {
+      "page": 20,
+      "serial": 38,
+      "date": "1883-12-12",
+      "date_basis": "receipt",
+      "document_date": "1883-11-30",
+      "reference": "ч. 1521",
+      "dispatch_date": "1883-12-19",
+      "script": "Cyrl",
+      "literal_excerpt": "затверджує Прелиминаръ школьный на г. 1884 ... дабы стороны обовязанныи до удержанія школы ... квоты въ квартальныхъ ратахъ ... до рукъ предводителя складали ... завѣдомлено Г. Діамантштейна.",
+      "summary": "District council approves school budget for 1884 and directs parties responsible for school maintenance to pay quarterly contributions to local chairman; notified Mr Diamantshtein and municipal authority on 19 December. No payments stated.",
+      "people": [
+        {
+          "name": "Г. Діамантштейна",
+          "normalized": "Diamantshtein (estate owner)",
+          "ukrainian": "Діамантштейн",
+          "role": "estate_owner"
+        }
+      ]
+    },
+    {
+      "page": 20,
+      "serial": 39,
+      "date": "1883-12-12",
+      "date_basis": "receipt",
+      "document_date": "1883-12-01",
+      "reference": "ч. 98",
+      "script": "Cyrl",
+      "literal_excerpt": "предкладає Выказъ дѣтей науку школьну въ мѣсяцю Листопада 1883 занехавшихъ.",
+      "summary": "November school absences."
     }
   ],
   "banns_certificate": {
