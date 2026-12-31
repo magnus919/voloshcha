@@ -25247,3 +25247,5 @@ INSERT INTO "event_participation" VALUES('21b35c1a-91df-53d3-b408-22fefe52675c',
 INSERT INTO "event_participation" VALUES('807fffca-928c-57e4-adc8-f8f946c47f43','dbc87e43-1f56-5b80-9745-e82255cb8472','deceased');
 INSERT INTO "event_participation" VALUES('43e0a1e4-9daf-5f5b-a649-6ce7d4b198ce','01609d20-52f6-54b8-aa26-017cf3e7b4ff','deceased');
 INSERT INTO "event_participation" VALUES('a642a22e-3cbb-5964-b24c-8dbf5375f1e0','e3415877-6a48-5e67-95f7-377ff10b9880','deceased');
+INSERT INTO "event_participation" VALUES('b80563df-a43b-5e34-84c8-9e468a595e5d','5b191e07-e3aa-5382-867d-20dcf96a07d2','document_subject');
+INSERT INTO "event_participation" VALUES('25998880-6f17-5c66-a6bd-18e230c3c986','25ba490b-3215-59b0-a368-8c38aede9899','artist');

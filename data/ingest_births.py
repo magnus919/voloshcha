@@ -693,7 +693,7 @@ def ingest(c,path,img,museum=False,gap954=False,gap955=False,gap956=False,origin
    c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(rid,'supplemental_ceremony_date','18 Junii 850','1850-06-18','clear','Signed note; separate from recorded 11 March baptism.'))
  if original7709:
   assert c.execute("SELECT count(*) FROM record WHERE page_id=? AND record_type IN ('birth_and_baptism','stillbirth','birth_parallel')",(pg,)).fetchone()[0]==expected
- elif gap956 or gap955 or gap954 or (img==4454 and not museum):
+ elif volume4 or gap956 or gap955 or gap954 or (img==4454 and not museum):
   assert c.execute("SELECT count(*) FROM record WHERE page_id=? AND record_type IN ('birth_and_baptism','stillbirth')",(pg,)).fetchone()[0]==expected
  else:assert c.execute('SELECT count(*) FROM record WHERE page_id=?',(pg,)).fetchone()[0]==expected
  return expected

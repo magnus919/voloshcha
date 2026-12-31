@@ -16664,3 +16664,5 @@ INSERT INTO "event" VALUES('21b35c1a-91df-53d3-b408-22fefe52675c','death','+ 29/
 INSERT INTO "event" VALUES('807fffca-928c-57e4-adc8-f8f946c47f43','death','+ 13/1 906','1906-01-13','day','Gregorian (assumed)',NULL,NULL,NULL,'205c3399-e119-555d-aca0-b3e763782e0b');
 INSERT INTO "event" VALUES('43e0a1e4-9daf-5f5b-a649-6ce7d4b198ce','death','+ 14/11 1905','1905-11-14','day','Gregorian (assumed)',NULL,NULL,NULL,'e813be2d-d4ad-52cb-aae8-64e161b8ec53');
 INSERT INTO "event" VALUES('a642a22e-3cbb-5964-b24c-8dbf5375f1e0','death','+ 26/7 906','1906-07-26','day','Gregorian (assumed)',NULL,NULL,NULL,'e790899d-99fa-5897-a80e-e43f99cae370');
+INSERT INTO "event" VALUES('b80563df-a43b-5e34-84c8-9e468a595e5d','document_issuance','1867','1867','year','Gregorian (assumed)',NULL,NULL,NULL,'fdbd9375-279e-5b60-8115-dbd0147927c8');
+INSERT INTO "event" VALUES('25998880-6f17-5c66-a6bd-18e230c3c986','historical_artwork_attribution','1889','1889','year','Gregorian (assumed)','Тисовець','Tysovets (artwork, not residence)',NULL,'978dcffd-ed25-59db-9d94-f2a08534d239');
