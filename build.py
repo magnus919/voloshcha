@@ -95,6 +95,18 @@ def main():
  for o in obs: byperson[o['person_id']].append(o); byevent[o['event_id']].append(o)
  for o in house_obs: byhouse[o['designation_id']].append(o)
  for f in fields: byrecord[f['record_id']].append(f)
+ # Pre-index graph links once; keep source order and deduplicate self-edge indexing.
+ bydecision=defaultdict(list);byedge=defaultdict(list);byclaim=defaultdict(list)
+ for decision in decisions:bydecision[decision['resolved_person_id']].append(decision)
+ for edge in edges:
+  a,b=edge['subject_person_id'],edge['object_person_id']
+  byedge[a].append(edge)
+  if b!=a:byedge[b].append(edge)
+ for field in fields:
+  if field['field_key'].startswith('inferred_house_claim_'):
+   claim=json.loads(field['value_normalized'])
+   byclaim[claim['designation_id']].append((field,claim))
+
  for p in people:
   p['dates']=sorted({evmap[o['event_id']]['date_normalized'] for o in byperson[p['id']] if evmap[o['event_id']]['date_normalized']})
  for h in houses: h['observation_count']=len(byhouse[h['id']])
@@ -134,12 +146,10 @@ def main():
   lines+=['','## Events']
   for o in sorted(byperson[p['id']],key=lambda o:evmap[o['event_id']]['sort_date']):
    e=evmap[o['event_id']];lines.append(event_line(e)+f" · role: {o['role']} · as written: {o['name_as_written']}")
-  for decision in decisions:
-   if decision['resolved_person_id']==p['id']:
-    lines+=['','## Identity reconciliation',decision['reason']]+[f"- [{recmap[rid]['row_locator']}]({recmap[rid]['citation']})" for rid in decision['evidence']]
+  for decision in bydecision[p['id']]:
+   lines+=['','## Identity reconciliation',decision['reason']]+[f"- [{recmap[rid]['row_locator']}]({recmap[rid]['citation']})" for rid in decision['evidence']]
   lines+=['','## Relationships']
-  for r in edges:
-   if p['id'] not in (r['subject_person_id'],r['object_person_id']): continue
+  for r in byedge[p['id']]:
    other=r['object_person_id'] if r['subject_person_id']==p['id'] else r['subject_person_id'];record=recmap[r['record_id']]
    direction='outgoing' if r['subject_person_id']==p['id'] else 'incoming'
    lines.append(f"- {direction}: {r['predicate']} [{pmap[other]['display_name']}](/people/{other}/index.md) ({r['status']}); [source]({record['citation']})")
@@ -157,13 +167,10 @@ def main():
    e=evmap[o['event_id']];lines.append(event_line(e))
    for participant in byevent[e['id']]:
     pid=participant['person_id'];lines.append(f"  - [{pmap[pid]['display_name']}](/people/{pid}/index.md): {participant['role']}")
-  for f in fields:
-   if not f['field_key'].startswith('inferred_house_claim_'): continue
-   claim=json.loads(f['value_normalized'])
-   if claim['designation_id']!=h['id']: continue
+  for f,claim in byclaim[h['id']]:
    lines.extend(['','## Probable fire association (inferred)',f["notes"],'','Source citations:'])
    for rid in [f['record_id'],*claim['evidence_record_ids']]:
-    r=next(r for r in records if r['id']==rid)
+    r=recmap[rid]
     lines.append(f"- [{r['archive_ref']}, {r['page_locator']}, {r['row_locator']}]({r['citation']})")
   write_profile(OUT/'houses'/h['id'],title,lines)
  for key,table in [('people',people),('events',events),('observations',obs),('relationships',edges),('records',records),('record_equivalence',comparisons),('fields',fields),('houses',houses),('house_observations',house_obs)]:
