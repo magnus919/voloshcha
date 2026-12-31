@@ -1,0 +1,15 @@
+{
+  "image": 8879,
+  "printed_page": "130",
+  "source_uri": "https://archium.tsdial.archives.gov.ua/file-viewer/143633#file-1553016",
+  "record_type": "parish_commentary",
+  "context_date": "1876-01-02",
+  "date_precision": "contextual",
+  "note": "The parish priest wrote a personal reaction immediately after copying the administrative circular on p129 (image8878). In his view, Polish authorities sought a high-level regulation to prevent Greek Catholic registers being written in Ruthenian (the historical text calls the language руски / рускомъ языцѣ), while allowing Polish and Latin conventions. He expressed frustration and declared he would resume writing registers in Latin; the next entry, 2 January 1876, visibly switches to Latin. This is the priest’s stated perception of motives, not independent proof of the authorities' intent. No exact date of the marginal commentary is written. The date is context from the adjacent first Latin birth entry. Selected legible excerpts; original historical spelling retained, uncertain words omitted.",
+  "excerpts": [
+    "Отже, що то люте [reading qualified] зло́ба: Ляхи, дабы мы не писали метрикъ по руски, пустили ся на тое, дабы писали метрики по латинѣ, а при нихъ и мы мусимо по латинѣ писати.",
+    "Отобы мы не были Ляхамъ на зарадѣ, то они писали-бы со всею певностію метрики по польски, но щобы нас недопустити до веденія метрикъ на рускомъ языцѣ, постаралися о повыше высокое распоряженіе.",
+    "Боже прости ... тому отъ селѣ начинаю ... писати метрики опять по латинѣ."
+  ],
+  "linked_circular_image": 8878
+}

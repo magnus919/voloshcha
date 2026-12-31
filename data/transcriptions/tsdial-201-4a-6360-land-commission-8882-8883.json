@@ -1,0 +1,118 @@
+{
+  "record_type": "parish_historical_commentary",
+  "pages": [
+    {
+      "image": 8882,
+      "printed_page": "137",
+      "source_uri": "https://archium.tsdial.archives.gov.ua/file-viewer/143633#file-1553023"
+    },
+    {
+      "image": 8883,
+      "printed_page": "138",
+      "source_uri": "https://archium.tsdial.archives.gov.ua/file-viewer/143633#file-1552970"
+    }
+  ],
+  "date_original": "6° Іюлія ... 24° Іюня 1876",
+  "date_normalized": "1876-07-06",
+  "summary": "The Greek Catholic priest recorded a visit on the feast of the Nativity of St John the Baptist, 6 July Gregorian / 24 June Julian 1876, by a commission classifying local land for future taxation. He lists twelve officials and local estate owners (their names require separate review), and describes their visit to the manor and his own hospitality. In his account, Ksawery Brykman (surname and given name qualified) had sold the Voloshcha estate in 1875 to Jakub Diamentstein. The priest says Diamentstein had arrived as a tenant/leaseholder in 1855 and had borrowed money for his first barrel of liquor from local peasant Lavr Nechypor, whom the priest describes as an honest man and remembers respectfully. He said Diamentstein became prosperous enough to buy the estate in 1875. This is an attributed contemporary account, not independent proof of sale consideration, exact land extent, or loan details; no numbered house is assigned. The priest expresses antisemitic prejudice about the buyer's Jewish identity and ownership; the historical account of the commercial and ownership history is separated from that prejudice. The commission visit and the reported dates of the earlier loan/arrival and estate sale are distinct events, with source-specific precision.",
+  "selected_original_excerpts": [
+    "была въ Волощи комисія, котра клясификовала тутейшіи грунта до будучого оподаткованя",
+    "котрий Г. 1875. спрoдавъ Волощу — ... Якову Діаментштайнови",
+    "котрий пришедши Г. 1855 ... до Волощи на аренду, и такъ былъ бідний, що у тутейшного мужика Лавра Нечипора ... пожичивъ грошей на першу бочку горівки",
+    "такъ ся тутъ запомогъ, що Волощу купивъ. 1875"
+  ],
+  "people_as_written": [
+    {
+      "name": "Лавра Нечипора",
+      "role": "lender (reported), local peasant",
+      "identity": "unresolved"
+    },
+    {
+      "name": "Якову Діаментштайнови",
+      "role": "leaseholder (reported 1855), estate purchaser (reported 1875)",
+      "identity": "unresolved"
+    },
+    {
+      "name": "Каверій Брикманъ [reading qualified]",
+      "role": "estate seller (reported 1875)",
+      "identity": "unresolved"
+    }
+  ],
+  "review": "Selected excerpts not a complete diplomatic transcription. Commission names and roles to be transcribed and qualified individually; do not infer kinship, ownership of individual houses, or merger to any Lavr solely by name. Cross-check cadastral/tax records and lawful estate deeds. Commission list is provisional; original letter forms and unreadable words explicitly qualified. Separate member ordinals, no assumed identities. #10 surname unresolved; no invented name.",
+  "commission_members": [
+    {
+      "ordinal": 1,
+      "as_written": "Г. Гордынскій",
+      "role_literal": "ц. к. Староста Самборскій",
+      "normalized": "Hordynskyi",
+      "note": "Chair or leading member; imperial-royal district head of Sambir."
+    },
+    {
+      "ordinal": 2,
+      "as_written": "Г. Графъ Коморовскій",
+      "role_literal": "изъ [reading uncertain]",
+      "normalized": "Count Komorowski"
+    },
+    {
+      "ordinal": 3,
+      "as_written": "Г. Ендржеевскій [reading qualified]",
+      "role_literal": "Дѣдичъ изъ [reading uncertain]",
+      "normalized": "Jędrzejewski"
+    },
+    {
+      "ordinal": 4,
+      "as_written": "Г. Маевскій [reading qualified]",
+      "role_literal": "властитель Максимовичъ",
+      "normalized": "Majewski"
+    },
+    {
+      "ordinal": 5,
+      "as_written": "Г. Бараньскій",
+      "role_literal": "властитель изъ Тарловичъ [reading qualified]",
+      "normalized": "Barański"
+    },
+    {
+      "ordinal": 6,
+      "as_written": "Г. Мильковичъ [reading qualified]",
+      "role_literal": "вспівъ-властитель изъ [reading uncertain]",
+      "normalized": "Milkowycz [qualified]"
+    },
+    {
+      "ordinal": 7,
+      "as_written": "Г. Веберъ",
+      "role_literal": "вспівъ-властитель изъ Стрілця [reading qualified]",
+      "normalized": "Weber"
+    },
+    {
+      "ordinal": 8,
+      "as_written": "Г. Шибиньскій [reading qualified]",
+      "role_literal": "властитель [reading uncertain] за Самборомъ",
+      "normalized": "Szybiński [qualified]"
+    },
+    {
+      "ordinal": 9,
+      "as_written": "Г. Бараньскій",
+      "role_literal": "властитель большей части доминикальной въ Городищи",
+      "normalized": "Barański",
+      "note": "Separate ordinal and ownership description; identity not assumed same as member 5."
+    },
+    {
+      "ordinal": 10,
+      "as_written": "Г. [surname uncertain]",
+      "role_literal": "ц. к. Адюнктъ Староства [reading qualified]",
+      "normalized": ""
+    },
+    {
+      "ordinal": 11,
+      "as_written": "Г. Попель [reading qualified]",
+      "role_literal": "префектъ изъ [reading uncertain]",
+      "normalized": "Popiel [qualified]"
+    },
+    {
+      "ordinal": 12,
+      "as_written": "Г. Ольбрахтъ [reading qualified]",
+      "role_literal": "перемѣщатель Самборскій [reading uncertain]",
+      "normalized": "Olbracht [qualified]"
+    }
+  ]
+}
