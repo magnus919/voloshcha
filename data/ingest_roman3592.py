@@ -55,6 +55,16 @@ def ingest(c):
     if key in ('groom','bride') and (not surname or r.get(key+'_prior_spouse') or (key=='bride' and surname and surname.casefold().endswith(('owna','onka')))) and '[' not in father:
      surname=surname_token(father) or surname
     normalized=person_name(clean,surname)
+    # The original 1900 marriage and paternal consent explicitly give
+    # Euphrosina and Rosalia as two given names of the same bride.
+    if key=='bride' and r.get('bride_given_alias_literal'):
+     form=r['bride_given_alias_literal']
+     assert img=='18' and r['row']=='right row 1' and form=='Rosalia Iwanciow' and name=='Euphrosina (Rosalia) Iwanciow'
+     c.execute('INSERT OR IGNORE INTO name_form VALUES(?,?,?,?,?,?,?,?,?)',(uid(oid+':explicit-given-alias'),actual,oid,form,'Latn',None,'other_alias','observed','Both given names explicitly stated in original marriage and paternal consent.'))
+     normalized=person_name('Euphrosina Iwanciow','Iwanciow')
+     alt=person_name(form,'Iwanciow')
+     if alt:
+      c.execute('INSERT OR IGNORE INTO name_form VALUES(?,?,?,?,?,?,?,?,?)',(uid(oid+':alternate-given-latin'),actual,oid,alt[1],'Latn',None,'latin_alias','proposed','Normalized alternate given-name search form; original alias retained.'))
     explicit_alias=re.search(r'\balias\s+([^\s\[]+)',clean,re.I)
     if explicit_alias:
      form=clean.split()[0]+' '+explicit_alias.group(1)
