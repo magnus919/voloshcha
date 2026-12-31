@@ -1,0 +1,347 @@
+[
+  {
+    "image": 125,
+    "row": "loose page 121 row 4",
+    "date": "1889-06-06",
+    "literal": "+ 6/6 889",
+    "notes": "Explicit death annotation beside same child in original Roman Catholic birth register; birth house is not asserted as death location."
+  },
+  {
+    "image": 126,
+    "row": "loose page 122 row 1",
+    "date": "1896-08-04",
+    "literal": "+ 4/8 1896",
+    "notes": "Explicit death annotation beside same child in original Roman Catholic birth register; birth house is not asserted as death location."
+  },
+  {
+    "image": 131,
+    "row": "central loose page 124 row 1",
+    "date": "1879-12-14",
+    "literal": "+ 14/12 879",
+    "notes": "Explicit death annotation beside same child in original Roman Catholic birth register; birth house is not asserted as death location."
+  },
+  {
+    "image": 133,
+    "row": "right row 1",
+    "date": "1880-09-05",
+    "literal": "+ 880 5/9",
+    "notes": "Explicit death annotation beside same child in original Roman Catholic birth register; birth house is not asserted as death location."
+  },
+  {
+    "image": 133,
+    "row": "right row 3",
+    "date": "1882-08-26",
+    "literal": "+ 26/8 1882",
+    "notes": "Explicit death annotation beside same child in original Roman Catholic birth register; birth house is not asserted as death location."
+  },
+  {
+    "image": 134,
+    "row": "right row 3",
+    "date": "1881-02-21",
+    "literal": "+ 881 21/2",
+    "notes": "Explicit death annotation beside same child in original Roman Catholic birth register; birth house is not asserted as death location."
+  },
+  {
+    "image": 135,
+    "row": "right row 3",
+    "date": "1881-10-26",
+    "literal": "+ 26/10 1881",
+    "notes": "Explicit death annotation beside same child in original Roman Catholic birth register; birth house is not asserted as death location."
+  },
+  {
+    "image": 135,
+    "row": "right row 4",
+    "date": "1883-10-29",
+    "literal": "+ 29/10 883",
+    "notes": "Explicit death annotation beside same child in original Roman Catholic birth register; birth house is not asserted as death location."
+  },
+  {
+    "image": 139,
+    "row": "left row 1",
+    "date": "1886-02-23",
+    "literal": "+ 23/2 886",
+    "notes": "Explicit death annotation beside same child in original Roman Catholic birth register; birth house is not asserted as death location."
+  },
+  {
+    "image": 139,
+    "row": "left row 2",
+    "date": "1884-06-28",
+    "literal": "+ 28 Junii 884",
+    "notes": "Explicit death annotation beside same child in original Roman Catholic birth register; birth house is not asserted as death location."
+  },
+  {
+    "image": 139,
+    "row": "left row 4",
+    "date": "1886-09-06",
+    "literal": "+ 6/9 886",
+    "notes": "Explicit death annotation beside same child in original Roman Catholic birth register; birth house is not asserted as death location."
+  },
+  {
+    "image": 139,
+    "row": "right row 2",
+    "date": "1887-02-13",
+    "literal": "+ 13/2 887",
+    "notes": "Explicit death annotation beside same child in original Roman Catholic birth register; birth house is not asserted as death location."
+  },
+  {
+    "image": 139,
+    "row": "right row 3",
+    "date": "1884-01-22",
+    "literal": "+ eadem die",
+    "notes": "Explicit death annotation beside same child in original Roman Catholic birth register; birth house is not asserted as death location."
+  },
+  {
+    "image": 141,
+    "row": "left row 3",
+    "date": "1886-09-10",
+    "literal": "+ 10/9 886",
+    "notes": "Explicit death annotation beside same child in original Roman Catholic birth register; birth house is not asserted as death location."
+  },
+  {
+    "image": 141,
+    "row": "right row 1",
+    "date": "1885-08-18",
+    "literal": "+ 18/8 1885",
+    "notes": "Explicit death annotation beside same child in original Roman Catholic birth register; birth house is not asserted as death location."
+  },
+  {
+    "image": 141,
+    "row": "right row 3",
+    "date": "1885-10-15",
+    "literal": "+ 15/10 885",
+    "notes": "Explicit death annotation beside same child in original Roman Catholic birth register; birth house is not asserted as death location."
+  },
+  {
+    "image": 142,
+    "row": "right row 1",
+    "date": "1887-09-27",
+    "literal": "+ 27/9 887",
+    "notes": "Explicit death annotation beside same child in original Roman Catholic birth register; birth house is not asserted as death location."
+  },
+  {
+    "image": 142,
+    "row": "right row 4",
+    "date": "1886-12-03",
+    "literal": "+ 3/12 886",
+    "notes": "Explicit death annotation beside same child in original Roman Catholic birth register; birth house is not asserted as death location."
+  },
+  {
+    "image": 143,
+    "row": "left row 1",
+    "date": "1887-01-26",
+    "literal": "+ 26/1 887",
+    "notes": "Explicit death annotation beside same child in original Roman Catholic birth register; birth house is not asserted as death location."
+  },
+  {
+    "image": 143,
+    "row": "left row 4",
+    "date": "1887-03-02",
+    "literal": "+ 2/3 887",
+    "notes": "Explicit death annotation beside same child in original Roman Catholic birth register; birth house is not asserted as death location."
+  },
+  {
+    "image": 144,
+    "row": "left row 4",
+    "date": "1888-12-19",
+    "literal": "+ 19/12 888",
+    "notes": "Explicit death annotation beside same child in original Roman Catholic birth register; birth house is not asserted as death location."
+  },
+  {
+    "image": 145,
+    "row": "rotated loose leaf row 1",
+    "date": "1888-11-08",
+    "literal": "+ 8/11 88",
+    "notes": "Same Maria, child of Elias Bereza and Julia Wozniak, original Roman and Greek birth attestations already reconciled; Roman death annotation 8 November 1888 differs from Greek annotation 9 November 1888. Both literal readings retained; no second death event or preferred date inferred.",
+    "matched_event": "9c62a0b6-6e79-57e1-ba82-74b55ce25477",
+    "matched_date": "1888-11-09"
+  },
+  {
+    "image": 146,
+    "row": "rotated loose page 138 row 2",
+    "date": "1893-06-28",
+    "literal": "+ 28/6 893",
+    "notes": "Explicit death annotation beside same child in original Roman Catholic birth register; birth house is not asserted as death location."
+  },
+  {
+    "image": 146,
+    "row": "rotated loose page 138 row 3",
+    "date": "1890-08-29",
+    "literal": "+ 29/8 890",
+    "notes": "Explicit death annotation beside same child in original Roman Catholic birth register; birth house is not asserted as death location."
+  },
+  {
+    "image": 147,
+    "row": "right page 139 row 6",
+    "date": "1893-04-05",
+    "literal": "+ 5/4 893",
+    "notes": "Explicit death annotation beside same child in original Roman Catholic birth register; birth house is not asserted as death location."
+  },
+  {
+    "image": 148,
+    "row": "left row 5",
+    "date": "1890-06-08",
+    "literal": "+ 8/6 890",
+    "notes": "Explicit death annotation beside same child in original Roman Catholic birth register; birth house is not asserted as death location."
+  },
+  {
+    "image": 148,
+    "row": "left row 6 twin 1",
+    "date": "1890-01-13",
+    "literal": "+ 13/1 890",
+    "notes": "Explicit death annotation beside same child in original Roman Catholic birth register; birth house is not asserted as death location."
+  },
+  {
+    "image": 148,
+    "row": "right row 2",
+    "date": "1890-06-27",
+    "literal": "+ 27/6 890",
+    "notes": "Explicit death annotation beside same child in original Roman Catholic birth register; birth house is not asserted as death location."
+  },
+  {
+    "image": 148,
+    "row": "right row 4",
+    "date": "1890-11-23",
+    "literal": "+ 23/11 890",
+    "notes": "Explicit death annotation beside same child in original Roman Catholic birth register; birth house is not asserted as death location."
+  },
+  {
+    "image": 148,
+    "row": "right row 7",
+    "date": "1891-10-01",
+    "literal": "+ 1/10 891",
+    "notes": "Explicit death annotation beside same child in original Roman Catholic birth register; birth house is not asserted as death location."
+  },
+  {
+    "image": 149,
+    "row": "left row 1",
+    "date": "1890-07-17",
+    "literal": "+ 17/7 890",
+    "notes": "Explicit death annotation beside same child in original Roman Catholic birth register; birth house is not asserted as death location."
+  },
+  {
+    "image": 149,
+    "row": "left row 3",
+    "date": "1892-03-22",
+    "literal": "+ 22/3 892",
+    "notes": "Explicit death annotation beside same child in original Roman Catholic birth register; birth house is not asserted as death location."
+  },
+  {
+    "image": 149,
+    "row": "left row 5",
+    "date": "1890-09-20",
+    "literal": "+ 20/9 890",
+    "notes": "Explicit death annotation beside same child in original Roman Catholic birth register; birth house is not asserted as death location."
+  },
+  {
+    "image": 149,
+    "row": "right row 5",
+    "date": "1893-04-30",
+    "literal": "+ 30/4 893",
+    "notes": "Explicit death annotation beside same child in original Roman Catholic birth register; birth house is not asserted as death location."
+  },
+  {
+    "image": 151,
+    "row": "left row 5",
+    "date": "1892-07-26",
+    "literal": "+ 26/7 892",
+    "notes": "Explicit death annotation beside same child in original Roman Catholic birth register; birth house is not asserted as death location."
+  },
+  {
+    "image": 151,
+    "row": "right row 4",
+    "date": "1893-09-26",
+    "literal": "+ 26/9 893",
+    "notes": "Explicit death annotation beside same child in original Roman Catholic birth register; birth house is not asserted as death location."
+  },
+  {
+    "image": 152,
+    "row": "left row 5",
+    "date": "1892-04-06",
+    "literal": "+ 6/4 892",
+    "notes": "Explicit death annotation beside same child in original Roman Catholic birth register; birth house is not asserted as death location."
+  },
+  {
+    "image": 152,
+    "row": "left row 7",
+    "date": "1893-07-18",
+    "literal": "+ 18/7 893",
+    "notes": "Explicit death annotation beside same child in original Roman Catholic birth register; birth house is not asserted as death location."
+  },
+  {
+    "image": 153,
+    "row": "left row 4",
+    "date": "1894-03-10",
+    "literal": "+ 10/3 894",
+    "notes": "Explicit death annotation beside same child in original Roman Catholic birth register; birth house is not asserted as death location."
+  },
+  {
+    "image": 154,
+    "row": "right row 2",
+    "date": "1897-09-02",
+    "literal": "+ 2/9 1897",
+    "notes": "Explicit death annotation beside same child in original Roman Catholic birth register; birth house is not asserted as death location."
+  },
+  {
+    "image": 156,
+    "row": "left row 2",
+    "date": "1896-06-16",
+    "literal": "+ 16/6 1896",
+    "notes": "Explicit death annotation beside same child in original Roman Catholic birth register; birth house is not asserted as death location."
+  },
+  {
+    "image": 159,
+    "row": "rotated loose leaf row 3",
+    "date": "1899-06-24",
+    "literal": "+ 24/6 899",
+    "notes": "Explicit death annotation beside same child in original Roman Catholic birth register; birth house is not asserted as death location."
+  },
+  {
+    "image": 160,
+    "row": "rotated loose leaf row 1",
+    "date": "1899-08-05",
+    "literal": "+ 5/8 899",
+    "notes": "Explicit death annotation beside same child in original Roman Catholic birth register; birth house is not asserted as death location."
+  },
+  {
+    "image": 161,
+    "row": "rotated loose leaf row 5",
+    "date": "1902-06-06",
+    "literal": "+ 6/6 1902",
+    "notes": "Explicit death annotation beside same child in original Roman Catholic birth register; birth house is not asserted as death location."
+  },
+  {
+    "image": 162,
+    "row": "right row 2",
+    "date": "1900-11-20",
+    "literal": "+ 20/11 1900",
+    "notes": "Explicit death annotation beside same child in original Roman Catholic birth register; birth house is not asserted as death location."
+  },
+  {
+    "image": 162,
+    "row": "right row 7",
+    "date": "1901-05-01",
+    "literal": "+ 1/5 1901",
+    "notes": "Explicit death annotation beside same child in original Roman Catholic birth register; birth house is not asserted as death location."
+  },
+  {
+    "image": 164,
+    "row": "right row 3",
+    "date": "1902-10-22",
+    "literal": "+ 22/10 1902",
+    "notes": "Explicit death annotation beside same child in original Roman Catholic birth register; birth house is not asserted as death location."
+  },
+  {
+    "image": 165,
+    "row": "left row 9",
+    "date": "1902-08-04",
+    "literal": "+ 4/8 1902",
+    "notes": "Explicit death annotation beside same child in original Roman Catholic birth register; birth house is not asserted as death location."
+  },
+  {
+    "image": 166,
+    "row": "left row 5",
+    "date": "1903-04-04",
+    "literal": "+ 4/4 903",
+    "notes": "Explicit death annotation beside same child in original Roman Catholic birth register; birth house is not asserted as death location."
+  }
+]

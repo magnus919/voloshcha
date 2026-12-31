@@ -126,6 +126,8 @@ def ingest(c):
     if e.get('area_literal'):field(rid,e['key']+'_area',e['area_literal'],None,e.get('direction'))
     if e['key'] in ('signed_chronicle','religious_admission'):
      for key,(oid,role) in people.items():c.execute('INSERT OR IGNORE INTO event_participation VALUES(?,?,?)',(eid,oid,role))
+ from roman7873_death_annotations import ingest as ingest_death_annotations
+ ingest_death_annotations(c,d,uid,URL)
  assert not c.execute('pragma foreign_key_check').fetchall()
 if __name__=='__main__':
  with sqlite3.connect(BASE/'voloshcha.sqlite') as c:c.execute('pragma foreign_keys=ON');ingest(c)
