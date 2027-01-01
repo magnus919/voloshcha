@@ -72,6 +72,7 @@ jobs:
           python3 data/promote_burial_dates.py
           python3 data/review_early_smallpox.py
           python3 data/review_sozanski1906.py
+          python3 data/ingest_directory1828_1847_1852.py
           python3 dump.py
           git diff --exit-code -- data/sql
           test -z "$(git status --porcelain -- data/sql)"
