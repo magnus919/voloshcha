@@ -1,0 +1,155 @@
+[
+  {
+    "record_id": "9deec1da-0485-59b9-a4c3-8518040a1a4c",
+    "book": "6360",
+    "image": 8862,
+    "row": "left row 5",
+    "source_file": "tsdial-201-4a-6360-births-img8862.tsv",
+    "changes": [
+      {
+        "field": "father_literal",
+        "role": "father",
+        "observation_id": "0123b12d-3022-59a1-8c8a-16454a176d04",
+        "old": "Андрей Грущакъ, земледѣлецъ, сынъ Іоакима Грущака и Агафіи зъ роду Малыка",
+        "new": "Андрей Грущакъ, земледѣлецъ, сынъ Іоакима Грущака и Агафіи зъ роду Живчинъ",
+        "verification": "clear",
+        "aliases": {}
+      },
+      {
+        "field": "paternal_grandmother_literal",
+        "role": "paternal_grandmother_reference",
+        "observation_id": "92f32d29-3188-5c01-9e0d-3bbecec8f4bb",
+        "old": "Агафіи зъ роду Малыка",
+        "new": "Агафіи зъ роду Живчинъ",
+        "verification": "clear",
+        "aliases": {}
+      }
+    ]
+  },
+  {
+    "record_id": "f4bca24c-727e-5b50-b2bf-ffdd48db6b96",
+    "book": "6360",
+    "image": 8875,
+    "row": "right row 5",
+    "source_file": "tsdial-201-4a-6360-births-img8875.tsv",
+    "changes": [
+      {
+        "field": "father_literal",
+        "role": "father",
+        "observation_id": "1b58bc02-f65a-570e-834a-6444cb9ed409",
+        "old": "Андрей Грущакъ, земледѣлецъ, сынъ Іоакима Грущака и Агафіи зъ роду Малыкъ",
+        "new": "Андрей Грущакъ, земледѣлецъ, сынъ Іоакима Грущака и Агафіи зъ роду Живчинъ",
+        "verification": "clear",
+        "aliases": {}
+      },
+      {
+        "field": "paternal_grandmother_literal",
+        "role": "paternal_grandmother_reference",
+        "observation_id": "7eb7d494-1344-5907-b185-9b847d2b5ece",
+        "old": "Агафіи зъ роду Малыкъ",
+        "new": "Агафіи зъ роду Живчинъ",
+        "verification": "clear",
+        "aliases": {}
+      }
+    ]
+  },
+  {
+    "record_id": "bfda1526-4033-5a3f-a074-4a11bf8163bb",
+    "book": "6360",
+    "image": 8894,
+    "row": "left row 2",
+    "source_file": "tsdial-201-4a-6360-births-img8894.tsv",
+    "changes": [
+      {
+        "field": "father",
+        "role": "father",
+        "observation_id": "40c975f0-b52f-52c4-adc4-b021a95ff7bf",
+        "old": "Andreas Hruszczak agricola filius Joachimi Hruszczak et Ahaphiae de progenie Lyzyszyn [reading qualified]",
+        "new": "Andreas Hruszczak agricola filius Joachimi Hruszczak et Ahaphiae de progenie Żywczyn",
+        "verification": "qualified",
+        "aliases": {}
+      },
+      {
+        "field": "mother",
+        "role": "mother",
+        "observation_id": "eaeb0a5a-bf43-5dac-aa16-4ac49569ee0b",
+        "old": "Helenna filia Eustachii Iwachow et Xeniae de progenie Bohato",
+        "new": "Helenna filia Eustachii Iwachow et Xeniae de progenie Bokato",
+        "verification": "clear",
+        "aliases": {}
+      },
+      {
+        "field": "paternal_grandmother",
+        "role": "paternal_grandmother_reference",
+        "observation_id": "82d8219b-4d3e-5247-a128-371304ed4dff",
+        "old": "Ahaphiae de progenie Lyzyszyn [reading qualified]",
+        "new": "Ahaphiae de progenie Żywczyn",
+        "verification": "qualified",
+        "aliases": {}
+      },
+      {
+        "field": "maternal_grandmother",
+        "role": "maternal_grandmother_reference",
+        "observation_id": "ce974d2a-3a42-58e7-8a15-af48f8b9399d",
+        "old": "Xeniae de progenie Bohato",
+        "new": "Xeniae de progenie Bokato",
+        "verification": "clear",
+        "aliases": {}
+      }
+    ]
+  },
+  {
+    "record_id": "33a1dafc-ac24-5157-a674-8a7454a6bf0a",
+    "book": "956",
+    "image": 4705,
+    "row": "left row 5",
+    "source_file": "tsdial-201-4a-956-births-img4705.tsv",
+    "changes": [
+      {
+        "field": "father",
+        "role": "father",
+        "observation_id": "cf59e8f8-446d-5d85-b352-088bf899ebb9",
+        "old": "Andreas Hruszczak agricola filius Joachimi Hruszczak et Ahafia de progenie Zymwyer [?]",
+        "new": "Andreas Hruszczak agricola filius Joachimi Hruszczak et Ahafia de progenie Żywczyn",
+        "verification": "qualified",
+        "aliases": {}
+      },
+      {
+        "field": "mother",
+        "role": "mother",
+        "observation_id": "b87f6901-5721-5d65-b9cb-d1f6509eb819",
+        "old": "Helena filia Eustachii Iwachow et Irina de progenie Bokalo",
+        "new": "Helena filia Eustachii Iwachow et Xeniae de progenie Bokato",
+        "verification": "clear",
+        "aliases": {}
+      },
+      {
+        "field": "paternal_grandmother",
+        "role": "paternal_grandmother_reference",
+        "observation_id": "5b1b64ea-110b-54c1-a66a-3eb1b5db674e",
+        "old": "Ahafia de progenie Zymwyer [?]",
+        "new": "Ahafia de progenie Żywczyn",
+        "verification": "qualified",
+        "aliases": {
+          "canonical_ukrainian": [
+            "Агафія Зимвиер",
+            "Агафія Живчин"
+          ],
+          "latin_alias": [
+            "Ahafiia Zymwyer",
+            "Ahafiia Zhyvchyn"
+          ]
+        }
+      },
+      {
+        "field": "maternal_grandmother",
+        "role": "maternal_grandmother_reference",
+        "observation_id": "71d9f87b-b3f5-54b6-8a9d-b6071a29d047",
+        "old": "Irina de progenie Bokalo",
+        "new": "Xeniae de progenie Bokato",
+        "verification": "clear",
+        "aliases": {}
+      }
+    ]
+  }
+]
