@@ -81,6 +81,7 @@ jobs:
           python3 data/ingest_directory1882.py
           python3 data/ingest_directory1883.py
           python3 data/ingest_sambor_jewish1877.py
+          python3 data/ingest_sambor_jewish1878.py
           python3 data/ingest_sambor_jewish1862_1876.py
           python3 dump.py
           git diff --exit-code -- data/sql

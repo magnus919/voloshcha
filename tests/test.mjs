@@ -4635,3 +4635,18 @@ assert.equal(o130.find(o=>o.role==='father').person_id,f483.person_id);assert.eq
 assert(r130.citation.endsWith('PL_1_300_1081_0084.jpg'));assert(r130.fields.find(f=>f.field_key==='father_surname_correction').value_as_written.includes('Diamantstein, a nie Diamantenstein'));
 assert.equal(d.relationships.filter(r=>r.record_id===e130.source_record_id).length,3);assert(!d.house_observations.some(h=>h.record_id===e130.source_record_id));
 console.log('Retrospective 1875 local birth: precise source citation, three distinct siblings, same parents from independent certificate references, no invented exact dates or household.');
+
+const itzigEvents=d.events.filter(e=>e.archive_ref==='AGAD PL 1/300/1083 — Sambor Jewish births, 1878'&&e.row_locator==='Consecutive entry 90, Blatt 23');
+assert.equal(itzigEvents.length,2);
+const ib=itzigEvents.find(e=>e.event_type==='birth'),ic=itzigEvents.find(e=>e.event_type==='jewish_circumcision');
+assert.equal(ib.date_normalized,'1878-04-02');assert.equal(ic.date_normalized,'1878-04-09');
+assert.equal(ib.locality_normalized,'Zady (hamlet of Voloshcha)');assert.equal(ic.locality_normalized,'Voloshcha');
+const ir=ix.records.get(ib.source_record_id);assert(ir.citation.endsWith('PL_1_300_1083_0024.jpg'));
+assert.equal(ir.fields.find(f=>f.field_key==='birth_house_column').value_as_written,'228');
+assert.equal(ir.fields.find(f=>f.field_key==='circumcision_house_column').value_as_written,'228');
+assert(!d.house_observations.some(h=>h.record_id===ib.source_record_id));assert(itzigEvents.every(e=>!e.house_number_original));
+const io=d.observations.filter(o=>o.event_id===ib.id),ichild=io.find(o=>o.role==='child');
+assert.equal(ichild.name_as_written,'Itzig');assert(!io.some(o=>o.role==='father'));
+const irels=d.relationships.filter(r=>r.record_id===ib.source_record_id);assert.equal(irels.length,4);assert(!irels.some(r=>r.predicate==='father_of'&&r.object_person_id===ichild.person_id));
+assert(gedcom(d,ichild.person_id).includes('jewish_circumcision (child)'));
+console.log('Original Jewish birth entry 90: distinct Zady birth and Voloshcha circumcision, qualified house readings, no presumed paternity or property continuity.');

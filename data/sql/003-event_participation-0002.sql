@@ -28163,3 +28163,13 @@ INSERT INTO "event_participation" VALUES('d5f23105-5529-5a10-a6ce-56038f3137a7',
 INSERT INTO "event_participation" VALUES('08b13e15-14ce-5370-abcb-da468e3213ab','0a4e173e-38d6-5a48-8b31-e77d5a0c67fe','child');
 INSERT INTO "event_participation" VALUES('08b13e15-14ce-5370-abcb-da468e3213ab','211c3564-8220-537d-8605-1a5c04e4cc6f','mother');
 INSERT INTO "event_participation" VALUES('08b13e15-14ce-5370-abcb-da468e3213ab','fefd6380-e42d-5bbc-bcee-ef51a68389bc','father');
+INSERT INTO "event_participation" VALUES('a203fe7b-ef69-587a-9500-b9904f111856','6bb823db-154a-5724-a632-e66be7797af2','child');
+INSERT INTO "event_participation" VALUES('ad1b0c50-2e34-5e85-b3c5-51a691ac2574','6bb823db-154a-5724-a632-e66be7797af2','child');
+INSERT INTO "event_participation" VALUES('a203fe7b-ef69-587a-9500-b9904f111856','684fb88d-3719-5d81-9b85-19b1a3304579','mother');
+INSERT INTO "event_participation" VALUES('a203fe7b-ef69-587a-9500-b9904f111856','2af38ba5-9699-58ce-91c2-1f7e59e2fc0b','mother_religious_spouse_reference');
+INSERT INTO "event_participation" VALUES('a203fe7b-ef69-587a-9500-b9904f111856','a4dc432e-96f6-5a51-a6a5-a6360073855e','maternal_grandfather_reference');
+INSERT INTO "event_participation" VALUES('a203fe7b-ef69-587a-9500-b9904f111856','4f2504bf-2bb7-533d-8988-3733d623012e','maternal_grandmother_reference');
+INSERT INTO "event_participation" VALUES('ad1b0c50-2e34-5e85-b3c5-51a691ac2574','99bc0034-7889-525d-9558-f9dca820a06b','sandek_or_witness');
+INSERT INTO "event_participation" VALUES('ad1b0c50-2e34-5e85-b3c5-51a691ac2574','8bf32401-e36e-5a18-88a9-a3634a9d8a47','circumciser');
+INSERT INTO "event_participation" VALUES('ad1b0c50-2e34-5e85-b3c5-51a691ac2574','5ff7b769-0bf8-5231-8b7a-177ef719a1de','naming_attendant_reference');
+INSERT INTO "event_participation" VALUES('ad1b0c50-2e34-5e85-b3c5-51a691ac2574','a80ca293-47a7-595c-9b84-edaeffebbaf1','witness');
