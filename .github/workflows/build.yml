@@ -60,6 +60,9 @@ jobs:
           python3 data/ingest_roman3592.py
           python3 data/ingest_roman3592_deaths.py
 
+          python3 data/ingest_directory1831_1836.py
+          python3 data/ingest_public_notices1874_1909.py
+          python3 data/ingest_administrative1934.py
           python3 data/ingest_houses.py
           python3 data/restore_h86_parent_ids.py
           python3 data/reconcile.py
