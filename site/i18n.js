@@ -115,3 +115,5 @@ for(const [l,label] of Object.entries({en:'Agricultural association directory',u
 
 for(const [l,label] of Object.entries({en:'Fiscal auction notice',uk:'Оголошення податкового аукціону',pl:'Ogłoszenie licytacji podatkowej',ru:'Объявление налогового аукциона'})) translations[l].fiscal_auction_notice=label;
 for(const [l,label] of Object.entries({en:'Medical district notice',uk:'Оголошення лікарського округу',pl:'Ogłoszenie okręgu sanitarnego',ru:'Объявление врачебного округа'})) translations[l].medical_district_notice=label;
+
+for(const [l,label] of Object.entries({en:'Burial officiant (register signature)',uk:'Священник, що поховав (підпис у книзі)',pl:'Kapłan prowadzący pogrzeb (podpis w księdze)',ru:'Священник, совершивший погребение (подпись в книге)'})) translations[l].burial_officiant_reference=label;
