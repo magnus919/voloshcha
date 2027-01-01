@@ -4569,3 +4569,22 @@ assert.equal(ix.profile(donor82.person_id).timeline.filter(e=>e.event_type==='pa
 assert(gedcom(d,donor82.person_id).includes('parish_directory (reported_donor)'));
 for(const l of ['en','uk','pl','ru'])assert(translations[l].reported_donor);
 console.log('Original 1882 and 1883 parish descriptions: exact local counts, chapel donor named across two source reports, conflicting approval reference retained, no fabricated death, house, construction or kinship.');
+
+const rb1877=d.events.filter(e=>e.archive_ref==='AGAD PL 1/300/1082 — Sambor Jewish births, 1877'&&e.row_locator==='Consecutive entry 38, pp. 17–18');
+assert.equal(rb1877.length,2);
+const rbBirth={...rb1877.find(e=>e.event_type==='birth')},rbNaming=rb1877.find(e=>e.event_type==='jewish_naming');
+rbBirth.participants=d.observations.filter(o=>o.event_id===rbBirth.id);
+assert(rbBirth&&rbNaming);assert.equal(rbBirth.date_normalized,'1877-03-08');assert.equal(rbNaming.date_normalized,'1877-03-10');
+assert.equal(rbBirth.source_record_id,rbNaming.source_record_id);
+const rbRecord=ix.records.get(rbBirth.source_record_id);
+assert(rbRecord.citation.endsWith('PL_1_300_1082_0009.jpg'));assert(rb1877.every(e=>!e.house_number_original&&e.locality_original==='Woloszcza'));
+const rbChild=rbBirth.participants.find(p=>p.role==='child'),rbMother=rbBirth.participants.find(p=>p.role==='mother'),rbGrandfather=rbBirth.participants.find(p=>p.role==='maternal_grandfather_reference'),rbGrandmother=rbBirth.participants.find(p=>p.role==='maternal_grandmother_reference');
+assert.equal(rbChild.name_as_written,'Ruchel Diamantstein');assert.equal(rbMother.name_as_written,'Feige Diamantstein');assert.equal(rbGrandfather.person_id,'d7da88ff-9c4f-5d07-b509-e3fb2ce97624');assert.equal(rbGrandmother.name_as_written,'Lea Diamantstein');
+assert(!rbBirth.participants.some(p=>p.role==='father'));assert.equal(rbBirth.participants.find(p=>p.role==='mother_employer_reference').name_as_written,'Israel Weinfeld');
+const rbRels=d.relationships.filter(r=>r.record_id===rbBirth.source_record_id);
+assert.equal(rbRels.length,3);
+for(const [a,p,b] of [[rbMother,'mother_of',rbChild],[rbGrandfather,'father_of',rbMother],[rbGrandmother,'mother_of',rbMother]])assert(rbRels.some(r=>r.subject_person_id===a.person_id&&r.predicate===p&&r.object_person_id===b.person_id));
+assert(!d.house_observations.some(h=>h.record_id===rbBirth.source_record_id));
+assert(gedcom(d,rbChild.person_id).includes('jewish_naming (child)'));
+for(const l of ['en','uk','pl','ru'])assert(translations[l].jewish_naming&&translations[l].mother_employer_reference&&translations[l].naming_witness);
+console.log('Original Sambor Jewish birth and naming entry: exact dates, explicit maternal pedigree, existing estate-holder identity, no invented father or household, independent naming in GEDCOM.');

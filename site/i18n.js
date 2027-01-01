@@ -154,3 +154,10 @@ for(const [l,labels] of Object.entries({
 })) Object.assign(translations[l],labels);
 
 for(const [l,label] of Object.entries({en:'Named donor',uk:'Згаданий жертводавець',pl:'Wymieniony darczyńca',ru:'Упомянутый жертвователь'})) translations[l].reported_donor=label;
+
+for(const [l,labels] of Object.entries({
+ en:{jewish_naming:'Jewish naming',mother_employer_reference:'Mother’s named employer',naming_witness:'Naming witness',naming_attendant_reference:'Named attendant (reading uncertain)'},
+ uk:{jewish_naming:'Єврейський обряд наречення імені',mother_employer_reference:'Згаданий роботодавець матері',naming_witness:'Свідок наречення імені',naming_attendant_reference:'Згаданий учасник обряду (непевне прочитання)'},
+ pl:{jewish_naming:'Żydowski obrzęd nadania imienia',mother_employer_reference:'Wymieniony pracodawca matki',naming_witness:'Świadek nadania imienia',naming_attendant_reference:'Wymieniony uczestnik obrzędu (odczyt niepewny)'},
+ ru:{jewish_naming:'Еврейский обряд наречения имени',mother_employer_reference:'Упомянутый работодатель матери',naming_witness:'Свидетель наречения имени',naming_attendant_reference:'Упомянутый участник обряда (чтение неуверенное)'}
+})) Object.assign(translations[l],labels);

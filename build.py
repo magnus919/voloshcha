@@ -117,7 +117,7 @@ def main():
  for p in people: uuid.UUID(p['id'])
  # The official AGAD scan gallery is HTTP-only; allow only the verified unit/image pattern.
  for r in records:
-  assert r['citation'].startswith('https://') or (r['archive_ref']=='AGAD 1/298/0/-/88 — Voloshcha 1881 certified register' and re.fullmatch(r'http://agadd2\.home\.net\.pl/metrykalia/298/sygn\.%2088/album/slides/1_298_0_0_88_00(?:4[5-9]|5[0-3])\.jpg',r['citation'])) or (r['archive_ref'],r['citation']) in wig_citations,r['citation']
+  assert r['citation'].startswith('https://') or (r['archive_ref']=='AGAD 1/298/0/-/88 — Voloshcha 1881 certified register' and re.fullmatch(r'http://agadd2\.home\.net\.pl/metrykalia/298/sygn\.%2088/album/slides/1_298_0_0_88_00(?:4[5-9]|5[0-3])\.jpg',r['citation'])) or (r['archive_ref']=='AGAD PL 1/300/1082 — Sambor Jewish births, 1877' and r['citation']=='http://agadd2.home.net.pl/metrykalia/300_new/album/1082/PL_1_300_1082_0009.jpg') or (r['archive_ref'],r['citation']) in wig_citations,r['citation']
  if OUT.exists():shutil.rmtree(OUT)
  OUT.mkdir()
  shutil.copytree(BASE/'site',OUT,dirs_exist_ok=True)
