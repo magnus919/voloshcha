@@ -60377,8 +60377,8 @@ INSERT INTO "record_field" VALUES('33a1dafc-ac24-5157-a674-8a7454a6bf0a','child'
 INSERT INTO "record_field" VALUES('33a1dafc-ac24-5157-a674-8a7454a6bf0a','sex','F','female','clear',NULL);
 INSERT INTO "record_field" VALUES('33a1dafc-ac24-5157-a674-8a7454a6bf0a','religion','Catholica',NULL,'clear',NULL);
 INSERT INTO "record_field" VALUES('33a1dafc-ac24-5157-a674-8a7454a6bf0a','legitimacy','Legitimi',NULL,'clear',NULL);
-INSERT INTO "record_field" VALUES('33a1dafc-ac24-5157-a674-8a7454a6bf0a','father','Andreas Hruszczak agricola filius Joachimi Hruszczak et Ahafia de progenie Zymwyer [?]',NULL,'qualified',NULL);
-INSERT INTO "record_field" VALUES('33a1dafc-ac24-5157-a674-8a7454a6bf0a','mother','Helena filia Eustachii Iwachow et Irina de progenie Bokalo',NULL,'clear',NULL);
+INSERT INTO "record_field" VALUES('33a1dafc-ac24-5157-a674-8a7454a6bf0a','father','Andreas Hruszczak agricola filius Joachimi Hruszczak et Ahafia de progenie Żywczyn',NULL,'qualified','TsDIAL 201/4a/956, image 4705, left row 5: visually reread parents against original and certified family entries at house 104. Historical spelling held separate from proposed normalized alias.');
+INSERT INTO "record_field" VALUES('33a1dafc-ac24-5157-a674-8a7454a6bf0a','mother','Helena filia Eustachii Iwachow et Xeniae de progenie Bokato',NULL,'clear','TsDIAL 201/4a/956, image 4705, left row 5: visually reread parents against original and certified family entries at house 104. Historical spelling held separate from proposed normalized alias.');
 INSERT INTO "record_field" VALUES('33a1dafc-ac24-5157-a674-8a7454a6bf0a','parents_condition','Agricola',NULL,'clear',NULL);
 INSERT INTO "record_field" VALUES('33a1dafc-ac24-5157-a674-8a7454a6bf0a','sponsor_1','Joannes Hruszczak',NULL,'clear',NULL);
 INSERT INTO "record_field" VALUES('33a1dafc-ac24-5157-a674-8a7454a6bf0a','sponsor_2','Maria uxor Alexii Necypor',NULL,'clear',NULL);
@@ -60389,9 +60389,9 @@ INSERT INTO "record_field" VALUES('33a1dafc-ac24-5157-a674-8a7454a6bf0a','midwif
 INSERT INTO "record_field" VALUES('33a1dafc-ac24-5157-a674-8a7454a6bf0a','baptizing_priest',NULL,NULL,'blank',NULL);
 INSERT INTO "record_field" VALUES('33a1dafc-ac24-5157-a674-8a7454a6bf0a','midwife_approval_as_written',NULL,NULL,'blank',NULL);
 INSERT INTO "record_field" VALUES('33a1dafc-ac24-5157-a674-8a7454a6bf0a','paternal_grandfather','Joachimi Hruszczak',NULL,'clear',NULL);
-INSERT INTO "record_field" VALUES('33a1dafc-ac24-5157-a674-8a7454a6bf0a','paternal_grandmother','Ahafia de progenie Zymwyer [?]',NULL,'qualified',NULL);
+INSERT INTO "record_field" VALUES('33a1dafc-ac24-5157-a674-8a7454a6bf0a','paternal_grandmother','Ahafia de progenie Żywczyn',NULL,'qualified','TsDIAL 201/4a/956, image 4705, left row 5: visually reread parents against original and certified family entries at house 104. Historical spelling held separate from proposed normalized alias.');
 INSERT INTO "record_field" VALUES('33a1dafc-ac24-5157-a674-8a7454a6bf0a','maternal_grandfather','Eustachii Iwachow',NULL,'clear',NULL);
-INSERT INTO "record_field" VALUES('33a1dafc-ac24-5157-a674-8a7454a6bf0a','maternal_grandmother','Irina de progenie Bokalo',NULL,'clear',NULL);
+INSERT INTO "record_field" VALUES('33a1dafc-ac24-5157-a674-8a7454a6bf0a','maternal_grandmother','Xeniae de progenie Bokato',NULL,'clear','TsDIAL 201/4a/956, image 4705, left row 5: visually reread parents against original and certified family entries at house 104. Historical spelling held separate from proposed normalized alias.');
 INSERT INTO "record_field" VALUES('33a1dafc-ac24-5157-a674-8a7454a6bf0a','paternal_grandmother_father',NULL,NULL,'blank',NULL);
 INSERT INTO "record_field" VALUES('33a1dafc-ac24-5157-a674-8a7454a6bf0a','paternal_grandmother_mother',NULL,NULL,'blank',NULL);
 INSERT INTO "record_field" VALUES('33a1dafc-ac24-5157-a674-8a7454a6bf0a','maternal_grandmother_father',NULL,NULL,'blank',NULL);
@@ -61386,10 +61386,3 @@ INSERT INTO "record_field" VALUES('7c3a3aa4-d852-58c4-8a87-6b1f2e274ea2','matern
 INSERT INTO "record_field" VALUES('7c3a3aa4-d852-58c4-8a87-6b1f2e274ea2','birth_outcome',NULL,NULL,'blank',NULL);
 INSERT INTO "record_field" VALUES('7c3a3aa4-d852-58c4-8a87-6b1f2e274ea2','serial_number','11',NULL,'clear',NULL);
 INSERT INTO "record_field" VALUES('7c3a3aa4-d852-58c4-8a87-6b1f2e274ea2','paternity_note',NULL,NULL,'blank',NULL);
-INSERT INTO "record_field" VALUES('1981f93f-94a3-5a37-8ad9-9ba5218e482b','birth_literal','Die 23a Februarii 1889','1889-02-23','clear',NULL);
-INSERT INTO "record_field" VALUES('1981f93f-94a3-5a37-8ad9-9ba5218e482b','baptism_literal',NULL,'','blank',NULL);
-INSERT INTO "record_field" VALUES('1981f93f-94a3-5a37-8ad9-9ba5218e482b','house','203',NULL,'clear',NULL);
-INSERT INTO "record_field" VALUES('1981f93f-94a3-5a37-8ad9-9ba5218e482b','child','Maria',NULL,'clear',NULL);
-INSERT INTO "record_field" VALUES('1981f93f-94a3-5a37-8ad9-9ba5218e482b','sex','F','female','clear',NULL);
-INSERT INTO "record_field" VALUES('1981f93f-94a3-5a37-8ad9-9ba5218e482b','religion','Catholica',NULL,'clear',NULL);
-INSERT INTO "record_field" VALUES('1981f93f-94a3-5a37-8ad9-9ba5218e482b','legitimacy','Legitimi',NULL,'clear',NULL);

@@ -4326,3 +4326,28 @@ for(const [id,name] of [['5687ee29-2650-5b65-a09f-0af34de6d114','Ahnesa Kiwacka'
 }
 assert.equal(new Set(parents302.map(r=>r.child)).size,5);
 console.log('15 Roman birth maternal fields and five death mothers reread, exact literal versus supplied surname preserved; both parents independently reconciled for five distinct children.');
+// Houses 7 and 104: independently reviewed original births, death rows and parent columns.
+const h104Names304=JSON.parse(fs.readFileSync(new URL('../data/reviewed-house104-name-updates.json',import.meta.url),'utf8'));
+const householdMerges304=JSON.parse(fs.readFileSync(new URL('../data/reviewed-household-merges.json',import.meta.url),'utf8'));
+assert.equal(h104Names304.length,4);assert.equal(h104Names304.flatMap(r=>r.changes).length,12);assert.equal(householdMerges304.length,8);
+for(const a of h104Names304){
+ const r=ix.records.get(a.record_id);assert(r);
+ for(const ch of a.changes){
+  assert(r.fields.some(f=>f.field_key===ch.field&&f.value_as_written===ch.new&&f.verification===ch.verification));
+  assert(r.fields.some(f=>f.field_key==='earlier_transcription_'+ch.field&&f.value_as_written===ch.old&&f.verification==='uncertain'));
+  const o=d.observations.find(o=>o.id===ch.observation_id);assert(o&&o.name_as_written===ch.new&&o.source_record_id===a.record_id);
+ }
+}
+for(const a of householdMerges304){assert.equal(ix.profile(a.merged).id,a.canonical);assert.equal(d.redirects[a.merged],a.canonical);}
+const roman304=ix.profile('d2a3d0b5-e1e3-5869-a21a-92dbae16b0f3');
+assert(roman304.timeline.some(e=>e.event_type==='birth'&&e.date_normalized==='1800-01-18'));
+assert(roman304.timeline.some(e=>e.event_type==='death'&&e.date_normalized==='1800-06-09'));
+const christina304=ix.profile('e2051dd9-980d-58b9-8412-1197d8e1444a');
+assert(christina304.timeline.some(e=>e.event_type==='birth'&&e.date_normalized==='1888-12-24'));
+assert(christina304.timeline.some(e=>e.event_type==='death'&&e.date_normalized==='1896-09-16'));
+assert(christina304.timeline.some(e=>e.event_type==='burial'&&e.date_normalized==='1896-09-18'));
+const dad304='c27f23e3-2cd5-532f-9500-407f0f418646',mom304='74e79434-a316-574f-8228-86a6ed32e859';
+const siblings304=['25ba50af-b258-50c1-aa65-aa3ca3e6f6fa','4016719d-4a46-5c2c-a98d-d5bcc9a19f0d','a7c22859-e7aa-51c6-8b65-50658ae7e69b','ae2f6691-ed5f-57f2-9aef-d011c8cac17a','b3c62f6c-cf88-554a-8c8d-5058441fcf45','7413e7d4-7f1b-54a8-80bd-da1482b1646b',christina304.id];
+assert.equal(new Set(siblings304.map(id=>ix.profile(id).id)).size,7);
+for(const id of siblings304){assert(d.relationships.some(r=>r.predicate==='father_of'&&r.subject_person_id===dad304&&r.object_person_id===id));assert(d.relationships.some(r=>r.predicate==='mother_of'&&r.subject_person_id===mom304&&r.object_person_id===id));}
+console.log('House 104 seven siblings with source-corrected parents and distinct births; Christina and Roman birth/death links confirmed.');
