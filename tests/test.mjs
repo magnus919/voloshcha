@@ -4650,3 +4650,27 @@ assert.equal(ichild.name_as_written,'Itzig');assert(!io.some(o=>o.role==='father
 const irels=d.relationships.filter(r=>r.record_id===ib.source_record_id);assert.equal(irels.length,4);assert(!irels.some(r=>r.predicate==='father_of'&&r.object_person_id===ichild.person_id));
 assert(gedcom(d,ichild.person_id).includes('jewish_circumcision (child)'));
 console.log('Original Jewish birth entry 90: distinct Zady birth and Voloshcha circumcision, qualified house readings, no presumed paternity or property continuity.');
+const remainingJewish1878=[
+ [287,72,'0075','Sosie','1878-09-29','1878-09-30','jewish_naming','na podgard [qualified reading]'],
+ [292,73,'0076','Dwore Rifka','1878-10-04','1878-10-05','jewish_naming','in der M…dirie [uncertain nonnumeric reading]'],
+ [300,75,'0078','Berl','1878-10-16','1878-10-20','jewish_circumcision','20'],
+ [309,78,'0081','Mendel','1878-10-29','1878-11-06','jewish_circumcision','233'],
+ [357,90,'0093','Sure','1878-12-12','1878-12-14','jewish_naming','274'],
+];
+for(const [no,blatt,scan,name,bdate,ndate,kind,house] of remainingJewish1878){
+ const es=d.events.filter(e=>e.archive_ref==='AGAD PL 1/300/1083 — Sambor Jewish births, 1878'&&e.row_locator===`Consecutive entry ${no}, Blatt ${blatt}`);
+ assert.equal(es.length,2);
+ const b=es.find(e=>e.event_type==='birth'),n=es.find(e=>e.event_type===kind);
+ assert.equal(b.date_normalized,bdate);assert.equal(n.date_normalized,ndate);
+ assert(es.every(e=>e.locality_normalized==='Voloshcha'&&!e.house_number_original));
+ const rec=ix.records.get(b.source_record_id);
+ assert(rec.citation.endsWith(`PL_1_300_1083_${scan}.jpg`));
+ assert.equal(rec.fields.find(f=>f.field_key==='birth_house_column').value_as_written,house);
+ assert(!d.house_observations.some(h=>h.record_id===b.source_record_id));
+ const obs=d.observations.filter(o=>o.event_id===b.id),ch=obs.find(o=>o.role==='child');
+ assert.equal(ch.name_as_written,name);assert(!obs.some(o=>o.role==='father'));
+ const rels=d.relationships.filter(r=>r.record_id===b.source_record_id);
+ assert.equal(rels.length,4);assert(!rels.some(r=>r.predicate==='father_of'&&r.object_person_id===ch.person_id));
+ assert(gedcom(d,ch.person_id).includes(kind+' (child)'));
+}
+console.log('Five original 1878 Jewish entries: precise source, birth/naming dates, literal house columns, explicitly scoped religious spouse and maternal relatives, no inferred paternity.');
