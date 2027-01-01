@@ -17736,3 +17736,7 @@ INSERT INTO "event" VALUES('2d6b15e3-a914-569e-9c05-b784531f61c6','parish_direct
 INSERT INTO "event" VALUES('87c97f04-30bb-50db-9855-e167925fb779','parish_directory','1847','1847','year','Gregorian (assumed)','Wołoszcza','Voloshcha',NULL,'7513be90-62e3-53da-bf87-d62044097a69');
 INSERT INTO "event" VALUES('cb2dc83e-b5ff-56cb-89f4-514eeb82540c','parish_directory','1852','1852','year','Gregorian (assumed)','Wołoszcza','Voloshcha',NULL,'6905bcd3-885d-5c5f-8645-1584bbe869c5');
 INSERT INTO "event" VALUES('8b8d8584-279c-5acb-9c89-1ca5b3915f57','clergy_death_roster','1851','1851','year','Gregorian (assumed)','Wołoszcza','Voloshcha',NULL,'1beedda5-4150-570c-9dcd-8f30e3354af7');
+INSERT INTO "event" VALUES('c906646f-ac52-515b-b4ce-bb7b6d8c25d7','parish_directory','1840','1840','year','Gregorian (assumed)','WOŁOSZCZA','Voloshcha',NULL,'20db7850-75da-53cc-b4d8-4bb342c522ed');
+INSERT INTO "event" VALUES('7d674838-d70c-569b-a258-edd0d10d787c','parish_directory','1870','1870','year','Gregorian (assumed)','WOŁOSZCZA','Voloshcha',NULL,'13e8d695-098d-5a1a-adc2-e1baca287ee0');
+INSERT INTO "event" VALUES('001a4bf1-2e70-5029-9dc5-1834746f84ea','historical_village_profile','1893','1893','year','Gregorian','Wołoszcza z Zadami','Voloshcha',NULL,'1f081c59-25ae-554c-a0bb-e1a1e8a93f93');
+INSERT INTO "event" VALUES('3172c3cc-a9d2-5ffd-b1c5-e1a0d48f4dd6','historical_village_profile','1968','1968','year','Gregorian','Волоща','Voloshcha',NULL,'5736ec32-1183-5060-9cf4-a60f0e3f5300');
