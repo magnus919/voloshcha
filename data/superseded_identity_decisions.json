@@ -508,5 +508,81 @@
         ]
       }
     ]
+  },
+  {
+    "reason": "Withdraw two wrong target UUIDs: registered births 1788/1793 at h23 name Bazylius Sedak and Parascevia/Praxeda daughter of Leontius Krawacki; 1794 h86 birth names Damian Terszak and Praxeda Theodori Byk. Original images 4320,4331,4332 directly reread. Restore original h86 observation UUIDs rather than attaching to unrelated h23 parents; keep established h23 couple and both maternal patronymic claims separate.",
+    "decided_at": "2027-01-01T06:27:00Z",
+    "new_evidence": [
+      {
+        "archive_ref": "TsDIAL 201/4a/953 — Voloshcha births 1785–1790",
+        "page": "Image 4320",
+        "row": "right row 15",
+        "stance": "contradicts"
+      },
+      {
+        "archive_ref": "TsDIAL 201/4a/953 — Voloshcha births 1791–1800",
+        "page": "Image 4331",
+        "row": "left row 18",
+        "stance": "contradicts"
+      },
+      {
+        "archive_ref": "TsDIAL 201/4a/953 — Voloshcha births 1791–1800",
+        "page": "Image 4332",
+        "row": "left row 6",
+        "stance": "contradicts"
+      }
+    ],
+    "decisions": [
+      {
+        "prior": {
+          "id": "01f04dbe-5f58-59f2-ab7d-921e6f839790",
+          "source_observation_id": "ba992159-0a83-54eb-866b-16e87a89867c",
+          "candidate_person_id": "bbd1e3dd-c002-5402-bee0-9865f454e0f1",
+          "disposition": "accepted",
+          "reason": "Damian Terszak h86 and Praxeda Byk, mother paternal given name conflict Joannes vs Theodorus; same couple and household, retain both claims separately.",
+          "decided_at": "2026-12-28T19:08:00Z",
+          "supersedes_id": null
+        },
+        "evidence": [
+          {
+            "record_id": "269ba307-d3f1-5fe7-9b70-d28324f3f721",
+            "stance": "supports"
+          },
+          {
+            "record_id": "46d48acf-9adf-5718-88c5-536573a59a24",
+            "stance": "supports"
+          },
+          {
+            "record_id": "ee7b46a1-e784-5bcb-a7d0-ccea513afcaa",
+            "stance": "supports"
+          }
+        ]
+      },
+      {
+        "prior": {
+          "id": "63fb99c0-7bb4-5737-9ba5-b6108529af8f",
+          "source_observation_id": "56adfc0f-8323-56cd-af78-6ee53eaa9013",
+          "candidate_person_id": "376edc76-d96b-5708-b046-c77442a5370e",
+          "disposition": "accepted",
+          "reason": "Damian Terszak h86 and Praxeda Byk, mother paternal given name conflict Joannes vs Theodorus; same couple and household, retain both claims separately.",
+          "decided_at": "2026-12-28T19:08:00Z",
+          "supersedes_id": null
+        },
+        "evidence": [
+          {
+            "record_id": "269ba307-d3f1-5fe7-9b70-d28324f3f721",
+            "stance": "supports"
+          },
+          {
+            "record_id": "46d48acf-9adf-5718-88c5-536573a59a24",
+            "stance": "supports"
+          },
+          {
+            "record_id": "ee7b46a1-e784-5bcb-a7d0-ccea513afcaa",
+            "stance": "supports"
+          }
+        ]
+      }
+    ]
   }
 ]
