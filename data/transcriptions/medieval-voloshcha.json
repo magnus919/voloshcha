@@ -39,6 +39,14 @@
       "edition": "original",
       "sha": null,
       "rights": "Historical public-domain Crown Register manuscript, selected original excerpts only. Original scans linked and not hosted."
+    },
+    "perg465": {
+      "archive_ref": "Princes Czartoryski Library, 465 Perg. (Vol. II/25)",
+      "title": "Original royal charter transferring estates including Wołoszcza to Środa law, Buda, 25 June 1443",
+      "url": "https://polona.pl/item-view/026f127c-3a82-4c29-8e29-4e37d80e774d?page=0",
+      "edition": "original",
+      "sha": null,
+      "rights": "Public-domain original parchment; Polona provides both sides, downloadable. Cite original; no scan hosted."
     }
   },
   "people": {
@@ -133,6 +141,34 @@
     "ursula-koritko-1637": [
       "Урсула Коритко",
       "Urszula Korytko"
+    ],
+    "hedvara-laurencius-1443": [
+      "Лаврентій з Гедервара",
+      "Laurencius de Hedewara"
+    ],
+    "schamotuli-vincencius-1443": [
+      "Вінцентій із Шамотул",
+      "Vincencius de Schamotuli"
+    ],
+    "zakrzow-nicolaus-1443": [
+      "Миколай із Закшова",
+      "Nicolaus de Zakrzow"
+    ],
+    "koniecpole-johannes-1443": [
+      "Ян Конєцпольський",
+      "Johannes de Conyeczpole"
+    ],
+    "szczekocini-petrus-1443": [
+      "Петро зі Щекоцин",
+      "Petrus de Sczekoczini"
+    ],
+    "calen-albertus-1443": [
+      "Альберт з Каленя",
+      "Albertus de Calen"
+    ],
+    "michow-albertus-1443": [
+      "Альберт з Міхова",
+      "Albertus de Michow"
     ]
   },
   "records": [
@@ -171,8 +207,8 @@
       "date": "1443-06-25",
       "date_literal": "feria tercia in crastino sancti Joannis Baptiste … Millesimo quadringentesimo quadragesimo tercio",
       "locality": "Buda; Wloscz (estate named)",
-      "notes": "Selected visually verified excerpts from 1443 text incorporated in 1530 original. Changes named estates including Voloshcha from Polish law to Środa law; catalog spelling Wlosscz. Petitioner named as estate holder, no residence asserted.",
-      "text": "[Selected excerpts] Nos Wladislaus … Nicolai de Oglandow fidelis nostri dilecti … Wloscz … villas suas … de Jure Polonico in Jus Theutonicum quod Szedense dicitur transferimus perpetuo duraturum.",
+      "notes": "Selected visually verified excerpts from 1443 text incorporated in 1530 original. Changes named estates including Voloshcha from Polish law to Środa law; catalog spelling Wlosscz. Petitioner named as estate holder, no residence asserted. Original 465 Perg. now located; this independently citable 1530 transumpt is a later confirmation incorporating the 1443 text, not an independent second change-of-law event. Lower witness and chancery clauses transcribed separately from this source.",
+      "text": "[Selected excerpts] Nos Wladislaus … Nicolai de Oglandow fidelis nostri dilecti … Wloscz … villas suas … de Jure Polonico in Jus Theutonicum quod Szedense dicitur transferimus perpetuo duraturum. [Also visible in the incorporated witness and chancery clauses] Laurencio de hederwara Regni nostri predicti Hungarie Palatino, Vincencio de Schamotuli Castellano Myedzyrzecen[si] et Capitaneo Vischegraden[si], Nicolao de Zakrzow Curie nostre Marschalco, Alberto de Calen vexillifero Lancicien[si], et Alberto de Michow familiare nostre Maiestatis … Datum per manus Magnificorum Joannis de Conyeczpole Cancellarii et Petri de Sczekoczini vicecancellarii Regni nostri Polonie … Ad relationem eiusdem Petri de Sczekoczini Regni Polonie vicecancellarii.",
       "people": [
         [
           "wladyslaw3",
@@ -183,6 +219,41 @@
           "ogledow",
           "petitioner",
           "Nicolai de Oglandow"
+        ],
+        [
+          "hedvara-laurencius-1443",
+          "witness",
+          "Laurencio de hederwara Regni nostri Hungarie Palatino"
+        ],
+        [
+          "schamotuli-vincencius-1443",
+          "witness",
+          "Vincencio de Schamotuli Castellano Myedzyrzecen[si] et Capitaneo Vischegraden[si]"
+        ],
+        [
+          "zakrzow-nicolaus-1443",
+          "witness",
+          "Nicolao de Zakrzow Curie nostre Marschalco"
+        ],
+        [
+          "calen-albertus-1443",
+          "witness",
+          "Alberto de Calen vexillifero Lancicien[si]"
+        ],
+        [
+          "michow-albertus-1443",
+          "witness",
+          "Alberto de Michow familiare nostre Maiestatis"
+        ],
+        [
+          "koniecpole-johannes-1443",
+          "charter_chancellor",
+          "Joannis de Conyeczpole Cancellarii"
+        ],
+        [
+          "szczekocini-petrus-1443",
+          "charter_vice_chancellor",
+          "Petri de Sczekoczini vicecancellarii"
         ]
       ]
     },
@@ -547,6 +618,85 @@
           "Explicitly described as coniuges in the original royal consent. Maiden surname not given."
         ]
       ]
+    },
+    {
+      "source": "perg465",
+      "page": "Recto [1r], folio 25",
+      "url": "https://polona.pl/item-view/026f127c-3a82-4c29-8e29-4e37d80e774d?page=0",
+      "page_sha": "5f81e3e440120266fbcd09edd05daa2110a1a5e4587c3ae439638698782f5fe6",
+      "row": "Original charter, damaged opening and estates; lower dating, witness and chancery clauses",
+      "id": "1443-law-original",
+      "type": "charter_law",
+      "date": "1443-06-25",
+      "date_literal": "Actum in Civitate nostra Buden[si] feria tercia in crastino Sancti Johannis Baptiste … Millesimo Quadringentesimo Quadragesimo Tercio [abbreviations expanded; damaged]",
+      "locality": "Buda; Wlosscz (estate named, damaged literal reading qualified)",
+      "notes": "Original document, shelfmark 465 Perg., preserved at Biblioteka Książąt Czartoryskich (Muzeum Narodowe w Krakowie), both sides visually examined. Recto is mold-/reagent-damaged; the 1530 transumpt is a clearer corroborating copy. Catalog identifies Wołoszcza among estates transferred from Polish law to German Środa law. The dating and witness/chancery clauses are better preserved. Witnesses and officials named here are not asserted to be village inhabitants. Literal uncertain names marked qualified. The 1530 confirmation remains a separate event. Catalog Szelińska/Tomaszewicz 1975 pp.220–221 no.511. No scans hosted. Compared to clearly legible 1530 transumpt witness clause, the two qualified original names are Alberto de Calen (standard-bearer of Łęczyca) and Alberto de Michow (court familiar). No geographic modern identification assigned to these surnames.",
+      "text": "[Selected visible excerpts, damaged portions omitted] In nomine domini amen … Nicolai de Oglandow [qualified] … Wlosscz [qualified] … [dating] Actum in Civitate nostra Buden[si] feria tercia in crastino Sancti Johannis Baptiste … Millesimo Quadringentesimo Quadragesimo Tercio … Laurencio de Hedewara Regni nostri Hungarie predicti Palatino, Vincencio de Schamotuli Castellano … Nicolao de Zakrzow Curie nostre marschalko, Alberto de Calen [qualified original; corroborated in 1530] vexillifero Lancicien[si], et Alberto de Michow [qualified original; corroborated in 1530] familiari nostre maiestatis … Datum per manus Magnificorum Johannis de Conyeczpole Cancellarii et Petri de Sczekoczini vicecancellarii Regni nostri Polonie … Ad relationem eiusdem Magnifici Petri de Sczekoczini Regni Polonie vicecancellarii.",
+      "people": [
+        [
+          "wladyslaw3",
+          "charter_issuer",
+          "Wladislaus (damaged; catalog and dating identify)"
+        ],
+        [
+          "ogledow",
+          "petitioner",
+          "Nicolai de Oglandow [qualified]"
+        ],
+        [
+          "hedvara-laurencius-1443",
+          "witness",
+          "Laurencio de Hedewara Regni nostri Hungarie predicti Palatino"
+        ],
+        [
+          "schamotuli-vincencius-1443",
+          "witness",
+          "Vincencio de Schamotuli Castellano"
+        ],
+        [
+          "zakrzow-nicolaus-1443",
+          "witness",
+          "Nicolao de Zakrzow Curie nostre marschalko"
+        ],
+        [
+          "calen-albertus-1443",
+          "witness",
+          "Alberto de Calen [qualified original; certain in 1530 transumpt] vexillifero Lancicien[si]"
+        ],
+        [
+          "michow-albertus-1443",
+          "witness",
+          "Alberto de Michow [qualified original; certain in 1530 transumpt] familiari nostre maiestatis"
+        ],
+        [
+          "koniecpole-johannes-1443",
+          "charter_chancellor",
+          "Johannis de Conyeczpole Cancellarii"
+        ],
+        [
+          "szczekocini-petrus-1443",
+          "charter_vice_chancellor",
+          "Petri de Sczekoczini vicecancellarii"
+        ]
+      ],
+      "event_id": "1443-law",
+      "supersedes_primary": "1443-law"
+    },
+    {
+      "page": "Verso [1v], later archival endorsements",
+      "url": "https://polona.pl/item-view/026f127c-3a82-4c29-8e29-4e37d80e774d?page=1",
+      "page_sha": "093f07f865489388c2179c474142efedf97e6c1a3c9992a5f5c256fa7518e039",
+      "row": "Later endorsements, lower right",
+      "text": "Bude 25 Junii 1443; Item No 31; Do szuflady Koropusz. Crossed-out later note includes erroneous 1383 year (withdrawn).",
+      "notes": "Later endorsements physically on reverse, not an independent dated event. Date Buda 25 June 1443 corresponds to recto dating. Catalog describes crossed-out alternate 1383 conjecture; do not use as historical event.",
+      "id": "1443-law-endorsement",
+      "source": "perg465",
+      "type": "charter_endorsement",
+      "date": "1443-06-25",
+      "date_literal": "Bude 25 Junii 1443 (date of charter cited in later undated endorsement, not endorsement date)",
+      "locality": "Reverse of original charter; location of later endorsement not asserted",
+      "people": [],
+      "comparison_only": "1443-law-original"
     }
   ]
 }

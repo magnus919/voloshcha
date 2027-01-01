@@ -199,15 +199,15 @@ const earlierTranscriptions=d.records.filter(r=>r.record_type==='earlier_transcr
 const signedParallelRows=d.records.filter(r=>r.record_type==='parallel_baptism_attestation');
 const historicalConflictRows=d.records.filter(r=>r.record_type==='historical_annotation_conflict');
 assert.equal(earlierTranscriptions.length,1);
-const upgradedAnnotationRows293=d.records.filter(r=>r.record_type==='death_annotation'&&d.record_equivalence.some(q=>q.comparison_record_id===r.id&&q.relationship==='parallel_register_entry'));assert.equal(upgradedAnnotationRows293.length,115);const medicalDeathCertificates295=d.records.filter(r=>r.record_type==='medical_death_certificate');assert.equal(medicalDeathCertificates295.length,1);
-assert.equal(d.record_equivalence.length,copyRows.length+parallelRows.length+birthParallelRows.length+marriageParallelRows.length+earlierTranscriptions.length+signedParallelRows.length+historicalConflictRows.length+upgradedAnnotationRows293.length+medicalDeathCertificates295.length-1+54);
-assert(!d.events.some(e=>[...copyRows,...parallelRows,...birthParallelRows,...marriageParallelRows,...earlierTranscriptions,...signedParallelRows,...historicalConflictRows,...upgradedAnnotationRows293,...medicalDeathCertificates295].some(r=>r.id===e.source_record_id)));
+const upgradedAnnotationRows293=d.records.filter(r=>r.record_type==='death_annotation'&&d.record_equivalence.some(q=>q.comparison_record_id===r.id&&q.relationship==='parallel_register_entry'));assert.equal(upgradedAnnotationRows293.length,115);const medicalDeathCertificates295=d.records.filter(r=>r.record_type==='medical_death_certificate');assert.equal(medicalDeathCertificates295.length,1);const charterComparisons296=d.records.filter(r=>['charter_law','charter_endorsement'].includes(r.record_type)&&d.record_equivalence.some(q=>q.comparison_record_id===r.id));assert.equal(charterComparisons296.length,2);
+assert.equal(d.record_equivalence.length,copyRows.length+parallelRows.length+birthParallelRows.length+marriageParallelRows.length+earlierTranscriptions.length+signedParallelRows.length+historicalConflictRows.length+upgradedAnnotationRows293.length+medicalDeathCertificates295.length+charterComparisons296.length-1+54);
+assert(!d.events.some(e=>[...copyRows,...parallelRows,...birthParallelRows,...marriageParallelRows,...earlierTranscriptions,...signedParallelRows,...historicalConflictRows,...upgradedAnnotationRows293,...medicalDeathCertificates295,...charterComparisons296].some(r=>r.id===e.source_record_id)));
 const barbaraCopy=copyRows.find(r=>r.page_locator==='Image 4346'&&r.row_locator==='right row 4');
 assert(barbaraCopy&&barbaraCopy.exact_transcription.includes('Szakalio consors'));
 const barbaraOriginal=d.record_equivalence.find(r=>r.comparison_record_id===barbaraCopy.id).original_record_id;
 assert(ix.records.get(barbaraOriginal).comparison_record_ids.includes(barbaraCopy.id));
 assert.equal(d.events.filter(e=>e.source_record_id===barbaraOriginal).length,1);
-assert.equal(d.coverage.comparison_records,copyRows.length+parallelRows.length+birthParallelRows.length+marriageParallelRows.length+earlierTranscriptions.length+signedParallelRows.length+historicalConflictRows.length+upgradedAnnotationRows293.length+medicalDeathCertificates295.length+42+d.records.filter(r=>r.record_type==='marriage_cancelled').length);
+assert.equal(d.coverage.comparison_records,copyRows.length+parallelRows.length+birthParallelRows.length+marriageParallelRows.length+earlierTranscriptions.length+signedParallelRows.length+historicalConflictRows.length+upgradedAnnotationRows293.length+medicalDeathCertificates295.length+charterComparisons296.length+42+d.records.filter(r=>r.record_type==='marriage_cancelled').length);
 console.log('Historical death copies preserve their own row citations without adding duplicate events or people.');
 
 const nextMarriageRows=d.records.filter(r=>r.archive_ref==='TsDIAL 201/4a/953 — Voloshcha marriages 1801–1810');
@@ -2605,7 +2605,15 @@ assert.equal(ix.profile(drobysz1442.id).timeline.filter(e=>e.event_type==='court
 assert(ix.searchMatches('Drobysz',{year:1442}).direct.some(p=>p.id===drobysz1442.id));
 assert(!ix.searchMatches('Drobysz',{year:1942}).direct.length);
 const law1443=medievalEvents.find(e=>e.event_type==='charter_law'), confirmation1530=medievalEvents.find(e=>e.event_type==='charter_confirmation');
-assert.equal(law1443.page_id,confirmation1530.page_id);assert.notEqual(law1443.source_record_id,confirmation1530.source_record_id);
+assert.equal(law1443.id,'0ea57ab2-b3ed-55b4-a769-7ee9954d8bb7');assert.equal(law1443.source_record_id,'15e95a2e-7d64-5025-b4fa-07197d52ed76');assert.notEqual(law1443.page_id,confirmation1530.page_id);assert.notEqual(law1443.source_record_id,confirmation1530.source_record_id);
+const charterCopies296=ix.records.get(law1443.source_record_id).comparison_record_ids.map(r=>ix.records.get(r));
+assert.equal(charterCopies296.length,2);const charterTransumpt296=charterCopies296.find(r=>r.archive_ref.includes('792 Perg.')),charterVerso296=charterCopies296.find(r=>r.record_type==='charter_endorsement');
+assert(charterTransumpt296&&charterVerso296);assert.equal(charterTransumpt296.page_id,confirmation1530.page_id);assert(!d.events.some(e=>e.source_record_id===charterTransumpt296.id||e.source_record_id===charterVerso296.id));
+assert(law1443.citation.includes('026f127c-3a82-4c29-8e29-4e37d80e774d'));assert.equal(new Set(ix.roleRows.get(law1443.id).map(o=>o.person_id)).size,9);
+const vice296=ix.profile('37ebfb94-e6ca-5f0f-b0d1-a5ae636f1d15');
+assert.equal(vice296.timeline.filter(e=>e.id===law1443.id).length,1);
+assert(gedcom(d,vice296.id).includes('2 DATE JULIAN 25 JUN 1443'));
+for(const l of ['en','uk','pl','ru'])assert(translations[l].charter_vice_chancellor);
 assert(!d.relationships.some(r=>r.subject_person_id===drobysz1442.id||r.object_person_id===drobysz1442.id));
 assert(gedcom(d,drobysz1442.id).includes('2 DATE JULIAN 19 MAR 1442'));
 console.log('Medieval attestations: direct archive citations, same physical parchment distinct historical events, exact historical calendar, search by 1442, no invented kinship.');
