@@ -6,6 +6,7 @@ test -z "$(git status --porcelain -- data/sql)"
 python3 restore.py --force
 python3 build.py
 node tests/test.mjs
+python3 tests/test_static_compression.py
 rev="$(git rev-parse --short=12 HEAD)"
 host="${DEPLOY_HOST:-saru}"
 remote="${DEPLOY_DIR:-docker-compose/voloshcha}"
