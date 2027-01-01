@@ -139,6 +139,66 @@ def ingest(c):
     c.execute('INSERT OR IGNORE INTO relationship_assertion VALUES(?,?,?,?,?,?,?,?)',(
         uid('record:830:rel:parents'),persons2['father'],'spouse_of',persons2['mother'],None,rid2,'observed',
         'Reported subsequent civil marriage in Sambor on 7 January 1892; certificate dated 31 August 1892. Independent record, not a separate village event.'))
+    # Third explicitly local retrospective birth; exact later marriage certificate
+    # independently identifies both parents already attested by entries 483 and 830.
+    pg3,rid3,birth3=[uid(k) for k in ('page:0084','record:130-1875','record:130-1875:birth')]
+    c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',(
+        pg3,sid,'Scan 0084, renumbered p. 144 (crossed-out p. 207)',URL+'PL_1_300_1081_0084.jpg',
+        '8a5221777c746bb762d47a2a3ad4f4eb58753dac546fb0a8527c644df2a1a33c','partial',1,
+        'Original page and enlarged annotation reviewed; selected local retrospective entry.'))
+    fields3={
+        'entry_number':('130',None,'clear'),
+        'birth_year':('1875','1875','clear'),
+        'birth_locality':('w Wołoszczy','Voloshcha','clear'),
+        'child_given_name':('Scheindel',None,'clear'),
+        'sex':('córkę','female','clear'),
+        'birth_status':('nieślubną córkę','daughter born outside civil marriage as recorded','clear'),
+        'mother':('Leja Altbach',None,'qualified'),
+        'father':('Józef Diamantenstein',None,'clear'),
+        'naming':('przy błogosławieństwie nadano imię „Scheindel”','given name at blessing; date unstated','clear'),
+        'parent_marriage_certificate':('w Samborze z dnia 31/8 892 l. 184','1892-08-31 (certificate date)','clear'),
+        'parent_marriage_context':('z roku 892 str. 1 poz. 3','Marriage register 1892 p.1 entry 3; entry 830 reports wedding 1892-01-07, outside village','qualified'),
+        'registration_authority':('30 Czerwca 893; 25 lipca 893','1893 retrospective administrative references; not birth date','qualified'),
+        'father_surname_correction':('Nazwisko ojca tego dziecka jest Diamantstein, a nie Diamantenstein.',
+            'Father’s surname corrected; margin refers to 1912 authority','clear'),
+    }
+    note3=('Retrospective Polish entry states the mother gave birth in Wołoszcza in 1875; the locality is interlineated. '
+           'She was given the name Scheindel at blessing. Both parents are explicitly named; the exact same '
+           'later civil marriage certificate, dated 31 August 1892 no. 184, and the same marriage register entry '
+           'identify the parents in entries 483 and 830. The margin corrects the father’s surname only. '
+           'No exact day/month, blessing date, house number or independently recorded child surname; no external marriage event '
+           'or unconfirmed link to the estate-holder couple in the 1877 register.')
+    c.execute('INSERT OR IGNORE INTO record VALUES(?,?,?,?,?,?,?,?)',(
+        rid3,pg3,'Retrospective entry 130, renumbered p. 144','birth',
+        ' | '.join(k+': '+v[0] for k,v in fields3.items()),'Latn','qualified',note3))
+    for k,(raw,norm,quality) in fields3.items():
+        c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(rid3,k,raw,norm,quality,None))
+    c.execute('INSERT OR IGNORE INTO event VALUES(?,?,?,?,?,?,?,?,?,?)',(birth3,'birth','1875','1875','year',
+        'Gregorian (assumed)','Wołoszczy','Voloshcha',None,rid3))
+    child3=uid('record:130-1875:person:child')
+    c.execute('INSERT OR IGNORE INTO person VALUES(?,?,?,NULL)',(child3,'2027-01-01','provisional'))
+    persons3={}
+    for key,role,pid,literal,latin,cyrl,context in [
+        ('child','child',child3,'Scheindel','Scheindel','Шейндель','Given name only; no inferred surname.'),
+        ('mother','mother',people['mother'],'Leja Altbach','Leja Altbach','Лея Альтбах',
+         'Same named parent pair, locality, exact cited marriage certificate and entry as nos483 and830; qualified surname handwriting.'),
+        ('father','father',people['father'],'Józef Diamantenstein','Józef Diamantstein','Йозеф Діамантштайн',
+         'Explicit father; same parents and marriage certificate as nos483 and830. Later margin corrects father’s surname.'),
+    ]:
+        oid=uid('record:130-1875:observation:'+key)
+        c.execute('INSERT OR IGNORE INTO observation VALUES(?,?,?,?,?,?,?,?)',(oid,rid3,pid,role,literal,'Latn',None,context))
+        actual=c.execute('SELECT person_id FROM observation WHERE id=?',(oid,)).fetchone()[0]
+        persons3[key]=actual
+        for name,script,kind,status in [(literal,'Latn','as_written','observed'),(latin,'Latn','latin_alias','proposed'),(cyrl,'Cyrl','canonical_ukrainian','proposed')]:
+            c.execute('INSERT OR IGNORE INTO name_form VALUES(?,?,?,?,?,?,?,?,?)',(uid(oid+':'+kind),actual,oid,name,script,
+                'uk' if script=='Cyrl' else None,kind,status,context))
+        c.execute('INSERT OR IGNORE INTO event_participation VALUES(?,?,?)',(birth3,oid,role))
+    for key,pred in [('mother','mother_of'),('father','father_of')]:
+        c.execute('INSERT OR IGNORE INTO relationship_assertion VALUES(?,?,?,?,?,?,?,?)',(
+            uid('record:130-1875:rel:'+key),persons3[key],pred,persons3['child'],birth3,rid3,'observed','Explicit parent in retrospective registration.'))
+    c.execute('INSERT OR IGNORE INTO relationship_assertion VALUES(?,?,?,?,?,?,?,?)',(
+        uid('record:130-1875:rel:parents'),persons3['father'],'spouse_of',persons3['mother'],None,rid3,'observed',
+        'Reported subsequent civil marriage documented by exact certificate dated 31 August 1892, no. 184; no separate village event.'))
     assert not c.execute('PRAGMA foreign_key_check').fetchall()
 
 if __name__=='__main__':

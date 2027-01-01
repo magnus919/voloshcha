@@ -28160,3 +28160,6 @@ INSERT INTO "event_participation" VALUES('17ec711a-224b-5218-89c0-04f1324b8ba5',
 INSERT INTO "event_participation" VALUES('d5f23105-5529-5a10-a6ce-56038f3137a7','49b8a657-9ab3-5476-b618-95f74307c5f9','child');
 INSERT INTO "event_participation" VALUES('d5f23105-5529-5a10-a6ce-56038f3137a7','e9cc47b9-2f5a-5f6a-980d-d1a97d8a5c73','mother');
 INSERT INTO "event_participation" VALUES('d5f23105-5529-5a10-a6ce-56038f3137a7','4406f118-02dd-59a1-a466-ca850ce4ca01','father');
+INSERT INTO "event_participation" VALUES('08b13e15-14ce-5370-abcb-da468e3213ab','0a4e173e-38d6-5a48-8b31-e77d5a0c67fe','child');
+INSERT INTO "event_participation" VALUES('08b13e15-14ce-5370-abcb-da468e3213ab','211c3564-8220-537d-8605-1a5c04e4cc6f','mother');
+INSERT INTO "event_participation" VALUES('08b13e15-14ce-5370-abcb-da468e3213ab','fefd6380-e42d-5bbc-bcee-ef51a68389bc','father');

@@ -4624,3 +4624,14 @@ assert(r830.fields.find(f=>f.field_key==='parent_marriage_context').value_normal
 assert(rec483.fields.find(f=>f.field_key==='parent_marriage_context').value_normalized.includes('certificate'));
 assert.equal(d.relationships.filter(r=>r.record_id===e830.source_record_id).length,3);assert(!d.house_observations.some(h=>h.record_id===e830.source_record_id));
 console.log('Retrospective 1869 local birth: same parents based on exact marriage certificate, year-only date, distinct child, and surname correction verified.');
+
+const d130=d.events.filter(e=>e.archive_ref==='AGAD PL 1/300/1081 — Sambor Jewish births, 1862–1876'&&e.row_locator==='Retrospective entry 130, renumbered p. 144');assert.equal(d130.length,1);
+const e130=d130[0],r130=ix.records.get(e130.source_record_id),o130=d.observations.filter(o=>o.event_id===e130.id);
+assert.equal(e130.date_normalized,'1875');assert.equal(e130.date_precision,'year');assert.equal(e130.locality_original,'Wołoszczy');assert.equal(e130.locality_normalized,'Voloshcha');assert(!e130.house_number_original);
+assert.equal(o130.length,3);assert.equal(o130.find(o=>o.role==='child').name_as_written,'Scheindel');
+assert.notEqual(o130.find(o=>o.role==='child').person_id,c483.person_id);
+assert.notEqual(o130.find(o=>o.role==='child').person_id,o830.find(o=>o.role==='child').person_id);
+assert.equal(o130.find(o=>o.role==='father').person_id,f483.person_id);assert.equal(o130.find(o=>o.role==='mother').person_id,m483.person_id);
+assert(r130.citation.endsWith('PL_1_300_1081_0084.jpg'));assert(r130.fields.find(f=>f.field_key==='father_surname_correction').value_as_written.includes('Diamantstein, a nie Diamantenstein'));
+assert.equal(d.relationships.filter(r=>r.record_id===e130.source_record_id).length,3);assert(!d.house_observations.some(h=>h.record_id===e130.source_record_id));
+console.log('Retrospective 1875 local birth: precise source citation, three distinct siblings, same parents from independent certificate references, no invented exact dates or household.');
