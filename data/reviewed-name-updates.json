@@ -1,0 +1,560 @@
+{
+  "births": [
+    {
+      "record_id": "4f9ca92d-139a-5483-b0b2-e8e94927daa3",
+      "image": 149,
+      "row": "left row 6",
+      "changes": [
+        {
+          "field": "mother",
+          "role": "mother",
+          "old": "Agnes Iwachow",
+          "new": "Agnes Kiwacka",
+          "observation_id": "0bb68cbc-f492-5174-a51a-f889b2351200",
+          "person_id": "5687ee29-2650-5b65-a09f-0af34de6d114",
+          "proposed_surname": null
+        },
+        {
+          "field": "maternal_grandfather",
+          "role": "maternal_grandfather_reference",
+          "old": "Andreae Iwachow",
+          "new": "Andreae",
+          "observation_id": "a67a5711-ca47-5307-b1cd-d9a5ae96227b",
+          "person_id": "b8fa7ce9-210f-56ae-a82a-4a01f7201fc9",
+          "proposed_surname": "Kiwacki"
+        }
+      ],
+      "ref": "TsDIAL 201/4a/7873",
+      "note": "Visually reread actual maternal column; explicit family name preserved, surname supplied from verified related entries only as proposed alias when not repeated as written.",
+      "new_note": "Father Joannes son Andreas and Magdalena matches maternal grandfather pair of 1886 single mother Elisabetha h162, possible sibling; verify. Maternal column visually reread; earlier transcription errors retained in review fields, not as name aliases."
+    },
+    {
+      "record_id": "df30005a-5a1f-5af3-bfec-5010a3ee50b2",
+      "image": 155,
+      "row": "right row 6",
+      "changes": [
+        {
+          "field": "mother",
+          "role": "mother",
+          "old": "Agnes Swachow [qualified]",
+          "new": "Agnes Kiwacka",
+          "observation_id": "b7b2d4bc-75c9-529a-8b0a-f587bbcd2a65",
+          "person_id": "5687ee29-2650-5b65-a09f-0af34de6d114",
+          "proposed_surname": null
+        },
+        {
+          "field": "maternal_grandfather",
+          "role": "maternal_grandfather_reference",
+          "old": "Andreae Swachow [qualified]",
+          "new": "Andreae",
+          "observation_id": "3080f9d0-7dcb-57ea-a659-6d69a453b5ab",
+          "person_id": "b8fa7ce9-210f-56ae-a82a-4a01f7201fc9",
+          "proposed_surname": "Kiwacki"
+        }
+      ],
+      "ref": "TsDIAL 201/4a/7873",
+      "note": "Visually reread actual maternal column; explicit family name preserved, surname supplied from verified related entries only as proposed alias when not repeated as written.",
+      "new_note": "Same six names and sponsors h162 p153 Magdalena. Death margin +18/11 1896, corroborated by original full death register; earlier 18/1 was misread. Maternal column visually reread; earlier transcription errors retained in review fields, not as name aliases."
+    },
+    {
+      "record_id": "1e927857-d4b9-5ec6-ba68-4fe38df0d621",
+      "image": 163,
+      "row": "left row 6",
+      "changes": [
+        {
+          "field": "mother",
+          "role": "mother",
+          "old": "Agnes Swachow [qualified]",
+          "new": "Agnes Kiwacka",
+          "observation_id": "0b2c051e-1bf0-5640-9255-e8bf938b09dd",
+          "person_id": "5687ee29-2650-5b65-a09f-0af34de6d114",
+          "proposed_surname": null
+        },
+        {
+          "field": "maternal_grandfather",
+          "role": "maternal_grandfather_reference",
+          "old": "Andreae Swachow [qualified]",
+          "new": "Andreae",
+          "observation_id": "f5b6ccdf-34d8-5d20-a2b9-6a9ee79bc604",
+          "person_id": "b8fa7ce9-210f-56ae-a82a-4a01f7201fc9",
+          "proposed_surname": "Kiwacki"
+        }
+      ],
+      "ref": "TsDIAL 201/4a/7873",
+      "note": "Visually reread actual maternal column; explicit family name preserved, surname supplied from verified related entries only as proposed alias when not repeated as written.",
+      "new_note": "Same h162 six names p155 Catharina, later annotation omitted. Maternal column visually reread; earlier transcription errors retained in review fields, not as name aliases."
+    },
+    {
+      "record_id": "8fbe7082-56db-55fb-9682-3f2d070376cc",
+      "image": 165,
+      "row": "right row 7",
+      "changes": [
+        {
+          "field": "mother",
+          "role": "mother",
+          "old": "Agnes Swachow [qualified]",
+          "new": "Agnes Kiwacka",
+          "observation_id": "79bb111e-d7b2-5b79-b41c-b0b5a613552a",
+          "person_id": "5687ee29-2650-5b65-a09f-0af34de6d114",
+          "proposed_surname": null
+        },
+        {
+          "field": "maternal_grandfather",
+          "role": "maternal_grandfather_reference",
+          "old": "Andreae Swachow [qualified]",
+          "new": "Andreae Kiwacki",
+          "observation_id": "d04a7f23-87e1-5c17-9373-66a0ab1b361c",
+          "person_id": "b8fa7ce9-210f-56ae-a82a-4a01f7201fc9",
+          "proposed_surname": null
+        }
+      ],
+      "ref": "TsDIAL 201/4a/7873",
+      "note": "Visually reread actual maternal column; explicit family name preserved, surname supplied from verified related entries only as proposed alias when not repeated as written.",
+      "new_note": "Same h162 family p163 Anna; death 3/1 903 qualified. Maternal column visually reread; earlier transcription errors retained in review fields, not as name aliases."
+    },
+    {
+      "record_id": "4dc300c5-df49-59f7-954d-279059a9f189",
+      "image": 169,
+      "row": "right row 4",
+      "changes": [
+        {
+          "field": "mother",
+          "role": "mother",
+          "old": "Agnes Swachow [qualified]",
+          "new": "Agnes Kiwacka",
+          "observation_id": "dbc25219-9c71-526a-94a0-21b90b1e843c",
+          "person_id": "5687ee29-2650-5b65-a09f-0af34de6d114",
+          "proposed_surname": null
+        },
+        {
+          "field": "maternal_grandfather",
+          "role": "maternal_grandfather_reference",
+          "old": "Andreae Swachow [qualified]",
+          "new": "Andreae",
+          "observation_id": "392ea5d5-1568-56fe-a872-d8d0f374d5cb",
+          "person_id": "b8fa7ce9-210f-56ae-a82a-4a01f7201fc9",
+          "proposed_surname": "Kiwacki"
+        }
+      ],
+      "ref": "TsDIAL 201/4a/7873",
+      "note": "Visually reread actual maternal column; explicit family name preserved, surname supplied from verified related entries only as proposed alias when not repeated as written.",
+      "new_note": "Same h162 six names p165 Francisca, source h246 separately recorded. Maternal column visually reread; earlier transcription errors retained in review fields, not as name aliases."
+    },
+    {
+      "record_id": "7b9f6b70-414f-51b3-8f42-e0e1ccb03368",
+      "image": 153,
+      "row": "right row 6",
+      "changes": [
+        {
+          "field": "mother",
+          "role": "mother",
+          "old": "Catharina Swachow [qualified]",
+          "new": "Catharina Kiwacka",
+          "observation_id": "2e1fd821-e917-5354-a6a3-1ad957b7df3c",
+          "person_id": "5db13cb5-53ea-526d-b92c-3c2925b3d0b7",
+          "proposed_surname": null
+        },
+        {
+          "field": "maternal_grandfather",
+          "role": "maternal_grandfather_reference",
+          "old": "Joannis Swachow [qualified]",
+          "new": "Joannis",
+          "observation_id": "952dbacc-2312-5b3c-820e-123e0e9d4a98",
+          "person_id": "2bdb8fd9-1239-5b9f-ab5f-57376272e8f2",
+          "proposed_surname": "Kiwacki"
+        },
+        {
+          "field": "maternal_grandmother",
+          "role": "maternal_grandmother_reference",
+          "old": "Mariae Swachow [qualified]",
+          "new": "Mariae Iwachów",
+          "observation_id": "7861df18-4136-5023-b496-8cea49e095cc",
+          "person_id": "dab0d954-1c45-59f2-9bec-e05d5fe158b9",
+          "proposed_surname": null
+        }
+      ],
+      "ref": "TsDIAL 201/4a/7873",
+      "note": "Visually reread actual maternal column; explicit family name preserved, surname supplied from verified related entries only as proposed alias when not repeated as written.",
+      "new_note": "House 127 qualified. Maternal column visually reread; earlier transcription errors retained in review fields, not as name aliases."
+    },
+    {
+      "record_id": "b2d517d8-0be5-5776-a73d-1f4647f95c90",
+      "image": 157,
+      "row": "left row 1",
+      "changes": [
+        {
+          "field": "mother",
+          "role": "mother",
+          "old": "Catharina Swachow [qualified]",
+          "new": "Catharina Kiwacka",
+          "observation_id": "fdd40b80-dfff-5892-ba99-9154afa2ca20",
+          "person_id": "5db13cb5-53ea-526d-b92c-3c2925b3d0b7",
+          "proposed_surname": null
+        },
+        {
+          "field": "maternal_grandfather",
+          "role": "maternal_grandfather_reference",
+          "old": "Joannis Swachow [qualified]",
+          "new": "Joannis",
+          "observation_id": "07966d22-5318-5e23-9592-7382edadf690",
+          "person_id": "2bdb8fd9-1239-5b9f-ab5f-57376272e8f2",
+          "proposed_surname": "Kiwacki"
+        },
+        {
+          "field": "maternal_grandmother",
+          "role": "maternal_grandmother_reference",
+          "old": "Mariae Swachow [qualified]",
+          "new": "Mariae Iwachów",
+          "observation_id": "200f4a85-abbd-5beb-9a6b-762b5d0652db",
+          "person_id": "dab0d954-1c45-59f2-9bec-e05d5fe158b9",
+          "proposed_surname": null
+        }
+      ],
+      "ref": "TsDIAL 201/4a/7873",
+      "note": "Visually reread actual maternal column; explicit family name preserved, surname supplied from verified related entries only as proposed alias when not repeated as written.",
+      "new_note": "Same h127 parent group as p153 Josephus; death 28/1 1900 qualified. Maternal column visually reread; earlier transcription errors retained in review fields, not as name aliases."
+    },
+    {
+      "record_id": "1d92156b-1ee7-57e0-b05a-5f16a1a3527a",
+      "image": 161,
+      "row": "rotated loose leaf row 6",
+      "changes": [
+        {
+          "field": "mother",
+          "role": "mother",
+          "old": "Catharina Swachow [qualified]",
+          "new": "Catharina Kiwacka",
+          "observation_id": "848ef6ef-2515-53f7-bce0-a32f72b7aaf5",
+          "person_id": "5db13cb5-53ea-526d-b92c-3c2925b3d0b7",
+          "proposed_surname": null
+        },
+        {
+          "field": "maternal_grandfather",
+          "role": "maternal_grandfather_reference",
+          "old": "Joannis Swachow [qualified]",
+          "new": "Joannis",
+          "observation_id": "14430151-fb9f-539f-b7b7-82af94428ff4",
+          "person_id": "2bdb8fd9-1239-5b9f-ab5f-57376272e8f2",
+          "proposed_surname": "Kiwacki"
+        },
+        {
+          "field": "maternal_grandmother",
+          "role": "maternal_grandmother_reference",
+          "old": "Mariae Swachow [qualified]",
+          "new": "Mariae Iwachów",
+          "observation_id": "f5f64f94-b7d4-5f85-9503-c0a5624ea2a4",
+          "person_id": "dab0d954-1c45-59f2-9bec-e05d5fe158b9",
+          "proposed_surname": null
+        }
+      ],
+      "ref": "TsDIAL 201/4a/7873",
+      "note": "Visually reread actual maternal column; explicit family name preserved, surname supplied from verified related entries only as proposed alias when not repeated as written.",
+      "new_note": "Same six names h127 p157 Andreas; later annotation omitted. Maternal column visually reread; earlier transcription errors retained in review fields, not as name aliases."
+    },
+    {
+      "record_id": "601b5818-3978-5347-bd9e-e62d434c6386",
+      "image": 165,
+      "row": "right row 8",
+      "changes": [
+        {
+          "field": "mother",
+          "role": "mother",
+          "old": "Catharina Swachow [qualified]",
+          "new": "Catharina Kiwacka",
+          "observation_id": "b83a03e2-bf47-5b80-bef1-50b446400ce9",
+          "person_id": "5db13cb5-53ea-526d-b92c-3c2925b3d0b7",
+          "proposed_surname": null
+        },
+        {
+          "field": "maternal_grandfather",
+          "role": "maternal_grandfather_reference",
+          "old": "Joannis Swachow [qualified]",
+          "new": "Joannis Kiwacki",
+          "observation_id": "67cd492a-9262-5f01-9433-a2385a86e6f0",
+          "person_id": "2bdb8fd9-1239-5b9f-ab5f-57376272e8f2",
+          "proposed_surname": null
+        },
+        {
+          "field": "maternal_grandmother",
+          "role": "maternal_grandmother_reference",
+          "old": "Mariae Swachow [qualified]",
+          "new": "Mariae Iwachów",
+          "observation_id": "bc5f9554-2606-5ea7-a22c-fa40e99374cf",
+          "person_id": "dab0d954-1c45-59f2-9bec-e05d5fe158b9",
+          "proposed_surname": null
+        }
+      ],
+      "ref": "TsDIAL 201/4a/7873",
+      "note": "Visually reread actual maternal column; explicit family name preserved, surname supplied from verified related entries only as proposed alias when not repeated as written.",
+      "new_note": "Same six names p161 Mathias h127; source h257 as written, both numbers retained. Death margin +15/11 902, corroborated by original full death register; earlier 18/11 was misread. Maternal column visually reread; earlier transcription errors retained in review fields, not as name aliases."
+    },
+    {
+      "record_id": "58fc1270-429b-526d-a794-7e8cd375cca9",
+      "image": 166,
+      "row": "right row 6",
+      "changes": [
+        {
+          "field": "mother",
+          "role": "mother",
+          "old": "Catharina Swachow [qualified]",
+          "new": "Catharina Kiwacka",
+          "observation_id": "dfc7dc73-e74a-577c-b922-d765dd9143d8",
+          "person_id": "5db13cb5-53ea-526d-b92c-3c2925b3d0b7",
+          "proposed_surname": null
+        },
+        {
+          "field": "maternal_grandfather",
+          "role": "maternal_grandfather_reference",
+          "old": "Joannis Swachow [qualified]",
+          "new": "Joannis Kiwacki",
+          "observation_id": "639a28a2-7e96-5633-a793-37ef7addf5a8",
+          "person_id": "2bdb8fd9-1239-5b9f-ab5f-57376272e8f2",
+          "proposed_surname": null
+        },
+        {
+          "field": "maternal_grandmother",
+          "role": "maternal_grandmother_reference",
+          "old": "Mariae Swachow [qualified]",
+          "new": "Mariae Iwachów",
+          "observation_id": "3957f71b-625c-5d72-b129-f51e9bb53757",
+          "person_id": "dab0d954-1c45-59f2-9bec-e05d5fe158b9",
+          "proposed_surname": null
+        }
+      ],
+      "ref": "TsDIAL 201/4a/7873",
+      "note": "Visually reread actual maternal column; explicit family name preserved, surname supplied from verified related entries only as proposed alias when not repeated as written.",
+      "new_note": "Same group p165 Maria h257; distinct child after earlier death; house blank. Maternal column visually reread; earlier transcription errors retained in review fields, not as name aliases."
+    },
+    {
+      "record_id": "43cd9258-2c96-56dc-8321-4c7cd29b5ce4",
+      "image": 172,
+      "row": "right row 7",
+      "changes": [
+        {
+          "field": "mother",
+          "role": "mother",
+          "old": "Catharina Swachow [qualified]",
+          "new": "Catharina Kiwacka",
+          "observation_id": "74007ce1-1b11-5f6b-8329-8e4974736128",
+          "person_id": "5db13cb5-53ea-526d-b92c-3c2925b3d0b7",
+          "proposed_surname": null
+        },
+        {
+          "field": "maternal_grandfather",
+          "role": "maternal_grandfather_reference",
+          "old": "Joannis Swachow [qualified]",
+          "new": "Joannis",
+          "observation_id": "ae15dc76-9e26-5551-bf1c-738c7203d8e0",
+          "person_id": "2bdb8fd9-1239-5b9f-ab5f-57376272e8f2",
+          "proposed_surname": "Kiwacki"
+        },
+        {
+          "field": "maternal_grandmother",
+          "role": "maternal_grandmother_reference",
+          "old": "Mariae Swachow [qualified]",
+          "new": "Mariae Iwachów",
+          "observation_id": "f768b149-9016-5258-9e88-eb932567c640",
+          "person_id": "dab0d954-1c45-59f2-9bec-e05d5fe158b9",
+          "proposed_surname": null
+        }
+      ],
+      "ref": "TsDIAL 201/4a/7873",
+      "note": "Visually reread actual maternal column; explicit family name preserved, surname supplied from verified related entries only as proposed alias when not repeated as written.",
+      "new_note": "Same h257 family p165 Maria, later annotation omitted. Midwife q.s. Maternal column visually reread; earlier transcription errors retained in review fields, not as name aliases."
+    },
+    {
+      "record_id": "3da96c29-8836-50c8-b6ac-5915c0ddb9d3",
+      "image": 157,
+      "row": "right row 3",
+      "changes": [
+        {
+          "field": "mother",
+          "role": "mother",
+          "old": "Julia Swachow [qualified]",
+          "new": "Julia Iwachów",
+          "observation_id": "34802bd0-1a25-5415-9108-a5f9e727b8b0",
+          "person_id": "a4f2b1b7-8a4e-5bda-96ea-cc552692dc6d",
+          "proposed_surname": null
+        },
+        {
+          "field": "maternal_grandfather",
+          "role": "maternal_grandfather_reference",
+          "old": "Gregorii Swachow [qualified]",
+          "new": "Gregorii",
+          "observation_id": "54b01b48-90c6-5ab3-b029-3f1f79a876ef",
+          "person_id": "dd18e602-973e-5f64-ae8e-4d6b58c79ab7",
+          "proposed_surname": "Iwachów"
+        }
+      ],
+      "ref": "TsDIAL 201/4a/7873",
+      "note": "Visually reread actual maternal column; explicit family name preserved, surname supplied from verified related entries only as proposed alias when not repeated as written.",
+      "new_note": "Distinct Michael Rygiel parent pair, different grandparents from Felix/Joannes Rygiel. Maternal column visually reread; earlier transcription errors retained in review fields, not as name aliases."
+    },
+    {
+      "record_id": "bcdf0d02-4766-5d0b-aef2-51f7fb70204f",
+      "image": 162,
+      "row": "right row 6",
+      "changes": [
+        {
+          "field": "mother",
+          "role": "mother",
+          "old": "Julia Swachow [qualified]",
+          "new": "Julia Iwachów",
+          "observation_id": "dc77e391-5af9-5460-91c7-12084789ca5b",
+          "person_id": "a4f2b1b7-8a4e-5bda-96ea-cc552692dc6d",
+          "proposed_surname": null
+        },
+        {
+          "field": "maternal_grandfather",
+          "role": "maternal_grandfather_reference",
+          "old": "Gregorii Swachow [qualified]",
+          "new": "Gregorii",
+          "observation_id": "89f79bad-67ae-581e-9897-62ff8ef29741",
+          "person_id": "dd18e602-973e-5f64-ae8e-4d6b58c79ab7",
+          "proposed_surname": "Iwachów"
+        }
+      ],
+      "ref": "TsDIAL 201/4a/7873",
+      "note": "Visually reread actual maternal column; explicit family name preserved, surname supplied from verified related entries only as proposed alias when not repeated as written.",
+      "new_note": "Same h48 six names p157 Catharina. Maternal column visually reread; earlier transcription errors retained in review fields, not as name aliases."
+    },
+    {
+      "record_id": "29665dff-03e7-5544-a4af-657a75d4181f",
+      "image": 165,
+      "row": "left row 5",
+      "changes": [
+        {
+          "field": "mother",
+          "role": "mother",
+          "old": "Julia Swachow [qualified]",
+          "new": "Julia Iwachów",
+          "observation_id": "7328e89d-b596-5115-bd9b-09f076c0fe56",
+          "person_id": "a4f2b1b7-8a4e-5bda-96ea-cc552692dc6d",
+          "proposed_surname": null
+        },
+        {
+          "field": "maternal_grandfather",
+          "role": "maternal_grandfather_reference",
+          "old": "Gregorii Swachow [qualified]",
+          "new": "Gregorii",
+          "observation_id": "41f53adb-2de9-5b22-a07d-afd6fb7961b1",
+          "person_id": "dd18e602-973e-5f64-ae8e-4d6b58c79ab7",
+          "proposed_surname": "Iwachów"
+        }
+      ],
+      "ref": "TsDIAL 201/4a/7873",
+      "note": "Visually reread actual maternal column; explicit family name preserved, surname supplied from verified related entries only as proposed alias when not repeated as written.",
+      "new_note": "Same h48 six names p162 Maria; death 30/5 1902 qualified. Maternal column visually reread; earlier transcription errors retained in review fields, not as name aliases."
+    },
+    {
+      "record_id": "46ff7f7f-8c0b-5376-9d79-a4376257a6aa",
+      "image": 167,
+      "row": "left row 1",
+      "changes": [
+        {
+          "field": "mother",
+          "role": "mother",
+          "old": "Julia Swachow [qualified]",
+          "new": "Julia Iwachów",
+          "observation_id": "b46ac0c1-e84c-5442-a8cc-caaebf7fcd16",
+          "person_id": "a4f2b1b7-8a4e-5bda-96ea-cc552692dc6d",
+          "proposed_surname": null
+        },
+        {
+          "field": "maternal_grandfather",
+          "role": "maternal_grandfather_reference",
+          "old": "Gregorii Swachow [qualified]",
+          "new": "Gregorii Iwachów",
+          "observation_id": "36fa976d-7059-5466-b207-87af1d4656bf",
+          "person_id": "dd18e602-973e-5f64-ae8e-4d6b58c79ab7",
+          "proposed_surname": null
+        }
+      ],
+      "ref": "TsDIAL 201/4a/7873",
+      "note": "Visually reread actual maternal column; explicit family name preserved, surname supplied from verified related entries only as proposed alias when not repeated as written.",
+      "new_note": "Same six names p165 Francisca h48; h58 as written, later annotation omitted. Maternal column visually reread; earlier transcription errors retained in review fields, not as name aliases."
+    }
+  ],
+  "deaths": [
+    {
+      "record_id": "dcdc59b1-7f48-5a77-acd4-56d3da3416fa",
+      "image": 61,
+      "row": "right row 2",
+      "field": "mother",
+      "old": "Agnetis Kisacka",
+      "new": "Agnetis Kiwacka",
+      "observation_id": "d34344b0-cc11-5de7-a4d0-35c61649d947",
+      "person_id": "bdb5a0ef-e12f-5800-a438-2b157516eed9",
+      "old_phrase": "Catharina filia Joannis Nieczypor et Agnetis Kisacka agricolarum",
+      "new_phrase": "Catharina filia Joannis Nieczypor et Agnetis Kiwacka agricolarum",
+      "new_note": "Maternal surname visually reread in original register and corresponding original birth; former transcription retained as uncertain reading.",
+      "annotation_record_id": "492e0b2f-9177-5883-8454-2789d237c8b7",
+      "birth_record_id": "df30005a-5a1f-5af3-bfec-5010a3ee50b2",
+      "parallel_note": "Original death 3592 Image 61 right row 2 1896-11-18: Catharina filia Joannis Nieczypor et Agnetis Kiwacka agricolarum; original birth 7873 and marginal annotation independently reread, both parents concordant. Separate birth and death observations and exact house numbers preserved; parent identities reviewed after correction. Earlier misread margin + 18/1 1896 preserved as superseded uncertain transcription; exact original reads + 18/11 1896."
+    },
+    {
+      "record_id": "dde34530-4e79-58d2-ab8e-d5915e03631c",
+      "image": 63,
+      "row": "right row 8",
+      "field": "mother",
+      "old": "Catharinae Kisacka",
+      "new": "Catharinae Kiwacka",
+      "observation_id": "78af8db0-a515-5dbb-b971-e21797cab218",
+      "person_id": "c023200e-fb83-5b54-993d-108fb582dd6b",
+      "old_phrase": "Andreas filius Joannis Gabrysz et Catharinae Kisacka agricolarum",
+      "new_phrase": "Andreas filius Joannis Gabrysz et Catharinae Kiwacka agricolarum",
+      "new_note": "Maternal surname visually reread in original register and corresponding original birth; former transcription retained as uncertain reading.",
+      "annotation_record_id": "7c5fe590-1c7b-54d6-9191-f8e3e293e235",
+      "birth_record_id": "b2d517d8-0be5-5776-a73d-1f4647f95c90",
+      "parallel_note": "Original death 3592 Image 63 right row 8 1900-01-28: Andreas filius Joannis Gabrysz et Catharinae Kiwacka agricolarum; original birth 7873 and marginal annotation independently reread, both parents concordant. Separate birth and death observations and exact house numbers preserved; parent identities reviewed after correction."
+    },
+    {
+      "record_id": "8e7019a5-d734-5f95-bad8-444c4cfd2e9c",
+      "image": 65,
+      "row": "right row 5",
+      "field": "mother",
+      "old": "Juliae Isachów",
+      "new": "Juliae Iwachów",
+      "observation_id": "d9fc0e61-97a9-5b24-9ffc-fcb1b5145c6d",
+      "person_id": "b49a2589-f6a6-57e6-bbee-99fc55592873",
+      "old_phrase": "Francisca filia Michaelis Rygiel et Juliae Isachów agricolarum",
+      "new_phrase": "Francisca filia Michaelis Rygiel et Juliae Iwachów agricolarum",
+      "new_note": "Maternal surname visually reread in original register and corresponding original birth; former transcription retained as uncertain reading.",
+      "annotation_record_id": "af5a8ba9-fd5e-511b-9b5f-3f7b30b129ba",
+      "birth_record_id": "29665dff-03e7-5544-a4af-657a75d4181f",
+      "parallel_note": "Original death 3592 Image 65 right row 5 1902-05-30: Francisca filia Michaelis Rygiel et Juliae Iwachów agricolarum; original birth 7873 and marginal annotation independently reread, both parents concordant. Separate birth and death observations and exact house numbers preserved; parent identities reviewed after correction."
+    },
+    {
+      "record_id": "d9048f7b-66c2-5030-9933-64ff863f2b6f",
+      "image": 66,
+      "row": "left row 6",
+      "field": "mother",
+      "old": "Agnetis Iwacka [qualified]",
+      "new": "Agnetis Kiwacka",
+      "observation_id": "f80bae65-deb3-5a77-91e6-0df8df611022",
+      "person_id": "73d6e3b0-bfe3-581a-af9b-02fb8a7cd14d",
+      "old_phrase": "Francisca filia Joannis Nieczypor et Agnetis Iwacka agricolarum",
+      "new_phrase": "Francisca filia Joannis Nieczypor et Agnetis Kiwacka agricolarum",
+      "new_note": "Enlarged source reinspection corrected earlier draft; exact uncertainty retained. Maternal surname visually reread in original register and corresponding original birth; former transcription retained as uncertain reading.",
+      "annotation_record_id": "fe096721-bfe4-522e-bc97-875f580868c1",
+      "birth_record_id": "8fbe7082-56db-55fb-9682-3f2d070376cc",
+      "parallel_note": "Original death 3592 Image 66 left row 6 1903-01-03: Francisca filia Joannis Nieczypor et Agnetis Kiwacka agricolarum; original birth 7873 and marginal annotation independently reread, both parents concordant. Separate birth and death observations and exact house numbers preserved; parent identities reviewed after correction. Birth h162 and death h246 are distinct recorded house numbers, no move inferred."
+    },
+    {
+      "record_id": "7cd1ff72-ac09-5de0-b848-1846b2572c7c",
+      "image": 66,
+      "row": "left row 2",
+      "field": "mother",
+      "old": "Catharinae Tirwacka [qualified]",
+      "new": "Catharinae Kiwacka",
+      "observation_id": "f1122896-31f1-567c-8106-0d37528ff0c7",
+      "person_id": "e1a3f465-18c5-569a-88e1-03d32dbcd805",
+      "old_phrase": "Maria fil. Joannis Gabrysz et Catharinae Tirwacka agricolarum",
+      "new_phrase": "Maria fil. Joannis Gabrysz et Catharinae Kiwacka agricolarum",
+      "new_note": "Maternal surname visually reread in original register and corresponding original birth; former transcription retained as uncertain reading.",
+      "annotation_record_id": "700b89d5-b9e1-5a1e-9045-48c3941d41c2",
+      "birth_record_id": "601b5818-3978-5347-bd9e-e62d434c6386",
+      "parallel_note": "Original death 3592 Image 66 left row 2 1902-11-15: Maria fil. Joannis Gabrysz et Catharinae Kiwacka agricolarum; original birth 7873 and marginal annotation independently reread, both parents concordant. Separate birth and death observations and exact house numbers preserved; parent identities reviewed after correction. Earlier misread margin + 18/11 902 preserved as superseded uncertain transcription; exact original reads + 15/11 902."
+    }
+  ]
+}
