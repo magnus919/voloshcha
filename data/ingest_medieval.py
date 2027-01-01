@@ -13,12 +13,24 @@ def ingest(c):
     for key, s in d['sources'].items():
         c.execute('INSERT OR IGNORE INTO source VALUES (?,?,?,?,?,?,?,?)', (uid('source:'+key),s['archive_ref'],s['title'],s['url'],s['sha'],s['edition'],'Latn',s['rights']))
     for r in d['records']:
-        sk=r['source']; source=d['sources'][sk]; page=uid('page:'+sk+':'+r['page']); rid=uid('record:'+r['id']); eid=uid('event:'+r['id'])
+        sk=r['source']; source=d['sources'][sk]; page=uid('page:'+sk+':'+r['page']); rid=uid('record:'+r['id']); eid=uid('event:'+r.get('event_id',r['id']))
         page_count=sum(q['source']==sk and q['page']==r['page'] for q in d['records'])
         c.execute('INSERT OR IGNORE INTO page VALUES (?,?,?,?,?,?,?,?)',(page,uid('source:'+sk),r['page'],r['url'],r.get('page_sha',source['sha']),'partial',page_count,'Selected Voloshcha-related clauses/entries only; other material on this page not yet indexed.'))
         c.execute('INSERT OR IGNORE INTO record VALUES (?,?,?,?,?,?,?,?)',(rid,page,r['row'],r['type'],r['text'],'Latn','qualified',r['notes']))
+        if r.get('comparison_only'):
+            original=uid('record:'+r['comparison_only'])
+            c.execute('INSERT OR IGNORE INTO record_equivalence VALUES(?,?,?,?)',(rid,original,'parallel_register_entry','Later undated endorsement on reverse of same original parchment; contextual source, not an independent event.'))
+            c.execute('INSERT OR REPLACE INTO record_field VALUES(?,?,?,?,?,?)',(rid,'charter_date_reference',r['date_literal'],r['date'],'qualified',r['notes']))
+            continue
         c.execute('INSERT OR IGNORE INTO event VALUES (?,?,?,?,?,?,?,?,?,?)',(eid,r['type'],r['date_literal'],r['date'],'day',r.get('calendar','Julian (historical source date)'),r['locality'],'Voloshcha (document subject; event location in original)',None,rid))
         c.execute('UPDATE record SET exact_transcription=?,notes=? WHERE id=?',(r['text'],r['notes'],rid))
+        if r.get('supersedes_primary'):
+            old=uid('record:'+r['supersedes_primary'])
+            existing=c.execute("SELECT source_record_id,date_normalized,event_type FROM event WHERE id=?",(eid,)).fetchone()
+            assert existing and existing[0] in (old,rid) and existing[1:] == (r['date'],r['type']),existing
+            c.execute("UPDATE event SET source_record_id=?,locality_original=? WHERE id=?",(rid,r['locality'],eid))
+            c.execute("INSERT OR IGNORE INTO record_equivalence VALUES(?,?,?,?)",(old,rid,'certified_copy_of','1530 royal transumpt recites the 1443 charter; original 465 Perg. now verified. Same 1443 act, 1530 confirmation remains a distinct event.'))
+
         c.execute('UPDATE event SET date_original=?,date_normalized=?,calendar=? WHERE id=?',(r['date_literal'],r['date'],r.get('calendar','Julian (historical source date)'),eid))
         for field,literal,norm in [('date_as_recorded',r['date_literal'],r['date']),('locality_as_recorded',r['locality'],None),('scope','Selected relevant excerpt; not complete original document',None)]:
             c.execute('INSERT OR REPLACE INTO record_field VALUES (?,?,?,?,?,?)',(rid,field,literal,norm,'qualified',None))
