@@ -26,6 +26,8 @@ def ingest(c):
             c.execute('UPDATE page SET artifact_sha256=?,canonical_url=? WHERE id=?',(r['page_sha'],r['url'],page))
         c.execute('INSERT OR IGNORE INTO record VALUES (?,?,?,?,?,?,?,?)',(rid,page,r['row'],r['type'],r['text'],'Latn','qualified',r['notes']))
         if r.get('comparison_only'):
+            if r.get('update_existing_page'):
+                c.execute('UPDATE record SET exact_transcription=?,notes=? WHERE id=?',(r['text'],r['notes'],rid))
             original=uid('record:'+r['comparison_only'])
             rel=r.get('comparison_relationship','earlier_transcription_of' if r['type']=='charter_transcript' else 'parallel_register_entry')
             note=r.get('comparison_note','Later undated endorsement on reverse of same original parchment; contextual source, not an independent event.')
@@ -51,6 +53,8 @@ def ingest(c):
                 c.execute('INSERT OR REPLACE INTO record_field VALUES (?,?,?,?,?,?)',(rid,field,literal,norm,'qualified',None))
         for k,literal in r.get('fields',{}).items():
             c.execute('INSERT OR REPLACE INTO record_field VALUES (?,?,?,?,?,?)',(rid,k,literal,None,'qualified',None))
+        for k,url in r.get('related_url_fields',{}).items():
+            c.execute('INSERT OR REPLACE INTO record_field VALUES (?,?,?,?,?,?)',(rid,k,url,url,'qualified',None))
         for person,role,original in r['people']:
             pid=uid('person:'+person); oid=uid('observation:'+r['id']+':'+person+':'+role)
             cy,latin=d['people'][person]

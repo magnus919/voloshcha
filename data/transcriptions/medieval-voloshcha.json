@@ -64,6 +64,14 @@
       "edition": "other",
       "sha": "3e21effe2fc65c911ff114cfda4f2e656141e1a6859600369d6602d75788a177",
       "rights": "Public-domain 1902 printed historical edition; abridged transcription, not an independent tax return; original archive record separately cited."
+    },
+    "agz10-regest": {
+      "archive_ref": "Akta grodzkie i ziemskie X (Lwów, 1884), p. 363, no. 6095; original register TsDIAL 9/1/460, pp. 2140–2143",
+      "title": "1884 printed regest of 14 February 1691 royal confirmation concerning Korytków on Wołoszcza land",
+      "url": "https://archive.org/details/aktagrodzkieizie10galiuoft/page/363/mode/1up",
+      "edition": "other",
+      "sha": null,
+      "rights": "Public-domain historical printed abstract; not an inspected original charter. Original manuscript catalog linked separately, no scans rehosted."
     }
   },
   "people": {
@@ -246,6 +254,18 @@
     "korythko-stanislaus-1589": [
       "Станіслав Коритко",
       "Stanisław Korythko"
+    ],
+    "jan3-sobieski": [
+      "Ян III Собеський",
+      "Jan III Sobieski"
+    ],
+    "michal-korybut-wisniowiecki": [
+      "Михайло Корибут Вишневецький",
+      "Michał Korybut Wiśniowiecki"
+    ],
+    "korytko-surname-only-1691": [
+      "Коритко (ім’я не зазначено)",
+      "Korytko (given name not stated)"
     ]
   },
   "records": [
@@ -826,7 +846,7 @@
     {
       "source": "perg352",
       "page": "Later handwritten transcript, third digitized image, folio 23",
-      "url": "https://polona.pl/item-view/06e7a5c5-002c-49cd-a5c4-c70b52828703?page=0",
+      "url": "https://polona.pl/iiif/3/2777f1bb-d863-4e8b-89cd-d7f7b30974ff/full/3300,/0/default.jpg",
       "page_sha": "b8c016e31f80240240ebab7922cfbc5e8fbc331da23e3a586d40b73190a6f9aa",
       "row": "Lower witness and chancery clauses; estate named in body",
       "id": "1425-grant-transcript",
@@ -834,7 +854,7 @@
       "date": "1425-03-21",
       "date_literal": "Actum Cracouie feria quarta post dominicam letare Anno domini Millesimo Quadringentesimo vicesimo quinto",
       "locality": "Later transcript of Kraków charter; actual transcription date/place unstated",
-      "notes": "Separately digitized undated handwritten transcription accompanying 352 Perg. It reproduces the same 1425 act, not another grant and not independent medieval testimony. The original recto has folded lower lines; this derivative transcript makes the final witness and chancery names legible. The repeated Michaele de Cziszow Sandomiriensi occurs twice in different office lists in both source images, so no distinct namesake or definitive office inferred. Preserve the evidence of both images. The source URL opens the parchment viewer; select its third associated image for this transcript.",
+      "notes": "Separately digitized undated handwritten transcription accompanying 352 Perg. It reproduces the same 1425 act, not another grant and not independent medieval testimony. The original recto has folded lower lines; this derivative transcript makes the final witness and chancery names legible. The repeated Michaele de Cziszow Sandomiriensi occurs twice in different office lists in both source images, so no distinct namesake or definitive office inferred. Preserve the evidence of both images. The source URL opens the exact publicly served third associated image; it is byte-identical to the visually reviewed scan.",
       "text": "[Selected transcript excerpts] Johannem Manszyk de Dambrowa … Woloschcza cum Thaberna … Alberto sancte Gneznensis Ecclesie Archiepiscopo et primate Sbigneo Cracouiensi et Johanne Chelmensi Ecclesiarum Episcopis Magnificis et Strenuis Cristino de Ostrow Castellano Johanne de Tharnow Palatino Cracouiensibus Sandiuogio de Ostrorog ponaniensi Michaele de Cziszow Sandomiriensi Jacobo de Conieczpole Siradiensi Mathia de Labischin Brestensi Palatinis Michaele de Cziszow Sandomiriensi et Joanne de Srzecocin Lublinensi Castellanis … Datum per manus Venerabilium Johannis schaffraniecz decani Cracouiensis Regni Polonie Cancellarii et Stanislai Ciolek cantoris Cracouiensis eiusdem Regni Vicecancellarii …",
       "comparison_only": "1425-grant",
       "comparison_note": "Undated later handwritten transcription associated with original 352 Perg.; derivative evidence of the same 1425 grant, not independent testimony or a new event.",
@@ -909,12 +929,13 @@
           "charter_vice_chancellor",
           "Stanislai Ciolek cantoris Cracouiensis eiusdem Regni Vicecancellarii"
         ]
-      ]
+      ],
+      "update_existing_page": true
     },
     {
       "source": "perg352",
       "page": "Verso [1v], later endorsements",
-      "url": "https://polona.pl/item-view/06e7a5c5-002c-49cd-a5c4-c70b52828703?page=0",
+      "url": "https://polona.pl/iiif/3/139c88aa-f11f-44fb-bd29-de94a2e194d8/full/3300,/0/default.jpg",
       "page_sha": "c041d9af9d2743a5b9d2f73c8da5a64d2db3fdda0ec9438ce77dea217a02581e",
       "row": "Later written endorsements on reverse",
       "id": "1425-grant-endorsement",
@@ -925,7 +946,8 @@
       "notes": "The original verso bears later notes and catalog markings. Not a separate historical event; no date of endorsement asserted.",
       "text": "[Selected later endorsement] 1425; De szuflady Koropusz [qualified].",
       "comparison_only": "1425-grant",
-      "people": []
+      "people": [],
+      "update_existing_page": true
     },
     {
       "source": "agad-tax20",
@@ -1089,6 +1111,47 @@
       "date_reference_field": "fiscal_date_reference",
       "date_reference_normalized": "1589",
       "comparison_note": "1902 scholarly abridged transcription of this exact original row; comparison only, no additional fiscal event."
+    },
+    {
+      "source": "agz10-regest",
+      "page": "Printed p. 363; scan n376",
+      "url": "https://archive.org/details/aktagrodzkieizie10galiuoft/page/363/mode/1up",
+      "page_sha": "5699e15b013307daaefe46a1380de78c4bbd6ddef0272b1b27f86b725e5f5f10",
+      "row": "Entry 6095",
+      "id": "1691-korytkow-confirmation-regest",
+      "type": "charter_confirmation_abstract",
+      "date": "1691-02-14",
+      "date_literal": "W Żółkwi 14. Lutego 1691 r.",
+      "calendar": "Gregorian (historical printed regest date)",
+      "locality": "Żółkiew; Wołoszcza land and Korytków (document subject)",
+      "notes": "Source is the visually verified 1884 Polish-language printed regest, not an inspected original charter. It reports King Jan III confirming King Michał’s earlier privilege for a person identified only by the surname Korytko to establish Korytków on the lands of Voloshcha under German law. The editor says the incorporated earlier privilege lacks its date and ending, apparently through copyist error. No date for the earlier privilege, actual foundation, named given name or identity with either contemporary Franciszek Korytko inferred. Distinct from the 1637 royal consent. Contemporary manuscript reference TsDIAL 9/1/460, pp.2140–2143 is verified in the archive catalog but public scans are not currently available.",
+      "text": "6095. W Żółkwi 14. Lutego 1691 r. Jan III. potwierdza przywilej króla Michała, zezwalający Korytce założyć na gruntach wsi Wołoszcza miasteczko Korytków na prawie niemieckiem. C. t. 460 str. 2140—2143 (dokument króla Michała bez daty i końca, widocznie skutkiem omyłki kopisty).",
+      "people": [
+        [
+          "jan3-sobieski",
+          "charter_issuer",
+          "Jan III."
+        ],
+        [
+          "michal-korybut-wisniowiecki",
+          "prior_charter_issuer_reference",
+          "króla Michała"
+        ],
+        [
+          "korytko-surname-only-1691",
+          "charter_beneficiary_reference",
+          "Korytce"
+        ]
+      ],
+      "fields": {
+        "source_status": "1884 printed regest, not an original manuscript",
+        "original_archive_reference": "TsDIAL 9/1/460 pp.2140–2143; cataloged, original scans unavailable",
+        "prior_privilege_date": "Undated and ending missing in cited copy",
+        "legal_effect_reported": "Confirmation of privilege permitting foundation of Korytków on Voloshcha lands under German law; not evidence of actual foundation"
+      },
+      "related_url_fields": {
+        "original_archive_catalog": "https://archium.tsdial.archives.gov.ua/files/265332/"
+      }
     }
   ]
 }

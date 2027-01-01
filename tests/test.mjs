@@ -4222,3 +4222,15 @@ assert(fiscal298[2].record.exact_transcription.includes('Inquilini pauperes tres
 assert(!d.relationships.some(r=>fiscal298.some(e=>e.id===r.event_id)));
 for(const l of ['en','uk','pl','ru'])for(const k of ['fiscal_register_entry','fiscalRegisterEdition','fiscal_share_holder','fiscal_tenure_mentioned'])assert(translations[l][k]);
 console.log('Original 1515 and 1589 fiscal entries: exact separate dates, three named people, explicit unknown tenure, no invented population or kinship, one linked printed comparison per event.');
+
+const regest299=ix.villageHistory({type:'charter_confirmation_abstract',limit:20}).entries;
+assert.equal(regest299.length,1);const re299=regest299[0];
+assert.equal(re299.date_normalized,'1691-02-14');assert.equal(re299.record.row_locator,'Entry 6095');
+assert(re299.record.notes.includes('not an inspected original charter')&&re299.record.notes.includes('No date for the earlier privilege'));
+assert.equal(new Set(re299.participants.map(o=>o.person_id)).size,3);
+assert(re299.participants.some(o=>o.role==='charter_beneficiary_reference'&&o.name_as_written==='Korytce'));
+assert(re299.record.fields.some(f=>f.field_key==='original_archive_catalog'&&f.value_normalized==='https://archium.tsdial.archives.gov.ua/files/265332/'));
+assert(!d.relationships.some(r=>r.event_id===re299.id));
+console.log('1691 qualified printed regest: exact date, named royal roles, surname-only beneficiary, original catalogue link, no invented foundation or kinship.');
+
+assert(copies297.find(r=>r.record_type==='charter_transcript').citation.includes('2777f1bb-d863-4e8b-89cd-d7f7b30974ff'));assert(copies297.find(r=>r.record_type==='charter_transcript').notes.includes('byte-identical'));assert(copies297.find(r=>r.record_type==='charter_endorsement').citation.includes('139c88aa-f11f-44fb-bd29-de94a2e194d8'));
