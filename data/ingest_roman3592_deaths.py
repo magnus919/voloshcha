@@ -16,6 +16,13 @@ def correct_source_name(c,rid,field,old,new,note):
  c.execute('UPDATE record SET exact_transcription=replace(exact_transcription,?,?) WHERE id=?',(old,new,rid))
 
 def reviewed_corrections(c,d):
+ for correction in d.get('reviewed_mother_name_corrections',[]):
+  rid=correction['record_id'];old=correction['old'];new=correction['new'];note=correction['note']
+  correct_source_name(c,rid,'mother',old,new,note)
+  for oid,name in c.execute("SELECT id,name_as_written FROM observation WHERE source_record_id=? AND role='mother'",(rid,)).fetchall():
+   assert name in (old,new),(rid,oid,name)
+   c.execute('UPDATE observation SET name_as_written=? WHERE id=?',(new,oid))
+   c.execute("UPDATE name_form SET name=?,notes=? WHERE observation_id=? AND kind='as_written' AND name=?",(new,note,oid,old))
  if not d.get('greek_fire_annotation'):return
  # Original Image149 right row6 says emergency midwife baptism and immediate
  # death. The baptism day cell is overwritten (5/6), while the full death
@@ -64,6 +71,28 @@ def reviewed_corrections(c,d):
  if ex[0]==br:
   c.execute('UPDATE event SET source_record_id=? WHERE id=?',(old,event))
 
+def ingest_certificate(c,d,img,pg):
+ cert=d.get('supplementary_death_certificate')
+ if not cert or str(cert['image'])!=img:return 0
+ rid=uid(img+':'+cert['row'])
+ target=uid(img+':'+cert['target_row'])
+ assert c.execute("SELECT page_id FROM record WHERE id=?",(target,)).fetchone()==(pg,)
+ eid,pid=c.execute("""SELECT e.id,o.person_id FROM event e JOIN event_participation ep ON ep.event_id=e.id JOIN observation o ON o.id=ep.observation_id WHERE e.source_record_id=? AND e.event_type='death' AND e.date_normalized=? AND o.source_record_id=? AND o.role='deceased'""",(target,cert['date_normalized'],target)).fetchone()
+ raw={k:v for k,v in cert.items() if k not in ('image','row','target_row','note')}
+ c.execute('INSERT OR IGNORE INTO record VALUES(?,?,?,?,?,?,?,?)',(rid,pg,cert['row'],'medical_death_certificate',' | '.join(f'{k}: {v}' for k,v in raw.items()),'Latn','qualified',cert['note']))
+ for key,val in raw.items():
+  norm=val if key in ('date_normalized','burial_permission_date') else None
+  c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(rid,key,val,norm,'qualified' if key in ('cause_literal','age_literal') else 'clear',cert['note'] if key in ('cause_literal','age_literal','burial_permission_literal') else None))
+ c.execute('INSERT OR IGNORE INTO record_equivalence VALUES(?,?,?,?)',(rid,target,'parallel_register_entry',cert['note']))
+ oid=uid(rid+':observation:deceased')
+ c.execute('INSERT OR IGNORE INTO observation VALUES(?,?,?,?,?,?,?,?)',(oid,rid,pid,'deceased',cert['deceased_literal'],'Latn',cert['age_literal'],cert['note']))
+ actual=c.execute('SELECT person_id FROM observation WHERE id=?',(oid,)).fetchone()[0]
+ assert actual==pid
+ c.execute('INSERT OR IGNORE INTO event_participation VALUES(?,?,?)',(eid,oid,'deceased'))
+ for label,name,kind in [('literal',cert['deceased_literal'],'as_written'),('former-married','Anna Woźniak','other_alias')]:
+  c.execute('INSERT OR IGNORE INTO name_form VALUES(?,?,?,?,?,?,?,?,?)',(uid(oid+':'+label),pid,oid,name,'Latn',None,kind,'observed',cert['note']))
+ return 1
+
 def ingest(c,path):
  d=json.loads(path.read_text())
  reviewed_corrections(c,d)
@@ -81,13 +110,15 @@ def ingest(c,path):
    if par:eid=par['event_id']
    raw={k:v for k,v in r.items() if k not in ('image','row','kind','notes') and v is not None}
    cancelled=bool(r.get('cancelled')) or (img=='49' and r['row']=='right row 3')
+   context=bool(r.get('source_only_context'))
    if cancelled:raw['entry_status']='cancelled/outside locality, source only'
-   c.execute('INSERT OR IGNORE INTO record VALUES(?,?,?,?,?,?,?,?)',(rid,pg,r['row'],'death',' | '.join(f'{k}: {v}' for k,v in raw.items()),'Latn','qualified',r['notes']))
+   if context:raw['entry_status']='regional obituary recorded in parish register; non-local source only'
+   c.execute('INSERT OR IGNORE INTO record VALUES(?,?,?,?,?,?,?,?)',(rid,pg,r['row'],'regional_obituary' if context else 'death',' | '.join(f'{k}: {v}' for k,v in raw.items()),'Latn','qualified',r['notes']))
    for k,v in raw.items():
     norm=v if k in ('date','burial_date') else {'F':'female','M':'male'}.get(v) if k=='sex' and 'conflict' not in r['notes'] else None
     vflag='qualified' if '[' in str(v) or '?' in str(v) or k in ('date','date_literal') and r.get('date_qualification') or k in ('sex','house_literal','age_literal') and ('uncertain' in r['notes'] or 'conflict' in r['notes'] or '/' in str(v)) else 'clear'
     c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(rid,k,str(v),norm,vflag,None))
-   if cancelled:continue
+   if cancelled or context:continue
    dates=[r['date'],r['burial_date']]
    for val in filter(None,dates):date.fromisoformat(val if len(val)==10 else val+'-01' if len(val)==7 else val+'-01-01')
    # Original stacked numbers remain qualified source literals. Never infer a renumbering or assign a fake composite building. Two legible numbers get two provisional designation observations, without implying continuity.
@@ -161,7 +192,9 @@ def ingest(c,path):
    for key,pred in [('father','father_of'),('mother','mother_of'),('spouse','spouse_of'),('prior_spouse','former_spouse_of')]:
     if key in people and people[key]!=people['deceased']:
      c.execute('INSERT OR IGNORE INTO relationship_assertion VALUES(?,?,?,?,?,?,?,?)',(uid(rid+':relationship:'+key),people[key],pred,people['deceased'],eid,rid,'observed','Explicit relationship in original death entry.'))
-  assert c.execute('SELECT count(*) FROM record WHERE page_id=?',(pg,)).fetchone()[0]==len(rows)
+  extra=ingest_certificate(c,d,img,pg)
+  if extra:c.execute('UPDATE page SET expected_rows=? WHERE id=?',(len(rows)+extra,pg))
+  assert c.execute('SELECT count(*) FROM record WHERE page_id=?',(pg,)).fetchone()[0]==len(rows)+extra
  assert not c.execute('PRAGMA foreign_key_check').fetchall()
 if __name__=='__main__':
  with sqlite3.connect(BASE/'voloshcha.sqlite') as c:
