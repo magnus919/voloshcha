@@ -915,3 +915,11 @@ INSERT INTO "house_designation" VALUES('24646e9c-2bcd-5197-a401-9a98f68bd2a8','2
 INSERT INTO "house_designation" VALUES('f4c6c52e-217e-5077-8a2c-3b9df1df4b18','248','Voloshcha parish (individual village not established)','Numbering era unresolved','provisional');
 INSERT INTO "house_designation" VALUES('40160f6a-937f-5f28-a628-7befc8ba5911','257','Voloshcha parish (individual village not established)','Numbering era unresolved','provisional');
 INSERT INTO "house_designation" VALUES('5feed7e9-8be0-5ffc-813c-8a40e12f54d1','285','Voloshcha parish (individual village not established)','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('98aeee9d-81b8-56eb-bff6-b6ea04970a72','242','Voloshcha parish (individual village not established)','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('b833bc7b-9032-532e-a33f-863871fe0ce6','309','Voloshcha parish (individual village not established)','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('cc859430-085f-562d-829c-d2419a46910c','273','Voloshcha parish (individual village not established)','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('43796870-c9a4-5260-ba2a-d350bcf1d08c','235','Voloshcha parish (individual village not established)','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('c14541ba-2edd-50ba-b47a-653f38dafbb0','290','Voloshcha parish (individual village not established)','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('a875cfcb-556a-5738-8d20-e7b7b102dea8','316','Voloshcha parish (individual village not established)','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('6a3eb1e0-963b-5775-acd0-d641b65f2581','255','Voloshcha parish (individual village not established)','Numbering era unresolved','provisional');
+INSERT INTO "house_designation" VALUES('b2847b37-166e-59aa-b26b-48b5b4f2198c','243','Voloshcha parish (individual village not established)','Numbering era unresolved','provisional');
