@@ -44822,3 +44822,15 @@ INSERT INTO "decision_evidence" VALUES('3de34252-42c3-5f6c-818a-3af6920f0bb8','8
 INSERT INTO "decision_evidence" VALUES('3de34252-42c3-5f6c-818a-3af6920f0bb8','eb472c41-70d6-570e-846b-dab6e7e88517','supports');
 INSERT INTO "decision_evidence" VALUES('3de34252-42c3-5f6c-818a-3af6920f0bb8','6e3aeba5-b436-5a2b-8027-b771f6968297','supports');
 INSERT INTO "decision_evidence" VALUES('3de34252-42c3-5f6c-818a-3af6920f0bb8','d7c57391-8bef-5786-b4f0-ba4f03a53e18','supports');
+INSERT INTO "decision_evidence" VALUES('6c1c82fe-0e59-5d45-99cf-dde9d75f7712','1f29e8d5-fd93-5e9a-8f11-ebeb298494f6','supports');
+INSERT INTO "decision_evidence" VALUES('6c1c82fe-0e59-5d45-99cf-dde9d75f7712','0fbeeec7-a785-5075-be31-b6c3bd116024','supports');
+INSERT INTO "decision_evidence" VALUES('b8315c9c-1822-5703-aab7-2ae12ce54cf1','c750101c-4cb9-5ec4-a423-a48c91823b0f','supports');
+INSERT INTO "decision_evidence" VALUES('b8315c9c-1822-5703-aab7-2ae12ce54cf1','f5af2baf-fbb8-5b07-bb83-2f7c3321307c','supports');
+INSERT INTO "decision_evidence" VALUES('9ed03e9b-b7c6-5e67-a90b-b6385b978006','95648361-4eb5-57f1-a9eb-041d125911b9','supports');
+INSERT INTO "decision_evidence" VALUES('9ed03e9b-b7c6-5e67-a90b-b6385b978006','f0883f80-7e97-57bc-8fdd-58255fa5073b','supports');
+INSERT INTO "decision_evidence" VALUES('8660239b-6cd5-5227-b6ff-6e9f8a2cd3ea','d2bc7661-79ad-5e7c-85ed-aff1c3d80e4a','supports');
+INSERT INTO "decision_evidence" VALUES('8660239b-6cd5-5227-b6ff-6e9f8a2cd3ea','e8814da5-eda8-5cb1-84ac-b9c2b84dd579','supports');
+INSERT INTO "decision_evidence" VALUES('7233ddea-4e4f-574c-aebe-c5dfaca962e7','4a9668ba-870d-57e1-a73a-3e07f44fecd4','supports');
+INSERT INTO "decision_evidence" VALUES('7233ddea-4e4f-574c-aebe-c5dfaca962e7','0d6c1299-4ceb-59cd-97bf-c38b63718000','supports');
+INSERT INTO "decision_evidence" VALUES('25d03bbd-47e9-5239-8a31-986a44b7ef8b','78fa6e3d-af21-5f3a-834d-f2343bda7abc','supports');
+INSERT INTO "decision_evidence" VALUES('25d03bbd-47e9-5239-8a31-986a44b7ef8b','a18e5d7e-4c24-5a05-8250-c1fa41c93c64','supports');
