@@ -28104,3 +28104,7 @@ INSERT INTO "event_participation" VALUES('cb2dc83e-b5ff-56cb-89f4-514eeb82540c',
 INSERT INTO "event_participation" VALUES('cb2dc83e-b5ff-56cb-89f4-514eeb82540c','e7436ad8-4768-53a6-aa6d-ce917af112c5','parish_priest_as_listed');
 INSERT INTO "event_participation" VALUES('cb2dc83e-b5ff-56cb-89f4-514eeb82540c','b54f68b5-4fac-55c7-ac19-8fcebf649805','parish_coadjutor');
 INSERT INTO "event_participation" VALUES('8b8d8584-279c-5acb-9c89-1ca5b3915f57','2b0b0b04-c36e-56fa-ac97-da2eb41b459e','deceased_priest');
+INSERT INTO "event_participation" VALUES('c906646f-ac52-515b-b4ce-bb7b6d8c25d7','d4b44688-1ff3-54be-9ec5-df4f1f91ce43','parish_patron');
+INSERT INTO "event_participation" VALUES('c906646f-ac52-515b-b4ce-bb7b6d8c25d7','123c6d86-530d-5dbc-a4ce-a2a1409a1633','parish_priest');
+INSERT INTO "event_participation" VALUES('7d674838-d70c-569b-a258-edd0d10d787c','1e9ed3c0-f0df-5a3a-909a-b420d101da3b','parish_patron');
+INSERT INTO "event_participation" VALUES('7d674838-d70c-569b-a258-edd0d10d787c','a756e522-0d26-517a-83e4-f85407b9ce6c','parish_priest');
