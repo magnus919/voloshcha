@@ -17732,3 +17732,7 @@ INSERT INTO "event" VALUES('510377dc-f6a4-59fc-8125-d042de06c8a2','fiscal_auctio
 INSERT INTO "event" VALUES('9816fe68-9c42-51d7-a690-d6eb758ebb6b','administrative_boundary_change','1934-06-15','1934-06-15','day','Gregorian','Wołoszcza','Voloshcha',NULL,'0cef5b9d-d3f5-59f2-b29f-193cc84d675d');
 INSERT INTO "event" VALUES('1916a9f1-19de-5746-855f-480d9eb92d3c','administrative_boundary_change','1934-08-01','1934-08-01','day','Gregorian','Wołoszcza','Voloshcha',NULL,'b5db3fad-a476-580d-8d69-f1619acb7f94');
 INSERT INTO "event" VALUES('48e3c7da-9e7b-5251-aba0-53a34051be2c','parish_directory','1906','1906','year','Gregorian (assumed)','WOŁOSZCZA','Voloshcha',NULL,'615bd973-694d-51e0-90e7-96045fcce2da');
+INSERT INTO "event" VALUES('2d6b15e3-a914-569e-9c05-b784531f61c6','parish_directory','1828','1828','year','Gregorian (assumed)','Wołoszcza','Voloshcha',NULL,'89247738-fa52-5da1-b258-84650fa939f5');
+INSERT INTO "event" VALUES('87c97f04-30bb-50db-9855-e167925fb779','parish_directory','1847','1847','year','Gregorian (assumed)','Wołoszcza','Voloshcha',NULL,'7513be90-62e3-53da-bf87-d62044097a69');
+INSERT INTO "event" VALUES('cb2dc83e-b5ff-56cb-89f4-514eeb82540c','parish_directory','1852','1852','year','Gregorian (assumed)','Wołoszcza','Voloshcha',NULL,'6905bcd3-885d-5c5f-8645-1584bbe869c5');
+INSERT INTO "event" VALUES('8b8d8584-279c-5acb-9c89-1ca5b3915f57','clergy_death_roster','1851','1851','year','Gregorian (assumed)','Wołoszcza','Voloshcha',NULL,'1beedda5-4150-570c-9dcd-8f30e3354af7');
