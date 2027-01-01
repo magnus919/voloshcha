@@ -17731,3 +17731,4 @@ INSERT INTO "event" VALUES('93af8fd2-354a-5186-a318-31cd3d7fae9a','conscription_
 INSERT INTO "event" VALUES('510377dc-f6a4-59fc-8125-d042de06c8a2','fiscal_auction_notice','1909-09-16','1909-09-16','day','Gregorian','Łąka-Wołoszcza','Laka–Voloshcha fiscal district',NULL,'44ab4dc0-a102-5f53-87a2-935b6c8e4fac');
 INSERT INTO "event" VALUES('9816fe68-9c42-51d7-a690-d6eb758ebb6b','administrative_boundary_change','1934-06-15','1934-06-15','day','Gregorian','Wołoszcza','Voloshcha',NULL,'0cef5b9d-d3f5-59f2-b29f-193cc84d675d');
 INSERT INTO "event" VALUES('1916a9f1-19de-5746-855f-480d9eb92d3c','administrative_boundary_change','1934-08-01','1934-08-01','day','Gregorian','Wołoszcza','Voloshcha',NULL,'b5db3fad-a476-580d-8d69-f1619acb7f94');
+INSERT INTO "event" VALUES('48e3c7da-9e7b-5251-aba0-53a34051be2c','parish_directory','1906','1906','year','Gregorian (assumed)','WOŁOSZCZA','Voloshcha',NULL,'615bd973-694d-51e0-90e7-96045fcce2da');
