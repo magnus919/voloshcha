@@ -199,15 +199,15 @@ const earlierTranscriptions=d.records.filter(r=>r.record_type==='earlier_transcr
 const signedParallelRows=d.records.filter(r=>r.record_type==='parallel_baptism_attestation');
 const historicalConflictRows=d.records.filter(r=>r.record_type==='historical_annotation_conflict');
 assert.equal(earlierTranscriptions.length,1);
-const upgradedAnnotationRows293=d.records.filter(r=>r.record_type==='death_annotation'&&d.record_equivalence.some(q=>q.comparison_record_id===r.id&&q.relationship==='parallel_register_entry'));assert.equal(upgradedAnnotationRows293.length,115);const medicalDeathCertificates295=d.records.filter(r=>r.record_type==='medical_death_certificate');assert.equal(medicalDeathCertificates295.length,1);const charterComparisons296=d.records.filter(r=>['charter_law','charter_endorsement'].includes(r.record_type)&&d.record_equivalence.some(q=>q.comparison_record_id===r.id));assert.equal(charterComparisons296.length,3);const charterTranscripts297=d.records.filter(r=>r.record_type==="charter_transcript"&&d.record_equivalence.some(q=>q.comparison_record_id===r.id&&q.relationship==="earlier_transcription_of"));assert.equal(charterTranscripts297.length,1);
-assert.equal(d.record_equivalence.length,copyRows.length+parallelRows.length+birthParallelRows.length+marriageParallelRows.length+earlierTranscriptions.length+signedParallelRows.length+historicalConflictRows.length+upgradedAnnotationRows293.length+medicalDeathCertificates295.length+charterComparisons296.length+charterTranscripts297.length-1+54);
-assert(!d.events.some(e=>[...copyRows,...parallelRows,...birthParallelRows,...marriageParallelRows,...earlierTranscriptions,...signedParallelRows,...historicalConflictRows,...upgradedAnnotationRows293,...medicalDeathCertificates295,...charterComparisons296,...charterTranscripts297].some(r=>r.id===e.source_record_id)));
+const upgradedAnnotationRows293=d.records.filter(r=>r.record_type==='death_annotation'&&d.record_equivalence.some(q=>q.comparison_record_id===r.id&&q.relationship==='parallel_register_entry'));assert.equal(upgradedAnnotationRows293.length,115);const medicalDeathCertificates295=d.records.filter(r=>r.record_type==='medical_death_certificate');assert.equal(medicalDeathCertificates295.length,1);const charterComparisons296=d.records.filter(r=>['charter_law','charter_endorsement'].includes(r.record_type)&&d.record_equivalence.some(q=>q.comparison_record_id===r.id));assert.equal(charterComparisons296.length,3);const charterTranscripts297=d.records.filter(r=>r.record_type==="charter_transcript"&&d.record_equivalence.some(q=>q.comparison_record_id===r.id&&q.relationship==="earlier_transcription_of"));assert.equal(charterTranscripts297.length,1);const fiscalEditions298=d.records.filter(r=>r.record_type==='fiscal_register_edition'&&d.record_equivalence.some(q=>q.comparison_record_id===r.id&&q.relationship==='earlier_transcription_of'));assert.equal(fiscalEditions298.length,3);
+assert.equal(d.record_equivalence.length,copyRows.length+parallelRows.length+birthParallelRows.length+marriageParallelRows.length+earlierTranscriptions.length+signedParallelRows.length+historicalConflictRows.length+upgradedAnnotationRows293.length+medicalDeathCertificates295.length+charterComparisons296.length+charterTranscripts297.length+fiscalEditions298.length-1+54);
+assert(!d.events.some(e=>[...copyRows,...parallelRows,...birthParallelRows,...marriageParallelRows,...earlierTranscriptions,...signedParallelRows,...historicalConflictRows,...upgradedAnnotationRows293,...medicalDeathCertificates295,...charterComparisons296,...charterTranscripts297,...fiscalEditions298].some(r=>r.id===e.source_record_id)));
 const barbaraCopy=copyRows.find(r=>r.page_locator==='Image 4346'&&r.row_locator==='right row 4');
 assert(barbaraCopy&&barbaraCopy.exact_transcription.includes('Szakalio consors'));
 const barbaraOriginal=d.record_equivalence.find(r=>r.comparison_record_id===barbaraCopy.id).original_record_id;
 assert(ix.records.get(barbaraOriginal).comparison_record_ids.includes(barbaraCopy.id));
 assert.equal(d.events.filter(e=>e.source_record_id===barbaraOriginal).length,1);
-assert.equal(d.coverage.comparison_records,copyRows.length+parallelRows.length+birthParallelRows.length+marriageParallelRows.length+earlierTranscriptions.length+signedParallelRows.length+historicalConflictRows.length+upgradedAnnotationRows293.length+medicalDeathCertificates295.length+charterComparisons296.length+charterTranscripts297.length+42+d.records.filter(r=>r.record_type==='marriage_cancelled').length);
+assert.equal(d.coverage.comparison_records,copyRows.length+parallelRows.length+birthParallelRows.length+marriageParallelRows.length+earlierTranscriptions.length+signedParallelRows.length+historicalConflictRows.length+upgradedAnnotationRows293.length+medicalDeathCertificates295.length+charterComparisons296.length+charterTranscripts297.length+fiscalEditions298.length+42+d.records.filter(r=>r.record_type==='marriage_cancelled').length);
 console.log('Historical death copies preserve their own row citations without adding duplicate events or people.');
 
 const nextMarriageRows=d.records.filter(r=>r.archive_ref==='TsDIAL 201/4a/953 — Voloshcha marriages 1801–1810');
@@ -4208,3 +4208,17 @@ assert.equal(role145(e293(65,'right row 3'),'deceased'),role145(e293(65,'right r
 assert.equal(role145(e293(65,'right row 3'),'spouse'),role145(e293(65,'right row 11'),'mother'));
 const cune295=ix.profile('2b17e856-c32f-539e-8fc6-d46acea8af4f');assert(cune295.names.some(n=>n.name==='Cunegunda Badecka'));assert(!cune295.names.some(n=>n.name==='Genowefa Badecka'));assert.equal(role145(e293(67,'left row 7'),'deceased'),'834519bf-cbad-573a-b82f-8fcb69416d05');assert.equal(ix.profile('28430099-60e8-556e-a1c2-2c6ad1f7368d').id,cune295.id);
 console.log('Roman 3592 through 1906: 123 additional local deaths, precise reciprocal spouses, marriage bridges, independent medical certificate and six non-local regional obituaries withheld from the personal graph.');
+
+const fiscal298=ix.villageHistory({type:'fiscal_register_entry',limit:20}).entries;
+assert.deepEqual(fiscal298.map(e=>e.date_normalized),['1515','1589-07-28','1589-08-02']);
+assert.deepEqual(fiscal298.map(e=>e.date_precision),['year','day','day']);
+assert.deepEqual(fiscal298.map(e=>new Set(e.participants.map(o=>o.person_id)).size),[0,1,2]);
+assert.equal(new Set(fiscal298.flatMap(e=>e.participants.map(o=>o.person_id))).size,3);
+assert(fiscal298.every(e=>e.record.archive_ref.startsWith('AGAD 1/7/0/3/20')&&e.record.citation.includes('/skan/-/skan/')&&!e.house_number_original&&e.record.comparison_record_ids.length===1));
+assert(fiscal298.every(e=>ix.records.get(e.record.comparison_record_ids[0]).record_type==='fiscal_register_edition'));
+assert(fiscal298[0].record.exact_transcription.includes('vii lan'));
+assert(fiscal298[1].record.exact_transcription.includes('Korythko'));
+assert(fiscal298[2].record.exact_transcription.includes('Inquilini pauperes tres'));
+assert(!d.relationships.some(r=>fiscal298.some(e=>e.id===r.event_id)));
+for(const l of ['en','uk','pl','ru'])for(const k of ['fiscal_register_entry','fiscalRegisterEdition','fiscal_share_holder','fiscal_tenure_mentioned'])assert(translations[l][k]);
+console.log('Original 1515 and 1589 fiscal entries: exact separate dates, three named people, explicit unknown tenure, no invented population or kinship, one linked printed comparison per event.');

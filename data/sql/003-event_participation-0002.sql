@@ -27715,3 +27715,9 @@ INSERT INTO "event_participation" VALUES('c6aeb573-9378-5fae-956b-0cd929a2baec',
 INSERT INTO "event_participation" VALUES('c6aeb573-9378-5fae-956b-0cd929a2baec','3c327c55-8fd1-5190-8704-32e57d4df8cc','witness');
 INSERT INTO "event_participation" VALUES('c6aeb573-9378-5fae-956b-0cd929a2baec','788466b1-c0bd-5f06-a587-f674f80d4b55','charter_chancellor');
 INSERT INTO "event_participation" VALUES('c6aeb573-9378-5fae-956b-0cd929a2baec','19675d78-cbf5-53bd-8d84-7a0d9a805599','charter_vice_chancellor');
+INSERT INTO "event_participation" VALUES('5b95fb0d-b78a-5887-942f-682a18efe514','ab30b308-9efa-5297-aad5-94d92ce6b56a','fiscal_share_holder');
+INSERT INTO "event_participation" VALUES('5b95fb0d-b78a-5887-942f-682a18efe514','2651beea-a538-5ff9-9c5f-3ae04a69b10f','fiscal_tenure_mentioned');
+INSERT INTO "event_participation" VALUES('6e2e113e-1317-579a-9b2d-b641b7379864','49a5c8b7-43e5-507f-989a-4a3e1d8e7964','fiscal_share_holder');
+INSERT INTO "event_participation" VALUES('5b95fb0d-b78a-5887-942f-682a18efe514','bf14f129-3281-5afb-b5fe-09a8f4615cc5','fiscal_share_holder');
+INSERT INTO "event_participation" VALUES('5b95fb0d-b78a-5887-942f-682a18efe514','a788bb57-7b3c-5cf0-9daa-65082fe2def3','fiscal_tenure_mentioned');
+INSERT INTO "event_participation" VALUES('6e2e113e-1317-579a-9b2d-b641b7379864','bb54ad8c-89a2-53e9-bd6e-9708441e2c48','fiscal_share_holder');

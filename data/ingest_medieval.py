@@ -27,17 +27,17 @@ def ingest(c):
         c.execute('INSERT OR IGNORE INTO record VALUES (?,?,?,?,?,?,?,?)',(rid,page,r['row'],r['type'],r['text'],'Latn','qualified',r['notes']))
         if r.get('comparison_only'):
             original=uid('record:'+r['comparison_only'])
-            rel='earlier_transcription_of' if r['type']=='charter_transcript' else 'parallel_register_entry'
+            rel=r.get('comparison_relationship','earlier_transcription_of' if r['type']=='charter_transcript' else 'parallel_register_entry')
             note=r.get('comparison_note','Later undated endorsement on reverse of same original parchment; contextual source, not an independent event.')
             c.execute('INSERT OR IGNORE INTO record_equivalence VALUES(?,?,?,?)',(rid,original,rel,note))
-            c.execute('INSERT OR REPLACE INTO record_field VALUES(?,?,?,?,?,?)',(rid,'charter_date_reference',r['date_literal'],r['date'],'qualified',r['notes']))
+            c.execute('INSERT OR REPLACE INTO record_field VALUES(?,?,?,?,?,?)',(rid,r.get('date_reference_field','charter_date_reference'),r['date_literal'],r.get('date_reference_normalized',r['date']),'qualified',r['notes']))
             if not r['people']:
                 continue
             existing=c.execute('SELECT id,date_normalized FROM event WHERE source_record_id=?',(original,)).fetchone()
             assert existing and existing[1]==r['date'],existing
             eid=existing[0]
         else:
-            c.execute('INSERT OR IGNORE INTO event VALUES (?,?,?,?,?,?,?,?,?,?)',(eid,r['type'],r['date_literal'],r['date'],'day',r.get('calendar','Julian (historical source date)'),r['locality'],'Voloshcha (document subject; event location in original)',None,rid))
+            c.execute('INSERT OR IGNORE INTO event VALUES (?,?,?,?,?,?,?,?,?,?)',(eid,r['type'],r['date_literal'],r['date'],r.get('date_precision','day'),r.get('calendar','Julian (historical source date)'),r['locality'],'Voloshcha (document subject; event location in original)',None,rid))
             c.execute('UPDATE record SET exact_transcription=?,notes=? WHERE id=?',(r['text'],r['notes'],rid))
             if r.get('supersedes_primary'):
                 old=uid('record:'+r['supersedes_primary'])
@@ -49,6 +49,8 @@ def ingest(c):
             c.execute('UPDATE event SET date_original=?,date_normalized=?,calendar=? WHERE id=?',(r['date_literal'],r['date'],r.get('calendar','Julian (historical source date)'),eid))
             for field,literal,norm in [('date_as_recorded',r['date_literal'],r['date']),('locality_as_recorded',r['locality'],None),('scope','Selected relevant excerpt; not complete original document',None)]:
                 c.execute('INSERT OR REPLACE INTO record_field VALUES (?,?,?,?,?,?)',(rid,field,literal,norm,'qualified',None))
+        for k,literal in r.get('fields',{}).items():
+            c.execute('INSERT OR REPLACE INTO record_field VALUES (?,?,?,?,?,?)',(rid,k,literal,None,'qualified',None))
         for person,role,original in r['people']:
             pid=uid('person:'+person); oid=uid('observation:'+r['id']+':'+person+':'+role)
             cy,latin=d['people'][person]

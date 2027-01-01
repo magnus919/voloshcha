@@ -48,6 +48,22 @@
       "edition": "original",
       "sha": null,
       "rights": "Public-domain original parchment; Polona provides both sides, downloadable. Cite original; no scan hosted."
+    },
+    "agad-tax20": {
+      "archive_ref": "AGAD 1/7/0/3/20 — Rejestry poborowe woj. ruskiego, 1507–1589",
+      "title": "Original fiscal registers of the Ruthenian Voivodeship, selected Wloscza / Włoscz entries (1515 and 1589)",
+      "url": "https://www.szukajwarchiwach.gov.pl/jednostka/-/jednostka/17711562",
+      "edition": "original",
+      "sha": null,
+      "rights": "Public historical manuscript, high-resolution public scan images visually verified; no scans hosted."
+    },
+    "jablonowski1902": {
+      "archive_ref": "Aleksander Jabłonowski, Polska XVI wieku VII/1, Źródła Dziejowe XVIII/1 (Warszawa, 1902)",
+      "title": "Ziemie Ruskie: Ruś Czerwona. Printed scholarly edition of fiscal registers, pages 36 and 142",
+      "url": "https://polona.pl/item-view/93dbe28b-afd0-45ee-b753-7fdbe288f326",
+      "edition": "other",
+      "sha": "3e21effe2fc65c911ff114cfda4f2e656141e1a6859600369d6602d75788a177",
+      "rights": "Public-domain 1902 printed historical edition; abridged transcription, not an independent tax return; original archive record separately cited."
     }
   },
   "people": {
@@ -218,6 +234,18 @@
     "stanislai-ciolek-1425": [
       "Станіслав Цьолек",
       "Stanislaus Ciolek"
+    ],
+    "wolosiecki-stanislaus-1589": [
+      "Станіслав Волосецький",
+      "Stanisław Wołosiecki"
+    ],
+    "orlowski-n-1589": [
+      "Н. Орловський",
+      "N. Orłowski"
+    ],
+    "korythko-stanislaus-1589": [
+      "Станіслав Коритко",
+      "Stanisław Korythko"
     ]
   },
   "records": [
@@ -898,6 +926,169 @@
       "text": "[Selected later endorsement] 1425; De szuflady Koropusz [qualified].",
       "comparison_only": "1425-grant",
       "people": []
+    },
+    {
+      "source": "agad-tax20",
+      "page": "Scan 230, right folio, second village",
+      "url": "https://www.szukajwarchiwach.gov.pl/skan/-/skan/296cd5c134011f1eda48cb8efa14144da6d0c6bee6b5ef801eba630136f5f06e",
+      "page_sha": "17ba800ef3cc0ed48090c8f360610af36d73486a17d5bd6a0a11027f0a6bf0c8",
+      "row": "Second village, between Pyanowycze and Taranowycze",
+      "id": "tax-1515-original",
+      "type": "fiscal_register_entry",
+      "date": "1515",
+      "date_literal": "1515 (register year; individual day unstated)",
+      "locality": "Wloscza / Włoscz (Voloshcha)",
+      "notes": "Original fiscal entry, seven łans; watermill (valnyk) assessed one ferton, tavern tax six groszy, priest tax fifteen groszy. The printed 1902 p.142 matches the original sequence including Taranowycze and Podgórze. No named priest or other person. Fiscal units only, not a population count or modern acreage. The bracketed total appears ii marc / gr xxi, qualified; do not derive a total.",
+      "text": "Wlosc[z, abbreviation] de vii lan[eis] / molend[ino] valnyk fert. / taberna vect. vi gr / pop xv gr",
+      "people": [],
+      "date_precision": "year",
+      "calendar": "Julian (historical register year)",
+      "fields": {
+        "fiscal_scope": "Local tax assessment, original 1515 register",
+        "land_tax_units_as_written": "vii lan[eis]",
+        "mill_tax_as_written": "molend[ino] valnyk fert.",
+        "tavern_tax_as_written": "taberna vect. vi gr",
+        "priest_tax_as_written": "pop xv gr"
+      }
+    },
+    {
+      "source": "agad-tax20",
+      "page": "Scan 847, left folio (facing numbered folio 884)",
+      "url": "https://www.szukajwarchiwach.gov.pl/skan/-/skan/141bfb7135a4c06b98672b68f5bb4ce68d26fcda03959f0c10b2b7d94568b2dc",
+      "page_sha": "21a91b021484139c08cb3eac3443066b0294764caa0bcbf94a6bb16ec95b4ad3",
+      "row": "Upper left, first Włoscz share, 2 August",
+      "id": "tax-1589-aug2-original",
+      "type": "fiscal_register_entry",
+      "date": "1589-08-02",
+      "date_literal": "d. 2 Augusti (1589)",
+      "locality": "Wloscza / Włoscz (Voloshcha)",
+      "notes": "Drohobych district fiscal register for 1589; original folio and 1902 p.36 compared visually. Original dates are collection/entry dates as written, not dates of acquisition. Units and named fiscal categories retained; they do not establish actual total population, household count, acreage in modern units, or kinship. Named people are not asserted to reside here. First share recorded in the name of Stanislaus Wołosiecki, with N. Orłowski mentioned in the tenure phrase; its exact legal relation is not inferred. Three and one-quarter łans, priest and miller quarter-field taxes, half of an uncertain named item and half of a one-wheel watermill, tavernkeeper, three landless gardeners and three poor lodgers. Original term [Smiga?] left untranslated.",
+      "text": "Włoscz[a?] d. 2 Augusti Ex sorte St[anisla]i Wołosieczk[y?] tenut[y?] N. Orlowski de lan[eis] tribus et una quarta agri per gr. 30. Pop de una q[uarta] agri gr. 7/9. Ite[m] de medietate [Smiga?] gr. 30. Molendinator de una q[uarta] agri gr. 7/9. Ite[m] de medietate Molendini Walnik unius rotae gr. 12. Tabernator de particula agri gr. 1/9. Hortulani agre carentes tres per gr. 4. Inquilini pauperes tres per gr. 2.",
+      "people": [
+        [
+          "wolosiecki-stanislaus-1589",
+          "fiscal_share_holder",
+          "St[anisla]i Wołosieczk[y?]"
+        ],
+        [
+          "orlowski-n-1589",
+          "fiscal_tenure_mentioned",
+          "N. Orlowski"
+        ]
+      ],
+      "fields": {
+        "fiscal_scope": "First share, dated 2 August 1589",
+        "land_tax_units_as_written": "lan[eis] tribus et una quarta agri",
+        "mill_tax_as_written": "one quarter field and half of one-wheel watermill",
+        "landless_gardeners_as_written": "tres (3)",
+        "poor_lodgers_as_written": "tres (3)",
+        "uncertain_fiscal_term": "[Smiga?] — reading uncertain"
+      }
+    },
+    {
+      "source": "agad-tax20",
+      "page": "Scan 847, left folio (facing numbered folio 884)",
+      "url": "https://www.szukajwarchiwach.gov.pl/skan/-/skan/141bfb7135a4c06b98672b68f5bb4ce68d26fcda03959f0c10b2b7d94568b2dc",
+      "page_sha": "21a91b021484139c08cb3eac3443066b0294764caa0bcbf94a6bb16ec95b4ad3",
+      "row": "Upper left, second Włoscz share, 28 July",
+      "id": "tax-1589-jul28-original",
+      "type": "fiscal_register_entry",
+      "date": "1589-07-28",
+      "date_literal": "ibid[em] d. 28 Julii (1589)",
+      "locality": "Wloscza / Włoscz (Voloshcha)",
+      "notes": "Drohobych district fiscal register for 1589; original folio and 1902 p.36 compared visually. Original dates are collection/entry dates as written, not dates of acquisition. Units and named fiscal categories retained; they do not establish actual total population, household count, acreage in modern units, or kinship. Named people are not asserted to reside here. Second share recorded in the name of Stanislaus Korythko. Two łans, tavernkeeper, half of an uncertain named item and half of a mill, three landless gardeners. Original term [Smiga?] left untranslated. No inferred relationship to any other Korythko.",
+      "text": "Ibid[em] d. 28 Julii Ex sorte St[anisla]i Korythko de lan[eis] duobus per gr. 30. Tabernator de particula agri gr. 1/9. De medietate [Smiga?] gr. 30. De medietate Molendini gr. 12. Hortulani agre carentes tres per gr. 4.",
+      "people": [
+        [
+          "korythko-stanislaus-1589",
+          "fiscal_share_holder",
+          "St[anisla]i Korythko"
+        ]
+      ],
+      "fields": {
+        "fiscal_scope": "Second share, dated 28 July 1589",
+        "land_tax_units_as_written": "lan[eis] duobus",
+        "mill_tax_as_written": "half of mill",
+        "landless_gardeners_as_written": "tres (3)",
+        "uncertain_fiscal_term": "[Smiga?] — reading uncertain"
+      }
+    },
+    {
+      "source": "jablonowski1902",
+      "page": "Printed p. 142; scan 162",
+      "url": "https://polona.pl/item-view/93dbe28b-afd0-45ee-b753-7fdbe288f326?page=161",
+      "page_sha": "e37063d8331c5ac767fd19671668613b501e62582783335a1f19d3eabd18ea26",
+      "row": "Wloscza row",
+      "id": "tax-1515-edition",
+      "type": "fiscal_register_edition",
+      "date": "1515",
+      "date_literal": "1515 (register year in printed heading; exact day from original only)",
+      "locality": "Wloscza / Włoscz (Voloshcha)",
+      "notes": "1902 printed abridgment of the original fiscal register, visually compared to corresponding manuscript line. No second fiscal event or independent population report. The printed edition abbreviates tax details and omits day-level dates.",
+      "text": "Wloscza, lan. 7, mol. val. fert., tab. vect. gr. 6, pop gr. 15.",
+      "people": [],
+      "comparison_only": "tax-1515-original",
+      "comparison_relationship": "earlier_transcription_of",
+      "date_reference_field": "fiscal_date_reference",
+      "date_reference_normalized": "1515",
+      "comparison_note": "1902 scholarly abridged transcription of this exact original row; comparison only, no additional fiscal event."
+    },
+    {
+      "source": "jablonowski1902",
+      "page": "Printed p. 36; scan 56",
+      "url": "https://polona.pl/item-view/93dbe28b-afd0-45ee-b753-7fdbe288f326?page=55",
+      "page_sha": "8ba6106d3fed1663cbc9c26e6fc43e05f2fb03059ad8788af755e8617a662f64",
+      "row": "Włoscz paragraph, first share",
+      "id": "tax-1589-aug2-edition",
+      "type": "fiscal_register_edition",
+      "date": "1589-08-02",
+      "date_literal": "1589 (register year in printed heading; exact day from original only)",
+      "locality": "Wloscza / Włoscz (Voloshcha)",
+      "notes": "1902 printed abridgment of the original fiscal register, visually compared to corresponding manuscript line. No second fiscal event or independent population report. The printed edition abbreviates tax details and omits day-level dates.",
+      "text": "Włoscz, sors Stanislai Wołosiecki tenutae N. Orłowski, lan. 3 1/4, pop 1/4 agri, mol. 1/4 agri, taber., hort. s. agr. 3, inq. paup. 3.",
+      "people": [
+        [
+          "wolosiecki-stanislaus-1589",
+          "fiscal_share_holder",
+          "Stanislai Wołosiecki"
+        ],
+        [
+          "orlowski-n-1589",
+          "fiscal_tenure_mentioned",
+          "N. Orłowski"
+        ]
+      ],
+      "comparison_only": "tax-1589-aug2-original",
+      "comparison_relationship": "earlier_transcription_of",
+      "date_reference_field": "fiscal_date_reference",
+      "date_reference_normalized": "1589",
+      "comparison_note": "1902 scholarly abridged transcription of this exact original row; comparison only, no additional fiscal event."
+    },
+    {
+      "source": "jablonowski1902",
+      "page": "Printed p. 36; scan 56",
+      "url": "https://polona.pl/item-view/93dbe28b-afd0-45ee-b753-7fdbe288f326?page=55",
+      "page_sha": "8ba6106d3fed1663cbc9c26e6fc43e05f2fb03059ad8788af755e8617a662f64",
+      "row": "Włoscz paragraph, second share",
+      "id": "tax-1589-jul28-edition",
+      "type": "fiscal_register_edition",
+      "date": "1589-07-28",
+      "date_literal": "1589 (register year in printed heading; exact day from original only)",
+      "locality": "Wloscza / Włoscz (Voloshcha)",
+      "notes": "1902 printed abridgment of the original fiscal register, visually compared to corresponding manuscript line. No second fiscal event or independent population report. The printed edition abbreviates tax details and omits day-level dates.",
+      "text": "Sors Stanislai Korythko, lan. 2, taber., mol. 1 rot., hort. s. agr. 3.",
+      "people": [
+        [
+          "korythko-stanislaus-1589",
+          "fiscal_share_holder",
+          "Stanislai Korythko"
+        ]
+      ],
+      "comparison_only": "tax-1589-jul28-original",
+      "comparison_relationship": "earlier_transcription_of",
+      "date_reference_field": "fiscal_date_reference",
+      "date_reference_normalized": "1589",
+      "comparison_note": "1902 scholarly abridged transcription of this exact original row; comparison only, no additional fiscal event."
     }
   ]
 }
