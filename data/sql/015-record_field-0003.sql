@@ -1389,7 +1389,7 @@ INSERT INTO "record_field" VALUES('727b3c20-b121-58b4-8209-102b4449a04d','house'
 INSERT INTO "record_field" VALUES('727b3c20-b121-58b4-8209-102b4449a04d','name_phrase','Maria filia agricola Joannis Pinczak',NULL,'clear',NULL);
 INSERT INTO "record_field" VALUES('727b3c20-b121-58b4-8209-102b4449a04d','religion','Catholica',NULL,'clear',NULL);
 INSERT INTO "record_field" VALUES('727b3c20-b121-58b4-8209-102b4449a04d','sex','F','female','clear',NULL);
-INSERT INTO "record_field" VALUES('727b3c20-b121-58b4-8209-102b4449a04d','age','6 7/12 annor.',NULL,'clear',NULL);
+INSERT INTO "record_field" VALUES('727b3c20-b121-58b4-8209-102b4449a04d','age','6 4/12 annor.',NULL,'clear','Visually reread TsDIAL 201/4a/956, image 4719, printed page 29; written fractional age, not calculated age.');
 INSERT INTO "record_field" VALUES('727b3c20-b121-58b4-8209-102b4449a04d','cause','Ordinario dysenteria',NULL,'clear',NULL);
 INSERT INTO "record_field" VALUES('727b3c20-b121-58b4-8209-102b4449a04d','locality_literal','Woloszcza, Tom IV (explicit heading)',NULL,'clear',NULL);
 INSERT INTO "record_field" VALUES('727b3c20-b121-58b4-8209-102b4449a04d','burial_literal','8 Januarii 1889','1889-01-08','clear',NULL);
@@ -1419,7 +1419,7 @@ INSERT INTO "record_field" VALUES('dcf7a20f-b9bd-52d5-be18-e8107aab2773','house'
 INSERT INTO "record_field" VALUES('dcf7a20f-b9bd-52d5-be18-e8107aab2773','name_phrase','Catharina filia legitimi thori Joannis Badecki',NULL,'clear',NULL);
 INSERT INTO "record_field" VALUES('dcf7a20f-b9bd-52d5-be18-e8107aab2773','religion','Catholica',NULL,'clear',NULL);
 INSERT INTO "record_field" VALUES('dcf7a20f-b9bd-52d5-be18-e8107aab2773','sex','F','female','clear',NULL);
-INSERT INTO "record_field" VALUES('dcf7a20f-b9bd-52d5-be18-e8107aab2773','age','4/12 annor. [?]',NULL,'qualified',NULL);
+INSERT INTO "record_field" VALUES('dcf7a20f-b9bd-52d5-be18-e8107aab2773','age','4 1/2 annor.',NULL,'clear','Visually reread TsDIAL 201/4a/956, image 4719, printed page 29; written fractional age, not calculated age.');
 INSERT INTO "record_field" VALUES('dcf7a20f-b9bd-52d5-be18-e8107aab2773','cause','Ordinario angina',NULL,'clear',NULL);
 INSERT INTO "record_field" VALUES('dcf7a20f-b9bd-52d5-be18-e8107aab2773','locality_literal','Woloszcza, Tom IV (explicit heading)',NULL,'clear',NULL);
 INSERT INTO "record_field" VALUES('dcf7a20f-b9bd-52d5-be18-e8107aab2773','burial_literal','30 Januarii 1889','1889-01-30','clear',NULL);
@@ -1439,7 +1439,7 @@ INSERT INTO "record_field" VALUES('81d0f12a-9156-59b3-8bd6-7bc645d731ab','house'
 INSERT INTO "record_field" VALUES('81d0f12a-9156-59b3-8bd6-7bc645d731ab','name_phrase','Julianna filia legitimi thori Joannis Badecki',NULL,'clear',NULL);
 INSERT INTO "record_field" VALUES('81d0f12a-9156-59b3-8bd6-7bc645d731ab','religion','Catholica',NULL,'clear',NULL);
 INSERT INTO "record_field" VALUES('81d0f12a-9156-59b3-8bd6-7bc645d731ab','sex','F','female','clear',NULL);
-INSERT INTO "record_field" VALUES('81d0f12a-9156-59b3-8bd6-7bc645d731ab','age','1 9/12 annor. [?]',NULL,'qualified',NULL);
+INSERT INTO "record_field" VALUES('81d0f12a-9156-59b3-8bd6-7bc645d731ab','age','1 9/12 annor.',NULL,'clear','Visually reread TsDIAL 201/4a/956, image 4719, printed page 29; written fractional age, not calculated age.');
 INSERT INTO "record_field" VALUES('81d0f12a-9156-59b3-8bd6-7bc645d731ab','cause','Ordinario angina',NULL,'clear',NULL);
 INSERT INTO "record_field" VALUES('81d0f12a-9156-59b3-8bd6-7bc645d731ab','locality_literal','Woloszcza, Tom IV (explicit heading)',NULL,'clear',NULL);
 INSERT INTO "record_field" VALUES('81d0f12a-9156-59b3-8bd6-7bc645d731ab','burial_literal','9 Februarii 1889','1889-02-09','clear',NULL);
@@ -61949,5 +61949,3 @@ INSERT INTO "record_field" VALUES('135ae59d-7b35-506f-ab3d-125324a4d16b','child'
 INSERT INTO "record_field" VALUES('135ae59d-7b35-506f-ab3d-125324a4d16b','sex','M',NULL,'clear',NULL);
 INSERT INTO "record_field" VALUES('135ae59d-7b35-506f-ab3d-125324a4d16b','religion','Catholica',NULL,'clear',NULL);
 INSERT INTO "record_field" VALUES('135ae59d-7b35-506f-ab3d-125324a4d16b','legitimacy','Legitimi',NULL,'clear',NULL);
-INSERT INTO "record_field" VALUES('135ae59d-7b35-506f-ab3d-125324a4d16b','father','Laurentius Dudycz agricola filius Andreae Dudycz et Mariae de progenie Lew',NULL,'clear',NULL);
-INSERT INTO "record_field" VALUES('135ae59d-7b35-506f-ab3d-125324a4d16b','mother','Xenia filia Ignatii Hruszczak et Magdalenae de progenie Necypor',NULL,'clear',NULL);
