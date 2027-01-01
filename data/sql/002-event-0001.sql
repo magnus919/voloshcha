@@ -17745,3 +17745,6 @@ INSERT INTO "event" VALUES('7e840e3f-945b-5e58-9c04-74869a0632ca','historical_vi
 INSERT INTO "event" VALUES('6fff697a-310d-5d1a-a605-d3fec6337d45','historical_village_chronicle','1906-07-22','1906-07-22','day','Gregorian','Wołoszcza','Voloshcha',NULL,'83fc5c3f-ddae-53bc-8228-7e0462b67ce7');
 INSERT INTO "event" VALUES('547c537a-7d85-53cb-9981-4f014366062e','historical_artifact_listing','1888','1888','year','Gregorian','Wołoszcza','Voloshcha',NULL,'84cf3a88-9123-5f27-9f3c-d19399c04dc7');
 INSERT INTO "event" VALUES('4e8e1149-a70f-5437-8167-4edee8b45cd9','historical_artifact_listing','1888','1888','year','Gregorian','Wołoszcza','Voloshcha',NULL,'ba9731bf-4951-5c78-adec-b274f4207d97');
+INSERT INTO "event" VALUES('5a54cd62-a7c6-5f14-bc6b-2b61486e9196','parish_directory','1882','1882','year','Gregorian (assumed)','ВОЛОЩА','Voloshcha',NULL,'d327cb72-73ba-56b9-b5ec-e4e922e0b931');
+INSERT INTO "event" VALUES('d9a28112-2f7d-5e5c-af78-3222480a4884','parish_directory','1883','1883','year','Gregorian (assumed)','ВОЛОЩА','Voloshcha',NULL,'3abba0f4-5571-5c0b-8f35-5e8796615869');
+INSERT INTO "event" VALUES('44486034-2b66-55c5-b296-71abba7c5842','parish_directory','1883','1883','year','Gregorian (assumed)','ВОЛОЩА','Voloshcha',NULL,'e785b196-244e-5a72-a928-8f85d36b8291');

@@ -3955,7 +3955,7 @@ const chaikaGed272=gedcom(d,chaika272);assert(chaikaGed272.includes('2 TYPE docu
 const benGed272=gedcom(d,ben272);assert(benGed272.includes('Conflicting historical annotation; not a second death or corroborating date.'));
 for(const l of ['en','uk','pl','ru'])assert(translations[l].historical_artwork_attribution&&translations[l].document_issuance);
 // Annual printed directories preserve parish geography, source claims, distinct roles and provenance.
-const yrRows273=d.records.filter(r=>['parish_directory','school_directory','estate_directory'].includes(r.record_type)&&!['1856 Galician provincial directory — estate holdings','1868 Przemyśl gazetteer — Voloshcha and Zady','1897 Jan Bigo gazetteer — Voloshcha and Zady','1904 Jan Bigo gazetteer — Voloshcha and Zady','1890 Pilat landholding register — Wołoszcza','1905 official landholding register — Wołoszcza estates','Przemyśl Greek Catholic directory 1868 — Voloshcha entry','Przemyśl Greek Catholic directory 1873 — Voloshcha entry','1868 Lwów government statistical directory — Wołoszcza cadastral commune','1872 Orzechowski statistical-topographical directory — Wołoszcza and Zady','1877 Stupnicki postal directory — Wołoszcza and Zady','1910 official landholding supplement — Wołoszcza estates','Przemyśl Greek Catholic directory 1856 — Voloshcha entry','Przemyśl Ruthenian school directory 1856 — Voloshcha entry','Przemyśl Greek Catholic directory 1862 — Voloshcha entry','Przemyśl Ruthenian school directory 1862 — Voloshcha entry','Przemyśl Greek Catholic directory 1831 — Voloshcha entry','Przemyśl Greek Catholic directory 1836 — Voloshcha entry','Przemyśl Greek Catholic directory 1906 — Voloshcha entry','Przemyśl Greek Catholic directory 1828 — Voloshcha entry','Przemyśl Greek Catholic directory 1847 — Voloshcha entry','Przemyśl Greek Catholic directory 1852 — Voloshcha entry','Przemyśl Greek Catholic directory 1840 — Voloshcha entry','Przemyśl Greek Catholic directory 1870 — Voloshcha entry','Przemyśl Greek Catholic directory 1839 — Voloshcha entry','Przemyśl Greek Catholic directory 1841 — Voloshcha entry','Przemyśl Greek Catholic directory 1859 — Voloshcha entry','Przemyśl Ruthenian school directory 1859 — Voloshcha entry'].includes(r.archive_ref));assert.equal(yrRows273.length,18);
+const yrRows273=d.records.filter(r=>['parish_directory','school_directory','estate_directory'].includes(r.record_type)&&!['1856 Galician provincial directory — estate holdings','1868 Przemyśl gazetteer — Voloshcha and Zady','1897 Jan Bigo gazetteer — Voloshcha and Zady','1904 Jan Bigo gazetteer — Voloshcha and Zady','1890 Pilat landholding register — Wołoszcza','1905 official landholding register — Wołoszcza estates','Przemyśl Greek Catholic directory 1868 — Voloshcha entry','Przemyśl Greek Catholic directory 1873 — Voloshcha entry','1868 Lwów government statistical directory — Wołoszcza cadastral commune','1872 Orzechowski statistical-topographical directory — Wołoszcza and Zady','1877 Stupnicki postal directory — Wołoszcza and Zady','1910 official landholding supplement — Wołoszcza estates','Przemyśl Greek Catholic directory 1856 — Voloshcha entry','Przemyśl Ruthenian school directory 1856 — Voloshcha entry','Przemyśl Greek Catholic directory 1862 — Voloshcha entry','Przemyśl Ruthenian school directory 1862 — Voloshcha entry','Przemyśl Greek Catholic directory 1831 — Voloshcha entry','Przemyśl Greek Catholic directory 1836 — Voloshcha entry','Przemyśl Greek Catholic directory 1906 — Voloshcha entry','Przemyśl Greek Catholic directory 1828 — Voloshcha entry','Przemyśl Greek Catholic directory 1847 — Voloshcha entry','Przemyśl Greek Catholic directory 1852 — Voloshcha entry','Przemyśl Greek Catholic directory 1840 — Voloshcha entry','Przemyśl Greek Catholic directory 1870 — Voloshcha entry','Przemyśl Greek Catholic directory 1839 — Voloshcha entry','Przemyśl Greek Catholic directory 1841 — Voloshcha entry','Przemyśl Greek Catholic directory 1859 — Voloshcha entry','Przemyśl Ruthenian school directory 1859 — Voloshcha entry','Przemyśl Greek Catholic directory 1882 — Voloshcha entry','Przemyśl Greek Catholic directory 1883 — Voloshcha entry'].includes(r.archive_ref));assert.equal(yrRows273.length,18);
 const yrEvents273=d.events.filter(e=>yrRows273.some(r=>r.id===e.source_record_id));assert.equal(yrEvents273.length,18);assert(yrEvents273.every(e=>e.date_precision==='year'&&!e.house_number_original));
 const yrObs273=d.observations.filter(o=>yrRows273.some(r=>r.id===o.source_record_id));assert.equal(yrObs273.length,34);
 const dir273=(kind,year)=>yrRows273.find(r=>r.record_type===kind&&yrEvents273.some(e=>e.source_record_id===r.id&&e.date_normalized===String(year)));
@@ -4542,3 +4542,30 @@ for(const e of [...chronicle,...artifacts]){
 }
 for(const l of ['en','uk','pl','ru'])assert(translations[l].historical_village_chronicle&&translations[l].historical_artifact_listing&&translations[l].reported_consecrator);
 console.log('Three original 1906 chronicle installments and two distinct 1888 liturgical artifacts: publication dates, evidence-qualified claims, editorial correction, source-linked named mentions, no invented relationships, buildings or event dates.');
+
+const chapelDirs=ix.villageHistory({type:'parish_directory',year_from:1882,year_to:1883,limit:200}).entries.filter(e=>e.archive_ref==='Przemyśl Greek Catholic directory 1882 — Voloshcha entry'||e.archive_ref==='Przemyśl Greek Catholic directory 1883 — Voloshcha entry');
+assert.equal(chapelDirs.length,3);
+const cd82=chapelDirs.find(e=>e.date_normalized==='1882'),cd83a=chapelDirs.find(e=>e.record.citation.endsWith('#page=162')),cd83b=chapelDirs.find(e=>e.record.citation.endsWith('#page=163'));
+assert(cd82&&cd83a&&cd83b);
+assert(cd82.record.citation.endsWith('#page=176'));
+assert.equal(pf274(cd82).total_parish_greek_catholic_population,'1670');
+assert.equal(pf274(cd83a).total_parish_greek_catholic_population,'1696');
+assert(!pf274(cd83b).total_parish_greek_catholic_population);
+for(const x of [cd82,cd83b]){
+ const f=pf274(x);assert.equal(f.reported_annual_chapel_services,'5');assert.equal(f.reported_consistory_approval_date,'1864-06-04');assert.equal(f.reported_governor_approval_date,'1864-06-16');assert.equal(f.reported_governor_approval_number,'29362');assert.equal(f.reported_Jewish_population,'56');assert.equal(f.reported_state_school_zlr,'300');
+}
+assert.equal(pf274(cd82).reported_consistory_approval_number,'1723');
+assert.equal(pf274(cd83b).reported_consistory_approval_number,'1728');
+assert(pf274(cd82).parallel_1883_approval_reference_as_printed.includes('1728'));
+assert(pf274(cd83b).parallel_1882_approval_reference_as_read.includes('1723'));
+const donor82=cd82.participants.find(p=>p.role==='reported_donor'),donor83=cd83b.participants.find(p=>p.role==='reported_donor');
+assert.equal(donor82.person_id,donor83.person_id);
+assert.equal(donor82.name_as_written,'Міхаиломъ Грущакомъ');
+assert.equal(donor83.name_as_written,'Міхаиломъ Грушакомъ');
+assert.equal(cd82.participants.find(p=>p.role==='parish_priest').person_id,'a3d6c440-e7cf-5e91-bd0a-35d5e20d246d');
+assert.equal(cd83a.participants.find(p=>p.role==='parish_priest').person_id,'a3d6c440-e7cf-5e91-bd0a-35d5e20d246d');
+for(const e of chapelDirs){assert(!e.house_number_original&&!d.relationships.some(r=>r.record_id===e.source_record_id)&&!d.house_observations.some(h=>h.record_id===e.source_record_id));assert.equal(e.date_precision,'year');}
+assert.equal(ix.profile(donor82.person_id).timeline.filter(e=>e.event_type==='parish_directory').length,2);
+assert(gedcom(d,donor82.person_id).includes('parish_directory (reported_donor)'));
+for(const l of ['en','uk','pl','ru'])assert(translations[l].reported_donor);
+console.log('Original 1882 and 1883 parish descriptions: exact local counts, chapel donor named across two source reports, conflicting approval reference retained, no fabricated death, house, construction or kinship.');
