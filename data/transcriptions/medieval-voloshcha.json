@@ -3,10 +3,11 @@
     "perg352": {
       "archive_ref": "Princes Czartoryski Library, 352 Perg.",
       "title": "Władysław Jagiełło’s grant of estates including Wołoszcza; Kraków, 21 March 1425",
-      "url": "https://polona.pl/item/57983645",
+      "url": "https://polona.pl/item-view/06e7a5c5-002c-49cd-a5c4-c70b52828703?page=0",
       "edition": "original",
-      "sha": null,
-      "rights": "Public-domain parchment; selected directly relevant excerpts only; original scan at Polona, not hosted here."
+      "sha": "c60bcc25473d412dec21757a6d030efbcb841c1dc6a2415dd6b16284c481bbc3",
+      "rights": "Public-domain original parchment; original recto and verso and separately digitized later handwritten transcript inspected. No scans hosted.",
+      "update_existing_source": true
     },
     "perg792": {
       "archive_ref": "Princes Czartoryski Library, 792 Perg.",
@@ -169,6 +170,54 @@
     "michow-albertus-1443": [
       "Альберт з Міхова",
       "Albertus de Michow"
+    ],
+    "alberto-gneznensis-1425": [
+      "Альберт (Войцех), архієпископ Гнезно",
+      "Albertus (Wojciech), Archbishop of Gniezno"
+    ],
+    "sbigneo-cracoviensis-1425": [
+      "Збігнєв, єпископ Краківський",
+      "Zbigneus, Bishop of Kraków"
+    ],
+    "johanne-chelmensi-1425": [
+      "Ян, єпископ Холмський",
+      "Johannes, Bishop of Chełm"
+    ],
+    "cristino-ostrow-1425": [
+      "Кристин з Острова",
+      "Cristinus de Ostrow"
+    ],
+    "johanne-tharnow-1425": [
+      "Ян з Тарнова",
+      "Johannes de Tharnow"
+    ],
+    "sandiuogio-ostrorog-1425": [
+      "Сендзівой з Остророга",
+      "Sędziwój de Ostrorog"
+    ],
+    "michaele-cziszow-1425": [
+      "Михайло з Чижова",
+      "Michael de Cziszow"
+    ],
+    "jacobo-conieczpole-1425": [
+      "Якуб з Конєцполя",
+      "Jacobus de Conieczpole"
+    ],
+    "mathia-labischin-1425": [
+      "Матій з Лабішина",
+      "Matthias de Labischin"
+    ],
+    "johanne-srzecocin-1425": [
+      "Ян зі Щекоціна",
+      "Johannes de Srzecocin"
+    ],
+    "johannis-schaffraniecz-1425": [
+      "Ян Шафранець",
+      "Johannes Schaffraniecz"
+    ],
+    "stanislai-ciolek-1425": [
+      "Станіслав Цьолек",
+      "Stanislaus Ciolek"
     ]
   },
   "records": [
@@ -180,10 +229,10 @@
       "id": "1425-grant",
       "type": "charter_grant",
       "date": "1425-03-21",
-      "date_literal": "21 March 1425 (archive catalog)",
+      "date_literal": "Actum Cracouie feria quarta post dominicam letare Anno domini millesimo quadringentesimo vicesimo quinto (abbreviations expanded)",
       "locality": "Kraków; Woloszcza (estate named)",
-      "notes": "Selected relevant clause, not a complete transcription. Date and grantee confirmed by official item description; original parchment visually inspected. Grants estate with inn, not proof of grantee's residence. Other witnesses and places not yet indexed.",
-      "text": "[Selected excerpts, qualified reading] Iohannem Manzyk de Dambrowa … Woloszcza cum thaberna …",
+      "notes": "Original parchment 352 Perg., folio 23, public-domain Polona scan, visibly bearing seal suspension cords. The grant names the royal estates and forests, including Woloschcza with an inn; the estate grant grants rights to Jan and his children and legitimate successors. It obliges one lance and four crossbowmen for general expeditions. The witness clause gives named bishops, castellans and voivodes; a fold obscures the bottom, and the separately digitized later handwritten transcript preserves the remaining lines. The repeated literal name Michaele de Cziszow Sandomiriensi appears with both voivode and castellan lists; retain both occurrences and qualify this apparent duplication rather than assign a second person or silently correct the historical office list. None of these witnesses are asserted to be village residents. Earlier selected reading preserved: Iohannem Manzyk de Dambrowa … Woloszcza cum thaberna.",
+      "text": "[Selected literal excerpts, abbreviations expanded and qualified] Wladislaus Dei gracia Rex Polonie … Strenuum et Nobilem Johannem Manszyk de Dambrowa Mense nostre Regie Subpincernam generalem … Wolo[s]chcza cum Thaberna et ambabus Rippis fluuii Dnyestr … ad quemlibet expedicionem generalem cum una hasta et quatuor Balistariis … Actum Cracouie feria quarta post dominicam letare Anno Domini millesimo quadringentesimo vicesimo quinto … Alberto sancte Gneznensis Ecclesie Archiepiscopo et primate, Sbigneo Cracouiensi et Johanne Chelmensi ecclesiarum episcopis … Cristino de Ostrow castellano, Johanne de Tharnow palatino Cracouiensibus, Sandiuogio de Ostrorog ponaniensi, Michaele de Cziszow Sandomiriensi, Jacobo de Conieczpole Siradiensi, Mathia de Labischin Brestensi palatinis, Michaele de Cziszow Sandomiriensi [repeated literal, qualification in notes] et Johanne … [remainder hidden by fold; see later transcript].",
       "people": [
         [
           "jagiello",
@@ -194,8 +243,56 @@
           "mezyk",
           "grantee",
           "Iohannem Manzyk de Dambrowa"
+        ],
+        [
+          "alberto-gneznensis-1425",
+          "witness",
+          "Alberto sancte Gneznensis Ecclesie Archiepiscopo et primate"
+        ],
+        [
+          "sbigneo-cracoviensis-1425",
+          "witness",
+          "Sbigneo Cracouiensi"
+        ],
+        [
+          "johanne-chelmensi-1425",
+          "witness",
+          "Johanne Chelmensi"
+        ],
+        [
+          "cristino-ostrow-1425",
+          "witness",
+          "Cristino de Ostrow castellano"
+        ],
+        [
+          "johanne-tharnow-1425",
+          "witness",
+          "Johanne de Tharnow palatino Cracouiensi"
+        ],
+        [
+          "sandiuogio-ostrorog-1425",
+          "witness",
+          "Sandiuogio de Ostrorog ponaniensi"
+        ],
+        [
+          "michaele-cziszow-1425",
+          "witness",
+          "Michaele de Cziszow Sandomiriensi [repeated in two office lists; office uncertain]"
+        ],
+        [
+          "jacobo-conieczpole-1425",
+          "witness",
+          "Jacobo de Conieczpole Siradiensi"
+        ],
+        [
+          "mathia-labischin-1425",
+          "witness",
+          "Mathia de Labischin Brestensi"
         ]
-      ]
+      ],
+      "page_sha": "c60bcc25473d412dec21757a6d030efbcb841c1dc6a2415dd6b16284c481bbc3",
+      "calendar": "Julian (historical royal charter date; 21 March 1425 per archive catalog)",
+      "update_existing_page": true
     },
     {
       "source": "perg792",
@@ -697,6 +794,110 @@
       "locality": "Reverse of original charter; location of later endorsement not asserted",
       "people": [],
       "comparison_only": "1443-law-original"
+    },
+    {
+      "source": "perg352",
+      "page": "Later handwritten transcript, third digitized image, folio 23",
+      "url": "https://polona.pl/item-view/06e7a5c5-002c-49cd-a5c4-c70b52828703?page=0",
+      "page_sha": "b8c016e31f80240240ebab7922cfbc5e8fbc331da23e3a586d40b73190a6f9aa",
+      "row": "Lower witness and chancery clauses; estate named in body",
+      "id": "1425-grant-transcript",
+      "type": "charter_transcript",
+      "date": "1425-03-21",
+      "date_literal": "Actum Cracouie feria quarta post dominicam letare Anno domini Millesimo Quadringentesimo vicesimo quinto",
+      "locality": "Later transcript of Kraków charter; actual transcription date/place unstated",
+      "notes": "Separately digitized undated handwritten transcription accompanying 352 Perg. It reproduces the same 1425 act, not another grant and not independent medieval testimony. The original recto has folded lower lines; this derivative transcript makes the final witness and chancery names legible. The repeated Michaele de Cziszow Sandomiriensi occurs twice in different office lists in both source images, so no distinct namesake or definitive office inferred. Preserve the evidence of both images. The source URL opens the parchment viewer; select its third associated image for this transcript.",
+      "text": "[Selected transcript excerpts] Johannem Manszyk de Dambrowa … Woloschcza cum Thaberna … Alberto sancte Gneznensis Ecclesie Archiepiscopo et primate Sbigneo Cracouiensi et Johanne Chelmensi Ecclesiarum Episcopis Magnificis et Strenuis Cristino de Ostrow Castellano Johanne de Tharnow Palatino Cracouiensibus Sandiuogio de Ostrorog ponaniensi Michaele de Cziszow Sandomiriensi Jacobo de Conieczpole Siradiensi Mathia de Labischin Brestensi Palatinis Michaele de Cziszow Sandomiriensi et Joanne de Srzecocin Lublinensi Castellanis … Datum per manus Venerabilium Johannis schaffraniecz decani Cracouiensis Regni Polonie Cancellarii et Stanislai Ciolek cantoris Cracouiensis eiusdem Regni Vicecancellarii …",
+      "comparison_only": "1425-grant",
+      "comparison_note": "Undated later handwritten transcription associated with original 352 Perg.; derivative evidence of the same 1425 grant, not independent testimony or a new event.",
+      "people": [
+        [
+          "jagiello",
+          "charter_issuer",
+          "Wladislaus"
+        ],
+        [
+          "mezyk",
+          "grantee",
+          "Johannem Manszyk de Dambrowa"
+        ],
+        [
+          "alberto-gneznensis-1425",
+          "witness",
+          "Alberto sancte Gneznensis Ecclesie Archiepiscopo et primate"
+        ],
+        [
+          "sbigneo-cracoviensis-1425",
+          "witness",
+          "Sbigneo Cracouiensi"
+        ],
+        [
+          "johanne-chelmensi-1425",
+          "witness",
+          "Johanne Chelmensi"
+        ],
+        [
+          "cristino-ostrow-1425",
+          "witness",
+          "Cristino de Ostrow castellano"
+        ],
+        [
+          "johanne-tharnow-1425",
+          "witness",
+          "Johanne de Tharnow palatino Cracouiensi"
+        ],
+        [
+          "sandiuogio-ostrorog-1425",
+          "witness",
+          "Sandiuogio de Ostrorog ponaniensi"
+        ],
+        [
+          "michaele-cziszow-1425",
+          "witness",
+          "Michaele de Cziszow Sandomiriensi [repeated in two office lists; office uncertain]"
+        ],
+        [
+          "jacobo-conieczpole-1425",
+          "witness",
+          "Jacobo de Conieczpole Siradiensi"
+        ],
+        [
+          "mathia-labischin-1425",
+          "witness",
+          "Mathia de Labischin Brestensi"
+        ],
+        [
+          "johanne-srzecocin-1425",
+          "witness",
+          "Joanne de Srzecocin Lublinensi Castellanis"
+        ],
+        [
+          "johannis-schaffraniecz-1425",
+          "charter_chancellor",
+          "Johannis schaffraniecz decani Cracouiensis Regni Polonie Cancellarii"
+        ],
+        [
+          "stanislai-ciolek-1425",
+          "charter_vice_chancellor",
+          "Stanislai Ciolek cantoris Cracouiensis eiusdem Regni Vicecancellarii"
+        ]
+      ]
+    },
+    {
+      "source": "perg352",
+      "page": "Verso [1v], later endorsements",
+      "url": "https://polona.pl/item-view/06e7a5c5-002c-49cd-a5c4-c70b52828703?page=0",
+      "page_sha": "c041d9af9d2743a5b9d2f73c8da5a64d2db3fdda0ec9438ce77dea217a02581e",
+      "row": "Later written endorsements on reverse",
+      "id": "1425-grant-endorsement",
+      "type": "charter_endorsement",
+      "date": "1425-03-21",
+      "date_literal": "1425 (later endorsement repeats year; not its own date)",
+      "locality": "Verso of original charter",
+      "notes": "The original verso bears later notes and catalog markings. Not a separate historical event; no date of endorsement asserted.",
+      "text": "[Selected later endorsement] 1425; De szuflady Koropusz [qualified].",
+      "comparison_only": "1425-grant",
+      "people": []
     }
   ]
 }

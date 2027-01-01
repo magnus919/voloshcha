@@ -199,15 +199,15 @@ const earlierTranscriptions=d.records.filter(r=>r.record_type==='earlier_transcr
 const signedParallelRows=d.records.filter(r=>r.record_type==='parallel_baptism_attestation');
 const historicalConflictRows=d.records.filter(r=>r.record_type==='historical_annotation_conflict');
 assert.equal(earlierTranscriptions.length,1);
-const upgradedAnnotationRows293=d.records.filter(r=>r.record_type==='death_annotation'&&d.record_equivalence.some(q=>q.comparison_record_id===r.id&&q.relationship==='parallel_register_entry'));assert.equal(upgradedAnnotationRows293.length,115);const medicalDeathCertificates295=d.records.filter(r=>r.record_type==='medical_death_certificate');assert.equal(medicalDeathCertificates295.length,1);const charterComparisons296=d.records.filter(r=>['charter_law','charter_endorsement'].includes(r.record_type)&&d.record_equivalence.some(q=>q.comparison_record_id===r.id));assert.equal(charterComparisons296.length,2);
-assert.equal(d.record_equivalence.length,copyRows.length+parallelRows.length+birthParallelRows.length+marriageParallelRows.length+earlierTranscriptions.length+signedParallelRows.length+historicalConflictRows.length+upgradedAnnotationRows293.length+medicalDeathCertificates295.length+charterComparisons296.length-1+54);
-assert(!d.events.some(e=>[...copyRows,...parallelRows,...birthParallelRows,...marriageParallelRows,...earlierTranscriptions,...signedParallelRows,...historicalConflictRows,...upgradedAnnotationRows293,...medicalDeathCertificates295,...charterComparisons296].some(r=>r.id===e.source_record_id)));
+const upgradedAnnotationRows293=d.records.filter(r=>r.record_type==='death_annotation'&&d.record_equivalence.some(q=>q.comparison_record_id===r.id&&q.relationship==='parallel_register_entry'));assert.equal(upgradedAnnotationRows293.length,115);const medicalDeathCertificates295=d.records.filter(r=>r.record_type==='medical_death_certificate');assert.equal(medicalDeathCertificates295.length,1);const charterComparisons296=d.records.filter(r=>['charter_law','charter_endorsement'].includes(r.record_type)&&d.record_equivalence.some(q=>q.comparison_record_id===r.id));assert.equal(charterComparisons296.length,3);const charterTranscripts297=d.records.filter(r=>r.record_type==="charter_transcript"&&d.record_equivalence.some(q=>q.comparison_record_id===r.id&&q.relationship==="earlier_transcription_of"));assert.equal(charterTranscripts297.length,1);
+assert.equal(d.record_equivalence.length,copyRows.length+parallelRows.length+birthParallelRows.length+marriageParallelRows.length+earlierTranscriptions.length+signedParallelRows.length+historicalConflictRows.length+upgradedAnnotationRows293.length+medicalDeathCertificates295.length+charterComparisons296.length+charterTranscripts297.length-1+54);
+assert(!d.events.some(e=>[...copyRows,...parallelRows,...birthParallelRows,...marriageParallelRows,...earlierTranscriptions,...signedParallelRows,...historicalConflictRows,...upgradedAnnotationRows293,...medicalDeathCertificates295,...charterComparisons296,...charterTranscripts297].some(r=>r.id===e.source_record_id)));
 const barbaraCopy=copyRows.find(r=>r.page_locator==='Image 4346'&&r.row_locator==='right row 4');
 assert(barbaraCopy&&barbaraCopy.exact_transcription.includes('Szakalio consors'));
 const barbaraOriginal=d.record_equivalence.find(r=>r.comparison_record_id===barbaraCopy.id).original_record_id;
 assert(ix.records.get(barbaraOriginal).comparison_record_ids.includes(barbaraCopy.id));
 assert.equal(d.events.filter(e=>e.source_record_id===barbaraOriginal).length,1);
-assert.equal(d.coverage.comparison_records,copyRows.length+parallelRows.length+birthParallelRows.length+marriageParallelRows.length+earlierTranscriptions.length+signedParallelRows.length+historicalConflictRows.length+upgradedAnnotationRows293.length+medicalDeathCertificates295.length+charterComparisons296.length+42+d.records.filter(r=>r.record_type==='marriage_cancelled').length);
+assert.equal(d.coverage.comparison_records,copyRows.length+parallelRows.length+birthParallelRows.length+marriageParallelRows.length+earlierTranscriptions.length+signedParallelRows.length+historicalConflictRows.length+upgradedAnnotationRows293.length+medicalDeathCertificates295.length+charterComparisons296.length+charterTranscripts297.length+42+d.records.filter(r=>r.record_type==='marriage_cancelled').length);
 console.log('Historical death copies preserve their own row citations without adding duplicate events or people.');
 
 const nextMarriageRows=d.records.filter(r=>r.archive_ref==='TsDIAL 201/4a/953 — Voloshcha marriages 1801–1810');
@@ -2600,6 +2600,16 @@ const grant1425=medievalEvents.find(e=>e.event_type==='charter_grant');
 assert.equal(grant1425.date_normalized,'1425-03-21');
 assert(grant1425.citation.startsWith('https://polona.pl/item-view/'));
 assert(grant1425.calendar.startsWith('Julian'));
+assert.equal(grant1425.id,'c6aeb573-9378-5fae-956b-0cd929a2baec');
+assert.equal(grant1425.source_record_id,'9648d122-88a7-59c1-90d0-d84a844e5b27');
+assert(grant1425.date_original.includes('feria quarta post dominicam letare'));
+const copies297=ix.records.get(grant1425.source_record_id).comparison_record_ids.map(r=>ix.records.get(r));
+assert.equal(copies297.length,2);assert(copies297.some(r=>r.record_type==='charter_transcript'));assert(copies297.some(r=>r.record_type==='charter_endorsement'));
+assert.equal(new Set(ix.roleRows.get(grant1425.id).map(o=>o.person_id)).size,14);
+assert.equal(ix.roleRows.get(grant1425.id).length,25);
+assert(!d.events.some(e=>copies297.some(r=>e.source_record_id===r.id)));
+for(const l of ['en','uk','pl','ru'])assert(translations[l].charterTranscript);
+
 const drobysz1442=ix.find('Drobysz').find(p=>p.latin_name==='Drobysz');assert(drobysz1442);
 assert.equal(ix.profile(drobysz1442.id).timeline.filter(e=>e.event_type==='court_appearance').length,7);
 assert(ix.searchMatches('Drobysz',{year:1442}).direct.some(p=>p.id===drobysz1442.id));
