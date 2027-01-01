@@ -27721,3 +27721,6 @@ INSERT INTO "event_participation" VALUES('6e2e113e-1317-579a-9b2d-b641b7379864',
 INSERT INTO "event_participation" VALUES('5b95fb0d-b78a-5887-942f-682a18efe514','bf14f129-3281-5afb-b5fe-09a8f4615cc5','fiscal_share_holder');
 INSERT INTO "event_participation" VALUES('5b95fb0d-b78a-5887-942f-682a18efe514','a788bb57-7b3c-5cf0-9daa-65082fe2def3','fiscal_tenure_mentioned');
 INSERT INTO "event_participation" VALUES('6e2e113e-1317-579a-9b2d-b641b7379864','bb54ad8c-89a2-53e9-bd6e-9708441e2c48','fiscal_share_holder');
+INSERT INTO "event_participation" VALUES('e74027cf-a259-5475-9e30-191ddbad6a5b','4a304d98-782b-5d3f-8b4a-2307825c10fa','charter_issuer');
+INSERT INTO "event_participation" VALUES('e74027cf-a259-5475-9e30-191ddbad6a5b','3a721f49-b86e-50e7-b104-d66dce20dd12','prior_charter_issuer_reference');
+INSERT INTO "event_participation" VALUES('e74027cf-a259-5475-9e30-191ddbad6a5b','e270b806-687d-5d1a-99e0-65e7b9f070a1','charter_beneficiary_reference');
