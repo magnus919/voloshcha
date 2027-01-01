@@ -29,9 +29,20 @@ def ingest(c,d,uid,url):
         if reviewed and reading!=literal:
             c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(aid,'earlier_qualified_transcription',literal,None,'uncertain','Older reading, superseded by original-image reinspection.'))
         if a.get('matched_event'):
-            eid=a['matched_event'];existing=c.execute("SELECT source_record_id,date_normalized FROM event WHERE id=? AND event_type='death'",(eid,)).fetchone();assert existing and existing[1]==a['matched_date'],existing
-            c.execute('INSERT OR IGNORE INTO record_equivalence VALUES(?,?,?,?)',(aid,existing[0],'parallel_register_entry',note))
-            c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(existing[0],f'roman_birth_death_annotation_{img}_{row.replace(" ","_")}',literal,date,'qualified',note+' '+url+'#file-'+d['pages'][str(img)]['anchor']))
+            eid=a['matched_event'];existing=c.execute("SELECT source_record_id,date_normalized FROM event WHERE id=? AND event_type='death'",(eid,)).fetchone()
+            # An independently reviewed full death register can supersede the
+            # date/source of the matched event while retaining this marginal
+            # reading and its original comparison relationship. On replay
+            # verify the exact documented re-point, rather than creating a
+            # redundant field on the new primary or reverting its date.
+            if eid=='9c62a0b6-6e79-57e1-ba82-74b55ce25477' and existing==('39053004-eb82-5930-8a98-dd6b2f6b16b1','1888-11-08'):
+                assert (img,row,aid)==(145,'rotated loose leaf row 1','b42340b4-be10-5bc9-94ab-cdcc83b14a6f')
+                assert c.execute('SELECT original_record_id,relationship FROM record_equivalence WHERE comparison_record_id=?',(aid,)).fetchone()==(existing[0],'parallel_register_entry')
+                assert c.execute("SELECT value_normalized FROM record_field WHERE record_id='0fbd19bd-0b1c-5734-ad82-bb50884cd8ec' AND field_key='roman_birth_death_annotation_145_rotated_loose_leaf_row_1'").fetchone()==(date,)
+            else:
+                assert existing and existing[1]==a['matched_date'],existing
+                c.execute('INSERT OR IGNORE INTO record_equivalence VALUES(?,?,?,?)',(aid,existing[0],'parallel_register_entry',note))
+                c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(existing[0],f'roman_birth_death_annotation_{img}_{row.replace(" ","_")}',literal,date,'qualified',note+' '+url+'#file-'+d['pages'][str(img)]['anchor']))
         else:
             eid=uid(aid+':death');oid=uid(aid+':deceased')
             c.execute('INSERT OR IGNORE INTO event VALUES(?,?,?,?,?,?,?,?,?,?)',(eid,'death',reading,date,precision,'Gregorian (assumed)',None,None,None,aid))
