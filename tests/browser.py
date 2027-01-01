@@ -125,6 +125,30 @@ with sync_playwright() as p:
  assert claim.locator('a[href*="/people/"]').count()==1
  assert claim.locator('a[href*="archium.tsdial.archives.gov.ua"]').count()==5
  assert 'repaired or replaced' in claim.inner_text()
+ page.goto(url);page.locator('#stats .stat').first.wait_for()
+ page.select_option('#language','en')
+ page.locator('#history-browse summary').click()
+ story=page.locator('#history-results details.source').filter(has=page.get_by_text('Smallpox in the parish register, 1800–1807',exact=True))
+ story.wait_for();story.locator('summary').click()
+ assert story.locator(':scope > div.note').count()==46
+ assert story.locator(':scope > div.note > a[target="_blank"]').count()==49
+ assert '18 smallpox entries in 1800 and 28 in 1806–1807' in story.inner_text()
+ assert 'not necessarily distinct individuals' in story.inner_text()
+ assert story.locator('a[href*="/people/"]').count()>=46
+ page.select_option('#language','uk')
+ story=page.locator('#history-results details.source').filter(has=page.get_by_text('Віспа в парафіяльному реєстрі, 1800–1807',exact=True))
+ assert story.count()==1
+ page.goto(url.rstrip('/')+'/people/949ff27b-59c7-5b4c-a622-47c0e38b188c/')
+ page.locator('#person .profile').wait_for()
+ page.select_option('#language','en')
+ assert 'Smallpox (historical register diagnosis) · Ospa' in page.locator('#person .timeline').inner_text()
+ page.select_option('#language','uk')
+ assert 'Натуральна віспа (діагноз історичного реєстру) · Ospa' in page.locator('#person .timeline').inner_text()
+ page.goto(url.rstrip('/')+'/houses/4f6e9b0d-9344-5a64-99cc-720050d8d841/')
+ page.locator('#house-profile .profile').wait_for()
+ page.select_option('#language','pl')
+ assert 'Ospa prawdziwa (rozpoznanie w dawnym rejestrze) · Ospa' in page.locator('#house-profile .timeline').inner_text()
+ print('Original smallpox record citations, historical story and localized person/house death causes verified.')
  page.screenshot(path='/tmp/voloshcha-mobile-pilot.png')
  assert not errors,errors
  b.close()

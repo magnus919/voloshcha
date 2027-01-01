@@ -4371,3 +4371,20 @@ assert.equal(ix.profile('bafb4405-5d40-5580-925c-caa0fc3276d9').id,'f800bb2f-4b4
 assert.equal(ix.profile('d0cdd7a7-1c9c-5c98-8abd-c2e7e17084f5').id,'d0cdd7a7-1c9c-5c98-8abd-c2e7e17084f5');
 assert.equal(ix.profile('dc7cc947-85ed-5980-b850-e2375867858e').id,'dc7cc947-85ed-5980-b850-e2375867858e');
 console.log('Two erroneous h23/h86 parent targets withdrawn; both valid families and separate children preserved; Catharina birth and death linked.');
+// Derived historical cause evidence, no invented records, diagnoses or individuals.
+const smallpox305=JSON.parse(fs.readFileSync(new URL('../data/reviewed-early-smallpox.json',import.meta.url),'utf8'));
+assert.equal(smallpox305.length,46);assert.equal(new Set(smallpox305.map(a=>a.event_id)).size,46);
+assert.equal(smallpox305.filter(a=>a.cause_as_written.toLowerCase()==='ospa').length,43);
+assert.equal(smallpox305.filter(a=>a.context_record_id).length,3);
+assert.equal(smallpox305.filter(a=>a.date.startsWith('1800')).length,18);
+for(const a of smallpox305){
+ const r=ix.records.get(a.record_id);assert(r&&r.page_locator===a.page&&r.row_locator===a.row&&r.citation===a.source);
+ assert(r.fields.some(f=>f.field_key==='cause_of_death'&&f.value_as_written===a.cause_as_written&&f.value_normalized==='smallpox'));
+ const e=d.events.find(e=>e.id===a.event_id);assert(e&&e.source_record_id===a.record_id&&e.event_type==='death'&&e.date_normalized===a.date);
+ if(a.context_record_id){
+  assert(r.fields.some(f=>f.field_key==='cause_context_record_id'&&f.value_as_written===a.context_record_id));
+  const anchor=ix.records.get(a.context_record_id);assert(anchor.fields.some(f=>f.field_key==='cause_of_death'&&f.value_as_written.toLowerCase()==='ospa'));
+ }
+}
+assert.equal(smallpox305.filter(a=>a.house_as_written==='145'&&a.date.startsWith('1807-01')).length,4);
+console.log('46 source-cited historical smallpox entries, including three context-linked ditto marks; record counts not inferred persons.');
