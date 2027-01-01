@@ -152,3 +152,5 @@ for(const [l,labels] of Object.entries({
  pl:{historical_village_chronicle:'Kronika historyczna wsi',historical_artifact_listing:'Wpis w katalogu zabytków',reported_consecrator:'Wymieniony konsekrator'},
  ru:{historical_village_chronicle:'Историческая хроника села',historical_artifact_listing:'Запись в каталоге исторических предметов',reported_consecrator:'Упомянутое лицо, освятившее предмет'}
 })) Object.assign(translations[l],labels);
+
+for(const [l,label] of Object.entries({en:'Named donor',uk:'Згаданий жертводавець',pl:'Wymieniony darczyńca',ru:'Упомянутый жертвователь'})) translations[l].reported_donor=label;
