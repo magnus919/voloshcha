@@ -72,6 +72,14 @@
       "edition": "other",
       "sha": null,
       "rights": "Public-domain historical printed abstract; not an inspected original charter. Original manuscript catalog linked separately, no scans rehosted."
+    },
+    "agad-mk61": {
+      "archive_ref": "AGAD 1/4/0/1/MK 061, Crown Register, folios 136v–140r, scans 279–286",
+      "title": "Royal confirmation of the Voloshcha bridge-toll decree, 1540 (recites ruling of 1537)",
+      "url": "https://www.szukajwarchiwach.gov.pl/en/jednostka/-/jednostka/17710369",
+      "edition": "original",
+      "sha": null,
+      "rights": "Historical public-domain manuscript; public archive previews linked, selected excerpts only, no scans hosted."
     }
   },
   "people": {
@@ -266,6 +274,38 @@
     "korytko-surname-only-1691": [
       "Коритко (ім’я не зазначено)",
       "Korytko (given name not stated)"
+    ],
+    "wolosiecki-bartholomaeus-1537": [
+      "Варфоломій Волосецький",
+      "Bartłomiej Wołosiecki"
+    ],
+    "wolosiecki-joannes-1537": [
+      "Ян Волосецький",
+      "Jan Wołosiecki"
+    ],
+    "petrus-pistor-drohobycz-1537": [
+      "Петро, пекар із Дрогобича",
+      "Petrus, baker of Drohobycz"
+    ],
+    "georgius-izdebnik-1537": [
+      "Юрій з Іздебника",
+      "Georgius of Izdebnik"
+    ],
+    "charko-1537": [
+      "Харко",
+      "Charko"
+    ],
+    "radzika-izdebnik-1537": [
+      "Радзіка з Іздебника",
+      "Radzika of Izdebnik"
+    ],
+    "chojenski-1537": [
+      "Ян Хоєнський",
+      "Jan Chojeński"
+    ],
+    "maciejowski-1540": [
+      "Самуель Мацеєвський",
+      "Samuel Maciejowski"
     ]
   },
   "records": [
@@ -1151,6 +1191,134 @@
       },
       "related_url_fields": {
         "original_archive_catalog": "https://archium.tsdial.archives.gov.ua/files/265332/"
+      }
+    },
+    {
+      "source": "agad-mk61",
+      "page": "Folios 137r–139v (scans 280–285); entire confirmation ff. 136v–140r",
+      "url": "https://photos.szukajwarchiwach.gov.pl/0c6e057acc6b139cdfd2cb8ae35cc4c5ff456f6331969cd971ef435b9ea26fae_mid",
+      "row": "Incorporated royal decree, explicit date and dispositive clauses; MRPS IV/3 no. 20154",
+      "id": "1537-wloscz-bridge-toll-decree",
+      "type": "royal_decree",
+      "date": "1537-03-05",
+      "date_literal": "Dat[um] Cracovie feria secunda proxima post dominicam Oculi Anno domini Millesimo quingentesimo tricesimo septimo",
+      "locality": "Cracovia; in bonis Wloscz",
+      "notes": "Royal ruling transcribed inside the 1540 original Crown Register confirmation; the date formula corresponds to Monday 5 March 1537, Julian. Both nobles were required to show the privilege underlying the bridge toll at Wloscz, which was connected with maintaining the roads and bridges. The record describes complaints over toll collection and seizures of oxen, horses and carts carrying salt; one complainant was Petrus, a baker of Drohobycz (pistor is an occupation, not an established hereditary surname). Others named include Georgius of Izdebnik, Charko (spelling qualified), and Radzika of Izdebnik (byname qualified); further names/terms need closer palaeographic review. Distinguish allegations, orders for oaths, and conditional restitution from established findings. The ruling assigns the toll to Jan, with responsibility for repairing roads and bridges within the original privilege; Bartholomew is stated no longer to have the toll and may be penalized for further collection. The text explicitly calls the two Wołosiecki men brothers. No inference of residence, ancestry, or kinship to the 1589 Wołosiecki fiscal share holder. Printed abridgment: Teodor Wierzbowski, Matricularum Regni Poloniae Summaria IV/3 (1915), printed p. 145 no. 20154 (PDF spread 75). Primary manuscript visually checked folio by folio; no file hash claimed for public preview.",
+      "text": "[Selected original excerpts, abbreviations expanded cautiously] [137r] Nobiles Bartholomeus et Joannes Wolosieczki citati per nos fuissent ad reponenda privilegia sua que habent super pontalia in bonis Wloscz … reparacione viarum et pontium in predictis bonis Wloscz … [138v] … Theloneum ex integro ambobus fratribus Wolosieczk[is?] solvisse … [139r] … predicto Joanni Wolosieczki dedimus et adiudicavimus hoc idem Theloneum in Wloscz ac eidem soli mandavimus reparacionem pontium et viarum … [139v] … Thelonei prefati in Wloscz, quod iam non habet … Dat[um] Cracovie feria secunda proxima post dominicam Oculi Anno domini Millesimo quingentesimo tricesimo septimo.",
+      "people": [
+        [
+          "sigismund1",
+          "charter_issuer",
+          "Sigismundus"
+        ],
+        [
+          "wolosiecki-bartholomaeus-1537",
+          "court_party",
+          "Bartholomeus Wolosieczki"
+        ],
+        [
+          "wolosiecki-joannes-1537",
+          "court_party",
+          "Joannes Wolosieczki"
+        ],
+        [
+          "petrus-pistor-drohobycz-1537",
+          "plaintiff",
+          "Petrus pistor de Drohobycz"
+        ],
+        [
+          "georgius-izdebnik-1537",
+          "court_party",
+          "Georgius de Izdebnik"
+        ],
+        [
+          "charko-1537",
+          "court_party",
+          "Charko [?]"
+        ],
+        [
+          "radzika-izdebnik-1537",
+          "court_party",
+          "Radzika de ibidem [?]"
+        ],
+        [
+          "chojenski-1537",
+          "charter_chancellor",
+          "Joannis Choyenski Episcopi Plocensis et Regni Polonie Cancellarii [?]"
+        ]
+      ],
+      "relationships": [
+        [
+          "wolosiecki-bartholomaeus-1537",
+          "brother_of",
+          "wolosiecki-joannes-1537",
+          "Folio 138v explicitly refers to the two Wołosiecki men as ambobus fratribus. No parents identified."
+        ]
+      ],
+      "related_url_fields": {
+        "related_source_folio_136v": "https://photos.szukajwarchiwach.gov.pl/312b5313fe6c6aad9debc2fe6911b994250edf6e4f36fa88fb20dbf890643a1d_mid",
+        "related_source_folio_137r": "https://photos.szukajwarchiwach.gov.pl/f610aa41304bf42897e4356bf2139cf82d3f48b0a8367f34ec5b8dbb9a571c89_mid",
+        "related_source_folio_137v": "https://photos.szukajwarchiwach.gov.pl/5ae7002953267527e3dd4e15f4257ad977415d4fd48183791b548dff5be69699_mid",
+        "related_source_folio_138r": "https://photos.szukajwarchiwach.gov.pl/35173e19eeca4aa8b9c8b9899ac83b4e23bded48f7778c6315a600033caa5add_mid",
+        "related_source_folio_138v": "https://photos.szukajwarchiwach.gov.pl/424f021e820fa95d7de38737f9c754c044d5acfd19c1598ccb4eceadbd2d7326_mid",
+        "related_source_folio_139r": "https://photos.szukajwarchiwach.gov.pl/16dc9f31408e4a88baf166db72bba08dc94cce2679e362af9e2623c97a5c2af3_mid",
+        "related_source_folio_139v": "https://photos.szukajwarchiwach.gov.pl/0c6e057acc6b139cdfd2cb8ae35cc4c5ff456f6331969cd971ef435b9ea26fae_mid",
+        "related_source_folio_140r": "https://photos.szukajwarchiwach.gov.pl/84dccd5fa77a058c1fbb57eac3b3e3c7030e151d52284130ef3a4f22739ab142_mid",
+        "related_source_printed_regest_1915": "https://drive.google.com/file/d/10O_MvRziJ4xwMdmLPBnkUqzLQMXm10Hz/view?usp=sharing"
+      },
+      "fields": {
+        "decree_context": "Disputed bridge toll, road/bridge repairs and allegations of seized goods/animals; 1537 ruling incorporated in 1540 confirmation",
+        "printed_regest_reference": "MRPS IV/3 (1915), printed p. 145, no. 20154, MK 61, fol. 136"
+      }
+    },
+    {
+      "source": "agad-mk61",
+      "page": "Folios 136v–137r and 140r (scans 279, 280, 286); incorporated decree on intervening folios",
+      "url": "https://photos.szukajwarchiwach.gov.pl/312b5313fe6c6aad9debc2fe6911b994250edf6e4f36fa88fb20dbf890643a1d_mid",
+      "row": "Confirmacio decreti pro parte Nobilium Bartholomei et Joannis Wolosieczkich",
+      "id": "1540-wloscz-bridge-toll-confirmation",
+      "type": "charter_confirmation",
+      "date": "1540-03-04",
+      "date_literal": "Dat[um] Cracovie in Conventione generali feria quinta ante dominicam Letare proxima Anno domini Millesimo quingentesimo quadragesimo",
+      "locality": "Cracovia; in bonis Wloscz",
+      "notes": "Original official Crown Register entry confirms the earlier paper decree about bridge toll collection at Wloscz at the request of the two named nobles, giving them letters written on parchment. Thursday before Laetare 1540 corresponds to 4 March in the Julian calendar. The 1537 ruling reproduced within the confirmation is a distinct dated act, not a second contemporary copy or an independent witness to the dispute. No surviving separate parchment claimed. Wierzbowski MRPS IV/3 no. 20154 identifies this same Crown Register entry at folio 136; all eight archived leaf sides inspected.",
+      "text": "[136v] Confirmacio decreti pro parte Nobilium Bartholomei et Joannis Wolosieczkich occ[as]ion[e] telonei pontalis in bonis Wloscz. [137r] … exhibit[e] fuerunt coram nobis l[itte]re papiree decretum n[ost]rum de et super Thelonei pontalis in bonis Wloscz … [140r] … omnia et singula illarum contenta … Dat[um] Cracovie in Conventione generali feria quinta ante dominicam Letare proxima Anno domini Millesimo quingentesimo quadragesimo.",
+      "people": [
+        [
+          "sigismund1",
+          "charter_issuer",
+          "Sigismundus"
+        ],
+        [
+          "wolosiecki-bartholomaeus-1537",
+          "petitioner",
+          "Bartholomei Wolosieczkich"
+        ],
+        [
+          "wolosiecki-joannes-1537",
+          "petitioner",
+          "Joannis Wolosieczkich"
+        ],
+        [
+          "maciejowski-1540",
+          "charter_vice_chancellor",
+          "Samuelis Maczieyowski Epi Chelmensis et R.P. Vicecancellarii [?]"
+        ]
+      ],
+      "related_url_fields": {
+        "related_source_folio_136v": "https://photos.szukajwarchiwach.gov.pl/312b5313fe6c6aad9debc2fe6911b994250edf6e4f36fa88fb20dbf890643a1d_mid",
+        "related_source_folio_137r": "https://photos.szukajwarchiwach.gov.pl/f610aa41304bf42897e4356bf2139cf82d3f48b0a8367f34ec5b8dbb9a571c89_mid",
+        "related_source_folio_137v": "https://photos.szukajwarchiwach.gov.pl/5ae7002953267527e3dd4e15f4257ad977415d4fd48183791b548dff5be69699_mid",
+        "related_source_folio_138r": "https://photos.szukajwarchiwach.gov.pl/35173e19eeca4aa8b9c8b9899ac83b4e23bded48f7778c6315a600033caa5add_mid",
+        "related_source_folio_138v": "https://photos.szukajwarchiwach.gov.pl/424f021e820fa95d7de38737f9c754c044d5acfd19c1598ccb4eceadbd2d7326_mid",
+        "related_source_folio_139r": "https://photos.szukajwarchiwach.gov.pl/16dc9f31408e4a88baf166db72bba08dc94cce2679e362af9e2623c97a5c2af3_mid",
+        "related_source_folio_139v": "https://photos.szukajwarchiwach.gov.pl/0c6e057acc6b139cdfd2cb8ae35cc4c5ff456f6331969cd971ef435b9ea26fae_mid",
+        "related_source_folio_140r": "https://photos.szukajwarchiwach.gov.pl/84dccd5fa77a058c1fbb57eac3b3e3c7030e151d52284130ef3a4f22739ab142_mid",
+        "related_source_printed_regest_1915": "https://drive.google.com/file/d/10O_MvRziJ4xwMdmLPBnkUqzLQMXm10Hz/view?usp=sharing"
+      },
+      "fields": {
+        "printed_regest_reference": "MRPS IV/3 (1915), printed p. 145, no. 20154, MK 61, fol. 136",
+        "decree_date": "5 March 1537 (Julian); recited in confirmation"
       }
     }
   ]

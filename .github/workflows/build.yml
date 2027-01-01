@@ -43,8 +43,13 @@ jobs:
           python3 data/ingest_rudcze1893.py
           python3 data/ingest_school_funding1903.py
           python3 data/ingest_livestock_reports.py
+          python3 data/ingest_veterinary1914.py
           python3 data/ingest_agricultural_circles1921.py
           python3 data/ingest_public_administration1910_1912.py
+          python3 data/ingest_wig_maps.py
+          python3 data/ingest_statistical_directories.py
+          python3 data/ingest_parish_directory1873.py
+          python3 data/ingest_estate_changes1910.py
           python3 data/ingest_estate_and_tax1877_1878.py
           python3 data/ingest_parish_directory1868.py
           python3 data/ingest_directories1856.py
