@@ -1,0 +1,26 @@
+{
+  "pairs": [
+    {
+      "prior": "01f04dbe-5f58-59f2-ab7d-921e6f839790",
+      "oid": "ba992159-0a83-54eb-866b-16e87a89867c",
+      "old": "bbd1e3dd-c002-5402-bee0-9865f454e0f1",
+      "restore": "f33f7451-6000-54a8-8d35-f3f946f7a53f",
+      "relation": "ee17fddc-d4a5-5dc4-9219-1c54414cb913",
+      "role": "father",
+      "literal": "Damian Terszak",
+      "predicate": "father_of"
+    },
+    {
+      "prior": "63fb99c0-7bb4-5737-9ba5-b6108529af8f",
+      "oid": "56adfc0f-8323-56cd-af78-6ee53eaa9013",
+      "old": "376edc76-d96b-5708-b046-c77442a5370e",
+      "restore": "24feeff4-2d2b-5502-92d3-08d2d88d66a8",
+      "relation": "0de4fd69-7e09-5789-ad27-f6060bf5b792",
+      "role": "mother",
+      "literal": "Praxeda Theodori Byk",
+      "predicate": "mother_of"
+    }
+  ],
+  "record": "46d48acf-9adf-5718-88c5-536573a59a24",
+  "child": "448ff3c2-a315-5aa1-b5fb-4e2c2d0ff55e"
+}

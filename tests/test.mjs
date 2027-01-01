@@ -4351,3 +4351,23 @@ const siblings304=['25ba50af-b258-50c1-aa65-aa3ca3e6f6fa','4016719d-4a46-5c2c-a9
 assert.equal(new Set(siblings304.map(id=>ix.profile(id).id)).size,7);
 for(const id of siblings304){assert(d.relationships.some(r=>r.predicate==='father_of'&&r.subject_person_id===dad304&&r.object_person_id===id));assert(d.relationships.some(r=>r.predicate==='mother_of'&&r.subject_person_id===mom304&&r.object_person_id===id));}
 console.log('House 104 seven siblings with source-corrected parents and distinct births; Christina and Roman birth/death links confirmed.');
+// Restore the original parent UUIDs from two precisely identified erroneous cross-house merges.
+const h86Restore306=JSON.parse(fs.readFileSync(new URL('../data/reviewed-h86-restorations.json',import.meta.url),'utf8'));
+assert.equal(h86Restore306.pairs.length,2);
+for(const p of h86Restore306.pairs){
+ assert.equal(ix.profile(p.restore).id,p.restore);
+ assert(!d.redirects[p.restore]);assert.equal(ix.profile(p.old).id,p.old);
+ assert(d.observations.some(o=>o.id===p.oid&&o.person_id===p.restore&&o.name_as_written===p.literal));
+ assert(d.relationships.some(r=>r.record_id===h86Restore306.record&&r.subject_person_id===p.restore&&r.object_person_id===h86Restore306.child&&r.predicate===p.predicate));
+ assert(!d.relationships.some(r=>r.subject_person_id===p.old&&r.object_person_id===h86Restore306.child));
+ assert(!d.identity_decisions.some(q=>q.id===p.prior));
+ for(const child of ['c87f522c-57de-58fe-bb56-4c41cd335942','d68ac8f9-5ccc-5978-85c4-52d1d18c2afe'])assert(d.relationships.some(r=>r.subject_person_id===p.old&&r.object_person_id===child&&r.predicate===p.predicate));
+}
+const cath306=ix.profile('b735a452-6ec7-51b8-b118-c8c6fe1e61d8');
+assert.equal(ix.profile('9b751107-d6cb-57c6-90a7-c37789629990').id,cath306.id);
+assert(cath306.timeline.some(e=>e.event_type==='birth'&&e.date_normalized==='1791-11-03'));
+assert(cath306.timeline.some(e=>e.event_type==='death'&&e.date_normalized==='1793-06-16'));
+assert.equal(ix.profile('bafb4405-5d40-5580-925c-caa0fc3276d9').id,'f800bb2f-4b44-50ce-acb3-d1dcf3513e21');
+assert.equal(ix.profile('d0cdd7a7-1c9c-5c98-8abd-c2e7e17084f5').id,'d0cdd7a7-1c9c-5c98-8abd-c2e7e17084f5');
+assert.equal(ix.profile('dc7cc947-85ed-5980-b850-e2375867858e').id,'dc7cc947-85ed-5980-b850-e2375867858e');
+console.log('Two erroneous h23/h86 parent targets withdrawn; both valid families and separate children preserved; Catharina birth and death linked.');

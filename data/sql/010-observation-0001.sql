@@ -271,8 +271,8 @@ INSERT INTO "observation" VALUES('fc1cacea-fe4a-53ef-bf07-7142f98c614a','a9ada31
 INSERT INTO "observation" VALUES('d5b391d8-8e34-5b1e-a832-9a9606a7a9b2','8f41124c-139a-5890-b65e-9c119141ca97','18a20a7d-1b34-5aa9-8e2e-7a8bd740d6b7','deceased','Thimotheus Udiak','Latn','66',NULL);
 INSERT INTO "observation" VALUES('3296f1b0-ae91-52f5-b903-3d24b8f1a918','45dcc433-de2a-5a20-93e2-b98b0ff9c490','c82567cf-feea-5732-814b-fb587024f37d','deceased','Eva','Latn','53',NULL);
 INSERT INTO "observation" VALUES('727850e3-4b4b-5bbd-9118-38a533be5e7a','45dcc433-de2a-5a20-93e2-b98b0ff9c490','65f3e406-6c19-524f-b36a-6d522e5c5443','spouse','Basilii Hawrylko','Latn',NULL,NULL);
-INSERT INTO "observation" VALUES('6d228f0a-6448-56b3-bbff-4861c3045ffa','a4471447-e573-5098-b32b-e569287e5e00','9b751107-d6cb-57c6-90a7-c37789629990','deceased','Catharina','Latn','1',NULL);
-INSERT INTO "observation" VALUES('b0fa5f74-c4b2-5146-811f-60d1e3c6b398','a4471447-e573-5098-b32b-e569287e5e00','bafb4405-5d40-5580-925c-caa0fc3276d9','father','Damiani Terszak','Latn',NULL,NULL);
+INSERT INTO "observation" VALUES('6d228f0a-6448-56b3-bbff-4861c3045ffa','a4471447-e573-5098-b32b-e569287e5e00','b735a452-6ec7-51b8-b118-c8c6fe1e61d8','deceased','Catharina','Latn','1',NULL);
+INSERT INTO "observation" VALUES('b0fa5f74-c4b2-5146-811f-60d1e3c6b398','a4471447-e573-5098-b32b-e569287e5e00','f800bb2f-4b44-50ce-acb3-d1dcf3513e21','father','Damiani Terszak','Latn',NULL,NULL);
 INSERT INTO "observation" VALUES('b8f3529e-4767-5fc5-bfc9-bb7f7601dc6e','ac987662-fe8b-5670-aceb-8272acb000c2','db41284c-2ac0-5fdd-a6bf-01ca73b1a614','deceased','Theodorus','Latn','1',NULL);
 INSERT INTO "observation" VALUES('2cbbd2aa-9886-54aa-9734-289b6635047a','ac987662-fe8b-5670-aceb-8272acb000c2','4a1f14df-2311-5309-9941-7548f8b3b210','father','Danielis Szabalio','Latn',NULL,NULL);
 INSERT INTO "observation" VALUES('7e3f5951-ceec-5e32-9c9b-07bf806f4d63','4987b536-3d89-5fbe-a197-7f7daf167fbb','f9e7ae6c-30b0-5799-ac0d-113c6b4ecb51','deceased','Joannes','Latn','4',NULL);
@@ -288,7 +288,7 @@ INSERT INTO "observation" VALUES('f02b3348-6b6d-51c2-963d-9a3087f739cf','498d3ca
 INSERT INTO "observation" VALUES('2fe101a2-eedc-5999-afd4-a28b9ddeabff','35f820ca-906a-5a66-9790-135ab2bb13ec','79119657-91fa-5fb2-8294-a423fd289616','deceased','Basilius','Latn','2',NULL);
 INSERT INTO "observation" VALUES('bb58eb12-fc0a-5078-b620-a0b1f2912cab','35f820ca-906a-5a66-9790-135ab2bb13ec','5eb55de0-c944-5782-bba7-41bce574e035','father','Petri Iwacha','Latn',NULL,NULL);
 INSERT INTO "observation" VALUES('b19c941a-cd07-514b-bc4d-0f3705753ddd','95c25feb-61c5-54cf-80c6-8016fc966d6c','a14183e0-70bd-535f-80df-79710c8cbc85','deceased','Theodorus','Latn','1',NULL);
-INSERT INTO "observation" VALUES('28936a90-2d28-5078-b54d-3d4cdc1c1fdb','95c25feb-61c5-54cf-80c6-8016fc966d6c','bafb4405-5d40-5580-925c-caa0fc3276d9','father','Damiani Tereczczak [?]','Latn',NULL,NULL);
+INSERT INTO "observation" VALUES('28936a90-2d28-5078-b54d-3d4cdc1c1fdb','95c25feb-61c5-54cf-80c6-8016fc966d6c','f800bb2f-4b44-50ce-acb3-d1dcf3513e21','father','Damiani Tereczczak [?]','Latn',NULL,NULL);
 INSERT INTO "observation" VALUES('8234c634-4761-5290-a83c-cd3ffc75322e','f500c422-01a4-56c7-85dd-677e245aa0b3','5e53fce6-565d-5daa-a5e2-66805d2e13a9','deceased','Theodorus Lew','Latn','40',NULL);
 INSERT INTO "observation" VALUES('a2baaf62-44e9-5897-8bde-a8a92e4d70e3','2fcf1093-e5f2-5085-a157-994f4f4ab2a7','1f5c5389-f7ed-587a-90d5-b4137adde51c','deceased','Magdalena','Latn','3',NULL);
 INSERT INTO "observation" VALUES('863eb2d0-ecf7-5234-b280-19a989404d87','2fcf1093-e5f2-5085-a157-994f4f4ab2a7','2b3d78de-f0c3-5610-9202-3effe3922cb1','father','Joannis Lewa','Latn',NULL,NULL);
@@ -2685,8 +2685,8 @@ INSERT INTO "observation" VALUES('69b900f2-5e44-57f3-a243-ef2ed5674a74','2807cc9
 INSERT INTO "observation" VALUES('314d58cf-c094-5e3d-8cf7-ac6cc4e6f573','2807cc9e-22a4-5455-8f50-cf51e27ee97b','8ca8f714-d088-5ff9-a372-5b96747597d8','godfather','Nicolaus Necypor','Latn',NULL,NULL);
 INSERT INTO "observation" VALUES('bd5badae-8a15-5e3e-8ed1-2360d5ff2f1f','2807cc9e-22a4-5455-8f50-cf51e27ee97b','36826c3d-50eb-561e-a2e3-c8dda2487196','godmother','Marianna Kulczycka','Latn',NULL,NULL);
 INSERT INTO "observation" VALUES('6129813f-9e72-56db-82d8-bfd6be4a393a','46d48acf-9adf-5718-88c5-536573a59a24','448ff3c2-a315-5aa1-b5fb-4e2c2d0ff55e','child','Michael','Latn',NULL,NULL);
-INSERT INTO "observation" VALUES('ba992159-0a83-54eb-866b-16e87a89867c','46d48acf-9adf-5718-88c5-536573a59a24','bbd1e3dd-c002-5402-bee0-9865f454e0f1','father','Damian Terszak','Latn',NULL,NULL);
-INSERT INTO "observation" VALUES('56adfc0f-8323-56cd-af78-6ee53eaa9013','46d48acf-9adf-5718-88c5-536573a59a24','376edc76-d96b-5708-b046-c77442a5370e','mother','Praxeda Theodori Byk','Latn',NULL,NULL);
+INSERT INTO "observation" VALUES('ba992159-0a83-54eb-866b-16e87a89867c','46d48acf-9adf-5718-88c5-536573a59a24','f33f7451-6000-54a8-8d35-f3f946f7a53f','father','Damian Terszak','Latn',NULL,NULL);
+INSERT INTO "observation" VALUES('56adfc0f-8323-56cd-af78-6ee53eaa9013','46d48acf-9adf-5718-88c5-536573a59a24','24feeff4-2d2b-5502-92d3-08d2d88d66a8','mother','Praxeda Theodori Byk','Latn',NULL,NULL);
 INSERT INTO "observation" VALUES('82f1a63a-14d9-5c14-91b6-fa46ab2c9d68','46d48acf-9adf-5718-88c5-536573a59a24','c51f7471-43e2-53ce-a2a0-6e868ca14973','godfather','Joannes Hruszczak','Latn',NULL,NULL);
 INSERT INTO "observation" VALUES('f5478fbd-c9d9-5521-820c-d64473d9f5d6','46d48acf-9adf-5718-88c5-536573a59a24','ee8727e0-2c0e-5c14-a994-907d360db712','godmother','Eva Terszaczka','Latn',NULL,NULL);
 INSERT INTO "observation" VALUES('903a8995-0746-51bf-8ed5-9e9fdda9cb09','dc4dc76c-f870-5732-b484-d871448aa6c3','9e6ab069-b298-5f1a-aa3c-b422cb007b95','child','Anna','Latn',NULL,NULL);
