@@ -4600,3 +4600,27 @@ const r235=d.relationships.filter(r=>r.record_id===entry235birth.source_record_i
 const entry236=d.events.filter(e=>e.archive_ref==='AGAD PL 1/300/1082 — Sambor Jewish births, 1877'&&e.row_locator==='Consecutive entry 236, pp. 123–124');assert.equal(entry236.length,1);assert.equal(entry236[0].event_type,'historical_residence_reference');assert.equal(entry236[0].locality_normalized,'Voloshcha');assert(!entry236[0].house_number_original);const e236o=d.observations.filter(o=>o.event_id===entry236[0].id);assert.equal(e236o.length,1);assert.equal(e236o[0].name_as_written,'Moses Kirschner');assert(!d.relationships.some(r=>r.record_id===entry236[0].source_record_id));assert(gedcom(d,e236o[0].person_id).includes('historical_residence_reference (named_resident)'));
 for(const l of ['en','uk','pl','ru'])assert(translations[l].jewish_circumcision&&translations[l].historical_residence_reference&&translations[l].mother_religious_spouse_reference);
 console.log('Original October 1877 register: local birth/circumcision and distinct residence reference, no inferred father or house links.');
+
+const d483=d.events.filter(e=>e.archive_ref==='AGAD PL 1/300/1081 — Sambor Jewish births, 1862–1876'&&e.row_locator==='Retrospective entry 483 ex 866, renumbered p. 124');
+assert.equal(d483.length,1);
+const e483=d483[0], rec483=ix.records.get(e483.source_record_id);
+assert.equal(e483.event_type,'birth');assert.equal(e483.date_normalized,'1866');assert.equal(e483.date_precision,'year');assert.equal(e483.locality_original,'Wołoszczy');assert.equal(e483.locality_normalized,'Voloshcha');assert(!e483.house_number_original);
+assert(rec483.citation.endsWith('PL_1_300_1081_0067.jpg'));
+assert(rec483.fields.find(f=>f.field_key==='surname_correction').value_as_written.includes('Diamantstein, a nie Diamantenstein'));
+const o483=d.observations.filter(o=>o.event_id===e483.id), c483=o483.find(o=>o.role==='child'), m483=o483.find(o=>o.role==='mother'), f483=o483.find(o=>o.role==='father');
+assert.equal(o483.length,3);assert.equal(c483.name_as_written,'Dwora');assert.equal(m483.name_as_written,'Leja Altbach');assert.equal(f483.name_as_written,'Józef Diamantenstein');
+assert.notEqual(f483.person_id,rbGrandfather.person_id);assert.notEqual(m483.person_id,rbGrandmother.person_id);
+const rel483=d.relationships.filter(r=>r.record_id===e483.source_record_id);
+assert.equal(rel483.length,3);for(const [a,p,b] of [[m483,'mother_of',c483],[f483,'father_of',c483],[f483,'spouse_of',m483]])assert(rel483.some(r=>r.subject_person_id===a.person_id&&r.predicate===p&&r.object_person_id===b.person_id));
+assert(!d.house_observations.some(h=>h.record_id===e483.source_record_id));assert(gedcom(d,c483.person_id).includes('1866'));assert(!gedcom(d,c483.person_id).includes('1 JAN 1866'));
+console.log('Retrospective 1866 local birth: year-only precision, explicit parents, later surname correction and external marriage context; no invented date, house or cross-record match.');
+const d830=d.events.filter(e=>e.archive_ref==='AGAD PL 1/300/1081 — Sambor Jewish births, 1862–1876'&&e.row_locator==='Retrospective entry 830, renumbered p. 130');assert.equal(d830.length,1);
+const e830=d830[0],r830=ix.records.get(e830.source_record_id),o830=d.observations.filter(o=>o.event_id===e830.id);
+assert.equal(e830.date_normalized,'1869');assert.equal(e830.date_precision,'year');assert.equal(e830.locality_original,'Wołoszczy');assert.equal(e830.locality_normalized,'Voloshcha');assert(!e830.house_number_original);
+assert.equal(o830.length,3);assert.equal(o830.find(o=>o.role==='child').name_as_written,'Dawid Leib');assert.notEqual(o830.find(o=>o.role==='child').person_id,c483.person_id);
+assert.equal(o830.find(o=>o.role==='father').person_id,f483.person_id);assert.equal(o830.find(o=>o.role==='mother').person_id,m483.person_id);
+assert(r830.citation.endsWith('PL_1_300_1081_0072.jpg'));assert(r830.fields.find(f=>f.field_key==='father_surname_correction').value_as_written.includes('Diamantstein, a nie Diamantenstein'));
+assert(r830.fields.find(f=>f.field_key==='parent_marriage_context').value_normalized.startsWith('1892-01-07'));
+assert(rec483.fields.find(f=>f.field_key==='parent_marriage_context').value_normalized.includes('certificate'));
+assert.equal(d.relationships.filter(r=>r.record_id===e830.source_record_id).length,3);assert(!d.house_observations.some(h=>h.record_id===e830.source_record_id));
+console.log('Retrospective 1869 local birth: same parents based on exact marriage certificate, year-only date, distinct child, and surname correction verified.');
