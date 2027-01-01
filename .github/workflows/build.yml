@@ -76,6 +76,8 @@ jobs:
           python3 data/ingest_directory1840_1870.py
           python3 data/ingest_sgkp1893_profile.py
           python3 data/ingest_soviet1968_summary.py
+          python3 data/ingest_gazeta_samborska1906_chronicle.py
+          python3 data/ingest_szaraniewicz1888_artifacts.py
           python3 dump.py
           git diff --exit-code -- data/sql
           test -z "$(git status --porcelain -- data/sql)"

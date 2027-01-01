@@ -145,3 +145,10 @@ for(const [l,label] of Object.entries({en:'Administrative boundary change',uk:'�
 for(const [l,label] of Object.entries({en:'Historical topographic map',uk:'Історична топографічна карта',pl:'Historyczna mapa topograficzna',ru:'Историческая топографическая карта'})) translations[l].historical_topographic_map=label;
 
 for(const [l,labels] of Object.entries({en:{royal_decree:'Royal decree',brother_of:'Brother of',decree_context:'Context of decree',printed_regest_reference:'Printed regest reference',decree_date:'Earlier decree date'},uk:{royal_decree:'Королівський декрет',brother_of:'Брат',decree_context:'Контекст декрету',printed_regest_reference:'Посилання на друкований регест',decree_date:'Дата попереднього декрету'},pl:{royal_decree:'Dekret królewski',brother_of:'Brat',decree_context:'Kontekst dekretu',printed_regest_reference:'Odsyłacz do drukowanego regestu',decree_date:'Data wcześniejszego dekretu'},ru:{royal_decree:'Королевский декрет',brother_of:'Брат',decree_context:'Контекст декрета',printed_regest_reference:'Ссылка на печатный регест',decree_date:'Дата предыдущего декрета'}}))Object.assign(translations[l],labels);
+
+for(const [l,labels] of Object.entries({
+ en:{historical_village_chronicle:'Historical village chronicle',historical_artifact_listing:'Historical artifact catalogue entry',reported_consecrator:'Named consecrator'},
+ uk:{historical_village_chronicle:'Історична хроніка села',historical_artifact_listing:'Запис у каталозі історичних предметів',reported_consecrator:'Згадана особа, що освятила предмет'},
+ pl:{historical_village_chronicle:'Kronika historyczna wsi',historical_artifact_listing:'Wpis w katalogu zabytków',reported_consecrator:'Wymieniony konsekrator'},
+ ru:{historical_village_chronicle:'Историческая хроника села',historical_artifact_listing:'Запись в каталоге исторических предметов',reported_consecrator:'Упомянутое лицо, освятившее предмет'}
+})) Object.assign(translations[l],labels);
