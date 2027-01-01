@@ -161,3 +161,10 @@ for(const [l,labels] of Object.entries({
  pl:{jewish_naming:'Żydowski obrzęd nadania imienia',mother_employer_reference:'Wymieniony pracodawca matki',naming_witness:'Świadek nadania imienia',naming_attendant_reference:'Wymieniony uczestnik obrzędu (odczyt niepewny)'},
  ru:{jewish_naming:'Еврейский обряд наречения имени',mother_employer_reference:'Упомянутый работодатель матери',naming_witness:'Свидетель наречения имени',naming_attendant_reference:'Упомянутый участник обряда (чтение неуверенное)'}
 })) Object.assign(translations[l],labels);
+
+for(const [l,labels] of Object.entries({
+ en:{jewish_circumcision:'Jewish circumcision and naming',historical_residence_reference:'Historical residence reference',named_resident:'Named resident',mother_religious_spouse_reference:'Mother’s named religious-rite spouse',sandek_or_witness:'Sandek or ritual witness',circumciser:'Circumciser'},
+ uk:{jewish_circumcision:'Єврейське обрізання та наречення імені',historical_residence_reference:'Історична згадка про місце проживання',named_resident:'Згаданий мешканець',mother_religious_spouse_reference:'Згаданий чоловік матері за релігійним обрядом',sandek_or_witness:'Сандек або свідок обряду',circumciser:'Особа, що здійснила обрізання'},
+ pl:{jewish_circumcision:'Żydowskie obrzezanie i nadanie imienia',historical_residence_reference:'Historyczna wzmianka o miejscu zamieszkania',named_resident:'Wymieniony mieszkaniec',mother_religious_spouse_reference:'Wymieniony małżonek matki według obrządku religijnego',sandek_or_witness:'Sandak lub świadek obrzędu',circumciser:'Osoba dokonująca obrzezania'},
+ ru:{jewish_circumcision:'Еврейское обрезание и наречение имени',historical_residence_reference:'Историческое упоминание места проживания',named_resident:'Упомянутый житель',mother_religious_spouse_reference:'Упомянутый супруг матери по религиозному обряду',sandek_or_witness:'Сандак или свидетель обряда',circumciser:'Лицо, совершившее обрезание'}
+})) Object.assign(translations[l],labels);

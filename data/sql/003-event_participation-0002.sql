@@ -28142,3 +28142,15 @@ INSERT INTO "event_participation" VALUES('ab294f0d-2434-53d4-aa1a-cd864dbe8271',
 INSERT INTO "event_participation" VALUES('ab294f0d-2434-53d4-aa1a-cd864dbe8271','e2c1c378-bf7f-5fe2-b287-17783986f4e0','witness');
 INSERT INTO "event_participation" VALUES('ab294f0d-2434-53d4-aa1a-cd864dbe8271','15d6d73c-99b1-5e78-b37e-f8429c2d9bfa','naming_attendant_reference');
 INSERT INTO "event_participation" VALUES('ab294f0d-2434-53d4-aa1a-cd864dbe8271','7585fccd-99c7-51fb-9ead-b518c2c657aa','witness');
+INSERT INTO "event_participation" VALUES('3c516d56-4003-5c90-bbbc-1aa30142fde8','598440ae-5dce-512c-992e-d579dc3223ae','child');
+INSERT INTO "event_participation" VALUES('ccb4f47f-48a9-50bc-b171-073f439f2fc8','598440ae-5dce-512c-992e-d579dc3223ae','child');
+INSERT INTO "event_participation" VALUES('3c516d56-4003-5c90-bbbc-1aa30142fde8','5bd37d62-8f39-5583-be79-6a6138a01e2c','mother');
+INSERT INTO "event_participation" VALUES('3c516d56-4003-5c90-bbbc-1aa30142fde8','ef9b8aa3-5cad-5cc3-bee4-ba1d1915055f','mother_religious_spouse_reference');
+INSERT INTO "event_participation" VALUES('3c516d56-4003-5c90-bbbc-1aa30142fde8','b5070095-c345-5690-9e13-2cba983a0d32','maternal_grandfather_reference');
+INSERT INTO "event_participation" VALUES('3c516d56-4003-5c90-bbbc-1aa30142fde8','11af91bc-e4cf-5d36-bd36-452f2be95130','maternal_grandmother_reference');
+INSERT INTO "event_participation" VALUES('ccb4f47f-48a9-50bc-b171-073f439f2fc8','4f5a80eb-611b-5245-9c9a-6dcaab71c7b8','sandek_or_witness');
+INSERT INTO "event_participation" VALUES('ccb4f47f-48a9-50bc-b171-073f439f2fc8','e33ef979-0ee7-5e91-bada-776f46f9f986','circumciser');
+INSERT INTO "event_participation" VALUES('ccb4f47f-48a9-50bc-b171-073f439f2fc8','b7c41571-6d61-58b8-892f-9ebae0dfaa9d','naming_attendant_reference');
+INSERT INTO "event_participation" VALUES('ccb4f47f-48a9-50bc-b171-073f439f2fc8','19624661-1ee4-5bb7-8cd0-798a21cb3350','witness');
+INSERT INTO "event_participation" VALUES('ccb4f47f-48a9-50bc-b171-073f439f2fc8','63260317-613a-5edf-8556-6369d1880eba','witness');
+INSERT INTO "event_participation" VALUES('ee0999e9-42b1-52da-b13c-b160b3ad1cf0','b1f0ac62-e6dc-50ee-b10c-21f6484c8f8f','named_resident');
