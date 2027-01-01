@@ -4588,3 +4588,15 @@ assert(!d.house_observations.some(h=>h.record_id===rbBirth.source_record_id));
 assert(gedcom(d,rbChild.person_id).includes('jewish_naming (child)'));
 for(const l of ['en','uk','pl','ru'])assert(translations[l].jewish_naming&&translations[l].mother_employer_reference&&translations[l].naming_witness);
 console.log('Original Sambor Jewish birth and naming entry: exact dates, explicit maternal pedigree, existing estate-holder identity, no invented father or household, independent naming in GEDCOM.');
+
+const entry235=d.events.filter(e=>e.archive_ref==='AGAD PL 1/300/1082 — Sambor Jewish births, 1877'&&e.row_locator==='Consecutive entry 235, pp. 123–124');
+assert.equal(entry235.length,2);const entry235birth=entry235.find(e=>e.event_type==='birth'),entry235ritual=entry235.find(e=>e.event_type==='jewish_circumcision');
+assert.equal(entry235birth.date_normalized,'1877-10-25');assert.equal(entry235ritual.date_normalized,'1877-10-31');
+const entry235record=ix.records.get(entry235birth.source_record_id);assert(entry235record.citation.endsWith('PL_1_300_1082_0068.jpg'));
+assert.equal(entry235record.fields.find(f=>f.field_key==='birth_house_column').value_as_written,'1/2');assert(entry235.every(e=>!e.house_number_original));assert(!d.house_observations.some(h=>h.record_id===entry235birth.source_record_id));
+const eb=d.observations.filter(o=>o.event_id===entry235birth.id),er=d.observations.filter(o=>o.event_id===entry235ritual.id),ec=eb.find(o=>o.role==='child'),em=eb.find(o=>o.role==='mother'),eg=eb.find(o=>o.role==='maternal_grandfather_reference');
+assert.equal(ec.name_as_written,'Berisch');assert.equal(em.name_as_written,'Reche Badian');assert.equal(eg.person_id,er.find(o=>o.role==='sandek_or_witness').person_id);assert(!eb.some(o=>o.role==='father'));
+const r235=d.relationships.filter(r=>r.record_id===entry235birth.source_record_id);assert.equal(r235.length,4);assert(!r235.some(r=>r.predicate==='father_of'&&r.object_person_id===ec.person_id));assert(gedcom(d,ec.person_id).includes('jewish_circumcision (child)'));
+const entry236=d.events.filter(e=>e.archive_ref==='AGAD PL 1/300/1082 — Sambor Jewish births, 1877'&&e.row_locator==='Consecutive entry 236, pp. 123–124');assert.equal(entry236.length,1);assert.equal(entry236[0].event_type,'historical_residence_reference');assert.equal(entry236[0].locality_normalized,'Voloshcha');assert(!entry236[0].house_number_original);const e236o=d.observations.filter(o=>o.event_id===entry236[0].id);assert.equal(e236o.length,1);assert.equal(e236o[0].name_as_written,'Moses Kirschner');assert(!d.relationships.some(r=>r.record_id===entry236[0].source_record_id));assert(gedcom(d,e236o[0].person_id).includes('historical_residence_reference (named_resident)'));
+for(const l of ['en','uk','pl','ru'])assert(translations[l].jewish_circumcision&&translations[l].historical_residence_reference&&translations[l].mother_religious_spouse_reference);
+console.log('Original October 1877 register: local birth/circumcision and distinct residence reference, no inferred father or house links.');
