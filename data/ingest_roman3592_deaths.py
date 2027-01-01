@@ -200,3 +200,6 @@ if __name__=='__main__':
  with sqlite3.connect(BASE/'voloshcha.sqlite') as c:
   c.execute('PRAGMA foreign_keys=ON')
   ingest(c,BASE/'transcriptions/tsdial-618-2-3592-roman-deaths.json')
+  if (BASE/'reviewed-name-updates.json').exists():
+   from review_roman_parent_names import apply as apply_parent_name_review
+   apply_parent_name_review(c)

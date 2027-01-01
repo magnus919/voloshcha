@@ -58,6 +58,7 @@ jobs:
           python3 data/ingest_houses.py
           python3 data/reconcile.py
           python3 data/review_corrections.py
+          python3 data/review_roman_parent_names.py
           python3 data/promote_burial_dates.py
           python3 dump.py
           git diff --exit-code -- data/sql

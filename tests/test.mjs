@@ -4293,3 +4293,36 @@ for(const [rid,volume,archive,page,row,literal,date,death] of burialReview301){
 assert(jul301.timeline.some(e=>e.event_type==='burial'&&e.date_normalized==='1889-02-09'));
 assert(gedcom(d,jul301.id).includes('1 BURI\n2 DATE 9 FEB 1889'));
 console.log('349 clear burial columns promoted to dated events, same deceased/source, no inferred burial location or house, GEDCOM includes burial.');
+// Roman parent-column reread: precise original spellings and explicit reference relations.
+const names302=JSON.parse(fs.readFileSync(new URL('../data/reviewed-name-updates.json',import.meta.url),'utf8'));
+const parents302=JSON.parse(fs.readFileSync(new URL('../data/reviewed-parent-merges.json',import.meta.url),'utf8'));
+assert.equal(names302.births.length,15);assert.equal(names302.deaths.length,5);assert.equal(parents302.length,10);
+for(const a of names302.births){
+ const r=ix.records.get(a.record_id);assert(r);
+ for(const ch of a.changes){
+  assert(r.fields.some(f=>f.field_key===ch.field&&f.value_as_written===ch.new&&f.verification==='clear'));
+  assert(r.fields.some(f=>f.field_key==='earlier_transcription_'+ch.field&&f.value_as_written===ch.old&&f.verification==='uncertain'));
+  assert(d.observations.some(o=>o.source_record_id===a.record_id&&o.role===ch.role&&o.name_as_written===ch.new));
+  if(ch.proposed_surname)assert(r.fields.some(f=>f.field_key===ch.field+'_proposed_surname'&&f.value_as_written===ch.proposed_surname&&f.verification==='qualified'));
+ }
+}
+for(const a of names302.deaths){
+ const r=ix.records.get(a.record_id);assert(r.fields.some(f=>f.field_key==='mother'&&f.value_as_written===a.new));
+ assert(r.fields.some(f=>f.field_key==='name_phrase'&&f.value_as_written===a.new_phrase));
+ assert(d.observations.some(o=>o.source_record_id===a.record_id&&o.role==='mother'&&o.name_as_written===a.new));
+ assert(d.record_equivalence.some(x=>x.comparison_record_id===a.annotation_record_id&&x.original_record_id===a.record_id));
+}
+for(const a of parents302){
+ assert.equal(d.redirects[a.merged],a.canonical);
+ assert.equal(ix.profile(a.merged).id,a.canonical);
+ assert.equal(ix.profile(a.child).id,a.child);
+ for(const [rid,name] of [[a.birth,a.birth_name],[a.death,a.death_name]]){
+  assert(d.observations.some(o=>o.source_record_id===rid&&o.role===a.role&&o.name_as_written===name&&o.person_id===a.canonical));
+  assert(d.relationships.some(r=>r.record_id===rid&&r.predicate===a.role+'_of'&&r.subject_person_id===a.canonical&&r.object_person_id===a.child));
+ }
+}
+for(const [id,name] of [['5687ee29-2650-5b65-a09f-0af34de6d114','Ahnesa Kiwacka'],['5db13cb5-53ea-526d-b92c-3c2925b3d0b7','Kateryna Kiwacka'],['a4f2b1b7-8a4e-5bda-96ea-cc552692dc6d','Yuliia Iwachow']]){
+ const p=ix.profile(id);assert(p.names.some(n=>n.kind==='latin_alias'&&n.name===name));assert(!p.names.some(n=>/Swachow|Kisacka|Tirwacka|Isachów/.test(n.name)));
+}
+assert.equal(new Set(parents302.map(r=>r.child)).size,5);
+console.log('15 Roman birth maternal fields and five death mothers reread, exact literal versus supplied surname preserved; both parents independently reconciled for five distinct children.');

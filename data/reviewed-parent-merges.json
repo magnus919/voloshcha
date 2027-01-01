@@ -1,0 +1,112 @@
+[
+  {
+    "canonical": "7f19d412-a729-5263-a6de-a09c272bd3fc",
+    "merged": "b11f7dba-8e6a-5e93-8b36-40ece551363b",
+    "child": "e4ca5086-a53f-5227-97c1-5a62b97613ae",
+    "role": "father",
+    "birth": "df30005a-5a1f-5af3-bfec-5010a3ee50b2",
+    "death": "dcdc59b1-7f48-5a77-acd4-56d3da3416fa",
+    "annotation": "492e0b2f-9177-5883-8454-2789d237c8b7",
+    "birth_name": "Joannes Nieczypor",
+    "death_name": "Joannis Nieczypor"
+  },
+  {
+    "canonical": "5687ee29-2650-5b65-a09f-0af34de6d114",
+    "merged": "bdb5a0ef-e12f-5800-a438-2b157516eed9",
+    "child": "e4ca5086-a53f-5227-97c1-5a62b97613ae",
+    "role": "mother",
+    "birth": "df30005a-5a1f-5af3-bfec-5010a3ee50b2",
+    "death": "dcdc59b1-7f48-5a77-acd4-56d3da3416fa",
+    "annotation": "492e0b2f-9177-5883-8454-2789d237c8b7",
+    "birth_name": "Agnes Kiwacka",
+    "death_name": "Agnetis Kiwacka"
+  },
+  {
+    "canonical": "b1c2839e-0e5a-598f-859b-8c66cf4be87a",
+    "merged": "b43495dd-a2ef-5750-84d4-fa79472f6bfb",
+    "child": "bf18bd50-c331-5572-8b8b-b279277985a9",
+    "role": "father",
+    "birth": "b2d517d8-0be5-5776-a73d-1f4647f95c90",
+    "death": "dde34530-4e79-58d2-ab8e-d5915e03631c",
+    "annotation": "7c5fe590-1c7b-54d6-9191-f8e3e293e235",
+    "birth_name": "Joannes Gabrysz",
+    "death_name": "Joannis Gabrysz"
+  },
+  {
+    "canonical": "5db13cb5-53ea-526d-b92c-3c2925b3d0b7",
+    "merged": "c023200e-fb83-5b54-993d-108fb582dd6b",
+    "child": "bf18bd50-c331-5572-8b8b-b279277985a9",
+    "role": "mother",
+    "birth": "b2d517d8-0be5-5776-a73d-1f4647f95c90",
+    "death": "dde34530-4e79-58d2-ab8e-d5915e03631c",
+    "annotation": "7c5fe590-1c7b-54d6-9191-f8e3e293e235",
+    "birth_name": "Catharina Kiwacka",
+    "death_name": "Catharinae Kiwacka"
+  },
+  {
+    "canonical": "f7681884-e2f1-55d1-8d36-d90d760946c5",
+    "merged": "d8f4abd0-755a-5d84-8696-65900865f1aa",
+    "child": "3f356cdf-9aaa-59bb-8056-8bde413345ce",
+    "role": "father",
+    "birth": "29665dff-03e7-5544-a4af-657a75d4181f",
+    "death": "8e7019a5-d734-5f95-bad8-444c4cfd2e9c",
+    "annotation": "af5a8ba9-fd5e-511b-9b5f-3f7b30b129ba",
+    "birth_name": "Michael Rygiel",
+    "death_name": "Michaelis Rygiel"
+  },
+  {
+    "canonical": "a4f2b1b7-8a4e-5bda-96ea-cc552692dc6d",
+    "merged": "b49a2589-f6a6-57e6-bbee-99fc55592873",
+    "child": "3f356cdf-9aaa-59bb-8056-8bde413345ce",
+    "role": "mother",
+    "birth": "29665dff-03e7-5544-a4af-657a75d4181f",
+    "death": "8e7019a5-d734-5f95-bad8-444c4cfd2e9c",
+    "annotation": "af5a8ba9-fd5e-511b-9b5f-3f7b30b129ba",
+    "birth_name": "Julia Iwachów",
+    "death_name": "Juliae Iwachów"
+  },
+  {
+    "canonical": "7f19d412-a729-5263-a6de-a09c272bd3fc",
+    "merged": "ae3c77b2-ac57-5482-9214-aa758f9b55c6",
+    "child": "d6367977-d984-5cc1-9bd0-48f7a1fc4d90",
+    "role": "father",
+    "birth": "8fbe7082-56db-55fb-9682-3f2d070376cc",
+    "death": "d9048f7b-66c2-5030-9933-64ff863f2b6f",
+    "annotation": "fe096721-bfe4-522e-bc97-875f580868c1",
+    "birth_name": "Joannes Nieczypor",
+    "death_name": "Joannis Nieczypor"
+  },
+  {
+    "canonical": "5687ee29-2650-5b65-a09f-0af34de6d114",
+    "merged": "73d6e3b0-bfe3-581a-af9b-02fb8a7cd14d",
+    "child": "d6367977-d984-5cc1-9bd0-48f7a1fc4d90",
+    "role": "mother",
+    "birth": "8fbe7082-56db-55fb-9682-3f2d070376cc",
+    "death": "d9048f7b-66c2-5030-9933-64ff863f2b6f",
+    "annotation": "fe096721-bfe4-522e-bc97-875f580868c1",
+    "birth_name": "Agnes Kiwacka",
+    "death_name": "Agnetis Kiwacka"
+  },
+  {
+    "canonical": "b1c2839e-0e5a-598f-859b-8c66cf4be87a",
+    "merged": "465159e1-127d-5619-b452-fbd5a9a7086b",
+    "child": "4c4c4af3-a2e6-5d32-9780-fd2307f12a03",
+    "role": "father",
+    "birth": "601b5818-3978-5347-bd9e-e62d434c6386",
+    "death": "7cd1ff72-ac09-5de0-b848-1846b2572c7c",
+    "annotation": "700b89d5-b9e1-5a1e-9045-48c3941d41c2",
+    "birth_name": "Joannes Gabrysz",
+    "death_name": "Joannis Gabrysz"
+  },
+  {
+    "canonical": "5db13cb5-53ea-526d-b92c-3c2925b3d0b7",
+    "merged": "e1a3f465-18c5-569a-88e1-03d32dbcd805",
+    "child": "4c4c4af3-a2e6-5d32-9780-fd2307f12a03",
+    "role": "mother",
+    "birth": "601b5818-3978-5347-bd9e-e62d434c6386",
+    "death": "7cd1ff72-ac09-5de0-b848-1846b2572c7c",
+    "annotation": "700b89d5-b9e1-5a1e-9045-48c3941d41c2",
+    "birth_name": "Catharina Kiwacka",
+    "death_name": "Catharinae Kiwacka"
+  }
+]
