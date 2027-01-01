@@ -76,6 +76,7 @@ jobs:
           python3 tests/test_storage.py
           python3 tests/test_h86_audit.py
           python3 tests/test_release_retention.py
+          python3 tests/test_static_compression.py
       - uses: actions/upload-artifact@v4
         with:
           name: voloshcha-static

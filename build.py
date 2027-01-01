@@ -121,6 +121,11 @@ def main():
  shutil.copytree(BASE/'site',OUT,dirs_exist_ok=True)
  dataset={'version':1,'surname_aliases':{k:v[1] for k,v in sorted(SURNAME_VARIANTS.items())},'people':people,'redirects':redirects,'identity_decisions':decisions,'events':events,'observations':obs,'records':records,'record_equivalence':comparisons,'relationships':edges,'fields':fields,'houses':houses,'house_observations':house_obs,'coverage':{'pages':len({r['page_id'] for r in records}),'records':len(records),'primary_records':len(primary_rids),'comparison_records':len(rids-primary_rids),'people':len(people),'reconciled_people':sum(p['status']=='reconciled' for p in people),'merged_uuid_count':len(redirects),'events':len(events),'house_designations':len(houses),'house_number_observations':len(house_obs),'status':'Pilot / work in progress. Selected records; not a complete village transcription.'}}
  (OUT/'data.json').write_text(json.dumps(dataset,ensure_ascii=False,separators=(',',':')))
+ # Deterministic static compression; uncompressed graph remains canonical.
+ import gzip
+ with (OUT/'data.json').open('rb') as source,(OUT/'data.json.gz').open('wb') as raw:
+  with gzip.GzipFile(filename='',mode='wb',fileobj=raw,mtime=0,compresslevel=4) as compressed:
+   shutil.copyfileobj(source,compressed)
  (OUT/'coverage.json').write_text(json.dumps(dataset['coverage'],ensure_ascii=False,indent=2)+'\n')
  template=(BASE/'site/index.html').read_text()
  def citation(e):
