@@ -37,6 +37,17 @@ ROWS = [
          existing={'mother':'5888a63e-1632-5e1b-8ea8-4da0fd63503a','husband':'0fef1ed5-4143-5782-a2f1-420c826083cc','grandfather':'95f640a8-fdde-59ed-befd-49773759a77d','grandmother':'45d87100-77ab-5e49-bc8d-3585dbcda990'},
          extra='Independent original 1878 entry300 (Berl) names same mother, spouse, occupation, maternal grandparents and Kupnowice; both entries have literal N° 20, no physical building equivalence, distinct children, no paternity inference. Earlier occupation reading retained. Death annotation awaits original corroboration.'),
 
+    dict(no=161, blatt=54, scan='0054', sha='4ea4b05aac7756410372fc740abddeaa30ad23a4c37283586f12a536836137bc',
+         name='Sittle [qualified reading]', sex='female', sex_raw='female column marked', birth_status_raw='nieślubne', birth_raw='23 Maja 1882', birth='1882-05-23',
+         naming_raw='24 Maja 1882', naming='1882-05-24', locality='Woloszcza [qualified inflected spelling]', normalized='Voloshcha',
+         birth_house=fld('N° 41'), naming_house=fld('N° 41'),
+         mother='Reisel Rohrberger [qualified spelling]', spouse='Hersch Meilech Schwalbendorfer [qualified spelling]', spouse_context='Religious-rite spouse; milk lessee in Woloszcza [occupation qualified]',
+         gf='Chaim Jehle [qualified surname]', gm='Chaje Rohrberger [qualified spelling]', grand_context='Maternal grandparents described in Doroszow, occupation/residence phrasing qualified. Original 1880 entry63 confirms the same parental names and locality.',
+         witness=None, witness_key='witness', witness_context='Witness column contains Hebrew signature and a Latin-script name not yet confidently deciphered; no identity assigned.',
+         circumciser=None, attendant='Nacha Pawluch [qualified reading]', attendant_context='In Doroszow, present at birth.',
+         existing={'mother':'753da910-3958-5eac-9186-05e37c7542d5','husband':'f3062b05-619c-5516-8477-05e1e80c0863','grandfather':'6728f3e8-19db-54db-b33d-d0a60aa817f0','grandmother':'f08a9479-cdc9-5750-bdaa-a253d9d00538'},
+         extra='Independent original 1880 entry63 corroborates the rare mother/spouse/maternal grandparents combination, occupation and localities despite spelling variation; distinct children and literal house references No. 4 and No. 41; no building equivalence. No marginal death annotation.'),
+
 ]
 
 def ingest(c):
@@ -54,8 +65,8 @@ def ingest(c):
         cp='circumcision' if r['sex']=='male' else 'naming'
         ceremony='jewish_'+cp
         fields={
-            'child':fld(r['name']), 'sex':fld('männlich' if r['sex']=='male' else 'weiblich',r['sex']),
-            'birth_status':fld('unehelich','nonmarital birth as recorded'),
+            'child':fld(r['name'],None,'qualified' if r['no']==161 else 'clear'), 'sex':fld(r.get('sex_raw','männlich' if r['sex']=='male' else 'weiblich'),r['sex']),
+            'birth_status':fld(r.get('birth_status_raw','unehelich'),'nonmarital birth as recorded'),
             'birth_date':fld(r['birth_raw'],r['birth'],'qualified' if '[day reading qualified]' in r['birth_raw'] else 'clear'), 'birth_locality':fld(r['locality'],r['normalized']),
             'birth_house_column':r['birth_house'],
             cp+'_date':fld(r['naming_raw'],r['naming']), cp+'_locality':fld(r.get('naming_locality',r['locality']),r.get('naming_normalized',r['normalized'])),
@@ -64,7 +75,7 @@ def ingest(c):
             'mother_religious_spouse':fld(r['spouse']+' — '+r['spouse_context'],None,'qualified'),
             'maternal_grandfather':fld(r['gf'],None,'qualified'), 'maternal_grandmother':fld(r['gm'],None,'qualified'),
             'maternal_grandparents_context':fld(r['grand_context'],None,'qualified'),
-            'sandek_or_witness':fld(r['witness']+' — '+r['witness_context'],None,'qualified'),
+            'sandek_or_witness':fld((r['witness']+' — ' if r['witness'] else '')+r['witness_context'],None,'qualified'),
             'attendant_column':fld(r['attendant']+' — '+r['attendant_context'],None,'qualified'),
         }
         if r['circumciser']:fields['circumciser']=fld(r['circumciser']+(' — '+r['circumciser_context'] if 'circumciser_context' in r else ' in Łąka'),None,'qualified')
@@ -88,6 +99,7 @@ def ingest(c):
             ('witness',r['witness_key'],'sandek_or_witness',r['witness'],[n],r['witness_context']),
             ('attendant','attendant','naming_attendant_reference',r['attendant'],[n],r['attendant_context']),
         ]
+        if not r['witness']:entries=[e for e in entries if e[0]!='witness']
         if r['circumciser']:entries.append(('circumciser','circumciser','circumciser',r['circumciser'],[n],r.get('circumciser_context','Circumciser in Łąka; reading qualified.')))
         for rolekey,pkey,role,name,events,context in entries:
             pid,oid=r.get('existing',{}).get(pkey,uid(key+':person:'+pkey)),uid(key+':observation:'+rolekey)
