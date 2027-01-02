@@ -4800,3 +4800,19 @@ for(const [no,blatt,scan,name,bdate,ndate,bl,nl,loc,house,mid,sid] of late1880){
 }
 assert.equal(lateChildren.size,2);
 console.log('1880 entries 271 and 300: corroborated adults, distinct children, original locality and fractional house, witness/spouse reuse, no unverified death or paternity.');
+
+const new1881=d.events.filter(e=>e.archive_ref==='AGAD PL 1/300/1086 — Sambor Jewish births, 1881'&&e.row_locator==='Consecutive entry 30, Blatt 10');
+assert.equal(new1881.length,2);assert(new1881.every(e=>e.date_normalized==='1881-02-14'&&e.locality_normalized==='Voloshcha'&&!e.house_number_original));
+const birth1881=new1881.find(e=>e.event_type==='birth'),name1881=new1881.find(e=>e.event_type==='jewish_naming');assert(birth1881&&name1881);
+const rr1881=ix.records.get(birth1881.source_record_id);assert(rr1881.citation.endsWith('PL_1_300_1086_0010.jpg'));
+for(const field of ['birth_house_column','naming_house_column'])assert.equal(rr1881.fields.find(f=>f.field_key===field).value_as_written,'N° 274');
+assert.equal(rr1881.fields.find(f=>f.field_key==='father_column').value_as_written,'[blank]');
+assert(!d.house_observations.some(h=>h.record_id===birth1881.source_record_id));
+const ob1881=d.observations.filter(o=>o.event_id===birth1881.id),child1881=ob1881.find(o=>o.role==='child');assert.equal(child1881.name_as_written,'Malke');
+assert.notEqual(child1881.person_id,'77695529-d7c0-5b50-9250-2a60a9375581');
+assert.equal(ob1881.find(o=>o.role==='mother').person_id,'343362d9-eb97-5e37-b204-59785753bd1d');
+assert.equal(ob1881.find(o=>o.role==='mother_religious_spouse_reference').person_id,'ac856612-a1f6-5d33-8825-96906a44777e');
+assert.equal(ob1881.find(o=>o.role==='maternal_grandfather_reference').person_id,'2f7d4f75-d5ea-5505-8305-fec6fc49f7f4');
+assert.notEqual(ob1881.find(o=>o.role==='maternal_grandmother_reference').person_id,'6f3f348f-bdc7-5606-922e-943fa6ccec08');
+assert(!ob1881.some(o=>o.role==='father'));assert(!d.relationships.some(r=>r.record_id===birth1881.source_record_id&&r.predicate==='father_of'&&r.object_person_id===child1881.person_id));
+console.log('1881 entry 30: original birth and naming, corroborated three adults, independent grandmother, no inferred paternity or house equivalence.');
