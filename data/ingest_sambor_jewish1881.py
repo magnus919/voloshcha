@@ -23,6 +23,32 @@ ROWS = [
          circumciser=None, attendant='Nacha Pawloch [qualified reading]', attendant_context='Present at birth in Woloszcza; spelling qualified.',
          existing={'mother':'343362d9-eb97-5e37-b204-59785753bd1d','husband':'ac856612-a1f6-5d33-8825-96906a44777e','grandfather':'2f7d4f75-d5ea-5505-8305-fec6fc49f7f4'},
          extra='1878 original entry357 corroborates exact rare couple, spouse occupation, maternal grandfather name and deceased locality; both sources give literal N° 274, without physical house equivalence. Separate child and source-specific maternal grandmother and attendant. No biological paternity inferred.'),
+    dict(no=319, blatt=106, scan='0106', sha='35105bfe3a28b2fae921fb0b48995537428dbe23a46e9eaf5c2d2395473aa72e',
+         name='Osias', sex='male', birth_raw='17 December 1881', birth='1881-12-17',
+         naming_raw='24 December 1881', naming='1881-12-24', locality='Woloszcza', normalized='Voloshcha',
+         birth_house=fld('N° 1'), naming_house=fld('N° 1'),
+         mother='Reche Badian', spouse='Hersch Gerstman [qualified spelling]', spouse_context='Geschäftsmann in Woloszcza; religious-rite spouse',
+         gf='Chaim Badian', gm='Hudie Badian', grand_context='Mother explicitly described as daughter of Chaim and Hudie Badian, Guts-Pächter in Woloszcza [occupation reading qualified].',
+         witness='Leib Badian', witness_key='witness', witness_context='Sandek; apparently Schankwirth in Majnicz [occupation and locality qualified]. Keep distinct from similarly named 1880 witness pending stronger identity evidence.',
+         circumciser='Chaim Badian', circumciser_context='Schänker in Woloszcza. Name/locality alone does not establish identity with maternal grandfather; separate source-specific observation.',
+         attendant='Nacha Pawluch [qualified reading]', attendant_context='Present at birth; corrected locality Woloszcza, earlier locality crossed out.',
+         existing={'mother':'4c2177d9-b332-55d4-9d19-3c4f28c00c18','husband':'52a87475-c97c-59ac-a398-0db7b5d51ad3','grandfather':'1d7230e8-82b2-5f15-83ff-28429e62668f','grandmother':'03ee33a1-3ea2-54ce-93c4-5fab2d906e5c'},
+         extra='1877 entry235, 1879 entry71, and 1880 entry300 corroborate the same named mother, religious-rite spouse and her two parents. Osias is a distinct child. Literal N° 1 in both birth and circumcision columns; not linked to a physical house. No inferred biological paternity or name-only merge of witnesses.'),
+
+    dict(no=339, blatt=113, scan='0113', sha='39f35d912ec4ab4acb4844ca33f813f9e01f0ff4b2b3cb8b28cf997f93b18831',
+         name='Taube', sex='female', birth_raw='31 December 1881', birth='1881-12-31',
+         naming_raw='1 Jänner 1882', naming='1882-01-01', locality='Zade bei Woloszcza', normalized='Zady (hamlet of Voloshcha)',
+         naming_locality='Woloszcza', naming_normalized='Voloshcha',
+         birth_house=fld('N° 1'), naming_house=fld('N° 1'),
+         mother='Feige Flieser', spouse='Szaja Bohrer', spouse_context='Gutspächter in Zade; religious-rite spouse',
+         gf='Abisch Flieser', gm='Rifka Flieser',
+         grand_context='Explicit maternal grandparents described as Kleinhändler resident in Jaworow, not asserted resident in Voloshcha.',
+         witness='Chaim Badian', witness_key='witness', witness_context='Naming witness; occupation Schänker, locality incomplete in this column. Name alone does not establish identity with other Badian observations.',
+         circumciser=None, attendant='Nacha Pawluch [qualified reading]', attendant_context='Present at birth, locality Woloszcza [qualified spelling].',
+         death_annotation='Margin states death 22 May 1883, Buch 117 post 110 [qualified reference; independent original not yet verified].',
+         existing={'mother':'d3ddd21d-8fbd-5211-931c-431507513c43','husband':'ab46ae73-ff79-5016-bae9-7b8c38a13c1c','grandfather':'3542efb5-16b1-5c36-b1c4-0f0ba3e2f112','grandmother':'6f174784-71ff-545a-b244-edba78a50cbe'},
+         extra='1879 entry152 corroborates rare mother, religious spouse, his occupation, residence and maternal grandparents. Taube and Ruchel are distinct children. Birth in Zade bei Woloszcza and naming in Woloszcza recorded separately, both literal N° 1; no mapped property or biological father. Death annotation retained as a source claim pending original verification.'),
+
 ]
 
 def ingest(c):
@@ -44,7 +70,7 @@ def ingest(c):
             'birth_status':fld('unehelich','nonmarital birth as recorded'),
             'birth_date':fld(r['birth_raw'],r['birth'],'qualified' if '[day reading qualified]' in r['birth_raw'] else 'clear'), 'birth_locality':fld(r['locality'],r['normalized']),
             'birth_house_column':r['birth_house'],
-            cp+'_date':fld(r['naming_raw'],r['naming']), cp+'_locality':fld(r.get('naming_locality',r['locality']),r['normalized']),
+            cp+'_date':fld(r['naming_raw'],r['naming']), cp+'_locality':fld(r.get('naming_locality',r['locality']),r.get('naming_normalized',r['normalized'])),
             cp+'_house_column':r['naming_house'],
             'father_column':fld('[blank]'), 'mother':fld(r['mother']),
             'mother_religious_spouse':fld(r['spouse']+' — '+r['spouse_context'],None,'qualified'),
@@ -63,7 +89,7 @@ def ingest(c):
         b,n=uid(key+':birth'),uid(key+':'+cp)
         for eid,typ,raw,date in [(b,'birth',r['birth_raw'],r['birth']),(n,ceremony,r['naming_raw'],r['naming'])]:
             c.execute('INSERT OR IGNORE INTO event VALUES(?,?,?,?,?,?,?,?,?,?)',
-                      (eid,typ,raw,date,'day','Gregorian (assumed)',r['locality'] if typ=='birth' else r.get('naming_locality',r['locality']),r['normalized'],None,rid))
+                      (eid,typ,raw,date,'day','Gregorian (assumed)',r['locality'] if typ=='birth' else r.get('naming_locality',r['locality']),r['normalized'] if typ=='birth' else r.get('naming_normalized',r['normalized']),None,rid))
         people={}
         entries=[
             ('child','child','child',r['name'],[b,n],'Given name only; source does not record surname.'),
