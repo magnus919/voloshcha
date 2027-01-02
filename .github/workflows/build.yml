@@ -84,6 +84,7 @@ jobs:
           python3 data/ingest_sambor_jewish1878.py
           python3 data/ingest_sambor_jewish1879.py
           python3 data/review_badian_family.py
+          python3 data/review_diamantstein_family.py
           python3 data/ingest_sambor_jewish1862_1876.py
           python3 dump.py
           git diff --exit-code -- data/sql

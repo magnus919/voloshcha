@@ -39,7 +39,20 @@ ROWS = [
          witness='Szaje Bohrer', witness_key='husband', witness_context='Signed Szaje Bohrer, identified in witness column as local estate lessee and informant; same name and role as religious spouse.',
          circumciser=None, attendant='Maryska Kulajło [qualified reading]',
          attendant_context='Birth attendant identified as resident in Woloszcza; surname reading qualified.',
-         extra='Birth and naming explicitly in Zade bei Woloszcza, not assigned to an integer house. Maternal grandparents were outside the village; no biological father inferred.')
+         extra='Birth and naming explicitly in Zade bei Woloszcza, not assigned to an integer house. Maternal grandparents were outside the village; no biological father inferred.'),
+    dict(no=265, blatt=88, scan='0089',
+         sha='58b71667f8be3825e1ba7fdf3ba8f853ab07e0dcd965dca4763875088509f2b2',
+         name='Ettel', sex='female', birth_raw='15 October 1879', birth='1879-10-15',
+         naming_raw='18 October 1879', naming='1879-10-18',
+         locality='Woloszcza', normalized='Voloshcha',
+         birth_house=fld('N° 1'), naming_house=fld('N° 1'),
+         mother='Feige Diamantenstein', spouse='Israel Weinfeld', spouse_context='Gutspächter in Woloszcza; religious-rite spouse',
+         gf='Josef Diamantenstein', gm='Lea Diamantenstein',
+         grand_context='Maternal grandparents described as Gutsbesitzer (estate owners) in Łąka.',
+         witness='H. Gerstenman[n] [qualified reading]', witness_key='witness', witness_context='Geschäftsmann in Woloszcza, informant; signature reading qualified.',
+         circumciser=None, attendant='Nacha Pawluch [qualified reading]',
+         attendant_context='Local attendant explicitly present at birth in Woloszcza; surname reading qualified.',
+         extra='Literal house number 1 in both columns; no physical building continuity asserted. Other original Feige family entries require separate contextual review. Father column blank.')
 ]
 
 def ingest(c):
