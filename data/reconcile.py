@@ -3,7 +3,7 @@ import csv, json, sqlite3, uuid
 from pathlib import Path
 BASE=Path(__file__).parent
 def uid(key):return str(uuid.uuid5(uuid.NAMESPACE_URL,'voloshcha-identity:'+key))
-def apply(c, canonical, merged, reason):
+def apply(c, canonical, merged, reason, decided_at='2026-12-28T19:08:00Z'):
     a=c.execute('SELECT status,redirected_to FROM person WHERE id=?',(canonical,)).fetchone()
     b=c.execute('SELECT status,redirected_to FROM person WHERE id=?',(merged,)).fetchone()
     assert a and b and canonical!=merged
@@ -51,7 +51,7 @@ def apply(c, canonical, merged, reason):
         assert len({prior.get(r,r) for r in births})==1, 'Conflicting birth observations'
     for oid,rid,_ in right:
         decision=uid(oid+':'+canonical)
-        c.execute('INSERT INTO identity_decision VALUES(?,?,?,?,?,?,NULL)',(decision,oid,canonical,'accepted',reason,'2026-12-28T19:08:00Z'))
+        c.execute('INSERT INTO identity_decision VALUES(?,?,?,?,?,?,NULL)',(decision,oid,canonical,'accepted',reason,decided_at))
         for _,evidence,_ in left+right:
             c.execute('INSERT OR IGNORE INTO decision_evidence VALUES(?,?,?)',(decision,evidence,'supports'))
     c.execute('UPDATE observation SET person_id=? WHERE person_id=?',(canonical,merged))
