@@ -4945,3 +4945,9 @@ console.log('1885 entries220 and254: distinct children, explicit attributed fath
  assert(!o.some(x=>x.role==='father'));assert(!d.house_observations.some(x=>x.record_id===b.source_record_id));assert(!d.relationships.some(x=>x.record_id===b.source_record_id&&x.predicate==='father_of'&&x.object_person_id===child.person_id));
 }
 console.log('1886 entry30: distinct Liebe, corroborated household, no inferred biological father or physical property.');
+
+{
+ const ev=d.events.filter(e=>e.archive_ref==='AGAD PL 1/300/1090 — Sambor Jewish births, 1886'&&e.row_locator==='Consecutive entry 48, Blatt 16');assert.equal(ev.length,2);const b=ev.find(e=>e.event_type==='birth'),n=ev.find(e=>e.event_type==='jewish_circumcision');assert.deepEqual([b.date_normalized,n.date_normalized],['1886-02-18','1886-02-25']);
+ const r=ix.records.get(b.source_record_id);assert(r.citation.endsWith('PL_1_300_1090_0016.jpg'));const f=Object.fromEntries(r.fields.map(x=>[x.field_key,x.value_as_written]));assert.equal(f.birth_house_column,'N° 3');assert.equal(f.circumcision_house_column,'N° 3');assert.equal(f.father_column,'[blank]');assert(f.maternal_grandfather.includes('unresolved'));assert(f.circumciser.includes('surname unresolved'));const o=d.observations.filter(x=>x.record_id===b.source_record_id||ev.some(e=>e.id===x.event_id));const child=o.find(x=>x.role==='child');assert.equal(o.find(x=>x.role==='naming_attendant_reference').person_id,'31b1f3c6-bd59-5fd9-86ce-5fb461dabbc5');assert.equal(new Set(o.map(x=>x.person_id)).size,8);assert(!o.some(x=>x.role==='father'));assert(!d.house_observations.some(x=>x.record_id===b.source_record_id));assert(!d.relationships.some(x=>x.record_id===b.source_record_id&&x.predicate==='father_of'&&x.object_person_id===child.person_id));
+}
+console.log('1886 entry48: Nachim, qualified uncertain readings, reused birth attendant; no inferred paternity or physical house.');
