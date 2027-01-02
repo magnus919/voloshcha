@@ -31,6 +31,20 @@ ROWS = [
          witness='Chajm Badian', witness_key='witness', witness_context='Geschäftsmann in Woloszcza, as eyewitness; identity with prior estate-lessee namesake not asserted.',
          circumciser=None, attendant='Nacha Pawluch [qualified reading]', attendant_context='Birth attendant explicitly present in Woloszcza; name qualified.',
          extra='Literal house number 4 in both columns; no physical house equivalence inferred. Separate from earlier Ettel and other local namesakes.'),
+
+    dict(no=148, blatt=50, scan='0051', sha='31783e281d0548246c1c1a24cc9fb4be6547c7ded1766abc794ae8c04d5f0fca',
+         name='Pinches Moses [first given name qualified]', sex='male', birth_raw='9 Mai 1880', birth='1880-05-09',
+         naming_raw='16 Mai 1880', naming='1880-05-16', locality='Woloszcza', normalized='Voloshcha',
+         birth_house=fld('N° 15'), naming_house=fld('N° 15'),
+         mother='Feige Kölbel', spouse='Mayer Breitbart', spouse_context='Taglöhner in Woloszcza; religious-rite spouse',
+         gf='Wolf Mayer', gm='Rifka Breitbart [qualified reading]',
+         grand_context='Maternal grandparents named as Wolf Mayer and Rifka Breitbart, associated with Koniuszek [qualified locality and occupation]. Earlier entry 309 of the 1878 register gives different grandmother surname and deceased status in Komarno; identities remain unresolved.',
+         witness='Samson Herz', witness_key='witness', witness_context='Taglöhner in Woloszcza, sandek; prior namesake not merged.',
+         circumciser='Elias Zimmermann [qualified signature]', circumciser_context='Locality reads Ozimina [qualified].',
+         attendant='Hene Beyer [qualified reading]', attendant_context='Midwife in Sambor.',
+         existing={'mother':'d80655fa-8924-58ba-9376-6c42f3d0c023','husband':'adc7059e-6b55-50dd-9b73-3d11ce9de9a8'},
+         extra='Mother and religious-rite spouse linked to 1878 entry 309 based on matching rare couple names, locality, spouse occupation and maternal grandfather name. Conflicting maternal grandparent evidence retained separately; no biological paternity or equivalence of house numbers 233 and 15 inferred. Contemporary entry 185 corroborates the given-name spelling only.'),
+
 ]
 
 def ingest(c):
@@ -84,8 +98,11 @@ def ingest(c):
         ]
         if r['circumciser']:entries.append(('circumciser','circumciser','circumciser',r['circumciser'],[n],r.get('circumciser_context','Circumciser in Łąka; reading qualified.')))
         for rolekey,pkey,role,name,events,context in entries:
-            pid,oid=uid(key+':person:'+pkey),uid(key+':observation:'+rolekey)
-            c.execute('INSERT OR IGNORE INTO person VALUES(?,?,?,NULL)',(pid,'2027-01-01','provisional'))
+            pid,oid=r.get('existing',{}).get(pkey,uid(key+':person:'+pkey)),uid(key+':observation:'+rolekey)
+            if pkey in r.get('existing',{}):
+                assert c.execute('SELECT id FROM person WHERE id=?',(pid,)).fetchone(), f'Corroborated person missing: {pid}'
+            else:
+                c.execute('INSERT OR IGNORE INTO person VALUES(?,?,?,NULL)',(pid,'2027-01-01','provisional'))
             c.execute('INSERT OR IGNORE INTO observation VALUES(?,?,?,?,?,?,?,?)',(oid,rid,pid,role,name,'Latn',None,context))
             actual=c.execute('SELECT person_id FROM observation WHERE id=?',(oid,)).fetchone()[0];people[rolekey]=actual
             for kind,status in [('as_written','observed'),('latin_alias','proposed')]:
