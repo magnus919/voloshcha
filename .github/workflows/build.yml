@@ -83,6 +83,7 @@ jobs:
           python3 data/ingest_sambor_jewish1877.py
           python3 data/ingest_sambor_jewish1878.py
           python3 data/ingest_sambor_jewish1879.py
+          python3 data/ingest_drohobycz_jewish1881.py
           python3 data/review_badian_family.py
           python3 data/review_diamantstein_family.py
           python3 data/ingest_sambor_jewish1862_1876.py
