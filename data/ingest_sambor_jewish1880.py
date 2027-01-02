@@ -45,6 +45,28 @@ ROWS = [
          existing={'mother':'d80655fa-8924-58ba-9376-6c42f3d0c023','husband':'adc7059e-6b55-50dd-9b73-3d11ce9de9a8'},
          extra='Mother and religious-rite spouse linked to 1878 entry 309 based on matching rare couple names, locality, spouse occupation and maternal grandfather name. Conflicting maternal grandparent evidence retained separately; no biological paternity or equivalence of house numbers 233 and 15 inferred. Contemporary entry 185 corroborates the given-name spelling only.'),
 
+
+    dict(no=271, blatt=91, scan='0094', sha='32a2a31185d0ba44a8cf4f8f326be44592c94a158c1771921f895865adab9207',
+         name='Ruchel', sex='female', birth_raw='18 October 1880', birth='1880-10-18', naming_raw='18 October 1880', naming='1880-10-18',
+         locality='Woloszcza', normalized='Voloshcha', birth_house=fld('N° 26'), naming_house=fld('N° 26'),
+         mother='Liebe Schwalbendorf', spouse='Itzig Badian [qualified reading]', spouse_context='Taglöhner in Woloszcza; religious-rite spouse',
+         gf='Israel Schwalbendorf [qualified reading]', gm='Mindel Schwalbendorf', grand_context='Maternal grandparents associated with Tatary, occupation reading qualified. Prior 1878 entry287 gives Isak and Mindel, with Mindel described as deceased; retain independently attributed observations.',
+         witness='Leib Badian', witness_key='witness', witness_context='Farmer in Majnicz [locality and occupation qualified]; declarant signature Jacob Büchler [qualified].',
+         circumciser=None, attendant='Nacha Paczybajluk [qualified reading]', attendant_context='Present at birth in Woloszcza; spelling qualified.',
+         death_annotation='Appears to record death on 8 December 1883, death book page 172, entry 231 [reference qualified]; independent original not yet verified.',
+         existing={'mother':'57726a7e-9c25-5108-be5a-19a4bd8bb6e2','husband':'6d790e0c-f28c-50ec-bfae-73fb105d17d3'},
+         extra='Same unusual mother and religious spouse with matching locality and grandmother name/parental locality as 1878 entry287. Spouse variant name and differing occupation retained, grandparents unresolved individually. Distinct child; no inferred biological father or house equivalence.'),
+    dict(no=300, blatt=100, scan='0105', sha='14b1af2d7ab0df4738e1461dfae5ad2b2b8fa14224853ed031f0844c746c9695',
+         name='Rifka', sex='female', birth_raw='19 November 1880', birth='1880-11-19', naming_raw='20 November 1880', naming='1880-11-20',
+         locality='Zade bei Woloszcza', naming_locality='Zade', normalized='Zady (hamlet of Voloshcha)', birth_house=fld('N° 1/2'), naming_house=fld('N° 1/2'),
+         mother='Reche Badian', spouse='Hersch Gerstman', spouse_context='Privatier in Woloszcza [occupation reading qualified]; religious-rite spouse',
+         gf='Chaim Badian', gm='Hudie Badian', grand_context='Maternal grandparents, estate lessees in Woloszcza; corroborated by 1877 entry235 and 1879 entry71.',
+         witness='Hersch Gerstman', witness_key='husband', witness_context='Signed as eyewitness in Zade; separately observed role of same religious-rite spouse.',
+         circumciser=None, attendant='Nacha Pawluch [qualified reading]', attendant_context='Present at birth in Woloszcza; name qualified.',
+         death_annotation='Appears to record death on 27 January 1881, death book 1881 page 4, possible entry 17 [reference qualified]; independent original not yet verified.',
+         existing={'mother':'4c2177d9-b332-55d4-9d19-3c4f28c00c18','husband':'52a87475-c97c-59ac-a398-0db7b5d51ad3','grandfather':'1d7230e8-82b2-5f15-83ff-28429e62668f','grandmother':'03ee33a1-3ea2-54ce-93c4-5fab2d906e5c'},
+         extra='Four adults corroborated by two independent earlier original records; distinct child of the same mother, no paternity inferred. Retain exact birth and naming locality forms and literal fractional house designation without cross-register equivalence.'),
+
 ]
 
 def ingest(c):
@@ -66,7 +88,7 @@ def ingest(c):
             'birth_status':fld('unehelich','nonmarital birth as recorded'),
             'birth_date':fld(r['birth_raw'],r['birth'],'qualified' if '[day reading qualified]' in r['birth_raw'] else 'clear'), 'birth_locality':fld(r['locality'],r['normalized']),
             'birth_house_column':r['birth_house'],
-            cp+'_date':fld(r['naming_raw'],r['naming']), cp+'_locality':fld(r['locality'],r['normalized']),
+            cp+'_date':fld(r['naming_raw'],r['naming']), cp+'_locality':fld(r.get('naming_locality',r['locality']),r['normalized']),
             cp+'_house_column':r['naming_house'],
             'father_column':fld('[blank]'), 'mother':fld(r['mother']),
             'mother_religious_spouse':fld(r['spouse']+' — '+r['spouse_context'],None,'qualified'),
@@ -85,7 +107,7 @@ def ingest(c):
         b,n=uid(key+':birth'),uid(key+':'+cp)
         for eid,typ,raw,date in [(b,'birth',r['birth_raw'],r['birth']),(n,ceremony,r['naming_raw'],r['naming'])]:
             c.execute('INSERT OR IGNORE INTO event VALUES(?,?,?,?,?,?,?,?,?,?)',
-                      (eid,typ,raw,date,'day','Gregorian (assumed)',r['locality'],r['normalized'],None,rid))
+                      (eid,typ,raw,date,'day','Gregorian (assumed)',r['locality'] if typ=='birth' else r.get('naming_locality',r['locality']),r['normalized'],None,rid))
         people={}
         entries=[
             ('child','child','child',r['name'],[b,n],'Given name only; source does not record surname.'),
