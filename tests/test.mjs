@@ -4677,6 +4677,7 @@ console.log('Five original 1878 Jewish entries: precise source, birth/naming dat
 const jewish1879 = [
   [71,24,'0025','Lipe Dawid','1879-03-09','1879-03-16','jewish_circumcision','Voloshcha'],
   [152,51,'0052','Ruchel','1879-06-10','1879-06-14','jewish_naming','Zady (hamlet of Voloshcha)'],
+  [265,88,'0089','Ettel','1879-10-15','1879-10-18','jewish_naming','Voloshcha'],
 ];
 for (const [no,blatt,scan,name,bdate,ndate,kind,locality] of jewish1879) {
   const es=d.events.filter(e=>e.archive_ref==='AGAD PL 1/300/1084 — Sambor Jewish births, 1879'&&e.row_locator===`Consecutive entry ${no}, Blatt ${blatt}`);
@@ -4711,3 +4712,17 @@ for(const [canonical,merged,role] of badianPairs) {
 const badianChildren=['f06ba637-d156-51e0-a7fc-e135c329786c','232421c7-1893-5997-b231-5837f8a91f4b'];
 for(const ch of badianChildren) {assert(!d.redirects[ch]);assert(d.relationships.some(r=>r.predicate==='mother_of'&&r.subject_person_id===badianPairs[0][0]&&r.object_person_id===ch));assert(!d.relationships.some(r=>r.predicate==='father_of'&&r.object_person_id===ch));}
 console.log('Two independent Badian family entries: four adult redirects supported by both originals; distinct children, no biological father inference.');
+const diamRecords=['c33011f3-670e-5790-99ce-c599a98f87e6','346ae57c-70e2-57ff-9bc3-c5f56e24ad80','cc5ce32a-7ecd-5243-bb34-d688733a89b7'];
+const diamIds=[
+ ['b9b58b6a-b553-57e0-941c-8994bd67b4c2','193cccf2-e0d1-590b-963e-29dce69b7746','967c00b5-7b3a-5ef0-b985-ef5a238cda5f','mother'],
+ ['d7da88ff-9c4f-5d07-b509-e3fb2ce97624','68add077-403e-581d-940d-ce497543c6b6','a5468d58-4d4b-5241-be09-04dc0349cc43','maternal_grandfather_reference'],
+ ['f1dfb8d1-5be9-55c8-9322-822336b702bb','0adb09f5-938f-5773-9e8d-c72690af0c62','7f54e9d5-bea4-5a98-a55c-e1e7f6b18635','maternal_grandmother_reference'],
+ ['8d0151d0-a0bb-504e-adb5-5724ecd5d6e5','46f40f90-2bf4-53e9-8746-8240f7399bca','ffd499ff-f04a-5b72-8c18-2c3e26077a63',null]
+];
+for(const [canonical,b,c,role] of diamIds){assert.equal(d.redirects[b],canonical);assert.equal(d.redirects[c],canonical);assert.equal(ix.profile(b).id,canonical);assert.equal(ix.profile(c).id,canonical);
+ const obs=d.observations.filter(o=>o.person_id===canonical&&(!role||o.role===role)&&diamRecords.includes(o.source_record_id));assert.deepEqual(new Set(obs.map(o=>o.source_record_id)),new Set(diamRecords));
+ const decisions=ix.profile(canonical).identity_decisions.filter(x=>x.candidate_person_id===canonical&&x.disposition==='accepted');assert(decisions.some(x=>diamRecords.every(r=>x.evidence.includes(r))));
+}
+for(const ch of ['b128cdd3-d760-58df-b85d-23f8fdc103b1','317ecdc4-62fe-54af-8d6d-622f33f5c020','280d9ecc-e629-5f11-9cb6-f61757be3bab']){assert(!d.redirects[ch]);assert(d.relationships.some(r=>r.predicate==='mother_of'&&r.subject_person_id===diamIds[0][0]&&r.object_person_id===ch));assert(!d.relationships.some(r=>r.predicate==='father_of'&&r.object_person_id===ch));}
+for(const separate of ['d8f80715-7327-50ca-8187-2dd05385ef28','b4d66160-d949-5dc3-9f6c-100ab7a29be3'])assert(!d.redirects[separate]);
+console.log('Diamantstein family: three independent original records corroborate eight adult redirects; children, role variants and separate Weinfeld readings preserved.');
