@@ -4694,3 +4694,20 @@ for (const [no,blatt,scan,name,bdate,ndate,kind,locality] of jewish1879) {
   assert(gedcom(d,ch.person_id).includes(kind+' (child)'));
 }
 console.log('Two original 1879 Jewish entries: certified image citations, exact localities and dates, explicit maternal parentage, no assumed paternity or numbered houses.');
+const badianRecords = ['06b002fe-aafa-5a44-8798-b9c72f5fc9cd','41532a0f-c02b-5577-8c3d-d6579c338396'];
+const badianPairs = [
+ ['4c2177d9-b332-55d4-9d19-3c4f28c00c18','41cf36fd-7ee3-58d9-8e39-13dd507e7250','mother'],
+ ['1d7230e8-82b2-5f15-83ff-28429e62668f','c121c562-12c4-5a3a-a39c-69d55a99dcf5','maternal_grandfather_reference'],
+ ['03ee33a1-3ea2-54ce-93c4-5fab2d906e5c','204a1850-4c55-5a9c-a83c-5ebd0a90bc1f','maternal_grandmother_reference'],
+ ['52a87475-c97c-59ac-a398-0db7b5d51ad3','7086961f-4e8f-5696-8925-0806e8410ca4','mother_religious_spouse_reference'],
+];
+for(const [canonical,merged,role] of badianPairs) {
+ assert.equal(d.redirects[merged],canonical);assert.equal(ix.profile(merged).id,canonical);
+ const obs=d.observations.filter(o=>o.role===role&&o.person_id===canonical&&badianRecords.includes(o.source_record_id));
+ assert.deepEqual(new Set(obs.map(o=>o.source_record_id)),new Set(badianRecords));
+ const accepted=ix.profile(canonical).identity_decisions.filter(x=>x.candidate_person_id===canonical&&x.disposition==='accepted');
+ assert(accepted.some(x=>badianRecords.every(r=>x.evidence.includes(r))));
+}
+const badianChildren=['f06ba637-d156-51e0-a7fc-e135c329786c','232421c7-1893-5997-b231-5837f8a91f4b'];
+for(const ch of badianChildren) {assert(!d.redirects[ch]);assert(d.relationships.some(r=>r.predicate==='mother_of'&&r.subject_person_id===badianPairs[0][0]&&r.object_person_id===ch));assert(!d.relationships.some(r=>r.predicate==='father_of'&&r.object_person_id===ch));}
+console.log('Two independent Badian family entries: four adult redirects supported by both originals; distinct children, no biological father inference.');

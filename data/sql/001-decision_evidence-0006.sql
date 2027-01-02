@@ -45604,3 +45604,13 @@ INSERT INTO "decision_evidence" VALUES('a00db65f-3a94-55ee-aa4f-7b7a764370d2','6
 INSERT INTO "decision_evidence" VALUES('e2416418-a8e4-5fbb-bacb-0fb6ce3face4','a5ef36cd-e634-53e6-8f49-c254c7d10194','supports');
 INSERT INTO "decision_evidence" VALUES('e2416418-a8e4-5fbb-bacb-0fb6ce3face4','6ec9f786-f7d5-57ca-81db-812f1c445176','supports');
 INSERT INTO "decision_evidence" VALUES('e2416418-a8e4-5fbb-bacb-0fb6ce3face4','615bd973-694d-51e0-90e7-96045fcce2da','supports');
+INSERT INTO "decision_evidence" VALUES('d72b55db-2817-5e70-a6ac-932f62fe6e49','06b002fe-aafa-5a44-8798-b9c72f5fc9cd','supports');
+INSERT INTO "decision_evidence" VALUES('d72b55db-2817-5e70-a6ac-932f62fe6e49','41532a0f-c02b-5577-8c3d-d6579c338396','supports');
+INSERT INTO "decision_evidence" VALUES('d5ec6b36-0ad4-5e61-98d3-3cc4c5782091','06b002fe-aafa-5a44-8798-b9c72f5fc9cd','supports');
+INSERT INTO "decision_evidence" VALUES('d5ec6b36-0ad4-5e61-98d3-3cc4c5782091','41532a0f-c02b-5577-8c3d-d6579c338396','supports');
+INSERT INTO "decision_evidence" VALUES('f518709f-a769-5444-9cf4-1f1258b004d3','06b002fe-aafa-5a44-8798-b9c72f5fc9cd','supports');
+INSERT INTO "decision_evidence" VALUES('f518709f-a769-5444-9cf4-1f1258b004d3','41532a0f-c02b-5577-8c3d-d6579c338396','supports');
+INSERT INTO "decision_evidence" VALUES('201daff8-649c-5353-bf34-cb3c2c65999a','06b002fe-aafa-5a44-8798-b9c72f5fc9cd','supports');
+INSERT INTO "decision_evidence" VALUES('201daff8-649c-5353-bf34-cb3c2c65999a','41532a0f-c02b-5577-8c3d-d6579c338396','supports');
+INSERT INTO "decision_evidence" VALUES('a674c3b9-c365-5450-be7e-4e38594e3fb9','06b002fe-aafa-5a44-8798-b9c72f5fc9cd','supports');
+INSERT INTO "decision_evidence" VALUES('a674c3b9-c365-5450-be7e-4e38594e3fb9','41532a0f-c02b-5577-8c3d-d6579c338396','supports');
