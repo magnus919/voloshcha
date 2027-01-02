@@ -4678,6 +4678,7 @@ const jewish1879 = [
   [71,24,'0025','Lipe Dawid','1879-03-09','1879-03-16','jewish_circumcision','Voloshcha'],
   [152,51,'0052','Ruchel','1879-06-10','1879-06-14','jewish_naming','Zady (hamlet of Voloshcha)'],
   [265,88,'0089','Ettel','1879-10-15','1879-10-18','jewish_naming','Voloshcha'],
+  [317,105,'0106','Eisig Hersch','1879-12-02','1879-12-09','jewish_circumcision','Voloshcha'],
 ];
 for (const [no,blatt,scan,name,bdate,ndate,kind,locality] of jewish1879) {
   const es=d.events.filter(e=>e.archive_ref==='AGAD PL 1/300/1084 — Sambor Jewish births, 1879'&&e.row_locator===`Consecutive entry ${no}, Blatt ${blatt}`);
@@ -4694,7 +4695,7 @@ for (const [no,blatt,scan,name,bdate,ndate,kind,locality] of jewish1879) {
   assert.equal(rels.length,4);assert(!rels.some(r=>r.predicate==='father_of'&&r.object_person_id===ch.person_id));
   assert(gedcom(d,ch.person_id).includes(kind+' (child)'));
 }
-console.log('Two original 1879 Jewish entries: certified image citations, exact localities and dates, explicit maternal parentage, no assumed paternity or numbered houses.');
+console.log('Four original 1879 Jewish entries: certified image citations, exact localities and dates, explicit maternal parentage, no assumed paternity or numbered houses.');
 const badianRecords = ['06b002fe-aafa-5a44-8798-b9c72f5fc9cd','41532a0f-c02b-5577-8c3d-d6579c338396'];
 const badianPairs = [
  ['4c2177d9-b332-55d4-9d19-3c4f28c00c18','41cf36fd-7ee3-58d9-8e39-13dd507e7250','mother'],
@@ -4726,3 +4727,22 @@ for(const [canonical,b,c,role] of diamIds){assert.equal(d.redirects[b],canonical
 for(const ch of ['b128cdd3-d760-58df-b85d-23f8fdc103b1','317ecdc4-62fe-54af-8d6d-622f33f5c020','280d9ecc-e629-5f11-9cb6-f61757be3bab']){assert(!d.redirects[ch]);assert(d.relationships.some(r=>r.predicate==='mother_of'&&r.subject_person_id===diamIds[0][0]&&r.object_person_id===ch));assert(!d.relationships.some(r=>r.predicate==='father_of'&&r.object_person_id===ch));}
 for(const separate of ['d8f80715-7327-50ca-8187-2dd05385ef28','b4d66160-d949-5dc3-9f6c-100ab7a29be3'])assert(!d.redirects[separate]);
 console.log('Diamantstein family: three independent original records corroborate eight adult redirects; children, role variants and separate Weinfeld readings preserved.');
+
+const eisigRecord=d.records.find(r=>r.archive_ref==='AGAD PL 1/300/1084 — Sambor Jewish births, 1879'&&r.row_locator==='Consecutive entry 317, Blatt 105');
+assert(eisigRecord);const eisigEvents=d.events.filter(e=>e.source_record_id===eisigRecord.id);assert.equal(eisigEvents.length,2);
+assert(ix.records.get(eisigRecord.id).fields.some(f=>f.field_key==='death_annotation'&&f.value_as_written.includes('Exact death date unresolved')));
+const eisigObs=d.observations.filter(o=>o.source_record_id===eisigRecord.id);assert(eisigObs.some(o=>o.name_as_written==='Hudie Blumenkranz'&&o.role==='mother'));
+const spouse317=eisigObs.find(o=>o.role==='mother_religious_spouse_reference'),sandek317=eisigObs.find(o=>o.role==='sandek_or_witness');assert.equal(spouse317.person_id,sandek317.person_id);
+assert(eisigObs.some(o=>o.role==='circumciser'&&o.name_as_written.includes('Elias')));assert(!d.redirects[spouse317.person_id]);
+console.log('Eisig Hersch: native-cited birth and circumcision, explicit blank father, qualified death annotation, independent source identities.');
+
+const death303=d.records.find(r=>r.archive_ref==='AGAD PL 1/300/178 — Drohobycz Jewish deaths, 1881'&&r.row_locator==='Consecutive entry 303, Blatt 57');
+assert(death303);const de303=d.events.filter(e=>e.source_record_id===death303.id);assert.equal(de303.length,2);
+const dead303=de303.find(e=>e.event_type==='death'),bur303=de303.find(e=>e.event_type==='burial');assert.equal(dead303.date_normalized,'1881-11-27');assert.equal(bur303.date_normalized,'1881-11-29');assert(de303.every(e=>e.locality_normalized==='Drohobycz'&&!e.house_number_original));
+const birthChild317=eisigObs.find(o=>o.role==='child');const deathObs303=d.observations.filter(o=>o.source_record_id===death303.id);
+assert(deathObs303.some(o=>o.role==='deceased'&&o.name_as_written==='Eisig Blumenkranz'&&o.person_id===birthChild317.person_id));
+assert(deathObs303.some(o=>o.role==='mother'&&o.person_id===eisigObs.find(o=>o.role==='mother').person_id));assert(deathObs303.some(o=>o.role==='named_adult_reference'&&o.person_id===spouse317.person_id));assert(!deathObs303.some(o=>o.role==='father'));
+assert.equal(ix.records.get(eisigRecord.id).fields.find(f=>f.field_key==='death_annotation_verified_record').value_normalized,death303.id);assert.equal(ix.records.get(death303.id).fields.find(f=>f.field_key==='cross_reference_birth_record').value_normalized,eisigRecord.id);
+assert(!d.relationships.some(r=>r.record_id===death303.id&&r.predicate==='father_of'));
+assert(!d.house_observations.some(h=>h.record_id===death303.id));
+console.log('Directly cross-referenced death entry 303: stable child identity, original surname, two dates, maternal evidence and no inferred paternity or house association.');

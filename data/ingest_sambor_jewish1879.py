@@ -52,7 +52,21 @@ ROWS = [
          witness='H. Gerstenman[n] [qualified reading]', witness_key='witness', witness_context='Geschäftsmann in Woloszcza, informant; signature reading qualified.',
          circumciser=None, attendant='Nacha Pawluch [qualified reading]',
          attendant_context='Local attendant explicitly present at birth in Woloszcza; surname reading qualified.',
-         extra='Literal house number 1 in both columns; no physical building continuity asserted. Other original Feige family entries require separate contextual review. Father column blank.')
+         extra='Literal house number 1 in both columns; no physical building continuity asserted. Other original Feige family entries require separate contextual review. Father column blank.'),
+    dict(no=317, blatt=105, scan='0106',
+         sha='cffaa89684291b040704a8eb2d4ec6ae621d8722083e075aa352535612e83985',
+         name='Eisig Hersch', sex='male', birth_raw='2 December 1879', birth='1879-12-02',
+         naming_raw='9 December 1879', naming='1879-12-09',
+         locality='Woloszcza', normalized='Voloshcha',
+         birth_house=fld('N° 1'), naming_house=fld('N° 1'),
+         mother='Hudie Blumenkranz', spouse='Chaim Badian', spouse_context='Pächter in Woloszcza; religious-rite spouse',
+         gf='Eisig Badian [qualified reading]', gm='Freide Badian [qualified reading]',
+         grand_context='Maternal grandparents named in Drohobycz; names and occupation qualified.',
+         witness='Chaim Badian', witness_key='husband', witness_context='Sandek, Pächter in Woloszcza; identical name, place, occupation and role context as religious spouse in same row.',
+         circumciser='Elias Kramer [qualified reading]', circumciser_context='Circumciser; locality unresolved.', attendant='Nacha Pawluch [qualified reading]',
+         attendant_context='Local attendant explicitly present at birth in Woloszcza; surname reading qualified.',
+         death_annotation='Later note reports death and appears to refer to Drohobycz Jewish death register 1881, page 57, entry 303. Exact death date unresolved pending direct review of that register.',
+         extra='Literal house number 1 in birth and circumcision columns; no physical building continuity. Father column blank; possible kinship with other Badian entries requires separate review.')
 ]
 
 def ingest(c):
@@ -83,7 +97,8 @@ def ingest(c):
             'sandek_or_witness':fld(r['witness']+' — '+r['witness_context'],None,'qualified'),
             'attendant_column':fld(r['attendant']+' — '+r['attendant_context'],None,'qualified'),
         }
-        if r['circumciser']:fields['circumciser']=fld(r['circumciser']+' in Łąka',None,'qualified')
+        if r['circumciser']:fields['circumciser']=fld(r['circumciser']+(' — '+r['circumciser_context'] if 'circumciser_context' in r else ' in Łąka'),None,'qualified')
+        if r.get('death_annotation'):fields['death_annotation']=fld(r['death_annotation'],None,'qualified')
         note='Father column blank; the mother’s named religious-rite spouse is not asserted to be the biological father. '+r['extra']
         c.execute('INSERT OR IGNORE INTO record VALUES(?,?,?,?,?,?,?,?)',
                   (rid,pg,f"Consecutive entry {r['no']}, Blatt {r['blatt']}",'birth',
@@ -103,7 +118,7 @@ def ingest(c):
             ('witness',r['witness_key'],'sandek_or_witness',r['witness'],[n],r['witness_context']),
             ('attendant','attendant','naming_attendant_reference',r['attendant'],[n],r['attendant_context']),
         ]
-        if r['circumciser']:entries.append(('circumciser','circumciser','circumciser',r['circumciser'],[n],'Circumciser in Łąka; reading qualified.'))
+        if r['circumciser']:entries.append(('circumciser','circumciser','circumciser',r['circumciser'],[n],r.get('circumciser_context','Circumciser in Łąka; reading qualified.')))
         for rolekey,pkey,role,name,events,context in entries:
             pid,oid=uid(key+':person:'+pkey),uid(key+':observation:'+rolekey)
             c.execute('INSERT OR IGNORE INTO person VALUES(?,?,?,NULL)',(pid,'2027-01-01','provisional'))
