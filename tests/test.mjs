@@ -4920,3 +4920,12 @@ console.log('1883 entries 16 and 43: distinct source observations, express pater
  assert(!o.some(x=>x.role==='father'));assert(!d.house_observations.some(x=>x.record_id===b.source_record_id));assert(!d.relationships.some(x=>x.record_id===b.source_record_id&&x.predicate==='father_of'&&x.object_person_id===child.person_id));assert(f.maternal_grandparents_context.includes('farmers'));
 }
 console.log('1883 entry 98: new distinct child, corroborated adult family and attendant, source-only house, no inferred father.');
+
+{
+ const ev=d.events.filter(e=>e.archive_ref==='AGAD PL 1/300/1089 — Sambor Jewish births, 1885'&&e.row_locator==='Consecutive entry 213, Blatt 71');assert.equal(ev.length,2);
+ const b=ev.find(e=>e.event_type==='birth'),n=ev.find(e=>e.event_type==='jewish_circumcision');assert(b&&n);assert.deepEqual([b.date_normalized,n.date_normalized],['1885-09-07','1885-09-15']);assert(ev.every(e=>e.locality_normalized==='Voloshcha'&&!e.house_number_original));
+ const r=ix.records.get(b.source_record_id);assert(r.citation.endsWith('PL_1_300_1089_0072.jpg'));const f=Object.fromEntries(r.fields.map(x=>[x.field_key,x.value_as_written]));assert.equal(f.birth_house_column,'N° 274');assert.equal(f.circumcision_house_column,'N° 274');assert.equal(f.father_column,'[blank]');assert.equal(f.birth_status,'nieślubne');assert(f.death_annotation.includes('independent original pending'));
+ const o=d.observations.filter(x=>x.record_id===b.source_record_id||ev.some(e=>e.id===x.event_id));const child=o.find(x=>x.role==='child');assert(child);for(const [role,id] of Object.entries({'mother':'343362d9-eb97-5e37-b204-59785753bd1d','mother_religious_spouse_reference':'ac856612-a1f6-5d33-8825-96906a44777e','maternal_grandfather_reference':'2f7d4f75-d5ea-5505-8305-fec6fc49f7f4','maternal_grandmother_reference':'11610435-d773-5c6a-9799-c44ea0b7487c','sandek_or_witness':'8d0151d0-a0bb-504e-adb5-5724ecd5d6e5'})){assert.equal(o.find(x=>x.role===role).person_id,id);assert.notEqual(child.person_id,id);}
+ assert(!o.some(x=>x.role==='father'));assert(!d.house_observations.some(x=>x.record_id===b.source_record_id));assert(!d.relationships.some(x=>x.record_id===b.source_record_id&&x.predicate==='father_of'&&x.object_person_id===child.person_id));
+}
+console.log('1885 entry 213: distinct child, corroborated household and witness; no inferred paternity or separate death event.');

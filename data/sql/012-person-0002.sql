@@ -62,3 +62,6 @@ INSERT INTO "person" VALUES('28879a9d-8921-5e38-80b2-f5558c1fd224','2027-01-01',
 INSERT INTO "person" VALUES('395b57e8-aaae-533b-b19e-42cf20a6d68d','2027-01-01','provisional',NULL);
 INSERT INTO "person" VALUES('9f0f8255-d0d3-590f-8caf-a58ac017f672','2027-01-01','provisional',NULL);
 INSERT INTO "person" VALUES('e6ad9852-0734-59eb-8dc4-ef1563442bfc','2027-01-01','provisional',NULL);
+INSERT INTO "person" VALUES('072ee338-0581-537a-9dc4-846c37228c82','2027-01-01','provisional',NULL);
+INSERT INTO "person" VALUES('e86111f7-a48a-57c3-88b8-8618c59598bf','2027-01-01','provisional',NULL);
+INSERT INTO "person" VALUES('39d28e95-d4d4-518c-9777-d08cd63ca1b1','2027-01-01','provisional',NULL);
