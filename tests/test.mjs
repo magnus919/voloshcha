@@ -4852,3 +4852,19 @@ assert.equal(taubeChild.name_as_written,'Taube');assert.notEqual(taubeChild.pers
 for(const [role,id] of Object.entries({mother:'d3ddd21d-8fbd-5211-931c-431507513c43',mother_religious_spouse_reference:'ab46ae73-ff79-5016-bae9-7b8c38a13c1c',maternal_grandfather_reference:'3542efb5-16b1-5c36-b1c4-0f0ba3e2f112',maternal_grandmother_reference:'6f174784-71ff-545a-b244-edba78a50cbe'}))assert.equal(taubeObs.find(o=>o.role===role).person_id,id);
 assert(!taubeObs.some(o=>o.role==='father'));assert(!d.relationships.some(r=>r.record_id===taubeBirth.source_record_id&&r.predicate==='father_of'&&r.object_person_id===taubeChild.person_id));
 console.log('1881 entry 339: independently corroborated four adults; separate Zady birth and Voloshcha naming; unverified death annotation retained, no inferred paternity.');
+
+for(const q of [
+ {row:'Consecutive entry 19, Blatt 7',scan:'0007',name:'Pessel',birth:'1882-01-13',ceremony:'1882-01-14',type:'jewish_naming',house:'N° 3',adults:{mother:'b9b58b6a-b553-57e0-941c-8994bd67b4c2',mother_religious_spouse_reference:'8d0151d0-a0bb-504e-adb5-5724ecd5d6e5',maternal_grandfather_reference:'d7da88ff-9c4f-5d07-b509-e3fb2ce97624',maternal_grandmother_reference:'f1dfb8d1-5be9-55c8-9322-822336b702bb'}},
+ {row:'Consecutive entry 27, Blatt 9',scan:'0009',name:'Owadie Dawid [first name reading qualified]',birth:'1882-01-20',ceremony:'1882-01-27',type:'jewish_circumcision',house:'N° 20',adults:{mother:'5888a63e-1632-5e1b-8ea8-4da0fd63503a',mother_religious_spouse_reference:'0fef1ed5-4143-5782-a2f1-420c826083cc',maternal_grandfather_reference:'95f640a8-fdde-59ed-befd-49773759a77d',maternal_grandmother_reference:'45d87100-77ab-5e49-bc8d-3585dbcda990'}}
+]){
+ const e=d.events.filter(e=>e.archive_ref==='AGAD PL 1/300/1087 — Sambor Jewish births, 1882'&&e.row_locator===q.row);assert.equal(e.length,2);
+ const b=e.find(e=>e.event_type==='birth'),n=e.find(e=>e.event_type===q.type);assert(b&&n);assert.equal(b.date_normalized,q.birth);assert.equal(n.date_normalized,q.ceremony);assert(e.every(x=>x.locality_normalized==='Voloshcha'&&!x.house_number_original));
+ const rr=ix.records.get(b.source_record_id);assert(rr.citation.endsWith('PL_1_300_1087_'+q.scan+'.jpg'));assert.equal(rr.fields.find(x=>x.field_key==='father_column').value_as_written,'[blank]');
+ assert.equal(rr.fields.find(x=>x.field_key==='birth_house_column').value_as_written,q.house);assert.equal(rr.fields.find(x=>x.field_key===(q.type==='jewish_naming'?'naming_house_column':'circumcision_house_column')).value_as_written,q.house);
+ assert(rr.fields.find(x=>x.field_key==='death_annotation').value_as_written.includes('independent original not yet verified'));
+ assert(!d.house_observations.some(h=>h.record_id===b.source_record_id));
+ const obs=d.observations.filter(o=>o.event_id===b.id),child=obs.find(o=>o.role==='child');assert.equal(child.name_as_written,q.name);
+ for(const [role,id] of Object.entries(q.adults)){assert.equal(obs.find(o=>o.role===role).person_id,id);assert.notEqual(child.person_id,id);}
+ assert.notEqual(child.person_id,'d8c85bc5-92de-5f8b-8260-bee2cde22bce');assert(!obs.some(o=>o.role==='father'));assert(!d.relationships.some(r=>r.record_id===b.source_record_id&&r.predicate==='father_of'&&r.object_person_id===child.person_id));
+}
+console.log('1882 entries 19 and 27: native cited births/naming, adult identities corroborated, distinct children, literal houses, qualified death annotations; no inferred paternity.');

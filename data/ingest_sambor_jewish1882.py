@@ -1,0 +1,116 @@
+"""Sambor Jewish birth register 1882: individually verified Voloshcha-related entries."""
+import sqlite3, uuid
+from pathlib import Path
+
+BASE = Path(__file__).resolve().parent
+REF = 'AGAD PL 1/300/1087 — Sambor Jewish births, 1882'
+URL = 'http://agadd2.home.net.pl/metrykalia/300_new/album/1087/'
+
+def uid(key):
+    return str(uuid.uuid5(uuid.NAMESPACE_URL, 'voloshcha-agad-300-1087:' + key))
+
+def fld(raw, norm=None, quality='clear'):
+    return raw, norm, quality
+
+ROWS = [
+    dict(no=19, blatt=7, scan='0007', sha='47e3b1cc295338750f437daa49e7d9ed4605958a51623e9d2b572b7dc9c724d6',
+         name='Pessel', sex='female', birth_raw='13 Jänner 1882', birth='1882-01-13',
+         naming_raw='14 Jänner 1882', naming='1882-01-14', locality='Woloszcza', normalized='Voloshcha',
+         birth_house=fld('N° 3'), naming_house=fld('N° 3'),
+         mother='Feige Diamantenstein', spouse='Israel Weinfeld', spouse_context='Gutspächter in Woloszcza; religious-rite spouse',
+         gf='Josef Diamantenstein', gm='Lea Diamantenstein', grand_context='Maternal grandparents described as Gutsbesitzer in Łąka.',
+         witness='Chaim Badian', witness_key='witness', witness_context='Schänker in Woloszcza; informant. Keep source-specific observation separate from same-name persons.',
+         circumciser=None, attendant='Nacha Pawluch [qualified reading]', attendant_context='In Woloszcza, present at birth.',
+         death_annotation='Margin appears 4 February 1887 [date/reference qualified; independent original not yet verified].',
+         existing={'mother':'b9b58b6a-b553-57e0-941c-8994bd67b4c2','husband':'8d0151d0-a0bb-504e-adb5-5724ecd5d6e5','grandfather':'d7da88ff-9c4f-5d07-b509-e3fb2ce97624','grandmother':'f1dfb8d1-5be9-55c8-9322-822336b702bb'},
+         extra='1879 original entry265 corroborates named mother, spouse, parental pair, occupation and locality (also independently reviewed 1877/1878/1879 family records). Distinct child; literal No. 3, no physical property equivalence or biological father. Death annotation not independently verified.'),
+    dict(no=27, blatt=9, scan='0009', sha='8578ab522c267ad235416906e5df63ec367e1be15ed4bfc1c637c2aa4fc48451',
+         name='Owadie Dawid [first name reading qualified]', sex='male', birth_raw='20 Jänner 1882', birth='1882-01-20',
+         naming_raw='27 Jänner 1882', naming='1882-01-27', locality='Woloszcza', normalized='Voloshcha',
+         birth_house=fld('N° 20'), naming_house=fld('N° 20'),
+         mother='Chaje Greif', spouse='Jakob Herz', spouse_context='Schänker in Woloszcza; religious-rite spouse',
+         gf='Hersch Greif', gm='Henie Greif', grand_context='Named maternal grandparents Schankwirthe in Kupnowice [occupation qualified]. Prior original 1878 entry300 confirms locality Kupnowice, earlier transcription uncertain.',
+         witness='Isak Badian', witness_key='witness', witness_context='Pächter; Doroszow crossed out, Woloszcza added. Separate observation pending identity corroboration.',
+         circumciser='Mendel Sussmann', circumciser_context='Geschäftsmann in Łąka; separate observation rather than name-only identification.',
+         attendant='Nacha Pawluch [qualified reading]', attendant_context='Present at birth; in Doroszow [qualified].',
+         death_annotation='Margin states 8 April 1882, page 66 post 70 [reference qualified; independent original not yet verified].',
+         existing={'mother':'5888a63e-1632-5e1b-8ea8-4da0fd63503a','husband':'0fef1ed5-4143-5782-a2f1-420c826083cc','grandfather':'95f640a8-fdde-59ed-befd-49773759a77d','grandmother':'45d87100-77ab-5e49-bc8d-3585dbcda990'},
+         extra='Independent original 1878 entry300 (Berl) names same mother, spouse, occupation, maternal grandparents and Kupnowice; both entries have literal N° 20, no physical building equivalence, distinct children, no paternity inference. Earlier occupation reading retained. Death annotation awaits original corroboration.'),
+
+]
+
+def ingest(c):
+    sid=uid('source')
+    c.execute('INSERT OR IGNORE INTO source VALUES(?,?,?,?,?,?,?,?)',
+              (sid, REF, 'Jewish birth register of Sambor registration district, 1882; selected Voloshcha-associated entries',
+               URL+'index.html', None, 'original','Latn',
+               'AGAD inventory: https://www.agad.gov.pl/inwentarze/Mojz300x.xml. Original bilingual German/Polish register.'))
+    for r in ROWS:
+        key=f"record:{r['no']}"
+        pg,rid=uid('page:'+r['scan']),uid(key)
+        c.execute('INSERT OR IGNORE INTO page VALUES(?,?,?,?,?,?,?,?)',
+                  (pg,sid,f"Blatt {r['blatt']}, scan {r['scan']}",URL+f"PL_1_300_1087_{r['scan']}.jpg",r['sha'],
+                   'verified',1,'Original full spread and native-resolution row/column crops inspected.'))
+        cp='circumcision' if r['sex']=='male' else 'naming'
+        ceremony='jewish_'+cp
+        fields={
+            'child':fld(r['name']), 'sex':fld('männlich' if r['sex']=='male' else 'weiblich',r['sex']),
+            'birth_status':fld('unehelich','nonmarital birth as recorded'),
+            'birth_date':fld(r['birth_raw'],r['birth'],'qualified' if '[day reading qualified]' in r['birth_raw'] else 'clear'), 'birth_locality':fld(r['locality'],r['normalized']),
+            'birth_house_column':r['birth_house'],
+            cp+'_date':fld(r['naming_raw'],r['naming']), cp+'_locality':fld(r.get('naming_locality',r['locality']),r.get('naming_normalized',r['normalized'])),
+            cp+'_house_column':r['naming_house'],
+            'father_column':fld('[blank]'), 'mother':fld(r['mother']),
+            'mother_religious_spouse':fld(r['spouse']+' — '+r['spouse_context'],None,'qualified'),
+            'maternal_grandfather':fld(r['gf'],None,'qualified'), 'maternal_grandmother':fld(r['gm'],None,'qualified'),
+            'maternal_grandparents_context':fld(r['grand_context'],None,'qualified'),
+            'sandek_or_witness':fld(r['witness']+' — '+r['witness_context'],None,'qualified'),
+            'attendant_column':fld(r['attendant']+' — '+r['attendant_context'],None,'qualified'),
+        }
+        if r['circumciser']:fields['circumciser']=fld(r['circumciser']+(' — '+r['circumciser_context'] if 'circumciser_context' in r else ' in Łąka'),None,'qualified')
+        if r.get('death_annotation'):fields['death_annotation']=fld(r['death_annotation'],None,'qualified')
+        note='Father column blank; the mother’s named religious-rite spouse is not asserted to be the biological father. '+r['extra']
+        c.execute('INSERT OR IGNORE INTO record VALUES(?,?,?,?,?,?,?,?)',
+                  (rid,pg,f"Consecutive entry {r['no']}, Blatt {r['blatt']}",'birth',
+                   ' | '.join(k+': '+v[0] for k,v in fields.items()),'Latn','qualified',note))
+        for k,(raw,norm,quality) in fields.items():c.execute('INSERT OR IGNORE INTO record_field VALUES(?,?,?,?,?,?)',(rid,k,raw,norm,quality,None))
+        b,n=uid(key+':birth'),uid(key+':'+cp)
+        for eid,typ,raw,date in [(b,'birth',r['birth_raw'],r['birth']),(n,ceremony,r['naming_raw'],r['naming'])]:
+            c.execute('INSERT OR IGNORE INTO event VALUES(?,?,?,?,?,?,?,?,?,?)',
+                      (eid,typ,raw,date,'day','Gregorian (assumed)',r['locality'] if typ=='birth' else r.get('naming_locality',r['locality']),r['normalized'] if typ=='birth' else r.get('naming_normalized',r['normalized']),None,rid))
+        people={}
+        entries=[
+            ('child','child','child',r['name'],[b,n],'Given name only; source does not record surname.'),
+            ('mother','mother','mother',r['mother'],[b],'Explicit mother.'),
+            ('husband','husband','mother_religious_spouse_reference',r['spouse'],[b],r['spouse_context']+'; no asserted biological parentage.'),
+            ('grandfather','grandfather','maternal_grandfather_reference',r['gf'],[b],r['grand_context']),
+            ('grandmother','grandmother','maternal_grandmother_reference',r['gm'],[b],r['grand_context']),
+            ('witness',r['witness_key'],'sandek_or_witness',r['witness'],[n],r['witness_context']),
+            ('attendant','attendant','naming_attendant_reference',r['attendant'],[n],r['attendant_context']),
+        ]
+        if r['circumciser']:entries.append(('circumciser','circumciser','circumciser',r['circumciser'],[n],r.get('circumciser_context','Circumciser in Łąka; reading qualified.')))
+        for rolekey,pkey,role,name,events,context in entries:
+            pid,oid=r.get('existing',{}).get(pkey,uid(key+':person:'+pkey)),uid(key+':observation:'+rolekey)
+            if pkey in r.get('existing',{}):
+                assert c.execute('SELECT id FROM person WHERE id=?',(pid,)).fetchone(), f'Corroborated person missing: {pid}'
+            else:
+                c.execute('INSERT OR IGNORE INTO person VALUES(?,?,?,NULL)',(pid,'2027-01-01','provisional'))
+            c.execute('INSERT OR IGNORE INTO observation VALUES(?,?,?,?,?,?,?,?)',(oid,rid,pid,role,name,'Latn',None,context))
+            actual=c.execute('SELECT person_id FROM observation WHERE id=?',(oid,)).fetchone()[0];people[rolekey]=actual
+            for kind,status in [('as_written','observed'),('latin_alias','proposed')]:
+                c.execute('INSERT OR IGNORE INTO name_form VALUES(?,?,?,?,?,?,?,?,?)',(uid(oid+':'+kind),actual,oid,name,'Latn',None,kind,status,context))
+            for event in events:c.execute('INSERT OR IGNORE INTO event_participation VALUES(?,?,?)',(event,oid,role))
+        for a,p,target,context in [
+            ('mother','mother_of','child','Explicit mother.'),
+            ('grandfather','father_of','mother','Explicit maternal parentage.'),
+            ('grandmother','mother_of','mother','Explicit maternal parentage.'),
+            ('husband','spouse_of','mother','Religious rite reported; no civil marriage, date or biological paternity asserted.')
+        ]:
+            c.execute('INSERT OR IGNORE INTO relationship_assertion VALUES(?,?,?,?,?,?,?,?)',
+                      (uid(key+':rel:'+a+':'+target),people[a],p,people[target],b,rid,'observed',context))
+    assert not c.execute('pragma foreign_key_check').fetchall()
+
+if __name__=='__main__':
+    with sqlite3.connect(BASE/'voloshcha.sqlite') as c:
+        c.execute('pragma foreign_keys=on')
+        ingest(c)
