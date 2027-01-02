@@ -4880,3 +4880,17 @@ console.log('1882 entries 19 and 27: native cited births/naming, adult identitie
  assert(!o.some(x=>x.role==='father'));assert(!d.observations.some(x=>x.event_id===n.id&&x.role==='sandek_or_witness'));assert(!d.house_observations.some(x=>x.record_id===b.source_record_id));assert(!d.relationships.some(x=>x.record_id===b.source_record_id&&x.predicate==='father_of'&&x.object_person_id===child.person_id));
 }
 console.log('1882 entry161: Polish register columns, corroborated adult identities, distinct child, no fictional witness, father, death or property link.');
+
+{
+ const ev=d.events.filter(e=>e.archive_ref==='AGAD PL 1/300/1087 — Sambor Jewish births, 1882'&&e.row_locator==='Consecutive entry 275, Blatt 92');
+ assert.equal(ev.length,2);const b=ev.find(e=>e.event_type==='birth'),n=ev.find(e=>e.event_type==='jewish_circumcision');
+ assert(b&&n);assert.equal(b.date_normalized,'1882-10-02');assert.equal(n.date_normalized,'1882-10-09');assert(ev.every(e=>e.locality_normalized==='Voloshcha'&&!e.house_number_original));
+ const r=ix.records.get(b.source_record_id);assert(r.citation.endsWith('PL_1_300_1087_0096.jpg'));
+ const f=Object.fromEntries(r.fields.map(x=>[x.field_key,x.value_as_written]));assert.equal(f.birth_house_column,'N° 8');assert.equal(f.circumcision_house_column,'N° 8');assert.equal(f.father_column,'[blank]');assert.equal(f.birth_status,'nieślubne');assert(f.death_annotation.includes('pending independent original verification'));assert(f.maternal_grandparents_context.includes('Badian'));
+ const o=d.observations.filter(x=>x.event_id===b.id),child=o.find(x=>x.role==='child');assert.equal(child.name_as_written,'Moses Salomon');assert.notEqual(child.person_id,'e8ba595f-dbcb-53fb-ac23-85ac50d219d8');
+ for(const [role,id] of Object.entries({mother:'80f1fce4-51ee-519a-bb7c-967deb6cd6f7',mother_religious_spouse_reference:'9341869f-c61d-5bf1-8531-24500b3ec0d7',maternal_grandfather_reference:'93b2c9a6-5753-51d4-8b87-14c0db37ae6f',maternal_grandmother_reference:'346dac48-29eb-5fc1-aab4-d71245035874'})){assert.equal(o.find(x=>x.role===role).person_id,id);assert.notEqual(child.person_id,id);}
+ assert(o.find(x=>x.role==='maternal_grandmother_reference').name_as_written.includes('Blumenkranz'));
+ assert(d.observations.some(x=>x.person_id==='346dac48-29eb-5fc1-aab4-d71245035874'&&x.name_as_written.includes('Badian')));
+ assert(!o.some(x=>x.role==='father'));assert(!d.house_observations.some(x=>x.record_id===b.source_record_id));assert(!d.relationships.some(x=>x.record_id===b.source_record_id&&x.predicate==='father_of'&&x.object_person_id===child.person_id));
+}
+console.log('1882 entry 275: distinct child and original sources, corroborated adults with conflicting surname evidence, literal house, no inferred father/death/property identity.');
