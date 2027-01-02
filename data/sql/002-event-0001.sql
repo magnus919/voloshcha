@@ -17818,3 +17818,5 @@ INSERT INTO "event" VALUES('01bc320f-1aab-5972-b850-cdbf2f3c7820','birth','20 Wr
 INSERT INTO "event" VALUES('55ffc028-2040-5336-acce-e7154e1e0d4d','jewish_naming','24 Września 1885','1885-09-24','day','Gregorian (assumed)','Woloszcza','Voloshcha',NULL,'5a928c79-0dd5-5c46-8a0a-31854ca1a728');
 INSERT INTO "event" VALUES('6b414505-21a1-5959-9032-e794f8dfa43c','birth','2 Listopada 1885','1885-11-02','day','Gregorian (assumed)','Woloszcza','Voloshcha',NULL,'d1e036cb-b9cd-582b-9ac9-d00499160ba4');
 INSERT INTO "event" VALUES('b6e54035-3c44-583e-8865-8fc827d05513','jewish_circumcision','9 Listopada 1885','1885-11-09','day','Gregorian (assumed)','Woloszcza','Voloshcha',NULL,'d1e036cb-b9cd-582b-9ac9-d00499160ba4');
+INSERT INTO "event" VALUES('3347aa36-97ce-5c88-ba82-a12ccc43f7ae','birth','27 Stycznia 1886','1886-01-27','day','Gregorian (assumed)','Woloszcza','Voloshcha',NULL,'03f9cae3-664d-5fc4-9c14-c75b97d289a2');
+INSERT INTO "event" VALUES('73b10db6-d5d0-5795-ba9a-89b544ae7b1f','jewish_naming','30 Stycznia 1886','1886-01-30','day','Gregorian (assumed)','Woloszcza','Voloshcha',NULL,'03f9cae3-664d-5fc4-9c14-c75b97d289a2');
