@@ -6,6 +6,7 @@ from pathlib import Path
 from reconcile import apply
 BASE=Path(__file__).resolve().parent
 RECORDS={"06b002fe-aafa-5a44-8798-b9c72f5fc9cd","41532a0f-c02b-5577-8c3d-d6579c338396"}
+LATER_RECORD="a82c999b-dd0d-5317-8b43-58f566f5706b" # independently corroborated 1880 entry 300
 DECISIONS=[
  ("4c2177d9-b332-55d4-9d19-3c4f28c00c18","41cf36fd-7ee3-58d9-8e39-13dd507e7250","mother"),
  ("1d7230e8-82b2-5f15-83ff-28429e62668f","c121c562-12c4-5a3a-a39c-69d55a99dcf5","maternal_grandfather_reference"),
@@ -16,7 +17,9 @@ REASON="AGAD PL 1/300/1082 entry 235 (1877) and PL 1/300/1084 entry 71 (1879): i
 def review(c):
  for a,b,role in DECISIONS:
   seen={r[0] for r in c.execute('SELECT source_record_id FROM observation WHERE person_id IN (?,?) AND role=?',(a,b,role))}
-  assert seen==RECORDS,(a,b,seen)
+  assert seen in (RECORDS, RECORDS | {LATER_RECORD}),(a,b,seen)
+  if LATER_RECORD in seen:
+   assert c.execute("SELECT person_id FROM observation WHERE source_record_id=? AND role=?", (LATER_RECORD,role)).fetchall()==[(a,)], (a,role)
   apply(c,a,b,REASON+" Role: "+role+'.', '2027-01-02T01:03:00Z')
  assert not c.execute('PRAGMA foreign_key_check').fetchall()
  print('Reconciled four adult Badian family identities; two distinct birth records and all source observations preserved.')

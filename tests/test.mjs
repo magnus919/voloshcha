@@ -4770,3 +4770,33 @@ assert.equal(o148.find(o=>o.role==='mother_religious_spouse_reference').person_i
 const g148=ix.records.get(r148.source_record_id).fields.find(f=>f.field_key==='maternal_grandparents_context');
 assert(g148.value_as_written.includes('identities remain unresolved'));
 console.log('1880 entry 148: corroborated mother and religious spouse linked; conflicting maternal grandparents preserved independently.');
+
+const late1880=[
+ [271,91,'0094','Ruchel','1880-10-18','1880-10-18','Woloszcza','Woloszcza','Voloshcha','N° 26','57726a7e-9c25-5108-be5a-19a4bd8bb6e2','6d790e0c-f28c-50ec-bfae-73fb105d17d3'],
+ [300,100,'0105','Rifka','1880-11-19','1880-11-20','Zade bei Woloszcza','Zade','Zady (hamlet of Voloshcha)','N° 1/2','4c2177d9-b332-55d4-9d19-3c4f28c00c18','52a87475-c97c-59ac-a398-0db7b5d51ad3'],
+];
+const lateChildren=new Set();
+for(const [no,blatt,scan,name,bdate,ndate,bl,nl,loc,house,mid,sid] of late1880){
+ const es=d.events.filter(e=>e.archive_ref==='AGAD PL 1/300/1085 — Sambor Jewish births, 1880'&&e.row_locator===`Consecutive entry ${no}, Blatt ${blatt}`);
+ assert.equal(es.length,2);
+ const b=es.find(e=>e.event_type==='birth'),n=es.find(e=>e.event_type==='jewish_naming');
+ assert(b&&n);assert.equal(b.date_normalized,bdate);assert.equal(n.date_normalized,ndate);assert.equal(b.locality_original,bl);assert.equal(n.locality_original,nl);
+ assert(es.every(e=>e.locality_normalized===loc&&!e.house_number_original));
+ const rec=ix.records.get(b.source_record_id);assert(rec.citation.endsWith(`PL_1_300_1085_${scan}.jpg`));
+ assert.equal(rec.fields.find(f=>f.field_key==='father_column').value_as_written,'[blank]');
+ for(const key of ['birth_house_column','naming_house_column'])assert.equal(rec.fields.find(f=>f.field_key===key).value_as_written,house);
+ assert(rec.fields.find(f=>f.field_key==='death_annotation').value_as_written.includes('independent original not yet verified'));
+ assert(!d.house_observations.some(h=>h.record_id===b.source_record_id));
+ const obs=d.observations.filter(o=>o.event_id===b.id),nobs=d.observations.filter(o=>o.event_id===n.id),ch=obs.find(o=>o.role==='child');
+ assert.equal(ch.name_as_written,name);assert.equal(ch.person_id,nobs.find(o=>o.role==='child').person_id);assert(!d.redirects[ch.person_id]);lateChildren.add(ch.person_id);
+ assert.equal(obs.find(o=>o.role==='mother').person_id,mid);assert.equal(obs.find(o=>o.role==='mother_religious_spouse_reference').person_id,sid);
+ assert(!obs.some(o=>o.role==='father'));const rels=d.relationships.filter(r=>r.record_id===b.source_record_id);assert.equal(rels.length,4);assert(!rels.some(r=>r.predicate==='father_of'&&r.object_person_id===ch.person_id));
+ if(no===271)assert(rec.fields.find(f=>f.field_key==='maternal_grandparents_context').value_as_written.includes('retain independently attributed observations'));
+ if(no===300){
+  assert.equal(obs.find(o=>o.role==='maternal_grandfather_reference').person_id,'1d7230e8-82b2-5f15-83ff-28429e62668f');
+  assert.equal(obs.find(o=>o.role==='maternal_grandmother_reference').person_id,'03ee33a1-3ea2-54ce-93c4-5fab2d906e5c');
+  assert.equal(nobs.find(o=>o.role==='sandek_or_witness').person_id,sid);
+ }
+}
+assert.equal(lateChildren.size,2);
+console.log('1880 entries 271 and 300: corroborated adults, distinct children, original locality and fractional house, witness/spouse reuse, no unverified death or paternity.');
