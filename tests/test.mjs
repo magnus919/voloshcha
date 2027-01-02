@@ -4868,3 +4868,15 @@ for(const q of [
  assert.notEqual(child.person_id,'d8c85bc5-92de-5f8b-8260-bee2cde22bce');assert(!obs.some(o=>o.role==='father'));assert(!d.relationships.some(r=>r.record_id===b.source_record_id&&r.predicate==='father_of'&&r.object_person_id===child.person_id));
 }
 console.log('1882 entries 19 and 27: native cited births/naming, adult identities corroborated, distinct children, literal houses, qualified death annotations; no inferred paternity.');
+
+{
+ const ev=d.events.filter(e=>e.archive_ref==='AGAD PL 1/300/1087 — Sambor Jewish births, 1882'&&e.row_locator==='Consecutive entry 161, Blatt 54');
+ assert.equal(ev.length,2);const b=ev.find(e=>e.event_type==='birth'),n=ev.find(e=>e.event_type==='jewish_naming');
+ assert(b&&n);assert.equal(b.date_normalized,'1882-05-23');assert.equal(n.date_normalized,'1882-05-24');assert(ev.every(e=>e.locality_normalized==='Voloshcha'&&!e.house_number_original));
+ const r=ix.records.get(b.source_record_id);assert(r.citation.endsWith('PL_1_300_1087_0054.jpg'));
+ const f=Object.fromEntries(r.fields.map(x=>[x.field_key,x.value_as_written]));assert.equal(f.birth_house_column,'N° 41');assert.equal(f.naming_house_column,'N° 41');assert.equal(f.father_column,'[blank]');assert.equal(f.birth_status,'nieślubne');assert(!f.death_annotation);assert(f.sandek_or_witness.includes('not yet confidently deciphered'));
+ const o=d.observations.filter(x=>x.event_id===b.id),child=o.find(x=>x.role==='child');assert.equal(child.name_as_written,'Sittle [qualified reading]');assert.notEqual(child.person_id,'32d8061b-ff4f-5237-8542-d240173bd1e5');
+ for(const [role,id] of Object.entries({mother:'753da910-3958-5eac-9186-05e37c7542d5',mother_religious_spouse_reference:'f3062b05-619c-5516-8477-05e1e80c0863',maternal_grandfather_reference:'6728f3e8-19db-54db-b33d-d0a60aa817f0',maternal_grandmother_reference:'f08a9479-cdc9-5750-bdaa-a253d9d00538'})){assert.equal(o.find(x=>x.role===role).person_id,id);assert.notEqual(child.person_id,id);}
+ assert(!o.some(x=>x.role==='father'));assert(!d.observations.some(x=>x.event_id===n.id&&x.role==='sandek_or_witness'));assert(!d.house_observations.some(x=>x.record_id===b.source_record_id));assert(!d.relationships.some(x=>x.record_id===b.source_record_id&&x.predicate==='father_of'&&x.object_person_id===child.person_id));
+}
+console.log('1882 entry161: Polish register columns, corroborated adult identities, distinct child, no fictional witness, father, death or property link.');
