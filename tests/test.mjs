@@ -4674,3 +4674,23 @@ for(const [no,blatt,scan,name,bdate,ndate,kind,house] of remainingJewish1878){
  assert(gedcom(d,ch.person_id).includes(kind+' (child)'));
 }
 console.log('Five original 1878 Jewish entries: precise source, birth/naming dates, literal house columns, explicitly scoped religious spouse and maternal relatives, no inferred paternity.');
+const jewish1879 = [
+  [71,24,'0025','Lipe Dawid','1879-03-09','1879-03-16','jewish_circumcision','Voloshcha'],
+  [152,51,'0052','Ruchel','1879-06-10','1879-06-14','jewish_naming','Zady (hamlet of Voloshcha)'],
+];
+for (const [no,blatt,scan,name,bdate,ndate,kind,locality] of jewish1879) {
+  const es=d.events.filter(e=>e.archive_ref==='AGAD PL 1/300/1084 — Sambor Jewish births, 1879'&&e.row_locator===`Consecutive entry ${no}, Blatt ${blatt}`);
+  assert.equal(es.length,2);
+  const b=es.find(e=>e.event_type==='birth'),n=es.find(e=>e.event_type===kind);
+  assert.equal(b.date_normalized,bdate);assert.equal(n.date_normalized,ndate);
+  assert(es.every(e=>e.locality_normalized===locality&&!e.house_number_original));
+  const rec=ix.records.get(b.source_record_id);assert(rec.citation.endsWith(`PL_1_300_1084_${scan}.jpg`));
+  assert.equal(rec.fields.find(f=>f.field_key==='father_column').value_as_written,'[blank]');
+  assert(!d.house_observations.some(h=>h.record_id===b.source_record_id));
+  const obs=d.observations.filter(o=>o.event_id===b.id),ch=obs.find(o=>o.role==='child');
+  assert.equal(ch.name_as_written,name);assert(!obs.some(o=>o.role==='father'));
+  const rels=d.relationships.filter(r=>r.record_id===b.source_record_id);
+  assert.equal(rels.length,4);assert(!rels.some(r=>r.predicate==='father_of'&&r.object_person_id===ch.person_id));
+  assert(gedcom(d,ch.person_id).includes(kind+' (child)'));
+}
+console.log('Two original 1879 Jewish entries: certified image citations, exact localities and dates, explicit maternal parentage, no assumed paternity or numbered houses.');
