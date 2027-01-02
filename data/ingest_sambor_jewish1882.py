@@ -48,6 +48,18 @@ ROWS = [
          existing={'mother':'753da910-3958-5eac-9186-05e37c7542d5','husband':'f3062b05-619c-5516-8477-05e1e80c0863','grandfather':'6728f3e8-19db-54db-b33d-d0a60aa817f0','grandmother':'f08a9479-cdc9-5750-bdaa-a253d9d00538'},
          extra='Independent original 1880 entry63 corroborates the rare mother/spouse/maternal grandparents combination, occupation and localities despite spelling variation; distinct children and literal house references No. 4 and No. 41; no building equivalence. No marginal death annotation.'),
 
+    dict(no=275, blatt=92, scan='0096', sha='3fd535f62cbdc91aa9f50d10c38eafe3edc2ceb6570b613c97a3b26cd0894d54',
+         name='Moses Salomon', sex='male', sex_raw='male column marked', birth_status_raw='nieślubne', birth_raw='2 Października 1882', birth='1882-10-02',
+         naming_raw='9 Października 1882', naming='1882-10-09', locality='Woloszcza', normalized='Voloshcha',
+         birth_house=fld('N° 8'), naming_house=fld('N° 8'),
+         mother='Hidie Blumenkranz [qualified spelling]', spouse='Chaim Badian', spouse_context='Religious-rite spouse; estate lessee in Woloszcza',
+         gf='Eizik Blumenkranz [qualified reading]', gm='Freide Blumenkranz [qualified reading]', grand_context='Maternal grandparents described as fishermen in Drohobycz [occupation qualified]. Independent 1879 entry 317 identifies the same mother, religious spouse, maternal grandparents by given names and locality, but records their surname as Badian [qualified]. Preserve surname and occupation discrepancy as separate source evidence.',
+         witness='W. Gerstmann [qualified initial and spelling]', witness_key='witness', witness_context='Estate lessee in Woloszcza; source-specific observation, no identity with similarly named prior residents inferred.',
+         circumciser='Mendel Lupman [qualified reading]', circumciser_context='Trader in Łąka [qualified locality spelling].', attendant='Naca Pawluk [qualified reading]', attendant_context='In Woloszcza, present at birth; source-specific identity.',
+         existing={'mother':'80f1fce4-51ee-519a-bb7c-967deb6cd6f7','husband':'9341869f-c61d-5bf1-8531-24500b3ec0d7','grandfather':'93b2c9a6-5753-51d4-8b87-14c0db37ae6f','grandmother':'346dac48-29eb-5fc1-aab4-d71245035874'},
+         death_annotation='Margin refers to Drohobycz Israelite death register 1885, page 19, entry 115; date appears 4 April 1885 [qualified pending independent original verification].',
+         extra='Independent 1879 entry 317 corroborates four adult roles via the same mother, religious spouse, named maternal grandparents and locality. Both original surname/occupation readings remain separate claims (Badian versus Blumenkranz); no forced preferred surname. Distinct children and literal house 1 versus 8; no building equivalence. No death event inferred from unverified marginal reference.'),
+
 ]
 
 def ingest(c):
