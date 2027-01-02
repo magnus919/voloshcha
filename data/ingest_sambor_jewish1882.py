@@ -60,6 +60,26 @@ ROWS = [
          death_annotation='Margin refers to Drohobycz Israelite death register 1885, page 19, entry 115; date appears 4 April 1885 [qualified pending independent original verification].',
          extra='Independent 1879 entry 317 corroborates four adult roles via the same mother, religious spouse, named maternal grandparents and locality. Both original surname/occupation readings remain separate claims (Badian versus Blumenkranz); no forced preferred surname. Distinct children and literal house 1 versus 8; no building equivalence. No death event inferred from unverified marginal reference.'),
 
+    dict(no=298, blatt=99, scan='0103', sha='6a25ac028fb87a2e28c3474ed6327b7bf6d5d04e618e542e8726b4b460279998',
+         name='Dawid', sex='male', sex_raw='male column marked', birth_status_raw='nieślubne', birth_raw='24 Października 1882', birth='1882-10-24',
+         naming_raw='31 Października 1882', naming='1882-10-31', locality='Woloszcza', normalized='Voloshcha', birth_house=fld('N° 133'), naming_house=fld('N° 133'),
+         mother='Liebe Rutenplan [qualified reading]', spouse='Chaim Ickiem Nussberger [qualified reading]', spouse_context='Religious-rite spouse; trader in Woloszcza',
+         gf='Dawid Rutenplan [qualified reading]', gm='Scheindli Rutenplan [qualified reading]', grand_context='Maternal grandparents in Tuligłowy [qualified locality].',
+         witness='W. Gerstmann [qualified initial and spelling]', witness_key='witness', witness_context='Estate lessee in Woloszcza; corroborated by original 1882 entry 275.',
+         circumciser='Mendel Lupmann [qualified reading]', circumciser_context='Trader in Łąka; corroborated by original 1882 entry 275.', attendant='Nacha Pawluch [qualified reading]', attendant_context='In Woloszcza, assisted birth; corroborated by original 1882 entry 275.',
+         existing={'witness':'8488a7ce-1d72-5921-9ce0-948f25196da1','circumciser':'cc9f8c10-8953-5f56-a85c-ea7de5dd0a3c','attendant':'31b1f3c6-bd59-5fd9-86ce-5fb461dabbc5'},
+         extra='Three recurring event roles, names and occupations/localities match original 1882 entry 275 within one month. Separate source observations retain spelling; child and family distinct. No marginal death annotation.'),
+    dict(no=349, blatt=116, scan='0120', sha='64d95f455f5c21800229affaf2ea58e8e27a34d65dd6e4dfb8efe26eb56dc461',
+         name='Jakob', sex='male', sex_raw='male column marked', birth_status_raw='nieślubne', birth_raw='22 Grudnia 1882', birth='1882-12-22',
+         naming_raw='29 Grudnia 1882', naming='1882-12-29', locality='Woloszcza', normalized='Voloshcha', birth_house=fld('N° 17'), naming_house=fld('N° 17'),
+         mother='Liebe Schwalbendorf', spouse='Isak Badian', spouse_context='Religious-rite spouse; tavern keeper in Woloszcza',
+         gf='Izrael Schwalbendorf [qualified reading]', gm='Mindli Schwalbendorf [qualified reading]', grand_context='Maternal grandparents tavern keepers in Tatary [qualified spelling]. 1880 entry 271 corroborates Israel/Mindel, Tatary and occupation; 1878 entry 287 gives Isak and deceased Mindel, preserve separately attributed conflicting prior evidence.',
+         witness='Leib Badian', witness_key='witness', witness_context='Witness named, German annotation and witness/signature Mendel Lupmann [qualified reading]; role ambiguity preserved. Possible earlier same-name witness not merged.',
+         circumciser='Mendel Lupmann [qualified reading]', circumciser_context='Trader in Łąka; corroborated by 1882 entries 275 and 298.', attendant='Nacha Pawluch [qualified reading]', attendant_context='In Woloszcza, assisted birth; corroborated by 1882 entries 275 and 298.',
+         existing={'mother':'57726a7e-9c25-5108-be5a-19a4bd8bb6e2','husband':'6d790e0c-f28c-50ec-bfae-73fb105d17d3','grandfather':'4f1893da-1844-5634-9747-d377c93bc295','grandmother':'210fe86c-8d87-571c-ab20-f1b214b5fb7a','circumciser':'cc9f8c10-8953-5f56-a85c-ea7de5dd0a3c','attendant':'31b1f3c6-bd59-5fd9-86ce-5fb461dabbc5'},
+         death_annotation='Margin records death 17 Stycznia 1883, str. 97 pos. 8 [qualified entry reading; independent source pending].',
+         extra='Original 1878 entry 287 and 1880 entry 271 corroborate mother and religious spouse; 1880 corroborates maternal grandparents including locality and occupation. Three distinct children; literal nonnumeric household, N° 26, N° 17 do not imply building identity. No biological father or independent death event inferred.'),
+
 ]
 
 def ingest(c):
