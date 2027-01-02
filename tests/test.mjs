@@ -4750,6 +4750,7 @@ console.log('Directly cross-referenced death entry 303: stable child identity, o
 const jewish1880 = [
   [52,18,'0018','Sojne','1880-02-02','1880-02-09','jewish_circumcision','N° 3'],
   [63,21,'0021','Ettie','1880-02-15','1880-02-16','jewish_naming','N° 4'],
+  [148,50,'0051','Pinches Moses [first given name qualified]','1880-05-09','1880-05-16','jewish_circumcision','N° 15'],
 ];
 for(const [no,blatt,scan,name,bdate,ndate,kind,house] of jewish1880){
  const es=d.events.filter(e=>e.archive_ref==='AGAD PL 1/300/1085 — Sambor Jewish births, 1880'&&e.row_locator===`Consecutive entry ${no}, Blatt ${blatt}`);assert.equal(es.length,2);
@@ -4759,4 +4760,13 @@ for(const [no,blatt,scan,name,bdate,ndate,kind,house] of jewish1880){
  const obs=d.observations.filter(o=>o.event_id===b.id),ch=obs.find(o=>o.role==='child');assert.equal(ch.name_as_written,name);assert(!obs.some(o=>o.role==='father'));assert(!d.redirects[ch.person_id]);
  const rels=d.relationships.filter(r=>r.record_id===b.source_record_id);assert.equal(rels.length,4);assert(!rels.some(r=>r.predicate==='father_of'&&r.object_person_id===ch.person_id));assert(gedcom(d,ch.person_id).includes(kind+' (child)'));
 }
-console.log('Two original 1880 Jewish entries: literal house columns, qualified dates, distinct children and no inferred paternity or house equivalence.');
+console.log('Three original 1880 Jewish entries: literal house columns, qualified dates, distinct children and no inferred paternity or house equivalence.');
+
+const r148=d.events.find(e=>e.archive_ref==='AGAD PL 1/300/1085 — Sambor Jewish births, 1880'&&e.row_locator==='Consecutive entry 148, Blatt 50'&&e.event_type==='birth');
+assert(r148);
+const o148=d.observations.filter(o=>o.event_id===r148.id);
+assert.equal(o148.find(o=>o.role==='mother').person_id,'d80655fa-8924-58ba-9376-6c42f3d0c023');
+assert.equal(o148.find(o=>o.role==='mother_religious_spouse_reference').person_id,'adc7059e-6b55-50dd-9b73-3d11ce9de9a8');
+const g148=ix.records.get(r148.source_record_id).fields.find(f=>f.field_key==='maternal_grandparents_context');
+assert(g148.value_as_written.includes('identities remain unresolved'));
+console.log('1880 entry 148: corroborated mother and religious spouse linked; conflicting maternal grandparents preserved independently.');
