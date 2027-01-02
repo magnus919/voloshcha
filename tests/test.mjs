@@ -4746,3 +4746,17 @@ assert.equal(ix.records.get(eisigRecord.id).fields.find(f=>f.field_key==='death_
 assert(!d.relationships.some(r=>r.record_id===death303.id&&r.predicate==='father_of'));
 assert(!d.house_observations.some(h=>h.record_id===death303.id));
 console.log('Directly cross-referenced death entry 303: stable child identity, original surname, two dates, maternal evidence and no inferred paternity or house association.');
+
+const jewish1880 = [
+  [52,18,'0018','Sojne','1880-02-02','1880-02-09','jewish_circumcision','N° 3'],
+  [63,21,'0021','Ettie','1880-02-15','1880-02-16','jewish_naming','N° 4'],
+];
+for(const [no,blatt,scan,name,bdate,ndate,kind,house] of jewish1880){
+ const es=d.events.filter(e=>e.archive_ref==='AGAD PL 1/300/1085 — Sambor Jewish births, 1880'&&e.row_locator===`Consecutive entry ${no}, Blatt ${blatt}`);assert.equal(es.length,2);
+ const b=es.find(e=>e.event_type==='birth'),n=es.find(e=>e.event_type===kind);assert.equal(b.date_normalized,bdate);assert.equal(n.date_normalized,ndate);assert(es.every(e=>e.locality_normalized==='Voloshcha'&&!e.house_number_original));
+ const rec=ix.records.get(b.source_record_id);assert(rec.citation.endsWith(`PL_1_300_1085_${scan}.jpg`));assert.equal(rec.fields.find(f=>f.field_key==='father_column').value_as_written,'[blank]');assert.equal(rec.fields.find(f=>f.field_key==='birth_house_column').value_as_written,house);assert(!d.house_observations.some(h=>h.record_id===b.source_record_id));
+ if(no===52)assert(rec.fields.find(f=>f.field_key==='birth_date').value_as_written.includes('day reading qualified'));
+ const obs=d.observations.filter(o=>o.event_id===b.id),ch=obs.find(o=>o.role==='child');assert.equal(ch.name_as_written,name);assert(!obs.some(o=>o.role==='father'));assert(!d.redirects[ch.person_id]);
+ const rels=d.relationships.filter(r=>r.record_id===b.source_record_id);assert.equal(rels.length,4);assert(!rels.some(r=>r.predicate==='father_of'&&r.object_person_id===ch.person_id));assert(gedcom(d,ch.person_id).includes(kind+' (child)'));
+}
+console.log('Two original 1880 Jewish entries: literal house columns, qualified dates, distinct children and no inferred paternity or house equivalence.');
